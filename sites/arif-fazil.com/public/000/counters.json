@@ -1,18 +1,15 @@
 {
   "id": "COUNTERS-001",
   "type": "CounterRegister",
-  "measured_at": "2026-11-27T06:01:40+08:00",
+  "measured_at": "2026-11-27T06:20:38+08:00",
   "rule": "These are snapshots, not canon. Re-probe before citing. A counter with no written definition may not be used in a claim.",
   "counters": {
     "head_seq": {
-      "value_kernel": 79,
       "value_public_verify": 62,
-      "source": "GET :8088/health -> seal_readiness.vault999_probe.head_seq ; GET /999/verify -> head_seq",
-      "definition": "seq label of the newest entry the probe walked to",
-      "status": "CONFLICT",
-      "observed_at": "2026-11-27T06:01:40+08:00",
-      "max_age_seconds": 900,
-      "render_if_older": "STALE"
+      "value_kernel_probe": 79,
+      "status": "NAMESPACE_SPLIT — not a conflict",
+      "definition": "canonical_chain_head_seq: the seq label of the chain head. The kernel probe field named head_seq=79 returns the ENTRY COUNT under a head_seq label — the exact conflation called out by Observatory finding FND-C3 (falsifier: 'conflates entry count (79) with head_seq (62)').",
+      "source": "/999/verify head_seq · :8088/health seal_readiness.vault999_probe.head_seq · Observatory FND-C3"
     },
     "head_count_seq": {
       "value_public_verify": 79,
@@ -68,9 +65,25 @@
       "observed_at": "2026-11-27T06:01:40+08:00",
       "max_age_seconds": 900,
       "render_if_older": "STALE"
+    },
+    "canonical_receipt_entry_count": {
+      "value": 79,
+      "status": "AGREE on both surfaces",
+      "definition": "number of canonical hash-linked entries",
+      "source": "/999/verify canonical_entries"
+    },
+    "historical_unlinked": {
+      "value": 959,
+      "definition": "v1 unlinked seal rows (id/timestamp/depends_on null) — quarantined, not part of the canonical chain",
+      "source": "Observatory FND-004"
+    },
+    "seal_ledger_rows": {
+      "value": 1357,
+      "definition": "total rows in the seal ledger, canonical + historical",
+      "source": "Observatory FND-004"
     }
   },
-  "known_conflict": "head_seq differs between kernel (79) and public /999/verify (62) at the same measurement window; canonical_entries agrees at 79 on both. Unexplained. Owner: vault custodian (F13).",
+  "known_conflict": "RETRACTED — see head_seq.status. The 62/79 difference is a namespace split, already resolved by Observatory FND-C3.",
   "known_caveat": "status.json vault_chain reports 5,789 non-sha lines (external writes); 'chain verified' covers sha-bearing entries only.",
   "stale_rule": "each counter carries max_age_seconds; past it, render STALE — do not cite",
   "site_check_20261127": {
@@ -101,5 +114,6 @@
     "observation": "same process, two endpoints: GET /health seal_readiness.vault999_probe.head_seq=79 ; GET /999/verify head_seq=62 ; both tail 2026-11-17",
     "cache_hypothesis": "REJECTED at edge — cf-cache-status DYNAMIC, identical payload under Cache-Control: no-cache",
     "conclusion": "internal to the kernel, not CDN. Owner: vault custodian (F13)."
-  }
+  },
+  "correction_note": "2026-11-27: an earlier version of this register labelled 62-vs-79 as CONFLICT. The Observatory's own finding FND-C3 had already resolved it as two namespaces. The register was wrong; the record stands corrected."
 }

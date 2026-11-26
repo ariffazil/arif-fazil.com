@@ -1,0 +1,105 @@
+{
+  "id": "COUNTERS-001",
+  "type": "CounterRegister",
+  "measured_at": "2026-11-27T06:01:40+08:00",
+  "rule": "These are snapshots, not canon. Re-probe before citing. A counter with no written definition may not be used in a claim.",
+  "counters": {
+    "head_seq": {
+      "value_kernel": 79,
+      "value_public_verify": 62,
+      "source": "GET :8088/health -> seal_readiness.vault999_probe.head_seq ; GET /999/verify -> head_seq",
+      "definition": "seq label of the newest entry the probe walked to",
+      "status": "CONFLICT",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "head_count_seq": {
+      "value_public_verify": 79,
+      "source": "GET /999/verify -> head_count_seq",
+      "definition": "number of entries counted up to the head",
+      "status": "single-source",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "canonical_entries": {
+      "value_kernel": 79,
+      "value_public_verify": 79,
+      "source": "both endpoints",
+      "definition": "entries counted as canonical by the verifier",
+      "status": "AGREE",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "signed_entries": {
+      "value_kernel": 28,
+      "source": "GET :8088/health -> seal_readiness.vault999_probe.signed_entries",
+      "definition": "entries carrying a signature",
+      "status": "single-source",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "recorded_seals_aaa": {
+      "value": null,
+      "source": "AAA cockpit snapshot (not present in either payload read here)",
+      "definition": "UNKNOWN — no definition found; window unknown",
+      "status": "UNDEFINED",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "tail_timestamp": {
+      "value_kernel": "2026-11-17T03:39:32.986831Z",
+      "source": ":8088/health -> tail_timestamp",
+      "definition": "timestamp of the last seal",
+      "status": "single-source",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    },
+    "tail_age_seconds": {
+      "value_kernel": 843265.9,
+      "source": ":8088/health -> tail_age_seconds",
+      "definition": "age of the last seal at probe time",
+      "status": "single-source",
+      "observed_at": "2026-11-27T06:01:40+08:00",
+      "max_age_seconds": 900,
+      "render_if_older": "STALE"
+    }
+  },
+  "known_conflict": "head_seq differs between kernel (79) and public /999/verify (62) at the same measurement window; canonical_entries agrees at 79 on both. Unexplained. Owner: vault custodian (F13).",
+  "known_caveat": "status.json vault_chain reports 5,789 non-sha lines (external writes); 'chain verified' covers sha-bearing entries only.",
+  "stale_rule": "each counter carries max_age_seconds; past it, render STALE — do not cite",
+  "site_check_20261127": {
+    "200": [
+      "/",
+      "/000/",
+      "/999/",
+      "/words/",
+      "/words/wiki/",
+      "/llms.txt",
+      "/about/",
+      "/arifos/"
+    ],
+    "redirect": {
+      "/work": "308",
+      "/human": "308",
+      "/contact/": "301",
+      "/mcp/": "301"
+    },
+    "backup_dirs_probed": {
+      "/aaa.bak.20261122-204324/": "403",
+      "/arif.bak.a4cd706b/": "403",
+      "/canon.bak.20261120T025351Z/": "403"
+    },
+    "note": "403 on backup dirs = not public. 308/301 on nav targets = the brief's Phase 5 'all 200' cannot be met without changing those routes."
+  },
+  "kernel_internal_conflict": {
+    "observation": "same process, two endpoints: GET /health seal_readiness.vault999_probe.head_seq=79 ; GET /999/verify head_seq=62 ; both tail 2026-11-17",
+    "cache_hypothesis": "REJECTED at edge — cf-cache-status DYNAMIC, identical payload under Cache-Control: no-cache",
+    "conclusion": "internal to the kernel, not CDN. Owner: vault custodian (F13)."
+  }
+}

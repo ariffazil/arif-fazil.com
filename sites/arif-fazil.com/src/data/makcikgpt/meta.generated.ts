@@ -6,6 +6,57 @@ import type { MakcikArticleMeta } from './types';
 
 export const makcikArticlesMeta: MakcikArticleMeta[] = [
   {
+    "slug": "ada-apa-dengan-cinta",
+    "title": "Ada Apa Dengan Cinta",
+    "subtitle": "Cinta bukan benda untuk didefinisikan. Ia jejak untuk dibaca — dan harga yang dibayar cuma sebahagian kecilnya.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × CINTA × EPISTEMOLOGI × MARUAH × HARGA",
+    "language": "ms",
+    "excerpt": "Dua belas bahagian tentang apa yang sebenarnya kita tanya bila kita tanya pasal cinta: dua objek yang tak boleh dicantum, harga yang mesti dinormalisasi, bingkai yang lebih penting daripada nilai, cermin yang dua versinya bertentangan, dan pintu terbuka yang bukan pelukan. Tiada manusia bernama dalam tulisan ini.",
+    "tags": [
+      "cinta",
+      "epistemologi",
+      "maruah",
+      "harga",
+      "cermin",
+      "makcikgpt",
+      "falsifikasi"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Cinta boleh diperiksa melalui dua objek berasingan: kehangatan yang dilaporkan dan kos yang dibayar.",
+        "tag": "DER",
+        "confidence_basis": "Kerangka analisis; tiada ukuran empirik dalam esei ini.",
+        "maruah_review": "not_applicable"
+      },
+      {
+        "claim_id": "C002",
+        "text": "Hipotesis 'cermin' mempunyai dua versi yang bertentangan (homogami dan pelengkap), jadi ia tidak boleh difalsifikasi tanpa memilih satu.",
+        "tag": "DER",
+        "confidence_basis": "Analisis logik ke atas dua rumusan yang beredar dalam penulisan popular.",
+        "maruah_review": "not_applicable"
+      },
+      {
+        "claim_id": "C003",
+        "text": "Harga mesti dinormalisasi kepada sumber yang ada dalam tetingkap yang sama; harga mutlak bukan bukti.",
+        "tag": "DER",
+        "confidence_basis": "Kaedah, bukan pemerhatian.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "1.0",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "01cacf289067702a1d8acbb96d311271c09f3b23ce5d821cc885a769ad52d00c"
+  },
+  {
     "slug": "amanah-tawakkal-takdir-luck",
     "title": "Amanah, Tawakkal, Sabar, Takdir, Luck",
     "subtitle": "Bila untung panggil rezeki hasil usaha, bila rugi salahkan takdir — kenapa orang yang betul-betul bertawakkal ikat unta dulu sampai lebam.",

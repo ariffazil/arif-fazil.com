@@ -41,6 +41,41 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
     "merkle_leaf": "2925b85e63bc7cd4a226e7f0d9c72f7143062a61bc4da15113ac457bb93bfa6a"
   },
   {
+    "slug": "apa-yang-diwarisi",
+    "title": "Apa Yang Diwarisi",
+    "subtitle": "Hang boleh simpan semua yang hang tulis. Hang tak boleh simpan orang yang akan masak sambal hang sekali lagi esok.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × WARIS × PUSAKA × KEMATIAN × PENJAGAAN",
+    "language": "ms",
+    "excerpt": "Invariant ketiga: manusia mahu ada orang yang akan bawa dia bila dia dah tak mampu. Satu perkataan Melayu, dua kerja — menerima dan menjaga.",
+    "tags": [
+      "waris",
+      "pusaka",
+      "penjagaan",
+      "kematian",
+      "makcikgpt"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier; invariant ketiga paling lemah buktinya.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1 Hermes; rujukan SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "64f7c90876240761ddfb229adb3ed0a1546c113a49ddfcb34b0f7f49c8933dbb"
+  },
+  {
     "slug": "apa-yang-disaksikan",
     "title": "Apa Yang Disaksikan",
     "subtitle": "Orang tak mintak ditengok. Orang mintak ada seorang yang kalau hang hilang, dia rasa.",

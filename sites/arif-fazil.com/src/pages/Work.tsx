@@ -144,7 +144,7 @@ export function Work() {
   return (
     <div className="min-h-screen bg-[#07090E] text-[#EDEAE2] py-16 md:py-24">
       <PageMeta
-        title="Selected Work & Evidence Ledger — Arif Fazil"
+        title="Selected Work & Evidence Ledger"
         description="Thirteen years of offshore decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
         path="/work/"
       />

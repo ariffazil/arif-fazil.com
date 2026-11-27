@@ -86,6 +86,7 @@ ${jsonLd}
     .nav a.here{color:var(--gold-sovereign,#E8B84B);font-weight:600}
     ul{padding-left:1.2rem} li{margin:.35rem 0}
     .note{font-size:.85rem;color:#9a958c;border-left:2px solid #2a2a3a;padding-left:.85rem;margin-top:2rem}
+    .note summary{cursor:pointer;color:var(--gold-sovereign,#E8B84B);font-family:var(--font-mono,monospace);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 ${extraStyle}
   </style>
 </head>
@@ -96,11 +97,14 @@ ${breadcrumb ? `    ${breadcrumb}\n` : ''}    <link rel="stylesheet" href="/_sha
     <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/about">About</a><a href="/earth">Earth</a><a href="/words">Words</a><a href="/makcikgpt">MakcikGPT</a><a href="/world">World</a><a href="/work">Work</a></nav></header></noscript>
     <script src="/_shared/fed-nav.js" defer></script>
 ${body}
-    <p class="note">Content-first surface for humans and agents (no JavaScript required).
-      Machine catalog: <a href="/missions.json">/missions.json</a> ·
-      Overview: <a href="/llms.txt">/llms.txt</a> ·
-      MCP: <a href="https://mcp.arif-fazil.com/mcp">mcp.arif-fazil.com/mcp</a>.
-      Training and citation permitted with attribution (see <a href="/rsl.xml">/rsl.xml</a>).</p>
+    <details class="note">
+      <summary>For agents &amp; verification</summary>
+      <p>Agents may read and cite this page; reading grants no authority. Machine doorways:
+        <a href="/llms.txt">llms.txt</a> ·
+        <a href="/missions.json">the mission catalogue</a> ·
+        <a href="https://mcp.arif-fazil.com/mcp">the MCP endpoint</a>.
+        Training and citation permitted with attribution (<a href="/rsl.xml">rsl.xml</a>).</p>
+    </details>
   </div>
 </body>
 </html>
@@ -589,7 +593,7 @@ writeRoute(
       </ol>
     </aside>
     <aside aria-label="Cara baca" style="border-left:3px solid #4B5563;padding:.2rem 0 .2rem 1rem;margin:0 0 1.75rem;font-size:.88rem;color:#9CA3AF;">
-      <strong style="color:#E5E7EB;">Cara baca laman ni.</strong> Setiap dakwaan ditag: OBS diperhati, DER diterbitkan, INT tafsiran, HYP hipotesis. Seal 999 bukan pengesahan kehakiman — ia tanda artikel melalui disiplin dalaman. Artikel yang belum diseal menyatakannya sendiri, dan membawa senarai rujukan yang belum dibaca.
+      <strong style="color:#E5E7EB;">Cara baca laman ni.</strong> Setiap dakwaan ditag: OBS diperhati, DER diterbitkan, INT tafsiran, HYP hipotesis. Seal 999 bukan pengesahan kehakiman — ia tanda artikel melalui disiplin dalaman. Artikel yang belum diseal menyatakannya sendiri, dan membawa senarai rujukan yang belum dibaca. <a href="/world/makcikgpt/how-to-publish">Agen: cara menulis artikel di sini &rarr;</a>
     </aside>
     <!-- Visual Hero: Attention Preservation & Information Architecture -->
     <div class="hero-container">

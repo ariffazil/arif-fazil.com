@@ -62,7 +62,7 @@ export function InstitutionPage() {
     <RootShell ring="mind">
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
       <PageMeta
-        title="Briefing — Arif Fazil"
+        title="Briefing"
         description="Institutional briefing: what Arif Fazil can contribute, what you can inspect, boundaries, and how to start a professional conversation."
         path="/institution/"
       />
@@ -201,17 +201,24 @@ export function InstitutionPage() {
           with: who you are, what decision you are under, what you want inspected, and what you do
           not want shared.
         </p>
-        <p className="mt-3 font-mono text-xs text-[#9AA0A8]">
-          Agents: start at{' '}
-          <Link className="text-[#E4572E] hover:underline" to="/human">
-            /human
-          </Link>{' '}
-          and{' '}
-          <a className="text-[#E4572E] hover:underline" href="/llms.txt">
-            /llms.txt
-          </a>
-          . Do not POST to /a2a.
-        </p>
+        <details className="mt-8 border-t border-[#1F2733] pt-4 text-xs text-[#9AA0A8]">
+          <summary className="cursor-pointer text-[#E4572E]">For agents &amp; verification</summary>
+          <p className="mt-2 font-mono leading-relaxed">
+            Machine doorways:{' '}
+            <a className="text-[#E4572E] hover:underline" href="/llms.txt">
+              llms.txt
+            </a>{' '}
+            ·{' '}
+            <Link className="text-[#E4572E] hover:underline" to="/human">
+              /human
+            </Link>{' '}
+            ·{' '}
+            <Link className="text-[#E4572E] hover:underline" to="/999/">
+              /999/
+            </Link>
+            . Automated clients should not POST to /a2a.
+          </p>
+        </details>
 
         {/* Footer nav */}
         <nav className="mt-16 pt-6 border-t border-[#1F2733] text-sm flex flex-wrap gap-x-6 gap-y-2">

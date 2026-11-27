@@ -6,6 +6,111 @@ import type { MakcikArticleMeta } from './types';
 
 export const makcikArticlesMeta: MakcikArticleMeta[] = [
   {
+    "slug": "cerita-selepas-fakta",
+    "title": "Cerita Selepas Fakta",
+    "subtitle": "Hang tak tahu kenapa hang pilih. Hang reka sebab lepas tu — dan hang pertahankan ia.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × NARATIF × PILIHAN × CERMIN",
+    "language": "ms",
+    "excerpt": "Hang tak tahu kenapa hang pilih. Hang reka sebab lepas tu — dan hang pertahankan ia.",
+    "tags": [
+      "naratif",
+      "pilihan",
+      "cermin",
+      "sebab",
+      "falsifikasi"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "2925b85e63bc7cd4a226e7f0d9c72f7143062a61bc4da15113ac457bb93bfa6a"
+  },
+  {
+    "slug": "apa-yang-disaksikan",
+    "title": "Apa Yang Disaksikan",
+    "subtitle": "Orang tak mintak ditengok. Orang mintak ada seorang yang kalau hang hilang, dia rasa.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × SAKSI × KOS × KEWUJUDAN",
+    "language": "ms",
+    "excerpt": "Orang tak mintak ditengok. Orang mintak ada seorang yang kalau hang hilang, dia rasa.",
+    "tags": [
+      "saksi",
+      "kesaksian",
+      "kos",
+      "kesunyian",
+      "kewujudan"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "1dde9742c1b4260339b1fd83554750fe36505eb46f15ed8d032d7317175e83de"
+  },
+  {
+    "slug": "apa-yang-ada-harga",
+    "title": "Apa Yang Ada Harga",
+    "subtitle": "Sesi RM300 dengan malam jaga anak demam — dua-dua ada kos. Tapi hanya satu ada pembayar yang menanggung akibat.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × HARGA × PENJAGAAN × KEBERGUNAAN",
+    "language": "ms",
+    "excerpt": "Sesi RM300 dengan malam jaga anak demam — dua-dua ada kos. Tapi hanya satu ada pembayar yang menanggung akibat.",
+    "tags": [
+      "harga",
+      "penjagaan",
+      "cinta",
+      "pasaran",
+      "kebolehan-ganti"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "bdddd9e2b930cf10c6386730e97c7be926263a097b2488f3acdd9e1a895fbe19"
+  },
+  {
     "slug": "ada-apa-dengan-cinta",
     "title": "Ada Apa Dengan Cinta",
     "subtitle": "Cinta bukan benda untuk didefinisikan. Ia jejak untuk dibaca — dan harga yang dibayar cuma sebahagian kecilnya.",

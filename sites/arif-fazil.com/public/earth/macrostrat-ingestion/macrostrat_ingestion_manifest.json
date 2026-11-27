@@ -11,8 +11,8 @@
     "ref_source": "JMG MyGEMS National Geoscience Spatial Infrastructure",
     "scale": "medium",
     "nominal_scale": 500000,
-    "licence": "Open Government Data (Malaysia) / Educational & Scientific Research",
-    "coverage_note": "National terrestrial coverage across 14 states (approx. 330,803 km²); per-state polygons served by JMG MyGEMS ArcGIS MapServer",
+    "licence": "UNKNOWN — permission requested from JMG (© JMG Malaysia; attribution required; no redistribution)",
+    "coverage_note": "National terrestrial coverage across 13 states + 2 Federal Territories (Kuala Lumpur, Putrajaya); Labuan pending (not present in source layers); per-state polygons served live by JMG MyGEMS ArcGIS MapServer",
     "bbox": [99.5, 0.8, 119.5, 7.5],
     "coordinate_system": "EPSG:4326 (WGS84) / Web Mercator EPSG:3857",
     "contact": {
@@ -29,28 +29,30 @@
     {
       "layer_id": "jmg_bedrock_lithology",
       "type": "polygons",
-      "description": "Bedrock lithology units covering Peninsular Malaysia, Sabah, and Sarawak across all 14 states",
+      "description": "Bedrock lithology units covering Peninsular Malaysia, Sabah, and Sarawak across 13 states and 2 Federal Territories (Layers 0,2,4,6,8,10,12,14,16,18,20,22,24,26,28; Labuan pending)",
       "service_url": "https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer",
       "attribute_mapping": {
-        "unit_name": "LITHOLOGY",
-        "strat_name": "FORMATION",
-        "age": "ROCK_AGE",
-        "lith": "ROCK_TYPE",
-        "descrip": "DESCRIPTION",
-        "state": "NEGERI",
+        "unit_name": "FNM / GFD (legacy alias: LITHOLOGY)",
+        "strat_name": "GLN / GLL (legacy alias: FORMATION)",
+        "age": "AGE / GAX..GAM (legacy alias: ROCK_AGE)",
+        "t_int_name": "GAM (coded domain -> ICS top interval + best_t_age Ma)",
+        "b_int_name": "GAX (coded domain -> ICS bottom interval + best_b_age Ma)",
+        "lith": "HOR / GLS (legacy alias: ROCK_TYPE)",
+        "descrip": "GFD (legacy alias: DESCRIPTION)",
+        "state": "NAM (legacy alias: NEGERI)",
         "source_id": "JMG_MYGEMS_2024"
       }
     },
     {
       "layer_id": "jmg_major_faults",
       "type": "lines",
-      "description": "Major structural fault systems, suture zones, and tectonic lineaments of Malaysia",
+      "description": "Major structural fault systems, suture zones, and tectonic lineaments of Malaysia (75 features)",
       "service_url": "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/MapServer/5",
       "attribute_mapping": {
-        "name": "NAME",
-        "type": "FAULT_TYPE",
-        "direction": "TREND",
-        "comments": "TECTONIC_ZONE"
+        "name": "NAM / Name / LABEL",
+        "type": "Type / FNM (legacy alias: FAULT_TYPE)",
+        "direction": "STR / DIP (legacy alias: TREND)",
+        "comments": "GFD / descr (legacy alias: TECTONIC_ZONE)"
       }
     }
   ],

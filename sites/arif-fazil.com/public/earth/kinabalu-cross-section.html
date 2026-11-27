@@ -6,6 +6,11 @@
 <title>Sabah Trough & Northwest Borneo Margin: Structural Cross-Section & Geodynamic Models</title>
 <meta name="description" content="Regional 833 km geological cross-section across Northwest Borneo: Dangerous Grounds microcontinent, deepwater Sabah Trough, fold-thrust belt, Crocker Range, Mount Kinabalu, and Sulu Sea. Evaluating foredeep flexure, mobile shale tectonics, and younger extension.">
 <link rel="canonical" href="https://arif-fazil.com/earth/kinabalu-cross-section.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sabah Trough & Northwest Borneo Margin: Structural Cross-Section & Geodynamic Models | Arif Fazil">
+<meta property="og:description" content="Regional 833 km geological cross-section across Northwest Borneo: Dangerous Grounds microcontinent, deepwater Sabah Trough, fold-thrust belt, Crocker Range, Mount Kinabalu, and Sulu Sea.">
+<meta property="og:url" content="https://arif-fazil.com/earth/kinabalu-cross-section.html">
+<meta property="og:image" content="https://arif-fazil.com/og-identity.png">
 <link rel="stylesheet" href="/_shared/design-system/tokens.css">
 <link rel="stylesheet" href="/earth/_shared/earth-shell.css">
 <link rel="stylesheet" href="/_shared/fed-nav.css">
@@ -242,20 +247,22 @@ html.figure-only footer { display:none !important; }
   padding:.5rem 0; user-select:none;
 }
 .audit-backend summary:hover { color:#f3c2b4; }
+.xs-hud{position:absolute;left:.6rem;bottom:.6rem;z-index:5;background:rgba(11,14,23,.92);color:#E8E8E8;border:1px solid #1F2733;border-radius:6px;padding:.32rem .55rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.03em;pointer-events:none;white-space:nowrap}
+.pan{position:relative}
+.zone-bands rect{fill:transparent;pointer-events:all;cursor:crosshair;stroke:none}
+.zone-bands rect[data-active="true"]{fill:rgba(42,112,94,.12);stroke:rgba(42,112,94,.55);stroke-width:1.5}
+ol.route li.zone-callout{cursor:pointer;border-left:3px solid transparent;transition:border-color .15s,background .15s}
+ol.route li.zone-callout[data-active="true"]{border-left-color:#2a705e;background:rgba(42,112,94,.07)}
 </style>
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<!-- CORRECTION 2026-11-27 (FI-008, F13-authorised): granite K-Ar ages contested; SRU/DRU marked CONTRADICTION per GEOX claim store kin_clm_16/kin_clm_23. Source of truth = resources/basins/kinabalu_basin/claims.json. -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="fed-navbar">
-  <a class="nav-brand" href="/">ARIF FAZIL</a>
-  <nav class="nav-links" aria-label="Site">
-    <a href="/earth/">Earth</a>
-    <a href="/words/">Words</a>
-    <a href="/world/">World</a>
-    <a href="/work/">Work</a>
-  </nav>
-</header>
+<div id="fed-nav-root"></div>
+<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 <nav class="earth-room-nav" aria-label="Earth pages">
   <a href="/earth/">Earth</a>
   <a href="/earth/malay-basin/">Malay Basin</a>
@@ -276,6 +283,7 @@ html.figure-only footer { display:none !important; }
     <p class="kicker" data-en="NW SABAH · REGIONAL STRUCTURAL TRANSECT (T-KIN-XS-833)" data-bm="SABAH BARAT LAUT · KERATAN STRUKTUR SERANTAU (T-KIN-XS-833)">NW SABAH · REGIONAL STRUCTURAL TRANSECT (T-KIN-XS-833)</p>
     <h1 data-en="What is under Kinabalu: root, slab, or neither?" data-bm="Apa di bawah Kinabalu: akar kerak, papak lautan, atau bukan kedua-duanya?">What is under Kinabalu: root, slab, or neither?</h1>
     <p class="lede" data-en="832.84 km WGS84 Karney geodesic transect across NW Borneo: solid = measured, dashed = interpreted, hatched = unconstrained." data-bm="Transek geodesik Karney WGS84 sepanjang 832.84 km merentasi Borneo Barat Laut: padu = diukur, putus-putus = ditafsir, berlorek = tiada kekangan.">832.84 km WGS84 Karney geodesic transect across NW Borneo: solid = measured, dashed = interpreted, hatched = unconstrained.</p>
+    <p class="lede" data-en="Three terms used below: the Moho is the boundary between the Earth's crust and the mantle. The DRU (Deep Regional Unconformity) is a buried erosion surface — a gap in the rock record. Turbidites are deep-sea sandstone layers laid down by underwater avalanches." style="margin-top:.35rem;font-size:.9rem">Three terms used below: the <b>Moho</b> is the boundary between the Earth's crust and the mantle. The <b>DRU</b> (Deep Regional Unconformity) is a buried erosion surface — a gap in the rock record. <b>Turbidites</b> are deep-sea sandstone layers laid down by underwater avalanches.</p>
     <div class="verdict-chips" role="region" aria-label="Epistemic verdict summary">
       <span class="vchip measured">MEASURED: KMY 32.8±2.5 km · KINA 30–35 km (no 60 km root)</span>
       <span class="vchip interpreted">INTERPRETED: 45–55 km slab remnant · Model C flexure</span>
@@ -283,15 +291,16 @@ html.figure-only footer { display:none !important; }
     </div>
     <div class="clarity-bar" role="toolbar" aria-label="Clarity controls">
       <button type="button" id="btn-change-mind" aria-pressed="false" data-en="Show what would change my mind" data-bm="Tunjuk apa yang boleh ubah kesimpulan">Show what would change my mind</button>
-      <button type="button" id="btn-lang" aria-pressed="false">BM / EN</button>
+      <button type="button" id="btn-lang" aria-pressed="false" hidden aria-hidden="true" title="Bahasa Melayu strings pending — switch hidden">BM / EN</button>
       <a class="btn primary" href="#section" data-en="Explore the cross-section" data-bm="Lihat keratan rentas">Explore the cross-section</a>
+      <a class="btn" href="/earth/?transect=T-KIN-XS-833" title="Flies the globe to the transect anchor at Kota Kinabalu. The 833 km line is hand-plotted, so no synthetic line is drawn.">View anchor on 3D globe ↗</a>
       <a class="btn ghost" href="#matrix" data-en="Evidence matrix" data-bm="Matriks bukti">Evidence matrix</a>
     </div>
     <div id="change-mind-panel" class="mind-panel" role="region" aria-label="Falsifiers that would change conclusions">
       <strong>What would change our mind (decisive falsifiers):</strong>
       <ul>
         <li><strong>Crocker root (&gt;42 km):</strong> Georeferenced on-line RF stations directly on T-KIN-XS-833 measuring Moho &gt;42 km beneath the Crocker axis (currently falsified by KMY 32.8±2.5 km &amp; KINA 30–35 km).</li>
-        <li><strong>Younger extension (<code>CL-XS-YOUNGER-EXT</code>):</strong> Calibrated syn-growth expansion ratios across dated DRU horizons + SWC/core nannofossil ranges + balanced restoration showing extension beyond Model C flexure.</li>
+        <li data-claim-id="CL-XS-YOUNGER-EXT"><strong>Younger extension:</strong> Calibrated syn-growth expansion ratios across dated DRU horizons + SWC/core nannofossil ranges + balanced restoration showing extension beyond Model C flexure.</li>
         <li><strong>Offshore sills (Model A):</strong> Core petrography or thermal maturity anomalies exceeding burial profile across trough-flank anomalies.</li>
       </ul>
     </div>
@@ -308,7 +317,7 @@ html.figure-only footer { display:none !important; }
     <div class="cards">
       <article class="card">
         <h3>Observed architecture</h3>
-        <p>The Dangerous Grounds represent thinned continental crust (15–20 km Moho) rifted during Paleogene South China Sea opening. The Sabah Trough forms a prominent bathymetric deep (~2.9 km water depth). Inboard lies the Middle Miocene to Holocene fold-thrust belt, containing the seismically mapped Pagasa/North Sabah mobile shale wedge. Mount Kinabalu is a 7–8 Ma granitic pluton exhumed rapidly to 4,095 m elevation.</p>
+        <p>The Dangerous Grounds represent thinned continental crust (15–20 km Moho) rifted during Paleogene South China Sea opening. The Sabah Trough forms a prominent bathymetric deep (~2.9 km water depth). Inboard lies the Middle Miocene to Holocene fold-thrust belt, containing the seismically mapped Pagasa/North Sabah mobile shale wedge. Mount Kinabalu is a Late Miocene granitic pluton (U-Pb ~7.85–7.22 Ma; older K-Ar ages contested) exhumed rapidly to 4,095 m elevation.</p>
       </article>
       <article class="card">
         <h3>Competing working models</h3>
@@ -395,6 +404,7 @@ html.figure-only footer { display:none !important; }
     </div>
     <div id="true-scale-note" class="true-scale-note" role="status">True-scale 1:1 mode active (compressed vertically by 17.2×): at true Earth aspect ratio (833 km wide × 60 km deep), the 2.9 km trough and 4°–6° regional dips are almost flat!</div>
     <div class="pan" id="pan" tabindex="0" role="region" aria-label="Detailed regional cross-section. Scroll sideways.">
+      <div id="xs-hud" class="xs-hud" role="status" aria-live="polite" hidden></div>
       <svg id="xs" class="detail" role="img" aria-labelledby="sec-title sec-desc" viewBox="0 0 1480 960" width="1480" height="960">
 <title id="sec-title">Schematic cross-section from the Dangerous Grounds to the Sulu Sea</title>
 <desc id="sec-desc">A schematic dog-leg along WGS84 Karney geodesic chainage (0–832.84 km). The seabed, the sedimentary wedge and the inherited crust are a simplified schematic. Hypothetical intrusions are off until selected. Offshore Moho (0–425 km) and eastern Moho (600–833 km) are unconstrained by on-line receiver-function stations; on-line picks anchor KMY (32.8 ± 2.5 km, km 429.9), KINA (30–35 km, km 486.7), and Central Sabah (SBC5/SBC6 24–25 km vs Cornwell 34–38 km LVZ). Under the trough and the wedge, above 15 km, crust is hatched as unresolved and is not drawn. The 15 km line is a scale break, not a contact. This is not a balanced restoration.</desc>
@@ -570,7 +580,8 @@ html.figure-only footer { display:none !important; }
 <text x="206.5" y="944.0" fill="#1c2430" font-size="12" font-family="Liberation Sans, sans-serif" text-anchor="middle">100 km</text>
 <text x="24.0" y="280.9" fill="#1c2430" font-size="11" font-family="Liberation Sans, sans-serif">5 km</text>
 <text x="46.0" y="691.3" fill="#1c2430" font-size="11" font-family="Liberation Sans, sans-serif">20 km</text>
-</g></svg>
+</g><g id="zone-bands" class="zone-bands"></g>
+</svg>
     </div>
     <p id="ve" data-ve>Computed from the scale bars in this figure: 17.2× above the 15 km break and 3.2× below. Horizontal bar 100 km; upper bar 5 km; lower bar 20 km. Schematic, not a balanced restoration.</p>
     
@@ -578,7 +589,7 @@ html.figure-only footer { display:none !important; }
       <li><span class="sw" style="background:#8eafc4"></span> Water column (~2.9 km in trough)</li>
       <li><span class="sw" style="background:#e4d2b0"></span> Post-rift sedimentary wedge</li>
       <li><span class="sw" style="background:#c4a07c"></span> Dangerous Grounds thinned continental crust</li>
-      <li><span class="sw" style="background:#c98490"></span> Kinabalu granitic pluton (7–8 Ma)</li>
+      <li><span class="sw" style="background:#c98490"></span> Kinabalu granitic pluton (~7.85–7.22 Ma U-Pb; K-Ar contested)</li>
       <li><span class="sw" style="background:#b08968"></span> Crocker turbidite accretionary complex</li>
       <li><span class="sw" style="background:#7f9aa8"></span> Sulu Sea oceanic crust</li>
       <li><span class="sw" style="background:#f3efe6;border-style:dashed"></span> Dashed line — interpreted structural contact</li>
@@ -619,7 +630,7 @@ html.figure-only footer { display:none !important; }
 
       <article id="e3" class="ev">
         <h3>3. Fold-Thrust Belt: Shortening, mobile shale canopy &amp; gravity spreading</h3>
-        <p>The offshore Northwest Borneo toe-thrust system is dominated by gravity-driven detached fold-and-thrust deformation above an overpressured Middle Miocene shale detachment (Pagasa/Setap Formation), with canopy coalescence tied to UIU (~10.5 Ma, &lt;0.1 Myr burst) and capped by SRU (~8.5–9 Ma). Seismic studies document shale diapirs, mud volcanoes, and mini-basins, demonstrating that shallow shortening is driven by sedimentary overburden and slope gradient rather than pure crustal plate convergence.</p>
+        <p>The offshore Northwest Borneo toe-thrust system is dominated by gravity-driven detached fold-and-thrust deformation above an overpressured Middle Miocene shale detachment (Pagasa/Setap Formation), with canopy coalescence tied to UIU (~10.5 Ma, &lt;0.1 Myr burst) and capped by SRU (~8.5–9 Ma per Morley 2023; CONTRADICTION: ~9.4 Ma from 3 wells in NN10 — unresolved). Seismic studies document shale diapirs, mud volcanoes, and mini-basins, demonstrating that shallow shortening is driven by sedimentary overburden and slope gradient rather than pure crustal plate convergence.</p>
         <p><strong>Northern-vs-Central Sabah Scope Law (Morley et al. 2023):</strong> The North Sabah–Pagasa Mobile Shale Wedge (NSPW) is confined to <em>northern Sabah</em> and dies out southward near ~6.0°N. Because T-KIN-XS-833 reaches the coast at Kota Kinabalu (5.98°N), Model B represents an along-strike northern-Sabah structural end-member projected onto the regional margin context — not an assumption that the NSPW is uniform across all of NW Sabah.</p>
         <dl>
           <dt>Observational status</dt><dd>Imaged in high-resolution 3D seismic reflection surveys (Morley et al. 2023; King et al. 2010; Wu, McClay &amp; de Vera 2020 envelope).</dd>
@@ -630,19 +641,19 @@ html.figure-only footer { display:none !important; }
 
       <article id="e4" class="ev">
         <h3>4. Extensional Reactivation Hypothesis: Seismic fault growth vs flexural bending</h3>
-        <p>Author-reported 3D seismic observations on select dip lines reveal normal faults with apparent syn-growth stratigraphic expansion, motivating an <strong>OPEN / WORKING HYPOTHESIS</strong> (<code>CL-XS-YOUNGER-EXT</code>) for a younger post-spreading extensional pulse. Crucially, normal faulting in this structural position must be weighed against the baseline null hypothesis — <strong>Model C (foredeep flexural bending)</strong> — because downward flexure of a lower plate naturally generates outer-trench-slope normal faults without requiring regional plate-scale extension. <strong>Guard:</strong> software-default NORMAL is not proof of extension; fault-trace geometry or attribute counts alone cannot settle regional kinematics.</p>
+        <p>Author-reported 3D seismic observations on select dip lines reveal normal faults with apparent syn-growth stratigraphic expansion, motivating an <strong>open working hypothesis</strong> for a younger post-spreading extensional pulse. Crucially, normal faulting in this structural position must be weighed against the baseline null hypothesis — <strong>Model C (foredeep flexural bending)</strong> — because downward flexure of a lower plate naturally generates outer-trench-slope normal faults without requiring regional plate-scale extension. <strong>Guard:</strong> software-default NORMAL is not proof of extension; fault-trace geometry or attribute counts alone cannot settle regional kinematics.</p>
         <dl>
-          <dt>Observational status</dt><dd>OPEN / WORKING HYPOTHESIS; requires quantitative syn-growth expansion ratios, independent biostratigraphy (nannofossil NN-zone ranges, distinguishing cuttings LADs from SWC/core), calibrated time–depth conversion, and balanced strain restoration.</dd>
+          <dt>Observational status</dt><dd>Open working hypothesis; requires quantitative syn-growth expansion ratios, independent biostratigraphy (nannofossil NN-zone ranges, distinguishing cuttings LADs from SWC/core), calibrated time–depth conversion, and balanced strain restoration.</dd>
           <dt>Geographic scope</dt><dd>Sabah Trough flank and outer toe-thrust margin.</dd>
-          <dt>Critical test</dt><dd>Detailed biostratigraphic dating (NN-zone ranges, not single points) and horizon-thickness restoration of syn-growth vs post-growth strata across the diachronous, composite Deep Regional Unconformity (DRU, 11.7–13.77 Ma).</dd>
+          <dt>Critical test</dt><dd>Detailed biostratigraphic dating (NN-zone ranges, not single points) and horizon-thickness restoration of syn-growth vs post-growth strata across the diachronous, composite Deep Regional Unconformity (DRU 11.7–13.77 Ma; CONTRADICTION: GTS2012 gives 14.2/14.91 Ma — unresolved).</dd>
         </dl>
       </article>
 
       <article id="e5" class="ev">
         <h3>5. Mount Kinabalu: Pluton emplacement, rapid exhumation & regional setting</h3>
-        <p>Mount Kinabalu (4,095 m) is Southeast Asia's highest peak, composed of a Late Miocene granitic pluton (U-Pb zircon ages ~7–8 Ma). Thermochronology demonstrates extremely rapid exhumation (~7 mm/yr between 7.8 and 7.2 Ma). While onshore extension is cited as accommodating pluton ascent, no direct magmatic or structural conduit links the offshore Sabah Trough to the pluton.</p>
+        <p>Mount Kinabalu (4,095 m) is Southeast Asia's highest peak, composed of a Late Miocene granitic pluton (U-Pb zircon ~7.85–7.22 Ma; older K-Ar ages contested). Thermochronology demonstrates extremely rapid exhumation (~7 mm/yr between 7.8 and 7.2 Ma). While onshore extension is cited as accommodating pluton ascent, no direct magmatic or structural conduit links the offshore Sabah Trough to the pluton.</p>
         <dl>
-          <dt>Observational status</dt><dd>Robustly dated by zircon U-Pb and (U-Th)/He thermochronology (Cottam et al. 2010, 2013).</dd>
+          <dt>Observational status</dt><dd>U-Pb zircon crystallisation 7.85±0.08–7.22±0.07 Ma (Cottam et al. 2010); (U-Th)/He cooling thermochronology (Cottam et al. 2013). Older K-Ar ages (~14 Ma) remain contested — the intrusion age is <strong>PLAUSIBLE, not settled</strong>.</dd>
           <dt>Geographic scope</dt><dd>Onshore Crocker Range hinterland (chainage 484.9 km on transect projection).</dd>
           <dt>Key literature</dt><dd>Cottam, M.A. et al. (2010), J. Geol. Soc. 167: 49–60; Cottam, M.A. et al. (2013), J. Geol. Soc. 170: 805–816.</dd>
         </dl>
@@ -704,14 +715,14 @@ html.figure-only footer { display:none !important; }
     <p>Five sequential evolutionary stages illustrate the geodynamic history of the Northwest Borneo margin from continental breakup to the present day.</p>
     
     <div class="panel">
-      <h3>Fault-growth geometry diagnostic (<code>CL-XS-YOUNGER-EXT</code> · OPEN / WORKING HYPOTHESIS)</h3>
-      <p>Fault-trace geometry or fault-type counts alone cannot prove regional plate-scale extension (baseline null hypothesis: <strong>Model C, foredeep flexural bending</strong>). Resolving <code>CL-XS-YOUNGER-EXT</code> requires four independent discriminators: (1) quantitative syn-growth expansion ratios across dated regional horizons, (2) independent biostratigraphic age control distinguishing cuttings LADs from SWC/core, (3) calibrated time–depth conversion, and (4) balanced structural restoration testing whether updip shelf extension + flexural bending account for the strain budget.</p>
+      <h3>Fault-growth geometry diagnostic (open working hypothesis)</h3>
+      <p>Fault-trace geometry or fault-type counts alone cannot prove regional plate-scale extension (baseline null hypothesis: <strong>Model C, foredeep flexural bending</strong>). Resolving this requires four independent discriminators: (1) quantitative syn-growth expansion ratios across dated regional horizons, (2) independent biostratigraphic age control distinguishing cuttings LADs from SWC/core, (3) calibrated time–depth conversion, and (4) balanced structural restoration testing whether updip shelf extension + flexural bending account for the strain budget.</p>
       <div class="pan" tabindex="0" aria-label="Fault-growth diagnostic. Scroll sideways if needed.">
         <svg id="panel-diag" class="side-svg" role="img" aria-labelledby="diag-title diag-desc" viewBox="0 0 720 430" width="720" height="430">
           <title id="diag-title">Conceptual diagnostic — not a Sabah seismic observation.</title>
           <desc id="diag-desc">A generic pre-growth package, a syn-growth package that thickens toward a fault, and a younger sealing package. Horizons are H1, H2 and H3 only. Four required evidence discriminators remain open.</desc>
           <rect width="720" height="430" fill="#f3efe6"/>
-          <text x="16" y="28" fill="#1c2430" font-size="15" font-family="Liberation Sans, sans-serif">Conceptual diagnostic — OPEN / WORKING HYPOTHESIS (Model C = null)</text>
+          <text x="16" y="28" fill="#1c2430" font-size="15" font-family="Liberation Sans, sans-serif">Conceptual diagnostic — open hypothesis (Model C is the null)</text>
           <polyline points="200,70 230,250" fill="none" stroke="#243044" stroke-width="2"/>
           <text x="236" y="78" fill="#1c2430" font-size="12" font-family="Liberation Sans, sans-serif">fault</text>
           <polyline points="40,90 190,78 250,86 520,84" fill="none" stroke="#243044" stroke-width="1.6"/>
@@ -756,17 +767,17 @@ html.figure-only footer { display:none !important; }
 
     <details data-stage="2">
       <summary>Stage 2: Early–Middle Miocene collision, margin loading &amp; foredeep flexure</summary>
-      <p>Collision of the Dangerous Grounds with the Crocker accretionary wedge (<strong>BMU / TCU, ~23–24 Ma</strong>; Lunt 2022 JAES v.230) separated Paleogene Crocker/syn-rift strata from Neogene wedge accommodation and terminated proto-South China Sea subduction. Subsequent Middle Miocene margin loading developed the <strong>diachronous, composite Deep Regional Unconformity (DRU, 11.7–13.77 Ma; nannofossil NN6–NN7 range, not a single collision datum</strong>; Lunt 2022 BGSM 74; Morley et al. 2023 — <em>"mixtures of conformable regions together with local unconformities"</em>) at the intra-Middle Miocene Stage III/IV boundary, ~3.5–4 Myr younger than Sarawak MMU (~16 Ma). In northern Sabah, mobile-shale canopy coalescence peaked at <strong>UIU (~10.5 Ma</strong>, &lt;0.1 Myr burst) and was capped by <strong>SRU (~8.5–9 Ma)</strong> (Morley et al. 2023).</p>
+      <p>Collision of the Dangerous Grounds with the Crocker accretionary wedge (<strong>BMU / TCU, ~23–24 Ma</strong>; Lunt 2022 JAES v.230) separated Paleogene Crocker/syn-rift strata from Neogene wedge accommodation and terminated proto-South China Sea subduction. Subsequent Middle Miocene margin loading developed the <strong>diachronous, composite Deep Regional Unconformity (DRU 11.7–13.77 Ma (CONTRADICTION: GTS2012 14.2/14.91 Ma — unresolved); nannofossil NN6–NN7 range, not a single collision datum</strong>; Lunt 2022 BGSM 74; Morley et al. 2023 — <em>"mixtures of conformable regions together with local unconformities"</em>) at the intra-Middle Miocene Stage III/IV boundary, ~3.5–4 Myr younger than Sarawak MMU (~16 Ma). In northern Sabah, mobile-shale canopy coalescence peaked at <strong>UIU (~10.5 Ma</strong>, &lt;0.1 Myr burst) and was capped by <strong>SRU (~8.5–9 Ma per Morley 2023; CONTRADICTION: ~9.4 Ma, 3 NN10 wells)</strong> (Morley et al. 2023).</p>
     </details>
 
     <details data-stage="3">
-      <summary>Stage 3: Proposed younger Neogene extensional reactivation (OPEN / WORKING HYPOTHESIS)</summary>
-      <p>Seismic dip profiles in select 3D volumes display apparent syn-growth strata thickening into normal faults cutting above the DRU, motivating an open working hypothesis (<code>CL-XS-YOUNGER-EXT</code>) for episodic younger extension. This remains untested against the baseline null hypothesis (Model C, foredeep flexural bending) pending calibrated expansion ratios, biostratigraphy, time–depth ties, and balanced restoration.</p>
+      <summary>Stage 3: a possible younger extensional episode (open hypothesis)</summary>
+      <p>Seismic dip profiles in select 3D volumes display apparent syn-growth strata thickening into normal faults cutting above the DRU, motivating an open working hypothesis for episodic younger extension. This remains untested against the baseline null hypothesis (Model C, foredeep flexural bending) pending calibrated expansion ratios, biostratigraphy, time–depth ties, and balanced restoration.</p>
     </details>
 
     <details data-stage="4">
       <summary>Stage 4: Late Miocene magmatism &amp; Kinabalu pluton emplacement (7–8 Ma)</summary>
-      <p>Ascent and rapid cooling of the Mount Kinabalu granitic pluton at ~7–8 Ma, accommodated by localized crustal dilation and followed by rapid exhumation. <strong>Model A</strong> explicitly separates (1) older/inherited Miocene volcaniclastics or localized mafic components on the rifted trough flank (permissible without requiring a present-day thermal anomaly) from (2) untested Late Miocene (7–8 Ma) Kinabalu-linked offshore sills or dykes (off by default; no continuous magmatic conduit is imaged across the Crocker Range).</p>
+      <p>Ascent and rapid cooling of the Mount Kinabalu granitic pluton at U-Pb ~7.85–7.22 Ma (older K-Ar ages contested), accommodated by localized crustal dilation and followed by rapid exhumation. <strong>Model A</strong> explicitly separates (1) older/inherited Miocene volcaniclastics or localized mafic components on the rifted trough flank (permissible without requiring a present-day thermal anomaly) from (2) untested Late Miocene (7–8 Ma) Kinabalu-linked offshore sills or dykes (off by default; no continuous magmatic conduit is imaged across the Crocker Range).</p>
     </details>
 
     <details data-stage="5">
@@ -798,7 +809,7 @@ html.figure-only footer { display:none !important; }
     </div>
   </section>
 
-  <section id="matrix" class="wrap" aria-labelledby="mx-h">
+  <section id="matrix" class="wrap" aria-labelledby="mx-h"><details class="audit-drawer"><summary><strong>Evidence &amp; Alternatives Matrix</strong> (15 observations × 6 models — click to expand)</summary>
     <h2 id="mx-h">Evidence & alternatives matrix</h2>
     <p>Comprehensive evaluation of six geodynamic mechanisms against fifteen verified physical observations across the Northwest Borneo active margin.</p>
     <div class="matrix-wrap">
@@ -831,7 +842,7 @@ html.figure-only footer { display:none !important; }
 <tr><th scope="row">Trough thermal regime cooler than Sabah Platform<span class="note">Regional heat-flow measurements across outer slope.</span></th><td>not diagnostic</td><td>not diagnostic</td><td>not diagnostic</td><td>not diagnostic</td><td>not diagnostic</td><td>not diagnostic</td></tr>
 </tbody></table>
     </div>
-  </section>
+  </details></section>
 
   <section id="uncertainty" class="wrap" aria-labelledby="un-h">
     <h2 id="un-h">Testing criteria & falsification thresholds</h2>
@@ -959,13 +970,13 @@ html.figure-only footer { display:none !important; }
     <a href="/earth/kinabalu-basin/">Kinabalu Basin</a>
     <a href="/earth/sabah-observatory/">Sabah observatory</a>
     <a href="/earth/lifecycle/">GEOX lifecycle</a>
-    <a href="/earth/data/claims_ledger.json">Claims ledger</a>
-    <a href="/earth/data/transects.json">Transects registry</a>
     <a href="#backend-audit">Public errata &amp; changelog</a>
   </nav>
-  <p>Build SHA: <code>site/earth-clarity</code> · Build date: <code>2026-11-27</code> · Last audited: <code>2026-11-27</code></p>
-  <p>Figure provenance: geometry from the T-KIN-XS-833 geodetic registry (<code>transects.json</code>) · claims cross-checked against <code>claims_ledger.json</code> · GEOX claim audit 2026-11-26.</p>
   <p>Ditempa bukan diberi · © 2026 Muhammad Arif bin Fazil</p>
+  <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <p>The section geometry comes from a published geodetic registry (833 km across NW Borneo, WGS84), and every claim on the page is checked against a claim ledger kept by GEOX. Solid lines are measured, dashed are interpreted, hatched are unconstrained. Vertical scale is exaggerated about 17× above 15 km depth and about 3× below; body shapes are schematics, not seismic picks. Withheld data stays withheld — no coordinates, depths or well results from the private register appear on this page.</p>
+    <p>Machine records for review: <a href="/earth/data/claims_ledger.json" data-machine-file="claims_ledger.json">claim ledger</a> · <a href="/earth/data/transects.json" data-machine-file="transects.json">transect registry</a> · build <code>site/earth-clarity</code> · built <code>2026-11-27</code> · last audited <code>2026-11-27</code> · GEOX claim audit 2026-11-26.</p>
+  </details>
 </footer>
 <script>
 (function () {
@@ -1017,10 +1028,16 @@ html.figure-only footer { display:none !important; }
   var svg = document.getElementById("xs");
   var label = document.getElementById("zoom-label");
   var zoom = 1;
+  var panEl = document.getElementById("pan");
+  function syncPanHeight() {
+    if (!panEl) return;
+    panEl.style.height = trueScale ? Math.round(960 * zoom * 0.18 + 28) + "px" : "";
+  }
   function apply() {
     if (!svg) return;
     svg.style.width = Math.round(1480 * zoom) + "px";
     if (label) label.textContent = Math.round(zoom * 100) + "%";
+    syncPanHeight();
   }
   var zin = document.getElementById("zoom-in");
   var zout = document.getElementById("zoom-out");
@@ -1039,8 +1056,88 @@ html.figure-only footer { display:none !important; }
       svg.style.transformOrigin = "top left";
       svg.style.transform = trueScale ? "scaleY(0.18)" : "";
     }
+    syncPanHeight();
     if (label) label.textContent = Math.round(zoom * 100) + "% · " + (trueScale ? "True scale ~1:1 preview" : "VE 17.2× / 3.2×");
   });
+  // One source of truth for chainage geometry: axis ticks give 0 km at x=74
+  // and 833 km at x=1454; depth 0 at y=213.4, 15 km at y=642 (28.58 px/km above,
+  // 5.3333 px/km below). Bands, crosshair and callout sync all read this array.
+  var XS_X0 = 74, XS_PPK = (1454 - 74) / 833;
+  var XS_ZONES = [
+    { n: 1, start: 0,      end: 242,   label: "Dangerous Grounds" },
+    { n: 2, start: 242,    end: 290,   label: "Sabah Trough" },
+    { n: 3, start: 290,    end: 372.4, label: "Fold-Thrust Belt" },
+    { n: 4, start: 372.4,  end: 429.9, label: "Shelf & Coast" },
+    { n: 5, start: 429.9,  end: 540,   label: "Crocker Range & Mt. Kinabalu" },
+    { n: 6, start: 540,    end: 715.6, label: "Central Sabah & Sandakan" },
+    { n: 7, start: 715.6,  end: 832.84, label: "Sulu Sea" }
+  ];
+  (function () {
+    var xs = document.getElementById("xs"), hud = document.getElementById("xs-hud");
+    if (!xs) return;
+    var Y0 = 213.4, UP = 28.58, BREAK = 642, LOW = 5.3333;
+
+    // Callout list ids + click target
+    var list = document.querySelectorAll("ol.route li");
+    XS_ZONES.forEach(function (z, i) {
+      if (list[i]) { list[i].id = "zone-callout-" + z.n; list[i].classList.add("zone-callout"); list[i].setAttribute("data-zone", z.n); }
+    });
+
+    // Bands (drawn last so they receive the pointer; transparent by default)
+    var g = document.getElementById("zone-bands");
+    var bands = {};
+    if (g) {
+      XS_ZONES.forEach(function (z) {
+        var r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        r.setAttribute("x", (XS_X0 + z.start * XS_PPK).toFixed(2));
+        r.setAttribute("y", "110");
+        r.setAttribute("height", "800");
+        r.setAttribute("width", ((z.end - z.start) * XS_PPK).toFixed(2));
+        r.setAttribute("data-zone", String(z.n));
+        r.setAttribute("data-km", z.start + "-" + z.end);
+        r.setAttribute("role", "button");
+        r.setAttribute("tabindex", "0");
+        r.setAttribute("aria-label", "Zone " + z.n + ": " + z.label + " (" + z.start + "–" + z.end + " km)");
+        r.addEventListener("mouseenter", function () { setActive(z.n); });
+        r.addEventListener("focus", function () { setActive(z.n); });
+        r.addEventListener("click", function () { setActive(z.n); scrollCallout(z.n); });
+        r.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); setActive(z.n); scrollCallout(z.n); }
+        });
+        g.appendChild(r); bands[z.n] = r;
+      });
+    }
+    function setActive(n) {
+      XS_ZONES.forEach(function (z) {
+        var b = bands[z.n]; if (b) b.setAttribute("data-active", z.n === n ? "true" : "false");
+        var c = document.getElementById("zone-callout-" + z.n);
+        if (c) c.setAttribute("data-active", z.n === n ? "true" : "false");
+      });
+    }
+    function scrollCallout(n) {
+      var c = document.getElementById("zone-callout-" + n);
+      if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    window.__xsZones = { zones: XS_ZONES, setActive: setActive, bands: bands };
+
+    if (!hud) return;
+    function zoneAt(km) {
+      for (var i = 0; i < XS_ZONES.length; i++) if (km >= XS_ZONES[i].start && km < XS_ZONES[i].end) return XS_ZONES[i].label;
+      return km >= 832.84 ? "Sulu Sea" : XS_ZONES[0].label;
+    }
+    xs.addEventListener("mousemove", function (ev) {
+      var ctm = xs.getScreenCTM(); if (!ctm) return;
+      var p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(ctm.inverse());
+      if (p.x < XS_X0 || p.x > 1454 || p.y < 120 || p.y > 905) { hud.hidden = true; return; }
+      var km = (p.x - XS_X0) / XS_PPK;
+      var depth = p.y <= BREAK ? (p.y - Y0) / UP : 15 + (p.y - BREAK) / LOW;
+      var dtxt = depth >= 0 ? "−" + depth.toFixed(1) + " km" : "+" + Math.abs(depth).toFixed(2) + " km elev";
+      hud.textContent = "≈ Chainage " + km.toFixed(1) + " km · " + dtxt + " · " + zoneAt(km);
+      hud.hidden = false;
+    });
+    xs.addEventListener("mouseleave", function () { hud.hidden = true; });
+  })();
+
   var bcm = document.getElementById("btn-change-mind");
   var cmp = document.getElementById("change-mind-panel");
   if (bcm && cmp) bcm.addEventListener("click", function () {

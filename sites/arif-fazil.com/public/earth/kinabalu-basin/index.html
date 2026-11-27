@@ -41,7 +41,7 @@ a:hover{color:var(--accent-gold)}
 ::selection{background:rgba(212,175,55,.25)}
 
 /* ── header ── */
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+header:not(.fed-navbar){position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
   padding:.9rem 2rem;background:rgba(10,10,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dim)}
 .brand{font-family:var(--mono);font-size:.8rem;letter-spacing:2px;color:var(--text-secondary)}
 .brand b{color:var(--accent-gold);font-weight:600}
@@ -263,6 +263,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 
 <!-- DTI gate (verify-surfaces.cjs L4/L5/L6): generated 2026-09-21 from this page's
      own title/description/canonical. Additive metadata only; no content claims added. -->
+<link rel="stylesheet" href="/_shared/fed-nav.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -288,6 +289,11 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <body>
 
 <a class="skip-link" href="#main-content" style="position:absolute;left:-9999px">Skip to main content</a>
+
+<div id="fed-nav-root"></div>
+<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 
 <nav class="earth-room-nav" aria-label="Earth pages">
   <a href="/earth/">Earth</a>
@@ -410,7 +416,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 02 · TECTONIC EVOLUTION ══ -->
 <section id="tectonic">
   <div class="container">
-    <div class="kicker">F2 TRUTH · 5 EVENTS, 5 PROVINCES</div>
+    <div class="kicker">Five events, five provinces</div>
     <h2><span class="num">02</span>How the basin got here</h2>
     <p class="lede">NW Sabah did not begin as a basin. It began as a <b>subduction margin</b> — oceanic crust of the Proto-South China Sea diving under Sundaland, sweeping deep-marine sediment into an accretionary prism. The basin we now call Kinabalu is the sediment that survived being scraped, folded, and re-sedimented five separate times.</p>
 
@@ -451,7 +457,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 03 · STRATIGRAPHY ══ -->
 <section id="stratigraphy">
   <div class="container">
-    <div class="kicker">F2 TRUTH · YOUNGEST → OLDEST, FROM SURFACE TO BASEMENT</div>
+    <div class="kicker">Youngest to oldest, from surface to basement</div>
     <h2><span class="num">03</span>What's in the section</h2>
     <p class="lede">Nine named units, plus the ophiolite basement. Lithologies from the Macrostrat pipe and the published Sabah geologic map. Thicknesses from seismic and well ties. Where the data are absent, the cells are empty — not invented.</p>
 
@@ -540,7 +546,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 04 · PETROLEUM SYSTEM ══ -->
 <section id="petroleum">
   <div class="container">
-    <div class="kicker">F2 TRUTH · SOURCE → RESERVOIR → SEAL → TRAP → MIGRATION</div>
+    <div class="kicker">Source → reservoir → seal → trap → migration</div>
     <h2><span class="num">04</span>Why there is oil here</h2>
     <p class="lede">A working petroleum system is five elements that line up in space and time. The Kinabalu system is <b>proven</b> (one of three producing basins in Malaysia), with one element — charge — currently being re-examined after a recent oil discovery beneath known gas.</p>
 
@@ -578,7 +584,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     </div>
 
     <div class="callout">
-      <b>Note on the F8 rule:</b> "Proven" is reserved for what is on production or has a flow test. "Emerging" is reserved for what is on seismic + an analog well, not yet tested. The deeper-oil story is <b>emerging</b>, not proven — the recent discovery is one well, not a play.
+      <b>What the words mean:</b> "proven" is reserved for what is on production or has a flow test. "Emerging" is reserved for what is on seismic + an analog well, not yet tested. The deeper-oil story is <b>emerging</b>, not proven — the recent discovery is one well, not a play.
     </div>
   </div>
 </section>
@@ -586,7 +592,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 05 · CROSS-SECTION (EMBEDDED) ══ -->
 <section id="crosssection">
   <div class="container">
-    <div class="kicker">F2 TRUTH · F7 HUMILITY · ONE SECTION, FOUR COMPETING DRIVERS · PUBLIC SOURCES ONLY</div>
+    <div class="kicker">Four competing explanations · public sources only</div>
     <h2><span class="num">05</span>See it from the side</h2>
     <p class="lede">An ~830-km section from the Dangerous Grounds in the NW, across the Sabah Trough, the Kinabalu Basin and the Crocker Range, through Central Sabah to the Sandakan Basin and the Sulu Sea. The shallow geometry is shared. What drives the deformation is not settled, so the section carries <b>four working models</b> side by side: a new, untested hypothesis of <b>sparse intrusions along an inherited thinned axis beneath the Sabah Trough</b>; the <b>Miocene mud canopy</b> of Morley et al. (2023); classic <b>continental underthrusting</b>; and <b>slab-remnant plus gravity tectonics</b>. Each comes with the observation that would kill it.</p>
 
@@ -625,7 +631,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 06 · RECENT DISCOVERIES ══ -->
 <section id="discoveries">
   <div class="container">
-    <div class="kicker">F2 TRUTH · PETRONAS MPM 2025 · EAGE 2026 · JGR 2025</div>
+    <div class="kicker">Sources: PETRONAS MPM 2025 · EAGE 2026 · JGR 2025</div>
     <h2><span class="num">05</span>What just changed</h2>
     <p class="lede">A gas-dominant perception held for a decade. Three pieces of new evidence have started to overturn it — a deep oil test, a deeper pool in a known field, and a frontier discovery next door indicating the play works in a different facies. <b>Read the provenance tags:</b> where a public source is cited (PETRONAS MPM 2025 · EAGE 2026 · JGR 2025), the claim is SOURCED; masked entries ("Well A", unnamed wells) are founder-witness narrative — attested, withheld from public detail, not independently auditable here.</p>
 
@@ -667,7 +673,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 06 · OPEN QUESTIONS ══ -->
 <section id="questions">
   <div class="container">
-    <div class="kicker">F7 HUMILITY · UNKNOWN IS A FEATURE, NOT A BUG</div>
+    <div class="kicker">What is still unknown · and why that matters</div>
     <h2><span class="num">07</span>What we don't know</h2>
     <p class="lede">The dossier is honest about what is settled and what is not. Four questions are open as of mid-2026. None of them are blocking, but all of them shape where the next drill bit should go.</p>
 
@@ -682,7 +688,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     </div>
 
     <div class="callout">
-      <b>For agents reading this:</b> The unknowns are not weakness — they are the input. A prospect-maturation pipeline (geox.prospect) takes an open question, attaches evidence, and returns a falsifiable plan. The Kinabalu dossier ends here; the next work starts here.
+      <b>Why the gaps are listed:</b> the unknowns are not a weakness — they are the next question. GEOX takes an open question, attaches the evidence, and returns a plan you can test. The dossier ends here; the next work starts here.
     </div>
   </div>
 </section>
@@ -690,9 +696,9 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ WHERE TO NEXT? · intent cards ══ -->
 <section id="next" style="background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(212,175,55,.04))">
   <div class="container">
-    <div class="kicker">FIRST 30 SECONDS · PICK A VERB</div>
-    <h2>Where to next?</h2>
-    <p class="lede">Three doors out of the dossier. Pick one — the rest stays out of your way until you ask for it.</p>
+    <div class="kicker">Continue</div>
+    <h2>Where to go next</h2>
+    <p class="lede">Take whichever helps. Nothing else moves until you ask.</p>
 
     <div class="intent-grid">
       <a class="intent-card" href="/earth/kinabalu-cross-section.html" target="_blank" rel="noopener" aria-label="Open the cross-section fullscreen">
@@ -712,7 +718,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       <a class="intent-card" href="https://geox.arif-fazil.com/basins/kinabalu/" aria-label="Launch GEOX prospect pipeline">
         <span class="verb">LAUNCH GEOX</span>
         <h3>Open the GEOX cockpit.</h3>
-        <p>The prospect-maturation pipeline takes the open questions above, attaches evidence, and returns a falsifiable plan. Source-cited, human-ratified, sealed to VAULT-999.</p>
+        <p>The pipeline takes the open questions above, attaches evidence, and returns a plan you can test. Every source cited, every step open to review, and the record kept on a sealed public register.</p>
         <span class="arrow">OPEN GEOX COCKPIT ↗</span>
       </a>
     </div>
@@ -737,8 +743,8 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     <div>
       <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#5C636C;margin-bottom:.5rem">GEOX INTELLIGENCE LAYER · geox.arif-fazil.com</div>
       <h3 style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EDEAE2;margin-bottom:.5rem">This page is the reading layer. GEOX is the intelligence layer.</h3>
-      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you <em>compute</em> it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
-      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX MCP LIVE · :8081 &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> 888_HOLD ACTIVE &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> Kill Matrix ARMED</div>
+      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you can <em>test</em> it — model runs, an evidence ledger that separates what was observed from what was inferred, competing hypotheses, and the money side of the decision. Evidence first; it never issues a verdict.</p>
+      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX is live &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> read-only by default &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> every claim carries its source</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:.7rem;min-width:180px">
       <a href="https://geox.arif-fazil.com/basins/kinabalu/" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#E8733B;color:#0A0B0D;padding:.65rem 1.2rem;text-align:center;font-weight:700;text-decoration:none;display:block">ENTER GEOX ↗</a>
@@ -752,8 +758,11 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <footer>
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
   <p><b>Provenance:</b> PETRONAS MPM (2025) · Balaguru &amp; Hall (2009) · Balaguru et al. (2003) · Bait (2003) · Madon &amp; Jong (2022) · Choi, Tad et al. EAGE 2026 · Ab Ghani et al. EAGE 2026 · Cornwell et al. JGR 2025 · Geological Survey of Malaysia Memoir 19.</p>
-  <p>SRTM topography via <a href="https://open-meteo.com">open-meteo.com</a> · Bathymetry from published values · Cross-section is interpretive, not measured — <b>F7 humility: vertical exaggeration ~17× above 15 km · ~3× below, body shapes are schematics not picks.</b></p>
+  <p>SRTM topography via <a href="https://open-meteo.com">open-meteo.com</a> · Bathymetry from published values · Cross-section is interpretive, not measured — <b>The vertical scale is exaggerated about 17× above 15 km and about 3× below it; body shapes are schematics, not seismic picks.</b></p>
   <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a></p>
+  <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <p>The dossier reads from public literature and official survey products only. Wells are listed at two levels: wells known by name only carry no coordinates, depths or results; wells I worked on myself carry a signed field record — a private record, not public evidence, and not citable as such. Prospect locations are approximate until the next data room. Cross-section geometry is interpretive and is published with its machine registry so any figure can be re-checked against the same numbers.</p>
+  </details>
 </footer>
 
 <script>
@@ -855,7 +864,7 @@ function initKinabaluMap() {
     color: '#00d4aa',
     weight: 3,
     dashArray: '10, 5'
-  }).bindTooltip('Sabah Trough Trench Axis (Subduction Zone · >2,800 m Bathymetry)', { sticky: true }).addTo(kStructGroup);
+  }).bindTooltip('Sabah Trough Trench Axis (remnant trench · subduction ceased · >2,800 m bathymetry)', { sticky: true }).addTo(kStructGroup);
 
   // Mt Kinabalu Summit Pin
   const kinabaluSummit = L.circleMarker([6.075, 116.558], {
@@ -916,7 +925,7 @@ function initKinabaluMap() {
     document.getElementById('kHudCoords').textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
 
     if (lng < 114.5) {
-      document.getElementById('kHudZone').textContent = 'Sabah Trough / Subduction Trench';
+      document.getElementById('kHudZone').textContent = 'Sabah Trough / Remnant Trench';
       document.getElementById('kHudDepth').textContent = '~2,800 m (Ultra-Deepwater)';
     } else if (lng < 115.6) {
       document.getElementById('kHudZone').textContent = 'Outer Fold-Thrust Belt (Deepwater Turbidites)';

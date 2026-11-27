@@ -1,0 +1,287 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "$id": "https://arif-fazil.com/a2ui/catalogs/arifos/cockpit/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://arif-fazil.com/a2ui/catalogs/arifos/cockpit/v1/catalog.json",
+  "title": "arifOS Cockpit Shell Surfaces",
+  "description": "Read-only display components for the arifOS federation cockpit host (AAA :3001). The cockpit RENDERS governance state - it never originates verdicts, never ratifies, never acknowledges irreversible acts. Verdict dominance (EEE-003: VOID > DEGRADED > HOLD > SABAR > PARTIAL > SEAL) is encoded structurally; unmeasured floors must never render as pass; every surface carries a SurfaceOwnershipHeader binding it to its (organ, catalog, risk tier). The F13 ratification envelope is a P2 catalog (arifos.f13_ratify.v1) and does NOT exist here.",
+  "instructions": "Design rules for agents generating cockpit surfaces: (1) SurfaceOwnershipHeader is mandatory on every surface - an unowned surface must not render. (2) VerdictBanner must render the dominance ordering honestly: a kernel issuing SEAL while any organ is DEGRADED is itself constitutionally DEGRADED - show the dominant verdict, not the flattering one. (3) FloorReadingCard: PRESENCE_ONLY and UNMEASURED must never render as green; UNMEASURED is not passed and not violated, it is UNKNOWN-classed. (4) GateScalarPanel shows value AND threshold AND resulting gate state; never show a scalar without its gate. (5) Stale probes render as UNKNOWN with age shown, never silently as fresh. (6) This catalog contains no approval, ratification, signature or acknowledgement affordance of any kind - those belong to the P2 F13-gated envelope, invoked out-of-band, never in-browser.\n\nSurfaces MUST root in a basic-catalog Card/Column; domain components MUST be addressed via @catalogId.\nRequires the basic catalog: https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json (register both; do not copy its components).",
+  "components": {
+    "SurfaceOwnershipHeader": {
+      "type": "object",
+      "description": "Ownership strip: binds the surface to its organ, catalog and risk tier. Mandatory first component of every cockpit surface.",
+      "properties": {
+        "component": {
+          "const": "SurfaceOwnershipHeader"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "description": "UAX #31 identifier (no hyphens)."
+        },
+        "organ_did": {
+          "type": "string",
+          "pattern": "^did:web:[a-z0-9.-]+$|^org:[a-z0-9-]+$",
+          "description": "Owning organ identity (did:web or org: lane id)."
+        },
+        "catalog_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9.]+\\.v[0-9]+$"
+        },
+        "risk_tier": {
+          "type": "string",
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$"
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "organ_did",
+        "catalog_id",
+        "risk_tier"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface"
+      ]
+    },
+    "VerdictBanner": {
+      "type": "object",
+      "description": "Dominant-verdict banner. Dominance: VOID > DEGRADED > HOLD > SABAR > PARTIAL > SEAL (EEE-003) - render the dominant verdict only.",
+      "properties": {
+        "component": {
+          "const": "VerdictBanner"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "VOID",
+            "DEGRADED",
+            "HOLD",
+            "SABAR",
+            "PARTIAL",
+            "SEAL"
+          ]
+        },
+        "dominance_source": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Which input(s) determined dominance (e.g. organ health, floor gate)."
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "verdict",
+        "dominance_source"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card"
+      ]
+    },
+    "FloorReadingCard": {
+      "type": "object",
+      "description": "One constitutional floor reading with honest state classing. PRESENCE_ONLY and UNMEASURED are never pass.",
+      "properties": {
+        "component": {
+          "const": "FloorReadingCard"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "floor_id": {
+          "type": "string",
+          "pattern": "^F([1-9]|1[0-3])$",
+          "description": "F1-F13."
+        },
+        "reading_state": {
+          "type": "string",
+          "enum": [
+            "MEASURED_PASS",
+            "MEASURED_FAIL",
+            "PRESENCE_ONLY",
+            "UNMEASURED",
+            "UNKNOWN"
+          ]
+        },
+        "instrument": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "The instrument that produced the reading (one instrument per truth)."
+        },
+        "measured_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$"
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "floor_id",
+        "reading_state"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    },
+    "GateScalarPanel": {
+      "type": "object",
+      "description": "Scalar gate display: value with its threshold and the resulting gate state. Never a scalar without its gate.",
+      "properties": {
+        "component": {
+          "const": "GateScalarPanel"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "scalar_name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,11}$",
+          "description": "e.g. G, W3, FQ."
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gate_state": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "HOLD"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "scalar_name",
+        "value",
+        "threshold",
+        "gate_state"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    }
+  },
+  "functions": {
+    "formatGateScalar": {
+      "type": "object",
+      "description": "Local renderer formatter: value/threshold with gate verdict string.",
+      "properties": {
+        "@call": {
+          "const": "formatGateScalar"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "gate_state": {
+              "type": "string",
+              "enum": [
+                "PASS",
+                "HOLD"
+              ]
+            }
+          },
+          "required": [
+            "@call",
+            "value",
+            "threshold",
+            "gate_state"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    },
+    "formatDominantVerdict": {
+      "type": "object",
+      "description": "Local renderer formatter: renders the dominant verdict from a list, in EEE-003 dominance order (VOID first).",
+      "properties": {
+        "@call": {
+          "const": "formatDominantVerdict"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "verdicts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "VOID",
+                  "DEGRADED",
+                  "HOLD",
+                  "SABAR",
+                  "PARTIAL",
+                  "SEAL"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "@call",
+            "verdicts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    }
+  }
+}

@@ -41,81 +41,87 @@ function todayISO() {
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 function buildSitemap(pieces) {
   const urls = [
-    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "monthly", lastmod: "2026-09-13" },
-    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly" },
+    // L0 & Identity / Engagement
+    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/about`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/arif/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-17" },
-    { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly" },
     { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly" },
-    // 2026-11-14 — trust anchors (HERMES audit P1). 2026-11-22 (333-AGI full audit):
-    // /contact/ and /vibing/ return 404 (no React route, no static page) — a sitemap
-    // entry that 404s is an F2 truth failure, so they are removed here. /contact/ now
-    // 301s to /institution/ (engagement path). Rule enforced: sitemap iff HTTP 200,
-    // not a redirect, no noindex.
+    { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
     { loc: `${SITE_BASE}/privacy/`, priority: 0.6, changefreq: "yearly", lastmod: "2026-11-14" },
-    { loc: `${SITE_BASE}/earth/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/vitals/`, priority: 0.9, changefreq: "weekly", lastmod: "2026-09-27" },
-    { loc: `${SITE_BASE}/work/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/evidence/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/portfolio.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/arifos/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/`, priority: 0.8, changefreq: "weekly" },
-    // 2026-10-01 — peer subpages of the /words/ hub. Discovery parity with the React IA.
-    // /words/essays/ merged into /words/ 2026-11-23 (zen C) — canonical-only sitemap.
-    { loc: `${SITE_BASE}/words/wiki/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/`, priority: 0.6, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/economics`, priority: 0.9, changefreq: "daily" },
+
+    // Room 1: Earth (8 canonical subpages + lifecycle + PDF)
+    { loc: `${SITE_BASE}/earth/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/kinabalu-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/kinabalu-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/borneo-sections.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/sabah-observatory/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/macrostrat-ingestion/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/lifecycle/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/kinabalu-basin.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
+
+    // Room 2: Economics & Wealth (Coupled Sovereign-Corporate + Live Boards)
+    { loc: `${SITE_BASE}/economics/`, priority: 0.9, changefreq: "daily" },
     { loc: `${SITE_BASE}/economics/briefing/`, priority: 0.9, changefreq: "daily" },
     { loc: `${SITE_BASE}/world/economics/`, priority: 0.8, changefreq: "daily" },
-    { loc: `${SITE_BASE}/petronas/`, priority: 0.8, changefreq: "weekly" },
+    { loc: `${SITE_BASE}/wealth/malaysia/`, priority: 0.9, changefreq: "weekly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/petronas/`, priority: 0.9, changefreq: "weekly" },
     { loc: `${SITE_BASE}/world/economics/klci/`, priority: 0.85, changefreq: "daily" },
     { loc: `${SITE_BASE}/world/economics/usdmyr/`, priority: 0.85, changefreq: "daily" },
     { loc: `${SITE_BASE}/gold/`, priority: 0.85, changefreq: "daily" },
     { loc: `${SITE_BASE}/oil/`, priority: 0.85, changefreq: "daily" },
     { loc: `${SITE_BASE}/gas/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/`, priority: 0.7, changefreq: "daily" },
+
+    // Room 3: World, Shadow Atlases, Geopolitics & 2027 Forecast
+    { loc: `${SITE_BASE}/world/`, priority: 0.8, changefreq: "daily" },
+    { loc: `${SITE_BASE}/world/petronas/shadow/`, priority: 0.85, changefreq: "weekly" },
+    { loc: `${SITE_BASE}/world/petronas/shadow/tengku-muhammad-taufik/`, priority: 0.85, changefreq: "weekly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/world/politics/`, priority: 0.7, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.8, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.8, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/world/politics/shadow/mahathir-mohamad/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/world/politics/ns-election/`, priority: 0.8, changefreq: "weekly" },
     { loc: `${SITE_BASE}/world/politics/ns-election/compare/`, priority: 0.75, changefreq: "weekly" },
     { loc: `${SITE_BASE}/world/politics/ns-election/playbook/`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.7, changefreq: "monthly" },
     { loc: `${SITE_BASE}/world/ai/shadow/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/petronas/shadow/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/writing/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/doctrine/`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/constitution/`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/map/`, priority: 0.8, changefreq: "weekly" },
-    // 2026-09-20 — public accountability surface: receipts, gate verdicts,
-    // seal-chain state and the defect register. See /root/forge_work/witness-ledger/.
-    { loc: `${SITE_BASE}/ledger`, priority: 0.8, changefreq: "weekly", lastmod: "2026-09-20" },
     { loc: `${SITE_BASE}/world/2027/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-09-18" },
     { loc: `${SITE_BASE}/world/2027/malaysia/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-09-18" },
     { loc: `${SITE_BASE}/world/2027/receipts/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-09-18" },
     { loc: `${SITE_BASE}/world/2027/ai-agents-2027-dossier.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-09-18" },
-    // 2026-11-18 (333-AGI) — discovery-drift reconciliation. These 18 surfaces are
-    // declared in surfaces.json, return HTTP 200 on their own canonical URL, and
-    // declare no `noindex` — but were never added to this hand-maintained list,
-    // so they were invisible to crawlers. Rule applied: a surface belongs in the
-    // sitemap iff it is 200, is not a redirect, and does not declare noindex.
-    // Machine-file surfaces (.json/.txt/feed.xml/robots.txt/rsl.xml) stay out.
-    { loc: `${SITE_BASE}/sanctuary/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-18" },
+
+    // Room 4: Words (Essays, Doctrine, Constitution, Wiki & Papers)
+    { loc: `${SITE_BASE}/words/`, priority: 0.85, changefreq: "weekly" },
+    { loc: `${SITE_BASE}/words/writing/`, priority: 0.85, changefreq: "weekly" },
+    { loc: `${SITE_BASE}/words/doctrine/`, priority: 0.9, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/words/constitution/`, priority: 0.85, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/words/wiki/`, priority: 0.75, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/words/papers/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/words/papers/reality-engineering/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/witness-theory/`, priority: 0.8, changefreq: "weekly", lastmod: "2026-11-18" },
     { loc: `${SITE_BASE}/laws/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-18" },
+    { loc: `${SITE_BASE}/charter/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
+
+    // Room 5: Work & Exploration Portfolio
+    { loc: `${SITE_BASE}/work/`, priority: 0.85, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/work/exploration-2013-2026/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-10-02" },
+    { loc: `${SITE_BASE}/work/exploration-2013-2026/evidence/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-10-02" },
+    { loc: `${SITE_BASE}/work/exploration-2013-2026/portfolio.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-10-02" },
+    { loc: `${SITE_BASE}/work/missions/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+
+    // Room 6: Constitutional Kernel, Map, Proof & Verification
+    { loc: `${SITE_BASE}/000/`, priority: 0.7, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/sanctuary/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
+    { loc: `${SITE_BASE}/999/`, priority: 0.7, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
+    { loc: `${SITE_BASE}/ledger`, priority: 0.8, changefreq: "weekly", lastmod: "2026-09-20" },
+    { loc: `${SITE_BASE}/receipts/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
+    { loc: `${SITE_BASE}/arifos/`, priority: 0.75, changefreq: "monthly" },
     { loc: `${SITE_BASE}/federation/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-11-18" },
     { loc: `${SITE_BASE}/discovery/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/charter/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/connect/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/receipts/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/999/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/witness-theory/`, priority: 0.8, changefreq: "weekly", lastmod: "2026-11-18" },
+    { loc: `${SITE_BASE}/map/`, priority: 0.85, changefreq: "weekly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/machine/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
     { loc: `${SITE_BASE}/machines/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-cross-section.html`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
   ];
   // Canonical landing first, then every onsite BM piece (M-series)
   urls.push({ loc: CANONICAL_LANDING, priority: 0.85, changefreq: "daily" });
@@ -126,9 +132,6 @@ function buildSitemap(pieces) {
       changefreq: "monthly",
     });
   }
-  urls.push({ loc: `${SITE_BASE}/000/`, priority: 0.6, changefreq: "monthly" });
-  urls.push({ loc: `${SITE_BASE}/999/`, priority: 0.6, changefreq: "monthly" });
-  urls.push({ loc: `${SITE_BASE}/llms.txt`, priority: 0.5, changefreq: "weekly" });
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -22,10 +22,28 @@ set -euo pipefail
 
 INCOMING="${1:-}"
 LIVE="${2:-${LIVE_ROOT:-/var/www/html/arif}}"
+REGISTRY="${OVERLAY_REGISTRY:-/root/arif-fazil.com/infra/runtime-overlays.json}"
 
 [[ -n "$INCOMING" ]] || { echo "usage: $0 <incoming-tree> [live-root]" >&2; exit 2; }
 [[ -d "$INCOMING" ]] || { echo "preflight: incoming tree missing: $INCOMING" >&2; exit 2; }
 [[ -d "$LIVE" ]]     || { echo "preflight: live root missing: $LIVE" >&2; exit 2; }
+
+# Paths the overlay registry re-copies from live AFTER the swap (preserve-live /
+# merge-source-wins). Their absence from the incoming tree is expected, not drift.
+# Without this subtraction the guard fires on ~181 healthy files and gets ignored.
+overlays_json='[]'
+if [[ -r "$REGISTRY" ]] && command -v jq >/dev/null 2>&1; then
+  overlays_json="$(jq -c '[.sites[] | select(.webroot == "'"$(basename "$LIVE")"'") | .overlays[]?.path] | unique' "$REGISTRY" 2>/dev/null || echo '[]')"
+fi
+
+is_overlay() {
+  local rel="$1" p
+  while IFS= read -r p; do
+    [[ -n "$p" ]] || continue
+    [[ "$rel" == "$p" || "$rel" == "$p"/* ]] && return 0
+  done < <(jq -r '.[]' <<<"$overlays_json" 2>/dev/null)
+  return 1
+}
 
 is_build_output() {
   case "$1" in
@@ -35,19 +53,24 @@ is_build_output() {
 }
 
 missing=0
+preserved=0
 list="$(mktemp)"
 trap 'rm -f "$list"' EXIT
 
 while IFS= read -r rel; do
   is_build_output "$rel" && continue
-  if [[ ! -e "$INCOMING/$rel" ]]; then
-    printf '%s\n' "$rel" >>"$list"
-    missing=$((missing + 1))
+  [[ -e "$INCOMING/$rel" ]] && continue
+  if is_overlay "$rel"; then
+    preserved=$((preserved + 1))
+    continue
   fi
+  printf '%s\n' "$rel" >>"$list"
+  missing=$((missing + 1))
 done < <(cd "$LIVE" && find . -type f -printf '%P\n' | sort)
 
 if [[ "$missing" -eq 0 ]]; then
-  echo "preflight: OK — every live content file is present in $INCOMING"
+  echo "preflight: OK — every live content file is either present in $INCOMING or restored by the overlay registry"
+  [[ "$preserved" -gt 0 ]] && echo "preflight: ($preserved file(s) exempt as overlay-preserved)"
   exit 0
 fi
 

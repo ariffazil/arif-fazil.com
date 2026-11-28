@@ -321,14 +321,14 @@ const featuredClaim = newestPiece && newestPiece.claim_register && newestPiece.c
 const featuredBand = newestPiece ? `
     <section aria-label="Dossier terkini" style="margin:1.25rem 0; padding:1rem 1.1rem; background:#111827; border:1px solid rgba(232,184,75,0.35); border-radius:12px;">
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
-        <span style="font-family:monospace; font-size:0.68rem; font-weight:bold; letter-spacing:0.12em; text-transform:uppercase; color:#60A5FA;">● ARCHIVE // DOSSIER TERKINI</span>
+        <span style="font-family:monospace; font-size:0.68rem; font-weight:bold; letter-spacing:0.12em; text-transform:uppercase; color:#E8B84B;">Tulisan terkini</span>
         <span style="font-family:monospace; font-size:0.68rem; color:#9CA3AF;">${newestPiece.date}</span>
       </div>
       <h2 style="font-size:1.35rem; font-weight:800; margin:0 0 0.4rem 0; line-height:1.25; color:#FFFFFF;">${newestPiece.title}</h2>
-      ${featuredClaim ? `<p style="font-size:0.88rem; color:#9CA3AF; margin:0 0 0.75rem 0; line-height:1.6;"><strong style="color:#E8B84B;">${featuredClaim.tag} —</strong> ${featuredClaim.text}</p>` : ''}
+      ${featuredClaim ? `<p style="font-size:0.88rem; color:#9CA3AF; margin:0 0 0.75rem 0; line-height:1.6;" data-claim-tag="${esc(featuredClaim.tag)}">${featuredClaim.text}</p>` : ''}
       <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        <a href="${newestPiece.dest && newestPiece.dest.path ? newestPiece.dest.path : '/world/makcikgpt/'}" style="display:inline-flex; padding:0.5rem 1rem; background:#2563EB; color:#fff; font-family:monospace; font-size:0.72rem; font-weight:bold; letter-spacing:0.08em; text-decoration:none; border-radius:8px;">BACA DOSSIER PENUH ↗</a>
-        <span style="font-family:monospace; font-size:0.68rem; color:#9CA3AF;">${(newestPiece.source_ledger || []).length} SUMBER BERGARIS</span>
+        <a href="${newestPiece.dest && newestPiece.dest.path ? newestPiece.dest.path : '/world/makcikgpt/'}" style="display:inline-flex; padding:0.5rem 1rem; background:#E8B84B; color:#0F172A; font-family:monospace; font-size:0.72rem; font-weight:bold; letter-spacing:0.08em; text-decoration:none; border-radius:8px;">Baca penuh →</a>
+        <span style="font-family:monospace; font-size:0.68rem; color:#9CA3AF;">${(newestPiece.source_ledger || []).length > 0 ? `${(newestPiece.source_ledger || []).length} sumber` : ''}</span>
       </div>
     </section>` : '';
 
@@ -579,35 +579,15 @@ writeRoute(
     .ladder-card.active{background:rgba(232,184,75,0.08);border-color:rgba(232,184,75,0.4)}
     .ladder-lvl{font-family:monospace;font-size:0.65rem;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em}
     .ladder-name{font-size:0.85rem;font-weight:bold;color:#F3F4F6;margin:2px 0}
-    .ladder-sub{font-size:0.7rem;color:#9CA3AF}`,
+    .ladder-sub{font-size:0.7rem;color:#9CA3AF}
+    details.audit-drawer{margin:2.5rem 0 0;border:1px solid #1F2937;border-radius:8px;padding:.8rem 1rem;background:rgba(255,255,255,0.02);font-size:.82rem;color:#9CA3AF;line-height:1.7}
+    details.audit-drawer>summary{cursor:pointer;font-family:monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#E8B84B}
+    details.audit-drawer a{color:#E8B84B}`,
     body: `
-    ${featuredBand}
-    <aside aria-label="Mula di sini" style="border:1px solid #1F2937;border-left:4px solid #E8B84B;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.75rem;">
-      <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:#E8B84B;">Mula di sini</h2>
-      <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
-      <ol style="margin:0 0 0 1.1rem;color:#D1D5DB;font-size:.92rem;line-height:1.7;">
-        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
-        <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
-        <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
-        <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>
-      </ol>
-    </aside>
-    <aside aria-label="Cara baca" style="border-left:3px solid #4B5563;padding:.2rem 0 .2rem 1rem;margin:0 0 1.75rem;font-size:.88rem;color:#9CA3AF;">
-      <strong style="color:#E5E7EB;">Cara baca laman ni.</strong> Setiap dakwaan ditag: OBS diperhati, DER diterbitkan, INT tafsiran, HYP hipotesis. Seal 999 bukan pengesahan kehakiman — ia tanda artikel melalui disiplin dalaman. Artikel yang belum diseal menyatakannya sendiri, dan membawa senarai rujukan yang belum dibaca. <a href="/world/makcikgpt/how-to-publish">Agen: cara menulis artikel di sini &rarr;</a>
-    </aside>
-    <!-- Visual Hero: Attention Preservation & Information Architecture -->
+    <!-- Human-first order (F13 2026-11-28): the name and the promise come before the scaffolding. -->
     <div class="hero-container">
       <div class="hero-grid">
         <div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem;">
-            <span style="font-family:monospace; font-size:0.7rem; font-weight:bold; padding:3px 8px; background:rgba(232,184,75,0.15); border:1px solid rgba(232,184,75,0.4); color:#E8B84B; border-radius:9999px;">
-              MakcikGPT · Public Interface of World
-            </span>
-            <span style="font-family:monospace; font-size:0.7rem; padding:3px 8px; background:#1F2937; color:#9CA3AF; border-radius:9999px;">
-              Civic Intelligence Layer
-            </span>
-          </div>
-
           <h1 style="font-size:2.5rem; font-weight:900; font-style:italic; text-transform:uppercase; margin:0 0 0.5rem 0; color:#FFFFFF; line-height:1.05;">
             Makcik<span style="color:#E8B84B;">GPT</span>
           </h1>
@@ -633,26 +613,25 @@ writeRoute(
           <!-- Semantic Ladder -->
           <div class="ladder">
             <a href="/" class="ladder-card">
-              <div class="ladder-lvl">Level 1 · WHO</div>
+              <div class="ladder-lvl">Siapa</div>
               <div class="ladder-name">Arif Fazil</div>
-              <div class="ladder-sub">Sovereign Identity</div>
+              <div class="ladder-sub">Penulis</div>
             </a>
             <a href="/world" class="ladder-card">
-              <div class="ladder-lvl">Level 2 · WHY</div>
+              <div class="ladder-lvl">Kenapa</div>
               <div class="ladder-name">World</div>
-              <div class="ladder-sub">Civic Intelligence</div>
+              <div class="ladder-sub">Arena</div>
             </a>
             <div class="ladder-card active">
-              <div class="ladder-lvl" style="color:#E8B84B;">Level 3 · HOW</div>
+              <div class="ladder-lvl" style="color:#E8B84B;">Sekarang</div>
               <div class="ladder-name" style="color:#E8B84B;">MakcikGPT</div>
-              <div class="ladder-sub" style="color:#D1D5DB;">Citizen Interface</div>
+              <div class="ladder-sub" style="color:#D1D5DB;">Suara rakyat</div>
             </div>
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-family:monospace; font-size:0.7rem;">
             <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">⚡ ${makcikPieces.length} Artikel</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">🛡️ F1–F13 Berperlembagaan</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">📊 Data Primer Sahih</span>
+            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">📊 Data primer, bukan khabar</span>
             <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">🔓 Sifar Paywall</span>
           </div>
         </div>
@@ -662,6 +641,19 @@ writeRoute(
         </div>
       </div>
     </div>
+
+    ${featuredBand}
+
+    <aside aria-label="Mula di sini" style="border:1px solid #1F2937;border-left:4px solid #E8B84B;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.75rem;">
+      <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:#E8B84B;">Mula di sini</h2>
+      <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
+      <ol style="margin:0 0 0 1.1rem;color:#D1D5DB;font-size:.92rem;line-height:1.7;">
+        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
+        <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
+        <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
+        <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>
+      </ol>
+    </aside>
 
     <!-- TIER 1: Current Signal -->
     ${currentSignalHtml}
@@ -675,14 +667,17 @@ writeRoute(
     <!-- TIER 3: Chronological Dispatches -->
     ${dispatchesListHtml}
 
-    <!-- Trust & Verification Footer -->
-    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #1E293B; font-family: monospace; font-size: 0.75rem; color: #64748B;">
-      <p style="margin: 0 0 0.5rem 0;">
-        ⚖️ <strong>Meterai 999</strong>: Merekodkan silsilah penulisan dan integriti semakan dalam VAULT999. Bukan perakuan kehakiman mutlak terhadap setiap dakwaan empirikal.
-      </p>
-      <p style="margin: 0;">
-        Mesin & Ejen: <a href="/world/makcikgpt/llms.txt" style="color: #E8B84B;">llms.txt</a> · <a href="/world/makcikgpt/llms.json" style="color: #E8B84B;">llms.json</a> · <a href="/feed.xml" style="color: #E8B84B;">RSS Syndication</a> · <em>Ditempa bukan diberi.</em>
-      </p>
+    <!-- Provenance folded: humans get the story, agents get the drawer (F13 human-first 2026-11-28) -->
+    <details class="audit-drawer" id="cara-saya-tahu">
+      <summary>Cara saya tahu ini benar</summary>
+      <div style="padding:.85rem 0 0;">
+        <p style="margin:0 0 .7rem;"><strong>Cara baca laman ni.</strong> Setiap dakwaan ditag: OBS diperhati, DER diterbitkan, INT tafsiran, HYP hipotesis. Seal 999 bukan pengesahan kehakiman — ia tanda artikel melalui disiplin dalaman. Artikel yang belum diseal menyatakannya sendiri, dan membawa senarai rujukan yang belum dibaca. <a href="/world/makcikgpt/how-to-publish">Agen: cara menulis artikel di sini &rarr;</a></p>
+        <p style="margin:0 0 .7rem;">Meterai 999 merekodkan silsilah penulisan dan integriti semakan dalam VAULT999. Bukan perakuan kehakiman mutlak terhadap setiap dakwaan empirikal.</p>
+        <p style="margin:0;">Mesin &amp; ejen: <a href="/world/makcikgpt/llms.txt">llms.txt</a> · <a href="/world/makcikgpt/llms.json">llms.json</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    </details>
+    <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #1E293B; font-family: monospace; font-size: 0.72rem; color: #64748B;">
+      <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="/world/makcikgpt/llms.txt" style="color: #E8B84B;">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
     </footer>
 `,
   }),

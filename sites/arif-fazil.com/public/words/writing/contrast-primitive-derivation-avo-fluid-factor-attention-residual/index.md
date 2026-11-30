@@ -1,14 +1,14 @@
 ---
-title: "The Contrast Primitive Derivation: A Rigorous Mapping of Seismic AVO Fluid Factor onto Transformer Attention Residual — Completing the Trilogy"
-date: 2026-06-05
+title: "The Contrast Primitive Derivation: A Rigorous Mapping of Seismic AVO Fluid Factor onto Transformer Attention Residual — Completing the Trilogy — Arif Fazil | arifOS"
+date: 
 slug: contrast-primitive-derivation-avo-fluid-factor-attention-residual
-tags: [geophysics, machine-learning, attention, avo, contrast-detection, transformers, mathematical-derivation, fluid-factor, softmax, governance]
+tags: []
 epistemic: CLAIM
 author: Muhammad Arif bin Fazil
 seal: 999
 ---
 
-# The Contrast Primitive Derivation: A Rigorous Mapping of Seismic AVO Fluid Factor onto Transformer Attention Residual — Completing the Trilogy
+# The Contrast Primitive Derivation: A Rigorous Mapping of Seismic AVO Fluid Factor onto Transformer Attention Residual — Completing the Trilogy — Arif Fazil | arifOS
 
 Published: 5 June 2026 · Direct Publication · arif-fazil.com/essays/
 

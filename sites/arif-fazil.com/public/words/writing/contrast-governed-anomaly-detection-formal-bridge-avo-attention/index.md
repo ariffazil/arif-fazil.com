@@ -1,14 +1,14 @@
 ---
-title: "Contrast-Governed Anomaly Detection: A Formal Bridge between Seismic AVO and Transformer Attention"
-date: 2026-06-05
+title: "Contrast-Governed Anomaly Detection: A Formal Bridge between Seismic AVO and Transformer Attention — Arif Fazil | arifOS"
+date: 
 slug: contrast-governed-anomaly-detection-formal-bridge-avo-attention
-tags: [geophysics, machine-learning, attention, avo, contrast-detection, transformers, seismic, governance, geox, acrisk]
+tags: []
 epistemic: CLAIM
 author: Muhammad Arif bin Fazil
 seal: 999
 ---
 
-# Contrast-Governed Anomaly Detection: A Formal Bridge between Seismic AVO and Transformer Attention
+# Contrast-Governed Anomaly Detection: A Formal Bridge between Seismic AVO and Transformer Attention — Arif Fazil | arifOS
 
 Published: 5 June 2026 · Direct Publication · arif-fazil.com/essays/
 

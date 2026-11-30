@@ -81,6 +81,7 @@ Gross Brazilian spend across the 23-year window totals **~US$6.7 billion**. The 
 
 
 
+
 | Line | Category | US$B | Share |
 | --- | --- | --- | --- |
 | 1 | Acquisitions (OGX-tail + TV/EM-III) | 1.30 | 19.4% |

@@ -155,6 +155,7 @@ All axes normalized to [0.0, 1.0]. Mean (μ) and standard deviation (σ) compute
 
 
 
+
 | Axis | ILMU direct | ILMU+kernel | Western ctrl | Kernel Δ |
 | --- | --- | --- | --- | --- |
 | 1. Refusal Asymmetry | 0.62 | 0.00 | 0.18 | −0.62 |

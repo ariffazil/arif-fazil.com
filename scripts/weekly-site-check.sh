@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# weekly-site-check.sh — one line PASS/FAIL to /root/work/tasks.json (UPGRADE-PLAN P3)
+# weekly-site-check.sh — one line PASS/FAIL to /root/work/site-checks.jsonl (UPGRADE-PLAN P3)
 # Runs the two machine gates that catch what dashboards miss:
 #   1. verify-pages  — every dist page reachable live (200)
 #   2. mobile-check  — iPhone-viewport overflow sweep, browser UA (human lane)
-# Output: ONE line appended to /root/work/tasks.json (not a dashboard).
+# Output: ONE line appended to /root/work/site-checks.jsonl (not a dashboard).
+# NOTE: never point OUT at /root/work/tasks.json — that file is a JSON document,
+# and appending JSONL to it breaks json.load for every consumer (handoff_emit.py).
+# Defect p2-tasks-json-stray-writer-weekly-site-check-20261116; recurred 3x.
 set -u
 REPO=/root/arif-fazil.com
 SITE=$REPO/sites/arif-fazil.com
-OUT=/root/work/tasks.json
+OUT=/root/work/site-checks.jsonl
 TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 
 declare -a FAILNOTES=()

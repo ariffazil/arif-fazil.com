@@ -1396,6 +1396,17 @@ const DT_ANCHORS=[
 ];
 let dtTime=0,dtSeq=0,dtDebounce=null;
 const dtCache=new Map();
+const GWS_ORIGIN="https://gws.gplates.org",PBDB_ORIGIN="https://paleobiodb.org";
+/* Deterministic CSP evidence: the browser fires securitypolicyviolation when the
+   edge's Content-Security-Policy blocks a fetch. Recorded, never guessed — so a
+   blocked pipe is reported as CSP-BLOCKED, and a down pipe as unreachable. */
+const cspBlocked=new Set();
+document.addEventListener("securitypolicyviolation",e=>{if(e&&e.blockedURI)cspBlocked.add(e.blockedURI);});
+function cspHit(origin){
+  let host;try{host=new URL(origin).host;}catch(e){return false;}
+  for(const b of cspBlocked){try{if(new URL(b).host===host)return true;}catch(e){}}
+  return false;
+}
 function isNullCoord(lng,lat){
   return !Number.isFinite(lng)||!Number.isFinite(lat)||lng===999.99||lat===999.99||Math.abs(lat)>90.0001||Math.abs(lng)>360.0001;
 }
@@ -1461,8 +1472,10 @@ async function runDeepTime(t,fly){
     pipe("pipeGws","ok","GPLATES · "+t+" MA · OK");
   }catch(err){
     if(my!==dtSeq)return;
-    if(read)read.innerHTML=`<span class="null">GWS unreachable — reconstruction withheld${err&&err.name==="AbortError"?" (15 s timeout)":""}. No cached position served.</span>`;
-    pipe("pipeGws","bad","GPLATES · FAIL");
+    await new Promise(r=>setTimeout(r,0));
+    const blocked=cspHit(GWS_ORIGIN);
+    if(read)read.innerHTML=`<span class="null">${blocked?"BLOCKED by the site's Content-Security-Policy (connect-src allowlist) — a Caddy change is pending":"GWS unreachable"+(err&&err.name==="AbortError"?" (15 s timeout)":"")}.</span> Reconstruction withheld. No cached position served.`;
+    pipe("pipeGws","bad","GPLATES · "+(blocked?"CSP-BLOCKED":"FAIL"));
   }
 }
 $("dtSlider").addEventListener("input",e=>{
@@ -1502,7 +1515,7 @@ function showFossil(d){
     <div class="coords">Paleobiology Database API v1.2 · a published occurrence; its age is the reported interval, not a measured date</div>`;
   wireClose();
 }
-fetch("https://paleobiodb.org/data1.2/occs/list.json?lngmin=94&lngmax=122&latmin=-6&latmax=12&limit=500&show=coords,ages")
+fetch(PBDB_ORIGIN+"/data1.2/occs/list.json?lngmin=94&lngmax=122&latmin=-6&latmax=12&limit=500&show=coords,ages")
  .then(r=>r.json()).then(j=>{
    const recs=Array.isArray(j.records)?j.records:[];
    fossilPts=recs.map(x=>{
@@ -1513,12 +1526,12 @@ fetch("https://paleobiodb.org/data1.2/occs/list.json?lngmin=94&lngmax=122&latmin
    }).filter(Boolean);
    refreshPoints();
    pipe("pipePbdb","ok","PBDB · "+fossilPts.length+" OCC"+(recs.length>=500?" · CAP":""));
- }).catch(()=>{pipe("pipePbdb","bad","PBDB · FAIL");});
+ }).catch(()=>{setTimeout(()=>pipe("pipePbdb","bad","PBDB · "+(cspHit(PBDB_ORIGIN)?"CSP-BLOCKED":"FAIL")),0);});
 $("lyrFossils").addEventListener("change",e=>{lyr.fossils=e.target.checked;refreshPoints();});
 
 /* read-only diagnostics for live probes (no controls exposed) */
 window.__earth4d={counts:()=>({fossils:fossilPts.length,trails:paleoTrails.length,paleoLabels:paleoLabels.length,dtTime,quakeWindow,
-  quakes:quakeWindow==="month"?(quakeMonth?quakeMonth.pts.length:0):quakePts.length,lyr:Object.assign({},lyr)})};
+  quakes:quakeWindow==="month"?(quakeMonth?quakeMonth.pts.length:0):quakePts.length,lyr:Object.assign({},lyr),csp:[...cspBlocked]})};
 
 /* ── sticky TOC active state ── */
 (function(){

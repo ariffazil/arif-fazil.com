@@ -629,6 +629,11 @@
     background: rgba(255, 255, 255, 0.03);
     white-space: nowrap;
   }
+  .health-badge.bad {
+    color: #ff8a8a;
+    border-color: rgba(255, 138, 138, 0.4);
+    background: rgba(255, 138, 138, 0.08);
+  }
   .health-badge.ok {
     color: var(--cyan);
     border-color: rgba(49, 196, 141, 0.4);
@@ -2232,15 +2237,23 @@
       }
     });
 
-    let totalPolygons = 0;
+    let totalPolygons = 0;   // only counts JMG actually returned in this probe
     let onlineCount = 0;
     let totalMs = 0;
+    const failures = { token: 0, http: 0, timeout: 0, other: 0 };
 
     function refreshHealthSummary(inProgress) {
       const avgMs = onlineCount > 0 ? Math.round(totalMs / onlineCount) : 0;
-      const shownPolys = inProgress ? 9371 : totalPolygons;
-      const suffix = inProgress ? ` (live RTT verified ${onlineCount}/15…)` : " (Labuan: 0 / pending)";
-      const msg = `${onlineCount}/15 layers LIVE · ${shownPolys.toLocaleString()} bedrock polygons · avg ${avgMs} ms${suffix}`;
+      // A catalogue count is a build-time number, never a live one.
+      const failed = failures.token + failures.http + failures.timeout + failures.other;
+      const livePart = onlineCount > 0
+        ? `${totalPolygons.toLocaleString()} live-returned polygons`
+        : "0 live-returned polygons (catalogue counts are not live)";
+      const failPart = failed > 0
+        ? `${failures.token ? ` · ${failures.token} TOKEN REQUIRED` : ""}${failures.http ? ` · ${failures.http} HTTP-error` : ""}${failures.timeout ? ` · ${failures.timeout} timeout` : ""}${failures.other ? ` · ${failures.other} unreachable` : ""}`
+        : "";
+      const suffix = inProgress ? ` (probe running: ${onlineCount + failed}/15 answered…)` : " (Labuan: 0 / pending)";
+      const msg = `${onlineCount}/15 layers LIVE${failPart} · ${livePart} · avg ${avgMs} ms${suffix}`;
       if (summaryEl) summaryEl.textContent = msg;
       if (hudHealth) hudHealth.textContent = msg;
     }
@@ -2261,7 +2274,13 @@
           const ms = Math.round(performance.now() - t0);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          const count = typeof data.count === "number" ? data.count : st.baselineCount;
+          // ArcGIS answers HTTP 200 with an error object, e.g. {"error":{"code":499,"message":"Token Required"}}.
+          // That is a failure: never fall back to the catalogue count, never mark the layer LIVE.
+          if (data && data.error) {
+            throw new Error(`ARCGIS ${data.error.code ?? ""} ${data.error.message || "error"}`.trim());
+          }
+          if (typeof data.count !== "number") throw new Error("ARCGIS no-count");
+          const count = data.count;
           totalPolygons += count;
           onlineCount += 1;
           totalMs += ms;
@@ -2270,9 +2289,19 @@
           }
           refreshHealthSummary(true);
         } catch (err) {
+          const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+          const m = String((err && err.message) || err || "");
+          const cat = st.baselineCount.toLocaleString();
+          let kind = "other", label = "UNREACHABLE";
+          if (m.startsWith("ARCGIS 499") || /token/i.test(m)) { kind = "token"; label = "TOKEN REQUIRED (499)"; }
+          else if (m.startsWith("ARCGIS")) { kind = "http"; label = "SERVICE ERROR · " + m.slice(8, 40); }
+          else if (m.startsWith("HTTP")) { kind = "http"; label = m.slice(0, 24); }
+          else if (/abort/i.test(m) || (err && err.name === "AbortError")) { kind = "timeout"; label = "TIMEOUT · REST slow"; }
+          failures[kind] += 1;
           if (cell) {
-            cell.innerHTML = `<span class="health-badge wait">● Catalog (${st.baselineCount.toLocaleString()} polys) · REST slow</span>`;
+            cell.innerHTML = `<span class="health-badge ${kind === "timeout" ? "wait" : "bad"}">● ${escH(label)} · catalogue ${cat} polys (not live)</span>`;
           }
+          refreshHealthSummary(true);
         } finally {
           if (timer) clearTimeout(timer);
         }

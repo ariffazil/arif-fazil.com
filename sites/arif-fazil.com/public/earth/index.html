@@ -273,7 +273,7 @@
       <button type="button" data-geo-mode="MACROSTRAT" aria-pressed="false" title="Query Macrostrat API v2 only">MACRO</button>
       <button type="button" data-geo-mode="CONTRAST" aria-pressed="false" title="Contrast: JMG MyGEMS live vs Macrostrat, side by side">CONTRAST</button>
     </div>
-    <p style="font-size:.72rem;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
+    <p id="jmgNote" style="font-size:.72rem;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
     <div class="waypoints">
       <button id="wpWells" data-pov="">◈ My wells · Malay Basin</button>
       <button data-pov="4.2,102.2,1.8">◈ Peninsular Malaysia (JMG 1:500k)</button>
@@ -293,6 +293,7 @@
     <span id="pipeUsgs" class="wait">USGS FEED …</span>
     <span id="pipePlates" class="wait">PLATES …</span>
     <span id="pipeWells" class="wait">WELLS …</span>
+    <span id="pipeJmg" class="wait">JMG …</span>
     <span id="pipePbdb" class="wait">PBDB …</span>
     <span id="pipeGws" class="wait">GPLATES …</span>
     <span id="pipeClock">—</span>
@@ -948,6 +949,28 @@ $("quakeWindow").addEventListener("change",e=>{
   if(quakeWindow==="month"&&!quakeMonth){pipe("pipeUsgs","wait","USGS · LOADING 30D (1.5 MB)…");loadQuakes("month");}
   else refreshPoints();
 });
+
+/* ── JMG upstream status (the composite tiles and JMG/CONTRAST depend on it) ──
+   One cheap metadata probe. ArcGIS gates with HTTP 200 + {"error":{"code":499,"message":"Token Required"}}
+   — that is a gated upstream, never "OK". On a miss the tile service falls back to Macrostrat. */
+(async function probeJmgUpstream(){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);
+  let state="UNREACHABLE",detail="";
+  try{
+    const r=await fetch("https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer/26?f=json",{signal:ctrl.signal});
+    const j=await r.json().catch(()=>null);
+    if(j&&j.error){state="GATED";detail=(j.error.code!=null?j.error.code+" ":"")+(j.error.message||"error");}
+    else if(j&&j.name){state="OK";detail=j.name;}
+    else{state="UNEXPECTED";}
+  }catch(e){state="UNREACHABLE";}
+  finally{clearTimeout(timer);}
+  window.__jmgUpstream=state;
+  pipe("pipeJmg",state==="OK"?"ok":"bad","JMG · "+(state==="OK"?"OK · "+detail:state==="GATED"?"TOKEN REQUIRED ("+detail+")":state));
+  const note=$("jmgNote");
+  if(note&&state!=="OK"){
+    note.innerHTML="<b style='color:#ff8a8a'>JMG upstream "+(state==="GATED"?"requires a token ("+esc(detail)+")":"is "+state.toLowerCase())+"</b> — JMG / CONTRAST modes are unavailable and new bedrock tiles fall back to Macrostrat; only already-cached composite tiles still show JMG 1:500k. "+note.innerHTML;
+  }
+})();
 
 /* ── plate boundaries (PB2002) ── */
 const PLATE_BOUNDARIES_URL="/earth/data/plates/PB2002_boundaries.geojson";

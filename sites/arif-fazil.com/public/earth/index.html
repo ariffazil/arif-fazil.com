@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/_shared/design-system/tokens.css">
 <link rel="stylesheet" href="/_shared/design-system/components.css">
 <title>EARTH — The Dynamic Planet | Arif Fazil</title>
-<meta name="description" content="The living Earth, rendered live: Macrostrat global geologic map on an interactive globe, plate boundaries, today's earthquakes, and the well portfolio of an exploration geoscientist who spent 13+ years reading rocks offshore Malaysia.">
+<meta name="description" content="A live map of what the rocks are, where they are, and how sure we are. Click land. The answer names its source.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
@@ -164,6 +164,11 @@
 @media (max-width:760px){.deck select,.deck input[type=range]{min-height:44px}.dt-banner{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:.6rem 1rem 0}.dt-banner[hidden]{display:none}}
 </style>
 <link rel="stylesheet" href="/_shared/fed-nav.css">
+<style>
+.geox-visual-badge.right{font-size:.8rem;font-weight:800;color:#E4572E;border-color:#E4572E;background:rgba(7,9,14,.92)}
+.deck .kindline{font-size:.68rem;line-height:1.35;color:#9AA0A8;margin:.35rem 0}
+#pauseSpin{margin-top:.45rem}
+</style>
 
 <!-- DTI gate (verify-surfaces.cjs L4/L5/L6): generated 2026-09-21 from this page's
      own title/description/canonical. Additive metadata only; no content claims added. -->
@@ -172,7 +177,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "EARTH — The Dynamic Planet",
-  "description": "The living Earth, rendered live: Macrostrat global geologic map on an interactive globe, plate boundaries, today",
+  "description": "A live map of what the rocks are, where they are, and how sure we are.",
   "url": "https://arif-fazil.com/earth/",
   "inLanguage": "en",
   "isPartOf": {
@@ -189,7 +194,7 @@
 </script>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="EARTH — The Dynamic Planet | Arif Fazil" />
-<meta property="og:description" content="The living Earth, rendered live: Macrostrat global geologic map on an interactive globe, plate boundaries, today" />
+<meta property="og:description" content="A live map of what the rocks are, where they are, and how sure we are." />
 <meta property="og:url" content="https://arif-fazil.com/earth/" />
 <meta property="og:image" content="https://arif-fazil.com/og-identity.png" />
 <link rel="canonical" href="https://arif-fazil.com/earth/" />
@@ -218,10 +223,11 @@
 <!-- ══ ZEN FLOATING SUB-DOCK (PAGE JUMP) ══ -->
 <nav class="earth-zen-dock" aria-label="Earth sections" id="earthToc">
   <a href="#top" class="active">◈ Globe</a>
-  <a href="#what">What Can I Do</a>
-  <a href="#deeptime">Deep Time</a>
+  <a href="#example">Click Sabah</a>
+  <a href="#what">Three doors</a>
   <a href="#dossiers">Dossiers</a>
-  <a href="#geox-agentic-web">Open GEOX ↗</a>
+  <a href="#deeptime">Deep time</a>
+  <a href="#geox-agentic-web">GEOX</a>
 </nav>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -233,32 +239,28 @@
   <div id="globeViz"></div>
 
   <div class="hero-title">
-    <div class="kicker">EARTH INTELLIGENCE · LIVE MACROSTRAT</div>
+    <div class="kicker">LIVE MAP OF THE ROCKS</div>
     <h1>The Dynamic<br>Earth.</h1>
-    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-12-07">2026-12-07</time> · labels MEASURED / INTERPRETED / UNTESTED · 2026-12-07: focal-depth quakes, PBDB fossils (OBS) and GPlates reconstruction (DER) labelled</p>
-    <p>A live, evidence-linked reading of the planet—not the planet itself. Macrostrat geologic bedrock, PB2002 plate boundaries, USGS seismic feeds coloured by focal depth, PBDB fossil occurrences, and a deep-time slider that carries Sundaland back 250 million years on a published plate model. Coverage is strongest on continents; oceans are thinly mapped. A click returns lithology at that point, not a prospect verdict. GEOX computes. It does not adjudicate.</p>
-    
-    <blockquote class="earth-sagan-quote">
-      <p>“Look again at that dot. That's here. That's home. That's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives... on a mote of dust suspended in a sunbeam.”</p>
-      <cite>— <strong>Carl Sagan</strong>, <em>Pale Blue Dot</em> (1994)</cite>
-    </blockquote>
-
+    <p>A live map of what the rocks are, where they are, and how sure we are. Click land. Get the rock under your finger. Oceans are still thinly mapped.</p>
     <div class="hint">▸ CLICK ANYWHERE ON LAND — ASK THE ROCKS WHAT THEY ARE · ◈ <span id="wellCount">…</span> WELLS MAPPED · COORDINATES WITHHELD</div>
   </div>
 
   <div class="deck">
     <h4>Layers</h4>
-    <label><input type="checkbox" id="lyrWells" checked> My wells</label>
-    <label><input type="checkbox" id="lyrPlates" checked> Plate boundaries</label>
-    <label><input type="checkbox" id="lyrMotion"> Plate motion (schematic)</label>
-    <label><input type="checkbox" id="lyrQuakes" checked> Earthquakes · <span id="quakeWinLbl">24 h</span></label>
+    <p class="kindline">Live = fetched now. Published = a paper. Model = a calculation. Teaching = a sketch. Field record = my own notes.</p>
+    <label><input type="checkbox" id="lyrWells" checked> My wells · field record · basin-level</label>
+    <label><input type="checkbox" id="lyrPlates" checked> Plate boundaries · 2003 model</label>
+    <label><input type="checkbox" id="lyrMotion"> Plate motion · schematic</label>
+    <label><input type="checkbox" id="lyrQuakes" checked> Earthquakes · observed · <span id="quakeWinLbl">24 h</span></label>
     <div class="quake-window"><span>feed</span>
       <select id="quakeWindow" aria-label="Earthquake feed window">
         <option value="day">24 h · all magnitudes</option>
-        <option value="month">30 d · M2.5+ (1.5 MB)</option>
+        <option value="week">7 d · M4.5+</option>
+        <option value="month">30 d · M2.5+</option>
       </select>
     </div>
     <p class="quake-legend"><i style="background:#d4af37"></i>&lt;70 km <i style="background:#e8925a"></i>70–300 <i style="background:#7fb4ff"></i>&gt;300 · ring M≥4.5</p>
+    <p class="kindline">A dot is one earthquake. It is not a fault. <span id="quakeFetched"></span></p>
     <label><input type="checkbox" id="lyrFossils"> Fossils · PBDB</label>
     <label><input type="checkbox" id="lyrDeepTime"> Deep time · plate reconstruction</label>
     <div class="deeptime-box" id="dtBox" hidden>
@@ -269,9 +271,12 @@
       <div class="dt-read" id="dtRead" role="status" aria-live="polite">Drag to carry Sundaland back through time. Positions are model output (DER), not measured.</div>
     </div>
     <div class="seg">
-      <button id="baseGeo" class="on">GEOLOGY</button>
-      <button id="baseSat">SATELLITE</button>
+      <button id="baseGeo" type="button">STORED MAP</button>
+      <button id="baseMacro" class="on" type="button">MACROSTRAT NOW</button>
+      <button id="baseSat" type="button">SATELLITE</button>
     </div>
+    <p class="kindline">Opens on live Macrostrat tiles. The stored Malaysia mosaic is not on this server. Satellite is a photograph. Seafloor relief is not drawn.</p>
+    <button id="pauseSpin" type="button">Pause spin</button>
     <h4 style="margin-top:.75rem">Geology Source</h4>
     <div class="seg" role="group" aria-label="Geology query source mode" id="geoSourceGroup">
       <button type="button" data-geo-mode="AUTO" class="on" aria-pressed="true" title="Prefer JMG MyGEMS 1:500k live REST within Malaysia; Macrostrat fallback elsewhere">AUTO</button>
@@ -308,7 +313,7 @@
 
   <noscript>
     <div style="max-width:900px;margin:1rem auto;padding:1rem 1.2rem;border:1px solid rgba(212,168,83,.45);border-radius:8px;background:#0B0E17;color:#E8E8E8;font-family:system-ui,sans-serif;line-height:1.55">
-      <b>JavaScript is off.</b> The live globe cannot render without it — the rock record below still has static doors:
+      <b>JavaScript is off.</b> The globe cannot draw. The Sabah answer further down is the same demonstration, in text. The doors still work:
       <a href="/earth/malay-basin/" style="color:#D4A853">Malay Basin</a> ·
       <a href="/earth/kinabalu-basin/" style="color:#D4A853">Kinabalu</a> ·
       <a href="/earth/macrostrat-ingestion/" style="color:#D4A853">Bedrock &amp; faults</a> ·
@@ -353,80 +358,12 @@
   </noscript>
 </div>
 
-<!-- ══ WHAT CAN I DO HERE? · intent cards · ABOVE the fold for cognitive onboarding ══ -->
-<section id="what" aria-label="What can I do here">
-  <div class="container">
-    <div class="kicker">Three ways in</div>
-    <h2>What can you do here?</h2>
-    <p class="lede">Pick one door. The rest waits until you need it.</p>
-
-    <div class="intent-grid">
-      <a class="intent-card" href="#top" aria-label="Explore Earth - click anywhere on land">
-        <span class="verb">EXPLORE EARTH</span>
-        <h3>Click the planet.</h3>
-        <p>Drop a pin on land. Bedrock unit, age, and source — live from the pipe.</p>
-        <span class="arrow">SCROLL UP · CLICK THE GLOBE</span>
-      </a>
-
-      <a class="intent-card" href="#dossiers" aria-label="Explore Basins - read geology history">
-        <span class="verb">EXPLORE BASINS</span>
-        <h3>Read the tape recorder.</h3>
-        <p>The crust sags, fills, cooks. Malay and Kinabalu basins, through founder-signed wells.</p>
-        <span class="arrow">OPEN BASIN DOSSIERS ↓</span>
-      </a>
-
-      <a class="intent-card" href="https://geox.arif-fazil.com/" aria-label="Open GEOX - evidence engine">
-        <span class="verb">OPEN GEOX</span>
-        <h3>Question → evidence.</h3>
-        <p>The agentic Earth engine. Every answer from a named pipe.</p>
-        <span class="arrow">LAUNCH GEOX ↗</span>
-      </a>
-    </div>
-
-
-  </div>
-</section>
-
-<section id="geox-agentic-web" aria-label="GEOX agentic web - entry points">
-  <div class="container">
-    <div class="kicker">The engine behind this page</div>
-    <h2>EARTH is the portal. GEOX is the engine behind it.</h2>
-    <p class="lede">Every layer is served by GEOX — an evidence organ with a read-only MCP surface, A2UI sidecars, and apps that show their pipes. EARTH reads the planet. GEOX computes it — evidence-wrapped, never adjudicating.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
-      <a class="intent-card" href="https://geox.arif-fazil.com/mcp" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Ask the engine</span>
-        <h3 style="font-size:1rem">Question in, evidence out</h3>
-        <p style="font-size:.8rem">A read-only Earth engine. Every answer arrives with the source that produced it.</p>
-        <span class="arrow">OPEN THE ENGINE ↗</span>
-      </a>
-      <a class="intent-card" href="https://geox.arif-fazil.com/apps/evidence-v1/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Evidence cards</span>
-        <h3 style="font-size:1rem">See what is known</h3>
-        <p style="font-size:.8rem">Each card shows what is known, how certain it is, and where it came from.</p>
-        <span class="arrow">OPEN SURFACES ↗</span>
-      </a>
-      <a class="intent-card" href="https://geox.arif-fazil.com/basins/kinabalu/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">BASIN COCKPIT</span>
-        <h3 style="font-size:1rem">Kinabalu basin</h3>
-        <p style="font-size:.8rem">Stratigraphy, wells, prospect framing — every number carries a source.</p>
-        <span class="arrow">OPEN COCKPIT ↗</span>
-      </a>
-      <a class="intent-card" href="https://geox.arif-fazil.com/viewer/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Rendered views</span>
-        <h3 style="font-size:1rem">GEOX viewer</h3>
-        <p style="font-size:.8rem">Live surfaces, rendered. If a pipe is down, the card says so.</p>
-        <span class="arrow">OPEN VIEWER ↗</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- ══ LIVE EXAMPLE ══ -->
 <section id="example" aria-label="Live example - what clicking the Earth returns">
   <div class="container">
     <div class="kicker">SHOW ME WHAT HAPPENS · A REAL QUERY</div>
     <h2>Click Sabah. Here is what comes back.</h2>
-    <p class="lede">Inside Malaysia the globe asks the official geological survey map (JMG MyGEMS, 1:500,000); elsewhere it asks Macrostrat. At <b>6.08°N, 116.72°E</b> the survey returns the <b>Kinabalu intrusive</b> — adamellite, Miocene–Pliocene — not the deep-sea sandstone layers (turbidites) the older literature once placed here. The contrast view shows both answers side by side. This is a demonstration point, not a disclosed well.</p>
+    <p class="lede">So what: one click returns a named rock and the office that mapped it. Inside Malaysia the globe asks the geological survey (JMG MyGEMS, 1:500,000). Elsewhere it asks Macrostrat. At <b>6.08°N, 116.72°E</b> the survey returns the <b>Kinabalu intrusive</b> — adamellite, labelled Miocene–Pliocene. That label is the map's coarse age code, not the ~7–8 Ma U-Pb age on the deep-time bar. Older writing placed deep-sea sand here; this page does not cite that writing, so the contrast is a pointer, not a verdict. This point is a demonstration, not a well.</p>
 
     <div class="example-panel">
       <div class="term">
@@ -467,11 +404,45 @@
   </div>
 </section>
 
+<!-- ══ WHAT CAN I DO HERE? · intent cards · ABOVE the fold for cognitive onboarding ══ -->
+<section id="what" aria-label="What can I do here">
+  <div class="container">
+    <div class="kicker">Three ways in</div>
+    <h2>What can you do here?</h2>
+    <p class="lede">Pick one door. The rest waits until you need it.</p>
+
+    <div class="intent-grid">
+      <a class="intent-card" href="#top" aria-label="Explore Earth - click anywhere on land">
+        <span class="verb">EXPLORE EARTH</span>
+        <h3>Click the planet.</h3>
+        <p>Drop a pin on land. Bedrock unit, age, and source — live from the pipe.</p>
+        <span class="arrow">SCROLL UP · CLICK THE GLOBE</span>
+      </a>
+
+      <a class="intent-card" href="#dossiers" aria-label="Explore Basins - read geology history">
+        <span class="verb">EXPLORE BASINS</span>
+        <h3>Read the tape recorder.</h3>
+        <p>The crust sags, fills, cooks. Malay and Kinabalu basins, through founder-signed wells.</p>
+        <span class="arrow">OPEN BASIN DOSSIERS ↓</span>
+      </a>
+
+      <a class="intent-card" href="https://geox.arif-fazil.com/" aria-label="Open GEOX - evidence engine">
+        <span class="verb">OPEN GEOX</span>
+        <h3>Ask, and see the source.</h3>
+        <p>GEOX shows where an answer came from. It does not decide for you.</p>
+        <span class="arrow">LAUNCH GEOX ↗</span>
+      </a>
+    </div>
+
+
+  </div>
+</section>
+
 <!-- ══ WHY THIS IS THE REAL EARTH ══ -->
 <section id="real">
   <div class="container">
     <div class="kicker">Numbers from the source, never weighted guesses</div>
-    <h2>Why this is the real Earth</h2>
+    <h2>What this map is made of</h2>
     <p class="lede">Every color is a <b>mapped rock unit</b>, not a texture — <b>Macrostrat</b> harmonizes hundreds of published maps into one model. A click returns the same API the research community uses, with its source cited. Counters are read at load; if a pipe dies, the number is withheld, not invented.</p>
     <div class="stat-grid">
       <div class="stat"><div class="num" id="stCols">—</div><div class="lbl">Geologic columns</div><div class="src">macrostrat.org/api/v2/stats · live</div></div>
@@ -483,12 +454,84 @@
   </div>
 </section>
 
+<!-- ══ MALAY BASIN CASE STUDY · UNHIDDEN — the founder's expertise ══ -->
+<!-- seismic-amber.png (design-arif/earth.md §1) — the live /earth hero is a
+     WebGL globe, so the seismic texture is carried on the Malay Basin band
+     instead of behind the globe canvas. Darkened for text legibility. -->
+<section id="malay" aria-label="Malay Basin - home waters">
+  <div class="container">
+    <div class="kicker">CASE STUDY · THE FOUNDER'S HOME WATERS</div>
+    <h2>◈ The Malay Basin — a tape recorder that became a gas province</h2>
+    <p class="lede">So what: a sag in the crust filled with sand and mud, and later held gas. A failed rift under Sundaland, about 40 million years of fill, layers Group A to M. Four wells I worked on myself stay a field record, not public evidence, and the map shows them at basin level, not at the wellhead. The full story lives on its own page.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
+      <a class="intent-card" href="/earth/malay-basin/"><span class="verb">DOSSIER</span><h3>Malay Basin · 6 sections</h3><p>Rift fill, Groups A→M, source–reservoir–seal, PSEC.</p><span class="arrow">OPEN DOSSIER ↗</span></a>
+      <a class="intent-card" href="/earth/malay-basin-cross-section.html"><span class="verb">TRANSECT</span><h3>NW–SE cross-section</h3><p>Four wells tied to the regional transect A–A′.</p><span class="arrow">OPEN CROSS-SECTION ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BASIN DOSSIERS ══ -->
+<section id="dossiers" aria-label="Basin dossiers">
+  <div class="container">
+    <div class="kicker">EVIDENCE REGISTER</div>
+    <h2>Basin dossiers</h2>
+    
+    <div class="dossier-grid">
+      <div class="dossier-card">
+        <div class="dossier-head"><span class="dossier-tag gold">FEATURED · NW SABAH</span></div>
+        <a href="/earth/kinabalu-basin/" style="text-decoration:none;color:inherit"><h3>◈ Kinabalu Basin</h3></a>
+        <p class="dossier-subtitle">Offshore NW Sabah · Cenozoic active fold-thrust belt and post-MMU clastic play.</p>
+        <div class="dossier-cta">
+          <a class="arrow" href="/earth/kinabalu-basin/">▸ READ THE DOSSIER</a>
+          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ CROSS-SECTION</a>
+        </div>
+      </div>
+      <div class="dossier-card">
+        <div class="dossier-head"><span class="dossier-tag gold">FEATURED · OFFSHORE PENINSULAR MALAYSIA</span></div>
+        <a href="/earth/malay-basin/" style="text-decoration:none;color:inherit"><h3>◈ Malay Basin</h3></a>
+        <p class="dossier-subtitle">Offshore Peninsular Malaysia · Cenozoic failed rift + Miocene inversion; mature gas province.</p>
+        <div class="dossier-cta">
+          <a class="arrow" href="/earth/malay-basin/">▸ READ THE DOSSIER</a>
+          <a class="arrow xs" href="/earth/malay-basin-cross-section.html">▸ CROSS-SECTION</a>
+        </div>
+      </div>
+      <div class="dossier-card">
+        <div class="dossier-head"><span class="dossier-tag">GOVERNMENT WITNESS · JMG</span></div>
+        <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit"><h3>◈ JMG MyGEMS</h3></a>
+        <p class="dossier-subtitle">Official 1:500,000 Malaysian national bedrock mapping across 13 states + FT, wired live into AUTO / JMG / CONTRAST, alongside the Macrostrat ingestion workbench.</p>
+        <div class="dossier-cta">
+          <a class="arrow" href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">▸ LAUNCH OFFICIAL PORTAL ↗</a>
+          <a class="arrow xs" href="/earth/macrostrat-ingestion/">▸ MACROSTRAT WORKBENCH</a>
+        </div>
+      </div>
+      <div class="dossier-card">
+        <div class="dossier-head"><span class="dossier-tag">RESOURCE REGISTER · MY + SE ASIA</span></div>
+        <a href="/earth/macrostrat-ingestion/#fault-register" style="text-decoration:none;color:inherit"><h3>◈ Fault &amp; Map Resources</h3></a>
+        <p class="dossier-subtitle">Malaysia &amp; surrounding SE Asia fault, memoir, seismic, and regional compilation pointer inventory — resource register, not a fault database; licence status per source.</p>
+        <div class="dossier-cta">
+          <a class="arrow" href="/earth/macrostrat-ingestion/#fault-register">▸ OPEN FAULT REGISTER</a>
+          <a class="arrow xs" href="/earth/data/fault_resources.json">▸ REGISTER JSON</a>
+        </div>
+      </div>
+      <div class="dossier-card">
+        <div class="dossier-head"><span class="dossier-tag">CARBONATE PROVINCES</span></div>
+        <a href="/earth/carbonate-provinces/" style="text-decoration:none;color:inherit"><h3>◈ Two carbonate provinces</h3></a>
+        <p class="dossier-subtitle">Central Luconia, Dangerous Grounds, and the Spratly reefs. Three published endings. Shape on seismic is not the crust underneath.</p>
+        <div class="dossier-cta">
+          <a class="arrow" href="/earth/carbonate-provinces/">▸ READ THE THREE ENDINGS</a>
+          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ SABAH SECTION</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ DYNAMIC EARTH · three readings ══ -->
 <section id="dynamic">
   <div class="container">
     <div class="kicker">THE PLANET IS A MACHINE, NOT A MONUMENT</div>
     <h2>Dynamic Earth — three readings of the same globe</h2>
-    <p class="lede">A geologic map looks still. It is not. It is a <b>slow-motion photograph of a running engine</b> — every unit on it is mid-journey between being made, being buried, and being destroyed.</p>
+    <p class="lede">So what: the map is a pause in a process. These three pictures are teaching sketches. They are not surveys.</p>
 
     <div class="acts-visual-grid">
       <!-- READING 01: SPACE & DEEPWATER TECTONICS -->
@@ -496,12 +539,12 @@
         <div class="geox-visual-wrap">
           <img class="geox-visual-img" src="/earth/images/turbidite-geox.webp" alt="NW Sabah Deepwater Fold and Thrust Belt Conceptual Model" width="1376" height="768" loading="lazy">
           <div class="geox-visual-badge">READING 01 · SPACE</div>
-          <div class="geox-visual-badge right">CONCEPTUAL MODEL · SYNTHETIC DEEPWATER WEDGE</div>
+          <div class="geox-visual-badge right">TEACHING SKETCH · NOT A SURVEY</div>
         </div>
         <div class="act-card-body">
           <div class="no">TECTONIC PROPAGATION · SCHEMATIC MODEL</div>
           <h3>The ground moves</h3>
-          <p>The cyan lines on the globe are <b>plate boundaries</b>. Across active continental margins, crustal subduction drives imbricate thrust fault planes, forming accretionary wedges and steep submarine canyons that dump high-energy turbidite sand lobes into deep bathyal trenches.</p>
+          <p>The lines on the globe are plate edges from a 2003 model, not a measurement of today. Where one plate goes under another, sediment can pile up and sand can be carried into deep water (a turbidite). This picture sketches that idea. It does not prove a steep margin, a reservoir, or a field.</p>
         </div>
       </div>
 
@@ -510,12 +553,12 @@
         <div class="geox-visual-wrap">
           <img class="geox-visual-img" src="/earth/images/sundaland-geox.webp" alt="Sundaland Palaeo-Continent Oligo-Miocene Conceptual Model" width="1376" height="768" loading="lazy">
           <div class="geox-visual-badge gold">READING 02 · TIME</div>
-          <div class="geox-visual-badge right">PALAEOGEOGRAPHIC CONCEPT · SYNTHETIC AI MODEL</div>
+          <div class="geox-visual-badge right">TEACHING SKETCH · NOT A MEASURED MAP</div>
         </div>
         <div class="act-card-body">
           <div class="no">DEEP TIME GEOMORPHOLOGY · SCHEMATIC RECONSTRUCTION</div>
           <h3>The map is deep time</h3>
-          <p>Click the globe and the answer carries an age — <b>millions to billions of years</b>. 25 million years ago, the Sundaland palaeo-continent was carved by massive braided river systems pouring sediment into sinking rift lakes — the lacustrine kitchens that generated Southeast Asia's hydrocarbons.</p>
+          <p>A click can return an age in millions of years. This picture is a teaching sketch of Sundaland about 25 million years ago: rivers feeding lakes in a sinking rift (a lake-bed source rock is sometimes called a lacustrine kitchen). It is not a measured map, and it is not proof of where oil formed.</p>
         </div>
       </div>
 
@@ -524,12 +567,12 @@
         <div class="geox-visual-wrap">
           <img class="geox-visual-img" src="/earth/images/seismic-geox.webp" alt="Seismic Reflection Profile and Subsurface Trap Conceptual Model" width="1376" height="768" loading="lazy">
           <div class="geox-visual-badge">READING 03 · RECORD</div>
-          <div class="geox-visual-badge right">SYNTHETIC SEISMIC MODEL · CONCEPTUAL TRANSECT</div>
+          <div class="geox-visual-badge right">TEACHING SKETCH · NOT A SEISMIC LINE</div>
         </div>
         <div class="act-card-body">
           <div class="no">ACOUSTIC STRATIGRAPHY · SYNTHETIC PROFILE</div>
           <h3>Basins are the memory</h3>
-          <p>Where the crust sags, it records earth history. Synthetic seismic profiles illustrate the acoustic impedance contrasts of folded rock strata, reverse fault throw displacements, and anticlinal gas traps sealed beneath impermeable marine mudstone caprocks.</p>
+          <p>Where the crust sags, layers pile up and keep a record. This picture is a drawn seismic sketch: folded layers, a fault, and a bend in the layers (an anticline) under mudstone. A bright line on a sketch is not gas.</p>
         </div>
       </div>
     </div>
@@ -541,10 +584,14 @@
   <div class="container">
     <div class="kicker">4.567 BILLION YEARS · THE PLANET IS A TIME MACHINE</div>
     <h2>Deep time — the 4-billion-year tape recorder</h2>
-    <p class="lede">Geology's laboratory is a planet and its stopwatch is a billion years. Every rock on that globe is <b>mid-journey</b> between being made, buried, and destroyed. The bar below is the whole history, linear scale.</p>
+    <p class="lede">So what: human history is the last sliver on this bar.</p>
+    <blockquote class="earth-sagan-quote">
+      <p>“Look again at that dot. That's here. That's home. That's us.”</p>
+      <cite>— Carl Sagan, <em>Pale Blue Dot</em> (1994). One clause. The bar below is the rest of the sentence.</cite>
+    </blockquote>
 
     <div class="deeptime">
-      <p class="eon-note">All of written human history fits in the last <b>0.0001%</b> of that bar — thinner than the line that ends it. Humility is not a posture here; it is a measurement. About four percent of what you see on this page is expected to be unverified.</p>
+      <p class="eon-note">All of written human history fits in the last <b>0.0001%</b> of that bar — thinner than the line that ends it. Some panels on this page are sketches or unreviewed, and they are labelled.</p>
 
       
     <!-- ICS 2023 Chronostratigraphic Framework -->
@@ -624,74 +671,36 @@
   </div>
 </section>
 
-<!-- ══ MALAY BASIN CASE STUDY · UNHIDDEN — the founder's expertise ══ -->
-<!-- seismic-amber.png (design-arif/earth.md §1) — the live /earth hero is a
-     WebGL globe, so the seismic texture is carried on the Malay Basin band
-     instead of behind the globe canvas. Darkened for text legibility. -->
-<section id="malay" aria-label="Malay Basin - home waters">
+<section id="geox-agentic-web" aria-label="GEOX agentic web - entry points">
   <div class="container">
-    <div class="kicker">CASE STUDY · THE FOUNDER'S HOME WATERS</div>
-    <h2>◈ The Malay Basin — a tape recorder that became a gas province</h2>
-    <p class="lede">The globe opens here for a reason. A failed rift under Sundaland, about 40 million years of fill, layers Group A to M, and four wells I worked on myself (field record, not public evidence). The full story — tectonic birth, stratigraphy, petroleum system, PSEC, wells, cross-section — lives on its own page.</p>
+    <div class="kicker">The engine behind this page</div>
+    <h2>EARTH is the portal. GEOX is the engine behind it.</h2>
+    <p class="lede">GEOX shows its sources and does not decide for you. This page is the map. GEOX is the engine behind the questions.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
-      <a class="intent-card" href="/earth/malay-basin/"><span class="verb">DOSSIER</span><h3>Malay Basin · 6 sections</h3><p>Rift fill, Groups A→M, source–reservoir–seal, PSEC.</p><span class="arrow">OPEN DOSSIER ↗</span></a>
-      <a class="intent-card" href="/earth/malay-basin-cross-section.html"><span class="verb">TRANSECT</span><h3>NW–SE cross-section</h3><p>Four wells tied to the regional transect A–A′.</p><span class="arrow">OPEN CROSS-SECTION ↗</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- ══ BASIN DOSSIERS ══ -->
-<section id="dossiers" aria-label="Basin dossiers">
-  <div class="container">
-    <div class="kicker">EVIDENCE REGISTER</div>
-    <h2>Basin dossiers</h2>
-    
-    <div class="dossier-grid">
-      <div class="dossier-card">
-        <div class="dossier-head"><span class="dossier-tag gold">FEATURED · NW SABAH</span></div>
-        <a href="/earth/kinabalu-basin/" style="text-decoration:none;color:inherit"><h3>◈ Kinabalu Basin</h3></a>
-        <p class="dossier-subtitle">Offshore NW Sabah · Cenozoic active fold-thrust belt and post-MMU clastic play.</p>
-        <div class="dossier-cta">
-          <a class="arrow" href="/earth/kinabalu-basin/">▸ READ THE DOSSIER</a>
-          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ CROSS-SECTION</a>
-        </div>
-      </div>
-      <div class="dossier-card">
-        <div class="dossier-head"><span class="dossier-tag gold">FEATURED · OFFSHORE PENINSULAR MALAYSIA</span></div>
-        <a href="/earth/malay-basin/" style="text-decoration:none;color:inherit"><h3>◈ Malay Basin</h3></a>
-        <p class="dossier-subtitle">Offshore Peninsular Malaysia · Cenozoic failed rift + Miocene inversion; mature gas province.</p>
-        <div class="dossier-cta">
-          <a class="arrow" href="/earth/malay-basin/">▸ READ THE DOSSIER</a>
-          <a class="arrow xs" href="/earth/malay-basin-cross-section.html">▸ CROSS-SECTION</a>
-        </div>
-      </div>
-      <div class="dossier-card">
-        <div class="dossier-head"><span class="dossier-tag">GOVERNMENT WITNESS · JMG</span></div>
-        <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit"><h3>◈ JMG MyGEMS</h3></a>
-        <p class="dossier-subtitle">Official 1:500,000 Malaysian national bedrock mapping across 13 states + FT, wired live into AUTO / JMG / CONTRAST, alongside the Macrostrat ingestion workbench.</p>
-        <div class="dossier-cta">
-          <a class="arrow" href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">▸ LAUNCH OFFICIAL PORTAL ↗</a>
-          <a class="arrow xs" href="/earth/macrostrat-ingestion/">▸ MACROSTRAT WORKBENCH</a>
-        </div>
-      </div>
-      <div class="dossier-card">
-        <div class="dossier-head"><span class="dossier-tag">RESOURCE REGISTER · MY + SE ASIA</span></div>
-        <a href="/earth/macrostrat-ingestion/#fault-register" style="text-decoration:none;color:inherit"><h3>◈ Fault &amp; Map Resources</h3></a>
-        <p class="dossier-subtitle">Malaysia &amp; surrounding SE Asia fault, memoir, seismic, and regional compilation pointer inventory — resource register, not a fault database; licence status per source.</p>
-        <div class="dossier-cta">
-          <a class="arrow" href="/earth/macrostrat-ingestion/#fault-register">▸ OPEN FAULT REGISTER</a>
-          <a class="arrow xs" href="/earth/data/fault_resources.json">▸ REGISTER JSON</a>
-        </div>
-      </div>
-      <div class="dossier-card">
-        <div class="dossier-head"><span class="dossier-tag">CARBONATE PROVINCES</span></div>
-        <a href="/earth/carbonate-provinces/" style="text-decoration:none;color:inherit"><h3>◈ Two carbonate provinces</h3></a>
-        <p class="dossier-subtitle">Central Luconia, Dangerous Grounds, and the Spratly reefs. Three published endings. Shape on seismic is not the crust underneath.</p>
-        <div class="dossier-cta">
-          <a class="arrow" href="/earth/carbonate-provinces/">▸ READ THE THREE ENDINGS</a>
-          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ SABAH SECTION</a>
-        </div>
-      </div>
+      <a class="intent-card" href="https://geox.arif-fazil.com/mcp" target="_blank" rel="noreferrer">
+        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Ask the engine</span>
+        <h3 style="font-size:1rem">Question in, evidence out</h3>
+        <p style="font-size:.8rem">A read-only Earth engine. Every answer arrives with the source that produced it.</p>
+        <span class="arrow">OPEN THE ENGINE ↗</span>
+      </a>
+      <a class="intent-card" href="https://geox.arif-fazil.com/apps/evidence-v1/" target="_blank" rel="noreferrer">
+        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Evidence cards</span>
+        <h3 style="font-size:1rem">See what is known</h3>
+        <p style="font-size:.8rem">Each card shows what is known, how certain it is, and where it came from.</p>
+        <span class="arrow">OPEN SURFACES ↗</span>
+      </a>
+      <a class="intent-card" href="https://geox.arif-fazil.com/basins/kinabalu/" target="_blank" rel="noreferrer">
+        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">BASIN COCKPIT</span>
+        <h3 style="font-size:1rem">Kinabalu basin</h3>
+        <p style="font-size:.8rem">Stratigraphy, wells, prospect framing — every number carries a source.</p>
+        <span class="arrow">OPEN COCKPIT ↗</span>
+      </a>
+      <a class="intent-card" href="https://geox.arif-fazil.com/viewer/" target="_blank" rel="noreferrer">
+        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Rendered views</span>
+        <h3 style="font-size:1rem">GEOX viewer</h3>
+        <p style="font-size:.8rem">Live surfaces, rendered. If a pipe is down, the card says so.</p>
+        <span class="arrow">OPEN VIEWER ↗</span>
+      </a>
     </div>
   </div>
 </section>
@@ -715,11 +724,11 @@
 
 <footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p>Data pipes: geologic tiles &amp; API — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · Malaysia bedrock (1:500,000) &amp; Major_Fault/FeatureServer/5 (scale UNKNOWN, licence UNKNOWN — live reference only, no redistribution) — <a href="https://www.jmg.gov.my/en/online-services.html">JMG MyGEMS</a> · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> real-time feed (24 h all, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003) · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference).</p>
+  <p>Data pipes: live Macrostrat carto tiles (the stored Malaysia mosaic is not on this server) — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · Malaysia bedrock (1:500,000) &amp; Major_Fault/FeatureServer/5 (scale UNKNOWN, licence UNKNOWN — live reference only, no redistribution) — <a href="https://www.jmg.gov.my/en/online-services.html">JMG MyGEMS</a> · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> (24 h all, 7 d M4.5+, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003), subduction or type unset in this file · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference). Seafloor relief and the weekly volcano list are not drawn on this globe.</p>
   <p class="tierline"><span class="tier-pill" data-tier="LIVE">Live data</span> · <span class="tier-pill" data-tier="SOURCED">Published</span> · <span class="tier-pill" data-tier="INTERPRETED">Interpreted</span> · <span class="tier-pill" data-tier="SYNTHETIC">Teaching</span> · <span class="tier-pill" data-tier="WITNESS">Field record</span></p>
   <details class="audit-drawer"><summary>Data sources &amp; verification — how to read the labels, well policy, provenance</summary>
     <p>Wells and studies come from one register, kept as a file (<a href="/earth/data/wells.json" data-machine-file="wells.json">the well register</a>). Wells listed by name only carry no coordinates, depths or results. Wells I worked on myself carry a signed field record and nothing more — a private record, not public evidence, and not citable as such. Map markers are approximate, at basin level.</p>
-    <p>Every number carries a source: <b>Live</b> = read from public data services at load time (withheld if a service fails, with a fetch-time receipt) · <b>Published</b> = literature with citation · <b>Interpreted</b> = human geological reading · <b>Teaching</b> = schematic geometry, not data · <b>Field record</b> = my own experience, not externally verifiable. About four percent of this surface is expected to be unverified (Ω₀ ≈ 0.04). A demonstration point on this page is not a disclosed well site, and no well tie is asserted unless stated. The universal “nothing here is claimed unobserved” wording was withdrawn 2026-10-26 because it conflicted with this page’s mixed sources.</p>
+    <p>Every number carries a source: <b>Live</b> = read from public data services at load time (withheld if a service fails, with a fetch-time receipt) · <b>Published</b> = literature with citation · <b>Interpreted</b> = human geological reading · <b>Teaching</b> = schematic geometry, not data · <b>Field record</b> = my own experience, not externally verifiable. Some of this page is a sketch or unreviewed, and it is labelled. A demonstration point on this page is not a disclosed well site, and no well tie is asserted unless stated. The universal “nothing here is claimed unobserved” wording was withdrawn 2026-10-26 because it conflicted with this page’s mixed sources.</p>
   </details>
   <p>An organ of the arifOS federation · <a href="/map/#earth">site map</a> · <a href="https://arif-fazil.com">arif-fazil.com</a> · <a href="https://geox.arif-fazil.com/">GEOX ↗</a></p>
 </footer>
@@ -816,8 +825,10 @@ if(skipBtn)skipBtn.addEventListener("click",()=>{boot.ready.engine=true;dismissV
 
 /* ── tile engines ── */
 const TILE_GEO=(x,y,z)=>`/earth/tiles/jmg/${z}/${x}/${y}.png?v=jmg1`;
+const TILE_MACRO=(x,y,z)=>`https://tiles.macrostrat.org/carto/${z}/${x}/${y}.png`;
 const TILE_SAT=(x,y,z)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
-let base="geo";
+let base="macro";
+function tileFor(b,x,y,z){return b==="sat"?TILE_SAT(x,y,z):b==="macro"?TILE_MACRO(x,y,z):TILE_GEO(x,y,z);}
 
 /* ── globe ── */
 const el=$("globeViz");
@@ -826,7 +837,7 @@ try{
   if(typeof Globe!=="function")throw new Error("globe.gl not loaded");
   world=Globe({rendererConfig:{antialias:true}})(el)
     .globeImageUrl("/earth/_shared/img/earth-night.jpg?v=c30344ee")
-    .globeTileEngineUrl((x,y,z)=>TILE_GEO(x,y,z))
+    .globeTileEngineUrl((x,y,z)=>tileFor(base,x,y,z))
     .showAtmosphere(true).atmosphereColor("#00d4aa").atmosphereAltitude(0.16)
     .backgroundColor("#0a0a0f")
     .pointsData([]).pointLat("lat").pointLng("lng")
@@ -880,7 +891,7 @@ function updateDtBanner(){
 let fossilPts=[],paleoTrails=[],paleoLabels=[];
 function refreshPoints(){
   if(!world)return;
-  const q=quakeWindow==="month"?(quakeMonth||{pts:[],rings:[]}):{pts:quakePts,rings:quakeRings};
+  const q=quakePack();
   const hide=scrubNow();
   const pts=[];if(lyr.quakes&&!hide)pts.push(...q.pts);if(lyr.fossils&&!hide)pts.push(...fossilPts);
   diag.pts=pts.length;diag.rings=(lyr.quakes&&!hide?q.rings:[]).length;
@@ -906,10 +917,11 @@ if(el){
   el.addEventListener("wheel",pauseSpin,{passive:true});
 }
 
-fetch(TILE_GEO(3,1,2),{method:"GET"})
+fetch(TILE_MACRO(2,0,2),{method:"GET"})
   .then(r=>{
-    pipe("pipeTiles",r.ok?"ok":"bad",r.ok?"TILES · MACROSTRAT OK":"TILES · FAIL");
-    setVeilStep("tiles",r.ok?"ok":"bad",r.ok?"OK":"FAIL");
+    /* One Macrostrat tile can 500 while neighbours load. A miss is partial, not a dead layer. */
+    pipe("pipeTiles",r.ok?"ok":"wait",r.ok?"TILES · MACROSTRAT LIVE":"TILES · MACROSTRAT PARTIAL");
+    setVeilStep("tiles",r.ok?"ok":"wait",r.ok?"OK":"PARTIAL");
   })
   .catch(()=>{
     pipe("pipeTiles","bad","TILES · FAIL");
@@ -920,13 +932,23 @@ function setBase(b){
   if(!world)return;
   base=b;
   $("baseGeo").classList.toggle("on",b==="geo");
+  $("baseMacro").classList.toggle("on",b==="macro");
   $("baseSat").classList.toggle("on",b==="sat");
-  world.globeTileEngineUrl((x,y,z)=>b==="geo"?TILE_GEO(x,y,z):TILE_SAT(x,y,z));
+  world.globeTileEngineUrl((x,y,z)=>tileFor(b,x,y,z));
   world.globeTileEngineClearCache();
   const pov=world.pointOfView();world.pointOfView({lat:pov.lat,lng:pov.lng,altitude:pov.altitude},0);
+  const label=b==="macro"?"TILES · MACROSTRAT LIVE":b==="sat"?"TILES · SATELLITE":"TILES · STORED MAP";
+  pipe("pipeTiles","ok",label);
 }
 $("baseGeo").addEventListener("click",()=>setBase("geo"));
+$("baseMacro").addEventListener("click",()=>setBase("macro"));
 $("baseSat").addEventListener("click",()=>setBase("sat"));
+const pauseBtn=$("pauseSpin");
+if(pauseBtn)pauseBtn.addEventListener("click",()=>{
+  if(!ctrl)return;
+  ctrl.autoRotate=!ctrl.autoRotate;
+  pauseBtn.textContent=ctrl.autoRotate?"Pause spin":"Spin paused";
+});
 
 document.querySelectorAll(".waypoints button").forEach(btn=>{
   btn.addEventListener("click",()=>{
@@ -946,7 +968,12 @@ document.querySelectorAll(".waypoints button").forEach(btn=>{
 /* ── earthquakes (USGS) · point colour = focal depth, ring = magnitude ──
    Shallow <70 km gold · intermediate 70–300 km orange · deep >300 km blue (slab).
    The 30-day M2.5+ feed (≈1.5 MB) is opt-in; the 24 h feed stays the default. */
-let quakePts=[],quakeRings=[],quakeWindow="day",quakeMonth=null;
+let quakePts=[],quakeRings=[],quakeWindow="day",quakeMonth=null,quakeWeek=null;
+function quakePack(){
+  if(quakeWindow==="month")return quakeMonth||{pts:[],rings:[]};
+  if(quakeWindow==="week")return quakeWeek||{pts:[],rings:[]};
+  return {pts:quakePts,rings:quakeRings};
+}
 function decodeQuakes(feats){
   const pts=feats.map(f=>{
     const m=f.properties.mag||0,c=f.geometry.coordinates,d=c[2]||0;
@@ -961,12 +988,20 @@ function decodeQuakes(feats){
   });
   return {pts,rings};
 }
-function quakeFeedUrl(w){return `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${w==="month"?"2.5_month":"all_day"}.geojson`;}
+function quakeFeedUrl(w){
+  const file=w==="month"?"2.5_month":w==="week"?"4.5_week":"all_day";
+  return `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${file}.geojson`;
+}
+function quakeTag(w){return w==="month"?"/30D":w==="week"?"/7D":"/24H";}
 function loadQuakes(w){
-  const tag=w==="month"?"/30D":"/24H";
+  const tag=quakeTag(w);
   return fetch(quakeFeedUrl(w)).then(r=>r.json()).then(j=>{
     const feats=j.features||[],dec=decodeQuakes(feats);
-    if(w==="month")quakeMonth=dec;else{quakePts=dec.pts;quakeRings=dec.rings;}
+    if(w==="month")quakeMonth=dec;
+    else if(w==="week")quakeWeek=dec;
+    else{quakePts=dec.pts;quakeRings=dec.rings;}
+    const fetched=$("quakeFetched");
+    if(fetched)fetched.textContent="Fetched "+new Date().toISOString().slice(0,16).replace("T"," ")+" UTC";
     if(quakeWindow===w){
       refreshPoints();
       pipe("pipeUsgs","ok","USGS · "+feats.length+" EVENTS"+tag);
@@ -976,7 +1011,7 @@ function loadQuakes(w){
       }
     }
   }).catch(()=>{
-    pipe("pipeUsgs","bad","USGS · FAIL"+(w==="month"?" · 30D":""));
+    pipe("pipeUsgs","bad","USGS · FAIL"+tag);
     if(w==="day"){
       const stq=$("stQuakes");if(stq)stq.textContent="UNVERIFIED";
       window.__us="FAIL";statMeta();setVeilStep("usgs","bad","FAIL");
@@ -987,8 +1022,9 @@ loadQuakes("day");
 $("lyrQuakes").addEventListener("change",e=>{lyr.quakes=e.target.checked;refreshPoints();});
 $("quakeWindow").addEventListener("change",e=>{
   quakeWindow=e.target.value;
-  $("quakeWinLbl").textContent=quakeWindow==="month"?"30 d":"24 h";
-  if(quakeWindow==="month"&&!quakeMonth){pipe("pipeUsgs","wait","USGS · LOADING 30D (1.5 MB)…");loadQuakes("month");}
+  $("quakeWinLbl").textContent=quakeWindow==="month"?"30 d":quakeWindow==="week"?"7 d":"24 h";
+  const missing=(quakeWindow==="month"&&!quakeMonth)||(quakeWindow==="week"&&!quakeWeek);
+  if(missing){pipe("pipeUsgs","wait","USGS · LOADING "+quakeTag(quakeWindow)+"…");loadQuakes(quakeWindow);}
   else refreshPoints();
 });
 
@@ -1025,8 +1061,8 @@ function plateColor(kind=""){
 }
 function plateLabelOf(kind=""){
   const k=String(kind||"").toLowerCase();
-  if(k.includes("subduction")||k.includes("convergent"))return "Subduction zone — oceanic crust descends beneath overriding plate";
-  return "Unclassified boundary — PB2002 source has no Type tag (ridge/transform/inferred-class not represented in this dataset)";
+  if(k.includes("subduction")||k.includes("convergent"))return "Subduction in the 2003 PB2002 model. This file does not carry today's motion.";
+  return "Boundary in the 2003 PB2002 model. This copy marks subduction or leaves the type unset. Ridge and transform classes are not in the file.";
 }
 
 let platePaths=[],platePolygons=[],motionArcs=[];

@@ -112,7 +112,7 @@ function __jmgFactory() {
       descrip: gfd || hor || "",
       color: color,
       color_role: "display colour, not source attribute",
-      license_status: "UNKNOWN — permission requested from JMG (live REST stream)"
+      license_status: "UNKNOWN — no written JMG clearance on this page (live REST stream)"
     };
   }
 

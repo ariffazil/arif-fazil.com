@@ -1,14 +1,14 @@
-# Upstream Map Ingestion Proposal: Geological Map of Malaysia (JMG 1:500,000)
+# Draft note, not sent: Geological Map of Malaysia (JMG 1:500,000)
 
 > **DRAFT — not for distribution. Content unverified. Do not cite.**
-> **Licensing:** UNKNOWN — permission requested from JMG.
+> **Licensing:** UNKNOWN — no written JMG clearance on this page. **Not sent.**
 
 **To:** Prof. Shanan Peters, Dr. Daven Quinn & The Macrostrat Team (University of Wisconsin–Madison)  
 **From:** Muhammad Arif bin Fazil (Exploration Geoscientist & arifOS Federation Architect)  
 **Date:** 2026-08-26  
 **Last Updated:** 2026-12-07 (v1.3 — `Major_Fault/FeatureServer/5` audit, bedrock vs fault scale separation, 11-zone cross-check, and Macrostrat `maps.lines` mapping)  
 **Target Repository:** `https://github.com/UW-Macrostrat/macrostrat` (Macrostrat Ingestion Track)  
-**Subject:** High-Resolution Map Ingestion Submission: National Geological Map of Malaysia (JMG 1:500k Bedrock & Major Faults)
+**Subject:** Draft, not sent. National Geological Map of Malaysia (JMG 1:500k bedrock and major faults)
 
 ---
 
@@ -16,7 +16,7 @@
 
 Currently, Macrostrat's global coverage over Southeast Asia and Malaysia is largely derived from a generalized global compilation (Chorlton 1998 1:25M global bedrock layer) and localized memoirs.
 
-This submission provides the national geoscientific dataset (draft, unverified) from the **Department of Mineral and Geoscience Malaysia (Jabatan Mineral dan Geosains Malaysia - JMG)** under the **MyGEMS** National Geospatial Framework:
+This draft describes a public national dataset, and it has not been sent. The source is the **Department of Mineral and Geoscience Malaysia (Jabatan Mineral dan Geosains Malaysia - JMG)** under the **MyGEMS** National Geospatial Framework:
 * **Nominal Scale (Bedrock):** 1:500,000 (Medium/Regional Scale — `Litology_by_Negeri`).
 * **Structural Fault Layer Scale:** **UNKNOWN** (`GeologiAsas/Major_Fault/FeatureServer/5` — metadata does not establish 1:500,000; its `RuleID` domain string `GF1100_Faulting_Mal_L_1M_20_Rep_Rules` is a provenance clue, not proof of scale).
 * **Coverage:** 13 states (Perlis, Kedah, Pulau Pinang, Perak, Kelantan, Terengganu, Pahang, Selangor, Negeri Sembilan, Melaka, Johor, Sabah, Sarawak) and 3 Federal Territories (Kuala Lumpur, Putrajaya, Labuan*). *Labuan coverage pending — not present in the source layers.
@@ -32,7 +32,7 @@ This submission provides the national geoscientific dataset (draft, unverified) 
 * **Primary Web Portal:** `https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9`
 * **GIS Service Endpoint (Bedrock):** `https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer`
 * **Structural Fault Service (`maps.lines` candidate):** `https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/FeatureServer/5` (advertises JSON, GeoJSON, PBF; `STR`/`DIP` nullable; `NAM` = fault name, NOT state)
-* **Licensing:** UNKNOWN — permission requested from JMG.
+* **Licensing:** UNKNOWN — no written JMG clearance on this page.
 * **Bounding Box:** `[99.5, 0.8, 119.5, 7.5]` (WGS84 Lat/Lng).
 
 ---

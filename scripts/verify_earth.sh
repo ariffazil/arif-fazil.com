@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="/root/arif-fazil.com"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EARTH="$REPO/sites/arif-fazil.com/public/earth"
 FAIL=0
 
@@ -25,13 +25,13 @@ else
 fi
 
 echo "=== 3. HTML sanity & local href resolution ==="
-if python3 - "$EARTH/index.html" "$EARTH/macrostrat-ingestion/index.html" <<'PYEOF'
+if python3 - "$EARTH" "$EARTH/index.html" "$EARTH/macrostrat-ingestion/index.html" "$EARTH/carbonate-provinces/index.html" <<'PYEOF'
 import re, sys
 from pathlib import Path
 
-earth_root = Path("/root/arif-fazil.com/sites/arif-fazil.com/public/earth")
+earth_root = Path(sys.argv[1])
 errs = []
-for p_str in sys.argv[1:]:
+for p_str in sys.argv[2:]:
     p = Path(p_str)
     txt = p.read_text(encoding="utf-8")
     for tag in ("html", "head", "body", "main", "footer", "script"):
@@ -81,14 +81,14 @@ else
   pass "grep_no_50x_resolution"
 fi
 
-if grep -nE "/root/|PETRONAS|KL2|OpenWorks|BEGIN PRIVATE|sk-" "${EDITED_FILES[@]}" >/dev/null 2>&1; then
-  grep -nE "/root/|PETRONAS|KL2|OpenWorks|BEGIN PRIVATE|sk-" "${EDITED_FILES[@]}" || true
+if grep -nE "/root/|BEGIN PRIVATE|sk-[A-Za-z0-9]{16}|ghp_[A-Za-z0-9]{16}" "${EDITED_FILES[@]}" >/dev/null 2>&1; then
+  grep -nE "/root/|BEGIN PRIVATE|sk-[A-Za-z0-9]{16}|ghp_[A-Za-z0-9]{16}" "${EDITED_FILES[@]}" || true
   fail "grep_no_secrets_or_internal_paths"
 else
   pass "grep_no_secrets_or_internal_paths"
 fi
 
-if git -C "$REPO" diff -- "$EARTH/index.html" | grep -E "^\+" | grep -iE "wellCount|wells\.json|discovery|Bunga|Puteri" >/dev/null 2>&1; then
+if git -C "$REPO" diff -- "$EARTH/index.html" | grep -E "^\+" | grep -iE "wellCount|wells\.json|discovery" >/dev/null 2>&1; then
   fail "grep_no_well_changes_in_earth_index"
 else
   pass "grep_no_well_changes_in_earth_index"

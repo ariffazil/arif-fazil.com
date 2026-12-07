@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-TARGET = Path("/root/arif-fazil.com/sites/arif-fazil.com/public/earth/data/fault_resources.json")
+TARGET = Path(__file__).resolve().parents[1] / "sites/arif-fazil.com/public/earth/data/fault_resources.json"
 
 REQUIRED_TOP = {
     "schema",

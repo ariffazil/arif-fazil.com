@@ -14,7 +14,7 @@
 
 ## 1. Executive Summary & Geoscientific Rationale
 
-Currently, Macrostrat's global coverage over Southeast Asia and Malaysia is largely derived from a generalized global compilation (Chorlton 1998 1:25M global bedrock layer) and localized memoirs.
+Currently, Macrostrat's global coverage over Southeast Asia and Malaysia is largely derived from Macrostrat's global baseline (`source_id=154`; live record returns Chorlton 2007, `scale='tiny'`) and localized memoirs.
 
 This draft describes a public national dataset, and it has not been sent. The source is the **Department of Mineral and Geoscience Malaysia (Jabatan Mineral dan Geosains Malaysia - JMG)** under the **MyGEMS** National Geospatial Framework:
 * **Nominal Scale (Bedrock):** 1:500,000 (Medium/Regional Scale — `Litology_by_Negeri`).

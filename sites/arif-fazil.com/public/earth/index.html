@@ -1476,7 +1476,7 @@ async function reconstructAnchors(t){
     const lng=g&&Array.isArray(g.coordinates)?Number(g.coordinates[0]):NaN;
     const lat=g&&Array.isArray(g.coordinates)?Number(g.coordinates[1]):NaN;
     return {a:DT_ANCHORS[i],t,lat,lng,unassigned:!g||isNullCoord(lng,lat),
-      vtBegin:typeof vt[0]==="number"?vt[0]:null,vtEnd:typeof vt[1]==="number"?vt[1]:null,pid:(p.pid!=null?p.pid:null)};
+      vtBegin:typeof vt[0]==="number"?vt[0]:null,vtEnd:typeof vt[1]==="number"?vt[1]:null,pid:(typeof p.pid==="number"?p.pid:(Number.isFinite(Number(p.pid))?Number(p.pid):null))};
   });
   dtCache.set(key,res);
   return res;
@@ -1530,7 +1530,9 @@ async function runDeepTime(t,fly){
     pipe("pipeGws","ok","GPLATES · "+t+" MA · OK");
   }catch(err){
     if(my!==dtSeq)return;
-    dtOk=false;updateDtBanner();refreshPoints();refreshLabels();
+    /* Never leave an earlier time's reconstruction on screen under a failed one. */
+    paleoTrails=[];paleoLabels=[];
+    dtOk=false;updateDtBanner();refreshPaths();refreshPoints();refreshLabels();
     await new Promise(r=>setTimeout(r,0));
     const blocked=cspHit(GWS_ORIGIN);
     if(read)read.innerHTML=`<span class="null">${blocked?"BLOCKED by the site's Content-Security-Policy (connect-src allowlist) — a Caddy change is pending":"GWS unreachable"+(err&&err.name==="AbortError"?" (15 s timeout)":"")}.</span> Reconstruction withheld. No cached position served.`;

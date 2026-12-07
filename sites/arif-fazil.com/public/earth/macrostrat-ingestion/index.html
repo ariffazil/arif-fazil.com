@@ -846,6 +846,154 @@
     font-size: 0.72rem;
     color: var(--text-dim);
   }
+
+  /* ── FAULT REGISTER & EVIDENCE CLASSES (2026-12-07) ── */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .ev-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .ev-card .ev-tag {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .ev-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+    color: var(--text-bright);
+  }
+  .ev-card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+  .readiness-box {
+    background: rgba(49, 196, 141, 0.06);
+    border: 1px solid rgba(49, 196, 141, 0.32);
+    border-radius: 10px;
+    padding: 1.15rem 1.3rem;
+    margin-bottom: 1.75rem;
+  }
+  .readiness-box h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1rem;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .readiness-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .readiness-item {
+    background: rgba(7, 9, 14, 0.65);
+    border: 1px solid var(--border-dim);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+  }
+  .readiness-item strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--text-bright);
+    margin-bottom: 0.25rem;
+  }
+  .reg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0.9rem;
+  }
+  .reg-tab {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 6px;
+    background: #07090E;
+    border: 1px solid var(--border-dim);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reg-tab:hover { color: var(--text-bright); border-color: var(--gold); }
+  .reg-tab.active {
+    background: rgba(201, 162, 39, 0.16);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .reg-panel {
+    background: rgba(11, 14, 21, 0.75);
+    border: 1px solid var(--border-dim);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 2.5rem;
+    overflow-x: auto;
+  }
+  .status-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-dim);
+    white-space: nowrap;
+  }
+  .status-pill.match { color: var(--cyan); border-color: rgba(49, 196, 141, 0.45); background: rgba(49, 196, 141, 0.10); }
+  .status-pill.conflict { color: var(--gold); border-color: rgba(201, 162, 39, 0.45); background: rgba(201, 162, 39, 0.12); }
+  .status-pill.absent { color: var(--ember); border-color: rgba(228, 87, 46, 0.45); background: rgba(228, 87, 46, 0.12); }
+  .mode-switch {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+  }
+  .reg-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+  }
+  .reg-filters label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  button:focus-visible, a:focus-visible, select:focus-visible, .swipe-divider:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -920,15 +1068,16 @@
   <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
   <a href="/earth/borneo-sections.html">NW Borneo</a>
   <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/" aria-current="page">Bedrock map</a>
+  <a href="/earth/macrostrat-ingestion/" aria-current="page">Bedrock &amp; faults</a>
 </nav>
 
 <!-- ══ IN-PAGE SECTION JUMP RAIL ══ -->
-<nav class="earth-zen-dock" aria-label="Bedrock map sections">
+<nav class="earth-zen-dock" aria-label="Bedrock and fault map sections">
   <a href="#viewport-section" class="active">◈ Live Split Viewport</a>
   <a href="#coverage-controller">01 Coverage Controller</a>
   <a href="#schema-mapper">02 Schema &amp; Lexicon Diff</a>
-  <a href="#packet-artifacts">03 Packet Artifacts</a>
+  <a href="#fault-register">03 Fault Register</a>
+  <a href="#packet-artifacts">04 Packet Artifacts</a>
 </nav>
 
 <main class="container" id="main-content">
@@ -938,25 +1087,26 @@
     <div>
       <strong>DRAFT — live geospatial proof-of-concept (not for redistribution).</strong>
       <strong>Licensing: UNKNOWN — permission requested from JMG.</strong>
-      All JMG 1:500k layers stream dynamically from <code>mygems.jmg.gov.my</code> at runtime; no stripped GeoJSON/PMTiles are re-hosted on this domain.
+      All JMG layers stream dynamically from <code>mygems.jmg.gov.my</code> at runtime; no stripped GeoJSON/PMTiles are re-hosted on this server.
+      <em>Local browser cache note:</em> browser IndexedDB caches streamed state/fault vectors locally (30-min TTL) for repeat inspection only; no server re-hosting is performed and JMG permission remains pending.
     </div>
     <a href="#schema-mapper" style="color:var(--text-bright);font-family:var(--font-mono);font-size:0.74rem;">Audit Schema &amp; Guardrails ↓</a>
   </div>
 
   <!-- ══ HERO HEADER ══ -->
   <div class="hero-header">
-    <div class="kicker">UPSTREAM MACROSTRAT MAP INGESTION PACKET · LIVE GEOSPATIAL PROOF-OF-CONCEPT</div>
-    <h1>Geological Map of Malaysia (1:500,000)</h1>
+    <div class="kicker">UPSTREAM MACROSTRAT MAP INGESTION PACKET · BEDROCK + FAULT RESOURCE REGISTER</div>
+    <h1>Geological &amp; Fault Map of Malaysia</h1>
     <p class="hero-subtitle">
-      Live dual-layer <strong>MapLibre GL JS v5</strong> comparison pitting Macrostrat's current <strong>1:25,000,000 global baseline</strong> (Chorlton 1998, <code>source_id=154</code>) against live <strong>1:500,000 national bedrock &amp; fault layers</strong> streamed directly from the <strong>Department of Mineral and Geoscience Malaysia (JMG MyGEMS)</strong> ArcGIS REST service across 13 states and 3 Federal Territories.
+      Live dual-layer <strong>MapLibre GL JS v5</strong> comparison pitting Macrostrat's current <strong>1:25,000,000 global baseline</strong> (Chorlton 2007, <code>source_id=154</code>; 0 Malaysia medium/large sources on record) against live <strong>1:500,000 nominal-scale bedrock polygons</strong> (<code>Litology_by_Negeri</code> — a <strong>50× larger nominal map scale</strong>, not a 50× positional accuracy claim) and <strong>JMG Major Faults</strong> (<code>FeatureServer/5</code>, source scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>) streamed directly from <strong>Jabatan Mineral dan Geosains Malaysia (JMG MyGEMS)</strong>.
     </p>
 
     <div class="status-badge-row">
       <span class="badge cyan">● MAPLIBRE GL JS v5 LIVE</span>
-      <span class="badge">SCALE JUMP: 1:25M → 1:500,000 (50×)</span>
+      <span class="badge">BEDROCK: 50× LARGER NOMINAL MAP SCALE (1:500K vs 1:25M)</span>
+      <span class="badge">FAULTS: SCALE UNKNOWN · WKID 3375→3857 · NO CLAIM OF COMPLETENESS</span>
       <span class="badge">13 STATES + 2 FT · LABUAN GAP FLAGGED</span>
-      <span class="badge">EPSG:4326 / WKID:3857</span>
-      <span class="badge ember">JMG LICENCE: UNKNOWN (DIRECT STREAM ONLY)</span>
+      <span class="badge ember">JMG LICENCE: UNKNOWN (888 HOLD ON RE-HOSTING)</span>
     </div>
   </div>
 
@@ -965,30 +1115,35 @@
     <div class="viewport-shell">
       <div class="viewport-toolbar">
         <div class="toolbar-left">
-          <span class="toolbar-title">◈ Dual-Layer Split Viewport · Macrostrat 1:25M vs JMG MyGEMS 1:500k</span>
-          <span class="pipe-pill" id="vpPipeBadge">CHECKING JMG…</span>
+          <span class="toolbar-title">◈ Dual-Layer Split Viewport · Macrostrat 1:25M vs JMG MyGEMS</span>
+          <span class="pipe-pill" id="vpPipeBadge">LOADING · CHECKING JMG…</span>
+          <span class="pipe-pill warn" id="faultPipeBadge">FAULTS: LOADING…</span>
         </div>
         <div class="toolbar-controls" role="toolbar" aria-label="Map layer and split controls">
-          <button type="button" class="vp-btn active" id="btnModeSplit" onclick="setSplitPreset(50)">50/50 Swipe</button>
-          <button type="button" class="vp-btn" id="btnModeJmg" onclick="setSplitPreset(4)">Full JMG 1:500k</button>
-          <button type="button" class="vp-btn" id="btnModeMacro" onclick="setSplitPreset(96)">Full Macrostrat 1:25M</button>
-          <button type="button" class="vp-btn cyan active" id="btnToggleFaults" onclick="toggleFaultLayer()">Malaysia faults</button>
-          <button type="button" class="vp-btn" id="btnToggleRegionalFaults" onclick="toggleRegionalFaults()">SE Asia lines</button>
-          <button type="button" class="vp-btn ember active" id="btnToggleLabuan" onclick="toggleLabuanBox()">Labuan Gap Box</button>
+          <button type="button" class="vp-btn active" id="btnModeSplit" aria-pressed="true" onclick="setSplitPreset(50)">50/50 Swipe</button>
+          <button type="button" class="vp-btn" id="btnModeJmg" aria-pressed="false" onclick="setSplitPreset(4)">Full JMG View</button>
+          <button type="button" class="vp-btn" id="btnModeMacro" aria-pressed="false" onclick="setSplitPreset(96)">Full Macrostrat 1:25M</button>
+          <button type="button" class="vp-btn cyan active" id="btnToggleFaults" aria-pressed="true" onclick="toggleFaultLayer()">Malaysia faults</button>
+          <button type="button" class="vp-btn" id="btnToggleRegionalFaults" aria-pressed="false" onclick="toggleRegionalFaults()">SE Asia lines</button>
+          <button type="button" class="vp-btn" id="btnToggleQuakes" aria-pressed="false" onclick="toggleUsgsQuakes()">USGS M2.5+ (30d)</button>
+          <button type="button" class="vp-btn ember active" id="btnToggleLabuan" aria-pressed="true" onclick="toggleLabuanBox()">Labuan Gap Box</button>
           <button type="button" class="vp-btn" onclick="resetNationalView()">Reset Malaysia View</button>
         </div>
       </div>
 
-      <!-- Tectonic Proof Waypoints (Bentong-Raub Suture, Kinabalu Pluton, Rajang Wedge, Kinta Valley, Labuan Gap) -->
+      <!-- Tectonic Proof Waypoints (Bentong-Raub Suture, Bukit Tinggi, Ranau, Kinabalu, Kinta, Rajang, Labuan) -->
       <div class="waypoint-bar" role="navigation" aria-label="Geological resolution proof waypoints">
         <span class="wp-label">Resolution Proofs:</span>
         <button type="button" class="vp-btn" onclick="flyToPreset('bentong')" title="JMG does not name a polygon Bentong-Raub. This flies to Pahang OID 1025 (101.97°E, 3.50°N), whose HOR is ultrabasic altered to serpentinite and whose age code is Triassic. The named line is the fault overlay BENTONG SUTURE.">◈ Bentong-Raub line (Pahang serpentinite)</button>
+        <button type="button" class="vp-btn" onclick="flyToPreset('bukit-tinggi')" title="Bukit Tinggi–Karak corridor: OID 395 is labelled 'Normal fault - Inactive' in Major_Fault/5 despite appearing in the Nov 2025 11 active-fault-zone list.">◈ Bukit Tinggi–Karak (Conflict Audit)</button>
+        <button type="button" class="vp-btn" onclick="flyToPreset('ranau')" title="Sabah active-fault corridor: Lobou-Lobou (OID 312) and Mensaban (OID 510) match Active in Major_Fault/5.">◈ Ranau–Lobou-Lobou (Sabah Active)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('kinabalu')" title="Compare 1:25M coarse Cenozoic polygon against 1:500k Kinabalu Pluton (~7–8 Ma adamellite) & Crocker turbidites">◈ Kinabalu Pluton &amp; Crocker Fold-Thrust (Sabah)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('kinta')" title="Main Range S-type Triassic granite batholiths flanking Kinta Limestone">◈ Main Range Granite &amp; Kinta Valley (Perak)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('rajang')" title="Belaga Formation turbidite stages & Lupar Melange">◈ Rajang Accretionary Wedge (Sarawak)</button>
         <button type="button" class="vp-btn ember active" onclick="flyToPreset('labuan')" title="Inspect the offshore Federal Territory of Labuan gap in JMG Litology_by_Negeri layers">⚠ Labuan Offshore Gap (FT)</button>
       </div>
-      <p class="fault-key" id="faultKey">Default lines are the JMG traces that sit on Malaysian land, plus three margin lines: West Baram, the Northwest Sabah Trench, and Axial Malay. JMG spells one peninsula trace BAUBAK. Sumatera Fault, the Sunda Trench, Sagaing and the Red River stay off until SE Asia lines is on. The GEM active-fault database leaves out the Malay Archipelago (Styron &amp; Pagani, 2020), so it is not drawn. JMG licence stays UNKNOWN.</p>
+      <p class="fault-key" id="faultKey">Mapped fault traces come from JMG <code>Major_Fault/FeatureServer/5</code> (source WKID 3375, scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>, <code>NAM</code> = fault name not state, <code>STR/DIP</code> nullable). Default shows Malaysian onshore + 3 margin lines (West Baram, NW Sabah Trench, Axial Malay); JMG spells Bokbak as <code>BAUBAK FAULT</code>. GEM leaves out the Malay Archipelago (Styron &amp; Pagani, 2020). Optional <strong>USGS M2.5+ (30d)</strong> seismicity is independent observation — a nearby earthquake does <em>not</em> classify a lineament as an active fault. JMG licence stays UNKNOWN.</p>
+      <div class="sr-only" id="mapStateSummary" aria-live="polite">Map split at 50 percent; Malaysia faults enabled; Labuan gap box enabled.</div>
 
       <div class="map-stage" id="mapStage">
         <!-- BEFORE PANE: Macrostrat 1:25M MVT + Carto Compilation -->
@@ -997,7 +1152,7 @@
         <div id="mapAfter" class="map-pane" aria-label="After map: JMG MyGEMS 1:500k live bedrock and faults"></div>
 
         <div class="pane-tag before-tag">◀ BEFORE · MACROSTRAT GLOBAL BASELINE (1:25M MVT · source_id=154)</div>
-        <div class="pane-tag after-tag">AFTER · JMG MyGEMS 1:500,000 (LAYERS 0–28 + FAULTS) ▶</div>
+        <div class="pane-tag after-tag">AFTER · JMG BEDROCK 1:500K + MAJOR FAULTS [5] (SCALE UNKNOWN) ▶</div>
 
         <!-- Draggable Split-Screen Swipe Handle -->
         <div class="swipe-divider" id="swipeDivider" role="slider" tabindex="0" aria-label="Before and after map comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -1153,12 +1308,16 @@
 
     <details class="schema-panel" open>
       <summary>
-        <span>◈ LIVE JMG MyGEMS → UW-MACROSTRAT SCHEMA NORMALIZER &amp; FIELD CROSSWALK</span>
-        <span style="font-size:0.68rem;color:var(--cyan)">ICS 2023 Numeric Age &amp; Coded-Domain Resolver</span>
+        <span>◈ LIVE JMG MyGEMS → UW-MACROSTRAT SCHEMA NORMALIZER (BEDROCK &amp; FAULTS)</span>
+        <span style="font-size:0.68rem;color:var(--cyan)">ICS 2023 Numeric Age + Macrostrat maps.lines</span>
       </summary>
       <div class="schema-body">
-        <div class="norm-Controls">
-          <label for="sampleSelect" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);">Preset Representative Unit (or click map):</label>
+        <div class="mode-switch" role="group" aria-label="Schema normalizer mode">
+          <button type="button" class="vp-btn active" id="btnSchemaBedrock" onclick="setSchemaMode('bedrock')">Bedrock · maps.polygons</button>
+          <button type="button" class="vp-btn cyan" id="btnSchemaFaults" onclick="setSchemaMode('fault')">Faults · maps.lines</button>
+        </div>
+        <div class="norm-Controls" id="bedrockPresetWrap">
+          <label for="sampleSelect" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);">Preset Bedrock Unit (or click polygon):</label>
           <select id="sampleSelect" class="norm-select" onchange="loadSchemaPreset(this.value)">
             <option value="kinabalu">Sabah [26] · OID 1221 · LMiPi · adamellite at G. Kinabalu · GLN is Unknown lithodeme</option>
             <option value="sarawak">Sarawak [28] · OID 1 · Kelabit Formation (P6Kb · Oligocene Shale/Sandstone)</option>
@@ -1167,16 +1326,70 @@
             <option value="bentong">Pahang [12] · OID 1025 · 101.97°E, 3.50°N · HOR serpentinite · JMG age Triassic (330) · GLN blank</option>
           </select>
         </div>
+        <div class="norm-Controls" id="faultPresetWrap" style="display:none;">
+          <label for="faultSampleSelect" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);">Preset Fault Trace (or click fault line):</label>
+          <select id="faultSampleSelect" class="norm-select" onchange="loadFaultPreset(this.value)">
+            <option value="bukit_tinggi">Bukit Tinggi Fault · OID 395 · Normal fault - Inactive (Conflict vs Nov 2025 active list)</option>
+            <option value="lobou">Lobou-Lobou Fault · OID 312 · Normal fault - Active (Sabah)</option>
+            <option value="tabin">Tabin Fault · OID 511 · Thrust fault - Active (Sabah)</option>
+            <option value="bentong_suture">Bentong Suture · OID 406 · Fault · GAC=2 Defined</option>
+          </select>
+        </div>
 
         <div class="schema-diff-grid">
           <div class="code-box">
-            <h4>RAW JMG MyGEMS REST PAYLOAD (ArcGIS MapServer/{layerId})</h4>
+            <h4 id="rawJsonTitle">RAW JMG MyGEMS REST PAYLOAD (ArcGIS MapServer/{layerId})</h4>
             <pre id="rawJmgJsonPre"></pre>
           </div>
           <div class="code-box macro">
-            <h4>NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2023 Ma + Lexicon)</h4>
+            <h4 id="normJsonTitle">NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2023 Ma + Lexicon)</h4>
             <pre id="normMacroJsonPre"></pre>
           </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom:1.25rem;border-radius:8px;">
+          <table aria-label="Fault schema attribute crosswalk table">
+            <thead>
+              <tr>
+                <th>JMG Major_Fault/FeatureServer/5 Field</th>
+                <th>Schema Definition</th>
+                <th>Macrostrat <code>maps.lines</code> Target</th>
+                <th>GEOX Provenance &amp; Null Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>OBJECTID</code> / <code>Id</code></td>
+                <td>Feature identifiers</td>
+                <td><code>orig_id</code></td>
+                <td>Preserve upstream lineage; never overwrite with synthetic sequential IDs.</td>
+              </tr>
+              <tr>
+                <td><code>NAM</code> / <code>Name</code> / <code>LABEL</code> / <code>LABEL2</code></td>
+                <td>Aliased “Name” (fault name)</td>
+                <td><code>name</code></td>
+                <td><code>NAM ≠ state</code> in this layer (unlike lithology). Inspect population before canonical naming.</td>
+              </tr>
+              <tr>
+                <td><code>FTY</code> (domain) / <code>Type</code> / <code>RuleID</code></td>
+                <td>Faulting type &amp; rep-rule</td>
+                <td><code>type</code>, <code>new_type</code></td>
+                <td>Decode <code>FTY</code> (1 Normal, 2 Reverse, 3 Strike-slip, 4 Thrust, 5 Transcurrent, 0 Unknown) + <code>RuleID</code>; scale stays <code>UNKNOWN</code>.</td>
+              </tr>
+              <tr>
+                <td><code>STR</code> / <code>DIP</code></td>
+                <td>Nullable orientation fields</td>
+                <td><code>direction</code></td>
+                <td>Schema supports strike/dip; when missing/unpopulated emit <code>null</code>, never <code>0</code>.</td>
+              </tr>
+              <tr>
+                <td><code>GFD</code> / <code>descr</code> / <code>GAC</code> / <code>Line_code</code></td>
+                <td>Description, accuracy &amp; code</td>
+                <td><code>descrip</code></td>
+                <td>Retain original wording alongside <code>GAC</code> (1 Observed, 2 Defined, 3 Approximate, 4 Inferred, 0 Unknown) and <code>Line_code</code> (100/120/200/300/400).</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="table-wrap" style="margin-bottom:0;border-radius:8px;">
@@ -1239,17 +1452,123 @@
     <cite>— Muhammad Arif bin Fazil · Exploration Geoscientist &amp; arifOS Federation Architect</cite>
   </div>
 
+  <!-- ══ 3. FAULT & MAP RESOURCES REGISTER & PROVENANCE PANEL ══ -->
+  <section id="fault-register" aria-label="Fault and Map Resources Register">
+    <div class="section-head">
+      <h2><span class="num">03</span>Fault &amp; Map Resources</h2>
+      <a class="vp-btn cyan" href="/earth/data/fault_resources.json" target="_blank">View Register JSON ↗</a>
+    </div>
+    <p class="section-lede">
+      Acquisition &amp; provenance register covering Malaysia onshore/offshore and neighbouring SE Asia (southern Thailand, Sumatra, Borneo, Philippine–Sulu–Celebes). This is a <strong>resource register — not a fault geometry database</strong>. Epistemic classes remain strictly separate.
+    </p>
+
+    <div class="readiness-box">
+      <h3>◈ Fault-Layer Provenance Panel (JMG Major_Fault / FeatureServer / 5)</h3>
+      <p style="margin:0;font-size:0.84rem;color:var(--text-dim);">
+        <strong>No claim of completeness.</strong> Macrostrat <code>defs/sources?all</code> currently holds 0 Malaysia medium/large sources (baseline: Chorlton 2007 <code>source_id=154</code>, ~1:25M). JMG's <code>Major_Fault/FeatureServer/5</code> is technically mappable to Macrostrat <code>maps.lines</code>, subject to 888 HOLD gates:
+      </p>
+      <div class="readiness-grid">
+        <div class="readiness-item">
+          <strong>Source Scale: UNKNOWN</strong>
+          Representation-rule string <code>GF1100_Faulting_Mal_L_1M_20_Rep_Rules</code> hints at 1M — not confirmed as 1:500,000.
+        </div>
+        <div class="readiness-item">
+          <strong>Licence: UNKNOWN (888 HOLD)</strong>
+          Public REST query access is not redistribution clearance. No geometry is re-hosted here.
+        </div>
+        <div class="readiness-item">
+          <strong>NAM = Fault Name (NOT State)</strong>
+          Unlike <code>Litology_by_Negeri</code>, <code>NAM</code> is aliased “Name”. <code>STR/DIP</code> are nullable (emit <code>null</code>, never <code>0</code>).
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-filters" role="region" aria-label="Filter fault and map resources">
+      <label for="filterEpistemicClass">
+        Epistemic class:
+        <select id="filterEpistemicClass" class="norm-select" onchange="renderResourcesTable()">
+          <option value="ALL">All classes</option>
+          <option value="geological_mapped">geological_mapped</option>
+          <option value="active_fault_assessed">active_fault_assessed</option>
+          <option value="seismic_interpreted">seismic_interpreted</option>
+          <option value="lineament_candidate">lineament_candidate</option>
+          <option value="earthquake_catalog">earthquake_catalog</option>
+          <option value="regional_database">regional_database</option>
+        </select>
+      </label>
+      <label for="filterResourceRegion">
+        Region:
+        <select id="filterResourceRegion" class="norm-select" onchange="renderResourcesTable()">
+          <option value="ALL">All regions</option>
+          <option value="Malaysia">Malaysia (onshore / national)</option>
+          <option value="Sabah">Sabah / Borneo</option>
+          <option value="Peninsular">Peninsular Malaysia</option>
+          <option value="Offshore">Offshore</option>
+          <option value="Regional">Regional / Global / Neighbours</option>
+        </select>
+      </label>
+      <span id="resourcesCountBadge" style="color:var(--gold)">Loading resources…</span>
+    </div>
+
+    <div class="table-wrap">
+      <table aria-label="Fault and map resources register">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Class</th>
+            <th>Region</th>
+            <th>Access</th>
+            <th>Licence</th>
+            <th>Verified</th>
+          </tr>
+        </thead>
+        <tbody id="resourcesTableBody">
+          <tr><td colspan="6" style="color:var(--text-dim)">Loading <code>/earth/data/fault_resources.json</code>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="controller-bar">
+      <span><strong>JMG ACTIVE-FAULT REQUEST CHECKLIST (11 ZONES · UNVERIFIED):</strong> <span id="activeZonesSummary" style="color:var(--gold)">Loading checklist…</span></span>
+      <span style="color:var(--text-dim)">Source: Nov 2025 ministerial statement (request checklist, NOT a geometry source)</span>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="11 Reported Malaysian Active Fault Zones Request Checklist">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Subregion</th>
+            <th>Region</th>
+            <th>Status</th>
+            <th>Request Note</th>
+          </tr>
+        </thead>
+        <tbody id="activeZonesTableBody">
+          <tr><td colspan="5" style="color:var(--text-dim)">Loading checklist from <code>/earth/data/fault_resources.json</code>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="schema-panel" style="margin-bottom:2.25rem;">
+      <summary>
+        <span>◈ PROPOSED PER-SEGMENT FAULT FEATURE SCHEMA (GEOX · NULL-NOT-ZERO RULE)</span>
+        <span style="font-size:0.68rem;color:var(--cyan)">5 Provenance Groups</span>
+      </summary>
+      <div class="schema-body" id="faultFeatureSchemaBody">Loading schema…</div>
+    </details>
+  </section>
+
   <!-- ══ 4. SUBMISSION PACKET ARTIFACTS ══ -->
   <section id="packet-artifacts" aria-label="Submission Packet Artifacts">
     <div class="section-head">
-      <h2><span class="num">03</span>Submission Packet Artifacts</h2>
+      <h2><span class="num">04</span>Submission Packet Artifacts</h2>
     </div>
 
     <div class="grid-2">
       <div class="card">
         <div>
           <h3>1. Upstream Submission Proposal</h3>
-          <p>Formal geoscientific proposal addressed to Prof. Shanan Peters &amp; Dr. Daven Quinn (UW-Macrostrat) detailing tectonic domains, stratigraphic lexicon, and provenance.</p>
+          <p>Formal geoscientific proposal addressed to Prof. Shanan Peters &amp; Dr. Daven Quinn (UW-Macrostrat) detailing tectonic domains, fault scale separation, and provenance.</p>
         </div>
         <div>
           <a class="btn-link" href="/earth/macrostrat-ingestion/SUBMISSION_PROPOSAL.md" target="_blank">
@@ -1261,7 +1580,7 @@
       <div class="card">
         <div>
           <h3>2. Macrostrat Ingestion Manifest</h3>
-          <p>Cleaned source specification mapping JMG attribute fields (FNM/GFD, GLN/GLL, AGE/GAM/GAX, HOR/GLS, NAM) into standard Macrostrat ingestion fields.</p>
+          <p>Source specification mapping JMG bedrock (<code>maps.polygons</code>) and <code>Major_Fault/FeatureServer/5</code> (<code>maps.lines</code>) into Macrostrat ingestion fields.</p>
         </div>
         <div>
           <a class="btn-link" href="/earth/macrostrat-ingestion/macrostrat_ingestion_manifest.json" target="_blank">
@@ -1285,11 +1604,23 @@
       <div class="card">
         <div>
           <h3>4. Automated Pipeline Exporter</h3>
-          <p>Python script that queries JMG MyGEMS ArcGIS REST endpoints, validates bounding boxes, and formats vectors for Macrostrat pipeline ingest.</p>
+          <p>Python script that queries JMG MyGEMS ArcGIS REST endpoints, audits <code>Major_Fault/FeatureServer/5</code> domains/population, and prepares metadata without re-hosting geometry.</p>
         </div>
         <div>
           <a class="btn-link" href="/earth/macrostrat-ingestion/export_jmg_macrostrat.py" target="_blank">
             View Python Script (.py) →
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>5. Fault Resource Register (MY + SE Asia)</h3>
+          <p>Machine-readable JSON inventory of JMG digital/analogue holdings, active-fault studies, 11-zone reconciliation, GEM/DMR/PHIVOLCS/PuSGeN, USGS/Sentinel/DEM validation, and offshore seismic track.</p>
+        </div>
+        <div>
+          <a class="btn-link" href="/earth/data/fault_resources.json" target="_blank">
+            View Fault Register (.json) →
           </a>
         </div>
       </div>
@@ -1329,7 +1660,107 @@
   "use strict";
 
   const JMG_MAPSERVER = "https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer";
-  const JMG_FAULTS_SERVER = "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/MapServer/5";
+  const JMG_FAULTS_SERVER = "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/FeatureServer/5";
+
+  const JMG_FTY_DOMAIN = {
+    "0": "Unknown",
+    "1": "Normal",
+    "2": "Reverse",
+    "3": "Strike-slip",
+    "4": "Thrust",
+    "5": "Transcurrent with displacement",
+    "996": "None",
+    "997": "Mixed",
+    "998": "Not Applicable",
+    "999": "Others"
+  };
+
+  const JMG_GAC_DOMAIN = {
+    "0": "Unknown",
+    "1": "Observed",
+    "2": "Defined",
+    "3": "Approximate",
+    "4": "Inferred",
+    "996": "None",
+    "997": "Mixed",
+    "998": "Not Applicable",
+    "999": "Others"
+  };
+
+  const JMG_RULE_DOMAIN = {
+    "1": "<all other values>",
+    "2": "Fault",
+    "3": "Uncertain fault",
+    "4": "Thrust fault",
+    "5": "Right lateral strike-slip fault",
+    "6": "Left lateral strike-slip fault",
+    "7": "Subduction zone",
+    "-1": "Free Representation"
+  };
+
+  const ACTIVE_ZONE_CONFLICTS = {
+    "BUKIT TINGGI FAULT": "CONFLICT: Major_Fault/5 OID 395 labels Inactive; listed in Nov 2025 11 active-fault zones.",
+    "BAUBAK FAULT": "CONFLICT: Spelled BAUBAK and labelled Inactive in OID 378; listed as Bokbak in Nov 2025 active zones.",
+    "TERENGGANU FAULT": "CONFLICT: Labelled Inactive in OID 414; listed in Nov 2025 11 active-fault zones.",
+    "MERSING FAULT": "CONFLICT: Labelled Inactive in OID 408; listed in Nov 2025 11 active-fault zones.",
+    "BUKIT MERSING FAULT": "CONFLICT: Labelled Inactive in OID 450; listed as Mersing in Nov 2025 11 active-fault zones.",
+    "TUBAU FAULT": "MATCH ACTIVE: Consistent across OID 444 and Nov 2025 11 active-fault zones.",
+    "LOBOU-LOBOU FAULT": "MATCH ACTIVE: Consistent across OID 312 and Nov 2025 11 active-fault zones.",
+    "MENSABAN FAULT": "MATCH ACTIVE: Consistent across OID 510 and Nov 2025 11 active-fault zones.",
+    "TABIN FAULT": "MATCH ACTIVE: Consistent across OID 511 and Nov 2025 11 active-fault zones."
+  };
+
+  function normalizeFaultToMacrostrat(rawAttrs) {
+    const a = rawAttrs || {};
+    const faultName = blankToken(a.NAM) || blankToken(a.Name) || blankToken(a.LABEL) || blankToken(a.LABEL2) || "Unnamed JMG Fault";
+    const ftyCode = a.FTY != null ? String(a.FTY) : "0";
+    const gacCode = a.GAC != null ? String(a.GAC) : "0";
+    const ruleCode = a.RuleID != null ? String(a.RuleID) : "1";
+    const ftyLabel = JMG_FTY_DOMAIN[ftyCode] || "Unknown";
+    const gacLabel = JMG_GAC_DOMAIN[gacCode] || "Unknown";
+    const ruleLabel = JMG_RULE_DOMAIN[ruleCode] || "Fault";
+    const rawType = blankToken(a.Type) || ruleLabel;
+
+    let newType = "fault";
+    const typeLower = `${rawType} ${ftyLabel} ${ruleLabel}`.toLowerCase();
+    if (typeLower.includes("subduction") || typeLower.includes("trench")) newType = "subduction zone";
+    else if (typeLower.includes("thrust")) newType = "thrust fault";
+    else if (typeLower.includes("strike-slip") || typeLower.includes("transcurrent")) newType = "strike-slip fault";
+    else if (typeLower.includes("normal")) newType = "normal fault";
+    else if (typeLower.includes("reverse")) newType = "reverse fault";
+    else if (typeLower.includes("lineament")) newType = "lineament";
+
+    const strVal = (a.STR !== undefined && a.STR !== null && a.STR !== "" && Number(a.STR) !== 0) ? Number(a.STR) : null;
+    const dipVal = (a.DIP !== undefined && a.DIP !== null && a.DIP !== "" && Number(a.DIP) !== 0) ? Number(a.DIP) : null;
+    const gfdVal = blankToken(a.GFD) || blankToken(a.descr);
+    const upperName = faultName.toUpperCase();
+
+    return {
+      target_table: "maps.lines",
+      source_id: "pending_jmg_major_faults",
+      orig_id: a.OBJECTID != null ? a.OBJECTID : (a.Id != null ? a.Id : null),
+      name: faultName,
+      alternative_labels: [blankToken(a.LABEL), blankToken(a.LABEL2)].filter((v, i, arr) => v && v !== faultName && arr.indexOf(v) === i),
+      type: rawType,
+      new_type: newType,
+      direction: (strVal != null || dipVal != null) ? `${strVal ?? "?"}/${dipVal ?? "?"}` : null,
+      strike_deg: strVal,
+      dip_deg: dipVal,
+      descrip: [
+        gfdVal ? `activity=${gfdVal}` : null,
+        `FTY=${ftyLabel} (${ftyCode})`,
+        `GAC=${gacLabel} (${gacCode})`,
+        `RuleID=${ruleLabel} (${ruleCode})`,
+        a.Line_code != null ? `Line_code=${a.Line_code}` : null
+      ].filter(Boolean).join(" | "),
+      evidence_class: "mapped_geological_fault",
+      original_crs: "EPSG:3375",
+      working_crs: "EPSG:3857 / EPSG:4326",
+      source_scale: "UNKNOWN",
+      active_zone_reconciliation: ACTIVE_ZONE_CONFLICTS[upperName] || "Not in Nov 2025 11-zone active list",
+      licence: "UNKNOWN — public REST query is not redistribution permission"
+    };
+  }
 
   // 61-value JMG Coded Age Domain (GAM / GAX) + ICS 2023 numeric intervals [best_b_age (older Ma), best_t_age (younger Ma)]
   const JMG_AGE_DOMAIN = {
@@ -1659,6 +2090,8 @@
   let isolatedLayerId = null;
   let faultsVisible = true;
   let regionalFaultsVisible = false;
+  let quakesVisible = false;
+  let quakesLoaded = false;
   let labuanVisible = true;
 
   const resolver = window.EarthGeologyResolver
@@ -1758,6 +2191,10 @@
           type: "geojson",
           data: { type: "FeatureCollection", features: [] }
         },
+        "usgs_quakes": {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] }
+        },
         "labuan_gap": {
           type: "geojson",
           data: LABUAN_GAP_GEOJSON
@@ -1814,9 +2251,22 @@
           filter: ["match", ["get", "_scope"], "onshore", true, "margin", true, false],
           paint: {
             "line-color": ["match", ["get", "_scope"], "onshore", "#E4572E", "margin", "#C9A227", "regional", "#8B93A7", "#E4572E"],
-            "line-width": 2.0,
-            "line-dasharray": [4, 2],
+            "line-width": ["case", ["==", ["get", "GAC"], 2], 2.2, 1.7],
+            "line-dasharray": ["case", ["in", ["get", "GAC"], ["literal", [3, 4, 0]]], ["literal", [3, 2]], ["literal", [1, 0]]],
             "line-opacity": ["match", ["get", "_scope"], "regional", 0.55, 0.92]
+          }
+        },
+        {
+          id: "usgs-quakes-circle",
+          type: "circle",
+          source: "usgs_quakes",
+          layout: { visibility: "none" },
+          paint: {
+            "circle-radius": ["interpolate", ["linear"], ["get", "mag"], 2.5, 4, 5.0, 8, 7.0, 14],
+            "circle-color": ["step", ["get", "depth_km"], "#D4AF37", 70, "#E4572E", 300, "#4AA8FF"],
+            "circle-opacity": 0.78,
+            "circle-stroke-width": 1,
+            "circle-stroke-color": "#07090E"
           }
         },
         ...createLabelLayers(),
@@ -1910,6 +2360,10 @@
     // Click-to-Inspect handler on both maps
     mapAfter.on("click", (e) => handleMapClick(e.lngLat.lat, e.lngLat.lng, e.point));
     mapBefore.on("click", (e) => handleMapClick(e.lngLat.lat, e.lngLat.lng, e.point));
+    mapAfter.on("mouseenter", "jmg-major-faults-line", () => { mapAfter.getCanvas().style.cursor = "pointer"; });
+    mapAfter.on("mouseleave", "jmg-major-faults-line", () => { mapAfter.getCanvas().style.cursor = ""; });
+    mapAfter.on("mouseenter", "usgs-quakes-circle", () => { mapAfter.getCanvas().style.cursor = "pointer"; });
+    mapAfter.on("mouseleave", "usgs-quakes-circle", () => { mapAfter.getCanvas().style.cursor = ""; });
 
     mapAfter.on("load", () => {
       loadMajorFaultsGeoJson();
@@ -1925,7 +2379,8 @@
       setSplitClip,
       selectStateLayer,
       clearStateIsolation,
-      normalizeJmgToMacrostrat
+      normalizeJmgToMacrostrat,
+      normalizeFaultToMacrostrat
     };
   }
 
@@ -1983,30 +2438,107 @@
     mapAfter.setFilter("jmg-major-faults-line", filter);
     const myBtn = document.getElementById("btnToggleFaults");
     const regBtn = document.getElementById("btnToggleRegionalFaults");
-    if (myBtn) myBtn.classList.toggle("active", faultsVisible);
-    if (regBtn) regBtn.classList.toggle("active", regionalFaultsVisible);
+    if (myBtn) {
+      myBtn.classList.toggle("active", faultsVisible);
+      myBtn.setAttribute("aria-pressed", faultsVisible ? "true" : "false");
+    }
+    if (regBtn) {
+      regBtn.classList.toggle("active", regionalFaultsVisible);
+      regBtn.setAttribute("aria-pressed", regionalFaultsVisible ? "true" : "false");
+    }
+    updateMapStateSummary();
+  }
+
+  function formatUtcNow() {
+    return new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+  }
+
+  function setFaultPipeState(state, detail) {
+    const pill = document.getElementById("faultPipeBadge");
+    if (!pill) return;
+    pill.classList.remove("warn", "bad");
+    const ts = formatUtcNow();
+    if (state === "READY") {
+      pill.textContent = `FAULTS: READY (${detail} · ${ts})`;
+    } else if (state === "LOADING") {
+      pill.classList.add("warn");
+      pill.textContent = `FAULTS: LOADING…`;
+    } else {
+      pill.classList.add("bad");
+      pill.textContent = `FAULTS: UNAVAILABLE (${ts})`;
+    }
+  }
+
+  function updateMapStateSummary() {
+    const el = document.getElementById("mapStateSummary");
+    if (!el) return;
+    el.textContent = `Split at ${Math.round(splitPct)} percent; Malaysia faults ${faultsVisible ? "on" : "off"}; SE Asia lines ${regionalFaultsVisible ? "on" : "off"}; USGS quakes ${quakesVisible ? "on" : "off"}; Labuan gap box ${labuanVisible ? "on" : "off"}.`;
   }
 
   async function loadMajorFaultsGeoJson() {
+    setFaultPipeState("LOADING");
     try {
-      const cached = await getCachedGeoJson("major_faults_5");
+      const cached = await getCachedGeoJson("major_faults_fs5_v2");
       let geojson = cached;
+      let fromCache = !!cached;
       if (!geojson) {
-        const url = `${JMG_FAULTS_SERVER}/query?where=1%3D1&outFields=OBJECTID,FNM,NAM,Name,Type,LABEL,GFD&outSR=4326&f=geojson`;
+        const outFields = "OBJECTID,Id,FCD,FNM,NAM,Name,LABEL,LABEL2,FTY,GAC,STR,DIP,GFD,descr,Type,Line_code,RuleID";
+        const url = `${JMG_FAULTS_SERVER}/query?where=1%3D1&outFields=${outFields}&outSR=4326&f=geojson`;
         const res = await fetch(url);
-        if (!res.ok) return;
+        if (!res.ok) { setFaultPipeState("UNAVAILABLE"); return; }
         geojson = await res.json();
-        if (!geojson || geojson.error || !Array.isArray(geojson.features)) return;
-        await setCachedGeoJson("major_faults_5", geojson);
+        if (!geojson || geojson.error || !Array.isArray(geojson.features)) { setFaultPipeState("UNAVAILABLE"); return; }
+        await setCachedGeoJson("major_faults_fs5_v2", geojson);
       }
       tagFaultCollection(geojson);
       labelFaultButtons(geojson);
       if (mapAfter && mapAfter.getSource("jmg_major_faults") && geojson) {
         mapAfter.getSource("jmg_major_faults").setData(geojson);
         applyFaultFilter();
+        setFaultPipeState("READY", `${geojson.features.length} features${fromCache ? " cached" : ""}`);
       }
-    } catch (_) {}
+    } catch (_) {
+      setFaultPipeState("UNAVAILABLE");
+    }
   }
+
+  window.toggleUsgsQuakes = async function() {
+    quakesVisible = !quakesVisible;
+    const btn = document.getElementById("btnToggleQuakes");
+    if (btn) {
+      btn.classList.toggle("active", quakesVisible);
+      btn.setAttribute("aria-pressed", quakesVisible ? "true" : "false");
+    }
+    if (quakesVisible && !quakesLoaded) {
+      if (btn) btn.textContent = "USGS M2.5+ (loading…)";
+      try {
+        const start = new Date(Date.now() - 30 * 86400 * 1000).toISOString().slice(0, 10);
+        const url = `https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${start}&minlatitude=-10&maxlatitude=16&minlongitude=92&maxlongitude=130&minmagnitude=2.5&limit=500`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const gj = await res.json();
+          if (gj && Array.isArray(gj.features)) {
+            gj.features.forEach((f) => {
+              const coords = (f.geometry && f.geometry.coordinates) || [0, 0, 0];
+              if (!f.properties) f.properties = {};
+              f.properties.depth_km = Number(coords[2] || 0);
+            });
+            if (mapAfter && mapAfter.getSource("usgs_quakes")) {
+              mapAfter.getSource("usgs_quakes").setData(gj);
+            }
+            quakesLoaded = true;
+            if (btn) btn.textContent = `USGS M2.5+ (${gj.features.length})`;
+          }
+        }
+      } catch (_) {
+        if (btn) btn.textContent = "USGS M2.5+ (unavailable)";
+      }
+    }
+    if (mapAfter && mapAfter.getLayer("usgs-quakes-circle")) {
+      mapAfter.setLayoutProperty("usgs-quakes-circle", "visibility", quakesVisible ? "visible" : "none");
+    }
+    updateMapStateSummary();
+  };
 
   // Split-Screen Swipe Slider Logic
   function setSplitClip(pct) {
@@ -2086,8 +2618,9 @@
     return features;
   }
 
-  // Click-to-Inspect Dual Schema Audit Popup
-  async function handleMapClick(lat, lng, screenPt) {
+  // Click-to-Inspect Dual Schema Audit Popup (Faults, Quakes, or Bedrock)
+  async function handleMapClick(lat, lng, screenPt, options) {
+    const opts = options || {};
     const drawer = document.getElementById("inspectDrawer");
     const titleEl = document.getElementById("inspectCoordTitle");
     const jmgBody = document.getElementById("inspectJmgBody");
@@ -2099,8 +2632,6 @@
 
     drawer.classList.add("show");
     titleEl.textContent = `LEXICON & SCHEMA AUDIT · ${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
-    jmgBody.innerHTML = `<div style="color:var(--gold);font-family:var(--font-mono);font-size:0.7rem;">Querying JMG MyGEMS REST identify (${lat.toFixed(4)}, ${lng.toFixed(4)})…</div>`;
-    macroBody.innerHTML = `<div style="color:var(--cyan);font-family:var(--font-mono);font-size:0.7rem;">Normalizing to Macrostrat schema + querying 1:25M baseline…</div>`;
 
     // Place marker on mapAfter
     if (mapAfter && mapAfter.getSource("click_marker")) {
@@ -2109,6 +2640,75 @@
         features: [{ type: "Feature", geometry: { type: "Point", coordinates: [lng, lat] }, properties: {} }]
       });
     }
+
+    // 0a. Check if a USGS quake dot was clicked
+    if (!opts.bedrockOnly && mapAfter && screenPt && quakesVisible && mapAfter.getLayer("usgs-quakes-circle")) {
+      try {
+        const box = [[screenPt.x - 6, screenPt.y - 6], [screenPt.x + 6, screenPt.y + 6]];
+        const qHits = mapAfter.queryRenderedFeatures(box, { layers: ["usgs-quakes-circle"] });
+        if (qHits && qHits.length > 0 && qHits[0].properties) {
+          const qp = qHits[0].properties;
+          const tStr = qp.time ? new Date(Number(qp.time)).toISOString().replace("T", " ").slice(0, 19) + " UTC" : "—";
+          jmgBody.innerHTML = [
+            ["SOURCE", "USGS FDSN Event API (independent observation)"],
+            ["PLACE", qp.place || "—"],
+            ["MAGNITUDE", qp.mag != null ? `M ${Number(qp.mag).toFixed(1)} (${qp.magType || "—"})` : "—"],
+            ["FOCAL DEPTH", qp.depth_km != null ? `${Number(qp.depth_km).toFixed(1)} km` : "—"],
+            ["ORIGIN TIME", tStr]
+          ].map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${escapeHtml(String(v))}</span></div>`).join("");
+          macroBody.innerHTML = `<div style="color:var(--gold);font-size:0.74rem;line-height:1.5;">
+            <strong>Audit Rule:</strong> Earthquake proximity does NOT classify a nearby lineament as an active fault. Cross-check against field observations and focal mechanisms.<br>
+            <button type="button" class="vp-btn" style="margin-top:0.5rem" id="btnInspectBedrockFallback">Query JMG Bedrock at this point →</button>
+          </div>`;
+          const fbBtn = document.getElementById("btnInspectBedrockFallback");
+          if (fbBtn) fbBtn.onclick = () => handleMapClick(lat, lng, screenPt, { bedrockOnly: true });
+          return;
+        }
+      } catch (_) {}
+    }
+
+    // 0b. Check if a JMG Major_Fault line was clicked (7px tolerance)
+    if (!opts.bedrockOnly && mapAfter && screenPt && mapAfter.getLayer("jmg-major-faults-line")) {
+      try {
+        const box = [[screenPt.x - 7, screenPt.y - 7], [screenPt.x + 7, screenPt.y + 7]];
+        const fHits = mapAfter.queryRenderedFeatures(box, { layers: ["jmg-major-faults-line"] });
+        if (fHits && fHits.length > 0 && fHits[0].properties) {
+          const fp = fHits[0].properties;
+          const normFault = normalizeFaultToMacrostrat(fp);
+          setSchemaMode("fault");
+          updateSchemaNormalizerBoxes(fp, normFault);
+          jmgBody.innerHTML = [
+            ["LAYER", "GeologiAsas / Major_Fault / FeatureServer / 5"],
+            ["OBJECTID / Id", `${fp.OBJECTID ?? "—"} / ${fp.Id ?? "—"}`],
+            ["NAM (Fault Name, NOT State)", fp.NAM || fp.Name || "—"],
+            ["LABEL / LABEL2", [blankToken(fp.LABEL), blankToken(fp.LABEL2)].filter(Boolean).join(" / ") || "—"],
+            ["FTY (Faulting Type)", `${JMG_FTY_DOMAIN[String(fp.FTY)] || "—"} (code=${fp.FTY ?? "—"})`],
+            ["GAC (Accuracy)", `${JMG_GAC_DOMAIN[String(fp.GAC)] || "—"} (code=${fp.GAC ?? "—"})`],
+            ["Type / RuleID", `${fp.Type || "—"} · ${JMG_RULE_DOMAIN[String(fp.RuleID)] || "—"} (${fp.RuleID ?? "—"})`],
+            ["STR / DIP", `${fp.STR ?? "null"} / ${fp.DIP ?? "null"} (nullable — null when unpopulated)`],
+            ["GFD / descr", blankToken(fp.GFD) || blankToken(fp.descr) || "—"],
+            ["SOURCE SCALE", "UNKNOWN (1M_20 RuleID string is provenance clue only)"]
+          ].map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${escapeHtml(String(v))}</span></div>`).join("");
+
+          macroBody.innerHTML = [
+            ["target_table", "maps.lines (candidate — 888 HOLD pending JMG licence)"],
+            ["orig_id", normFault.orig_id ?? "—"],
+            ["name", normFault.name],
+            ["type → new_type", `${normFault.type} → ${normFault.new_type}`],
+            ["direction (STR/DIP)", "null (never coerced to 0)"],
+            ["evidence_class", normFault.evidence_class],
+            ["11-ZONE AUDIT", normFault.active_zone_reconciliation]
+          ].map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${escapeHtml(String(v))}</span></div>`).join("")
+            + `<div style="margin-top:0.5rem"><button type="button" class="vp-btn" id="btnInspectBedrockUnderFault">Query bedrock polygon beneath this fault →</button></div>`;
+          const ubBtn = document.getElementById("btnInspectBedrockUnderFault");
+          if (ubBtn) ubBtn.onclick = () => handleMapClick(lat, lng, screenPt, { bedrockOnly: true });
+          return;
+        }
+      } catch (_) {}
+    }
+
+    jmgBody.innerHTML = `<div style="color:var(--gold);font-family:var(--font-mono);font-size:0.7rem;">Querying JMG MyGEMS REST identify (${lat.toFixed(4)}, ${lng.toFixed(4)})…</div>`;
+    macroBody.innerHTML = `<div style="color:var(--cyan);font-family:var(--font-mono);font-size:0.7rem;">Normalizing to Macrostrat schema + querying 1:25M baseline…</div>`;
 
     // Check if a cached vector polygon was clicked on mapAfter
     let localVectorProps = null;
@@ -2171,6 +2771,7 @@
       if (rawAttrs) {
         const norm = normalizeJmgToMacrostrat(rawAttrs, hitLayerId);
         // Update interactive schema diff block below as well
+        setSchemaMode("bedrock");
         updateSchemaNormalizerBoxes(rawAttrs, norm);
 
         jmgBody.innerHTML = [
@@ -2364,7 +2965,10 @@
   window.toggleLabuanBox = function() {
     labuanVisible = !labuanVisible;
     const btn = document.getElementById("btnToggleLabuan");
-    if (btn) btn.classList.toggle("active", labuanVisible);
+    if (btn) {
+      btn.classList.toggle("active", labuanVisible);
+      btn.setAttribute("aria-pressed", labuanVisible ? "true" : "false");
+    }
     const vis = labuanVisible ? "visible" : "none";
     if (mapAfter) {
       if (mapAfter.getLayer("labuan-gap-fill")) mapAfter.setLayoutProperty("labuan-gap-fill", "visibility", vis);
@@ -2373,6 +2977,7 @@
     if (mapBefore && mapBefore.getLayer("labuan-gap-line-before")) {
       mapBefore.setLayoutProperty("labuan-gap-line-before", "visibility", vis);
     }
+    updateMapStateSummary();
   };
 
   // Geological Resolution Proof Waypoints
@@ -2383,6 +2988,20 @@
       setSplitPreset(50);
       mapAfter.flyTo({ center: [101.974, 3.495], zoom: 13.2, duration: 1300 });
       handleMapClick(3.495, 101.974, null);
+    } else if (key === "bukit-tinggi") {
+      clearStateIsolation();
+      if (!faultsVisible) toggleFaultLayer();
+      setSplitPreset(4);
+      mapAfter.flyTo({ center: [101.85, 3.35], zoom: 9.5, duration: 1300 });
+      setSchemaMode("fault");
+      loadFaultPreset("bukit_tinggi");
+    } else if (key === "ranau") {
+      clearStateIsolation();
+      if (!faultsVisible) toggleFaultLayer();
+      setSplitPreset(4);
+      mapAfter.flyTo({ center: [116.65, 5.95], zoom: 9.5, duration: 1300 });
+      setSchemaMode("fault");
+      loadFaultPreset("lobou");
     } else if (key === "kinabalu") {
       clearStateIsolation();
       setSplitPreset(50);
@@ -2434,22 +3053,23 @@
       const failPart = failed > 0
         ? `${failures.token ? ` · ${failures.token} TOKEN REQUIRED` : ""}${failures.http ? ` · ${failures.http} HTTP-error` : ""}${failures.timeout ? ` · ${failures.timeout} timeout` : ""}${failures.other ? ` · ${failures.other} unreachable` : ""}`
         : "";
-      const suffix = inProgress ? ` (probe running: ${onlineCount + failed}/15 answered…)` : " (Labuan: 0 / pending)";
-      const msg = `${onlineCount}/15 layers LIVE${failPart} · ${livePart} · avg ${avgMs} ms${suffix}`;
+      const suffix = inProgress ? ` (probe running: ${onlineCount + failed}/15 answered…)` : ` · checked ${formatUtcNow()} (Labuan absent in source)`;
+      const stateTag = inProgress ? "LOADING" : (onlineCount === 15 && failed === 0 ? "READY" : (onlineCount > 0 ? "PARTIAL" : "UNAVAILABLE"));
+      const msg = `[${stateTag}] ${onlineCount}/15 layers reachable${failPart} · ${livePart} · avg ${avgMs} ms${suffix}`;
       if (summaryEl) summaryEl.textContent = msg;
       if (hudHealth) hudHealth.textContent = msg;
       if (pipePill && !inProgress) {
         pipePill.classList.remove("warn", "bad");
         if (onlineCount === 15 && failed === 0) {
-          pipePill.textContent = "STREAMING LIVE REST + MVT";
+          pipePill.textContent = `READY · LIVE REST + MVT`;
         } else if (failures.token === 15) {
-          pipePill.textContent = "JMG TOKEN REQUIRED — MAP NOT LIVE";
+          pipePill.textContent = "UNAVAILABLE · JMG TOKEN REQUIRED";
           pipePill.classList.add("bad");
         } else if (onlineCount === 0) {
-          pipePill.textContent = "JMG NOT REACHABLE FROM THIS BROWSER";
+          pipePill.textContent = "UNAVAILABLE · JMG UNREACHABLE";
           pipePill.classList.add("bad");
         } else {
-          pipePill.textContent = `${onlineCount}/15 LAYERS LIVE`;
+          pipePill.textContent = `PARTIAL · ${onlineCount}/15 LAYERS`;
           pipePill.classList.add("warn");
         }
       }
@@ -2608,6 +3228,37 @@
     }
   };
 
+  const FAULT_PRESETS = {
+    bukit_tinggi: {
+      OBJECTID: 395, Id: 0, FCD: "GF1100", FNM: "Faulting",
+      NAM: "BUKIT TINGGI FAULT", Name: "BUKIT TINGGI FAULT",
+      LABEL: null, LABEL2: null, FTY: 1, GAC: 2, STR: null, DIP: null,
+      GFD: "Inactive", descr: "Inactive", Type: "Normal fault - Inactive",
+      Line_code: 100, RuleID: 2
+    },
+    lobou: {
+      OBJECTID: 312, Id: 0, FCD: "GF1100", FNM: "Faulting",
+      NAM: "LOBOU-LOBOU FAULT", Name: "LOBOU-LOBOU FAULT",
+      LABEL: null, LABEL2: null, FTY: 1, GAC: 2, STR: null, DIP: null,
+      GFD: "Active", descr: "Active", Type: "Normal fault - Active",
+      Line_code: 100, RuleID: 2
+    },
+    tabin: {
+      OBJECTID: 511, Id: 0, FCD: "GF1100", FNM: "Faulting",
+      NAM: "TABIN FAULT", Name: "TABIN FAULT",
+      LABEL: null, LABEL2: null, FTY: 4, GAC: 2, STR: null, DIP: null,
+      GFD: "Active", descr: "Active", Type: "Thrust fault - Active",
+      Line_code: 200, RuleID: 4
+    },
+    bentong_suture: {
+      OBJECTID: 406, Id: 0, FCD: "GF1100", FNM: "Faulting",
+      NAM: "BENTONG SUTURE", Name: "BENTONG SUTURE",
+      LABEL: "BENTONG SUTURE", LABEL2: null, FTY: 0, GAC: 2, STR: null, DIP: null,
+      GFD: null, descr: null, Type: "Fault",
+      Line_code: 100, RuleID: 2
+    }
+  };
+
   function updateSchemaNormalizerBoxes(rawObj, normObj) {
     const rawPre = document.getElementById("rawJmgJsonPre");
     const normPre = document.getElementById("normMacroJsonPre");
@@ -2615,11 +3266,126 @@
     if (normPre) normPre.textContent = JSON.stringify(normObj, null, 2);
   }
 
+  window.setSchemaMode = function(mode) {
+    const isFault = mode === "fault";
+    const bBtn = document.getElementById("btnSchemaBedrock");
+    const fBtn = document.getElementById("btnSchemaFaults");
+    const bWrap = document.getElementById("bedrockPresetWrap");
+    const fWrap = document.getElementById("faultPresetWrap");
+    const rawT = document.getElementById("rawJsonTitle");
+    const normT = document.getElementById("normJsonTitle");
+    if (bBtn) bBtn.classList.toggle("active", !isFault);
+    if (fBtn) fBtn.classList.toggle("active", isFault);
+    if (bWrap) bWrap.style.display = isFault ? "none" : "flex";
+    if (fWrap) fWrap.style.display = isFault ? "flex" : "none";
+    if (rawT) rawT.textContent = isFault
+      ? "RAW JMG Major_Fault/FeatureServer/5 PAYLOAD (scale UNKNOWN, WKID 3375)"
+      : "RAW JMG MyGEMS REST PAYLOAD (ArcGIS MapServer/{layerId})";
+    if (normT) normT.textContent = isFault
+      ? "NORMALIZED UW-MACROSTRAT maps.lines + GEOX PROVENANCE"
+      : "NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2023 Ma + Lexicon)";
+    if (isFault) loadFaultPreset(document.getElementById("faultSampleSelect")?.value || "bukit_tinggi");
+    else loadSchemaPreset(document.getElementById("sampleSelect")?.value || "kinabalu");
+  };
+
   window.loadSchemaPreset = function(key) {
     const p = SCHEMA_PRESETS[key] || SCHEMA_PRESETS.kinabalu;
     const norm = normalizeJmgToMacrostrat(p.raw, p.layerId);
     updateSchemaNormalizerBoxes(p.raw, norm);
   };
+
+  window.loadFaultPreset = function(key) {
+    const raw = FAULT_PRESETS[key] || FAULT_PRESETS.bukit_tinggi;
+    const norm = normalizeFaultToMacrostrat(raw);
+    updateSchemaNormalizerBoxes(raw, norm);
+  };
+
+  // Fault Resource Register Hydration (/earth/data/fault_resources.json)
+  let faultRegisterData = null;
+
+  function regionMatches(resRegion, filterVal) {
+    if (filterVal === "ALL") return true;
+    const r = String(resRegion || "").toLowerCase();
+    if (filterVal === "Malaysia") return r.includes("malaysia") || r.includes("sabah") || r.includes("peninsular") || r.includes("sarawak") || r.includes("klang");
+    if (filterVal === "Sabah") return r.includes("sabah") || r.includes("borneo") || r.includes("sarawak");
+    if (filterVal === "Peninsular") return r.includes("peninsular") || r.includes("bukit tinggi") || r.includes("perak") || r.includes("pahang") || r.includes("kelantan") || r.includes("pinang") || r.includes("selangor");
+    if (filterVal === "Offshore") return r.includes("offshore");
+    if (filterVal === "Regional") return r.includes("global") || r.includes("thailand") || r.includes("philippines") || r.includes("sumatra") || r.includes("indonesia") || r.includes("se asia");
+    return true;
+  }
+
+  window.renderResourcesTable = function() {
+    const tbody = document.getElementById("resourcesTableBody");
+    const countEl = document.getElementById("resourcesCountBadge");
+    if (!tbody || !faultRegisterData) return;
+    const clsFilter = document.getElementById("filterEpistemicClass")?.value || "ALL";
+    const regFilter = document.getElementById("filterResourceRegion")?.value || "ALL";
+    const all = faultRegisterData.resources || [];
+    const filtered = all.filter((r) => (clsFilter === "ALL" || r.epistemic_class === clsFilter) && regionMatches(r.region, regFilter));
+    if (countEl) countEl.textContent = `Showing ${filtered.length} of ${all.length} resources`;
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-dim)">No resources match the selected class/region filter.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = filtered.map((r) => {
+      const linkHtml = r.url
+        ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noreferrer" style="color:var(--cyan);font-family:var(--font-mono);font-size:0.72rem;">Open source ↗</a>`
+        : `<span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.7rem;">No direct URL (${escapeHtml(r.source_ref || "request required")})</span>`;
+      const verBadge = r.verified
+        ? `<span class="status-pill match" aria-label="Verified">✓ VERIFIED${r.verified_on ? " · " + escapeHtml(r.verified_on) : ""}</span>`
+        : `<span class="status-pill absent" aria-label="Unverified">○ UNVERIFIED</span>`;
+      return `<tr>
+        <td><strong>${escapeHtml(r.title)}</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(r.publisher)} · ${escapeHtml(r.kind)}</span><br>${linkHtml}<div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.25rem;">${escapeHtml(r.limitations)}</div></td>
+        <td><code>${escapeHtml(r.epistemic_class)}</code></td>
+        <td>${escapeHtml(r.region)}</td>
+        <td><code>${escapeHtml(r.access)}</code></td>
+        <td><code>${escapeHtml(r.licence)}</code></td>
+        <td>${verBadge}</td>
+      </tr>`;
+    }).join("");
+  };
+
+  function renderActiveZonesTable(data) {
+    const tbody = document.getElementById("activeZonesTableBody");
+    const summaryEl = document.getElementById("activeZonesSummary");
+    const rows = (data && data.jmg_active_fault_zones_reported) || [];
+    if (!tbody || !rows.length) return;
+    if (summaryEl) {
+      summaryEl.textContent = `${rows.length} zones listed · ALL UNVERIFIED (request checklist only)`;
+    }
+    tbody.innerHTML = rows.map((r) => `<tr>
+      <td><strong>${escapeHtml(r.zone)}</strong></td>
+      <td>${escapeHtml(r.subregion || "—")}</td>
+      <td>${escapeHtml(r.region)}</td>
+      <td><span class="status-pill absent">○ UNVERIFIED</span></td>
+      <td style="font-size:0.78rem;">${escapeHtml(r.note)}</td>
+    </tr>`).join("");
+  }
+
+  function renderFaultFeatureSchema(data) {
+    const el = document.getElementById("faultFeatureSchemaBody");
+    if (!el || !data || !data.fault_feature_schema) return;
+    const s = data.fault_feature_schema;
+    const groups = s.groups || {};
+    el.innerHTML = `<p style="font-size:0.82rem;color:var(--cyan);margin:0 0 0.75rem;"><strong>Null Rule:</strong> ${escapeHtml(s.null_rule || "")}</p>`
+      + `<div class="readiness-grid">`
+      + Object.entries(groups).map(([grp, fields]) => `<div class="readiness-item"><strong>${escapeHtml(grp)}</strong>${fields.map((f) => `<code>${escapeHtml(f)}</code>`).join(", ")}</div>`).join("")
+      + `</div>`;
+  }
+
+  async function loadFaultResourceRegister() {
+    try {
+      const res = await fetch("../data/fault_resources.json");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      faultRegisterData = await res.json();
+      renderResourcesTable();
+      renderActiveZonesTable(faultRegisterData);
+      renderFaultFeatureSchema(faultRegisterData);
+    } catch (_) {
+      const tbody = document.getElementById("resourcesTableBody");
+      if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="color:var(--ember)">Fault resource register unavailable.</td></tr>`;
+    }
+  }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -2627,6 +3393,7 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     loadSchemaPreset("kinabalu");
+    loadFaultResourceRegister();
     initMaps();
     probeAllJmgEndpoints();
   });

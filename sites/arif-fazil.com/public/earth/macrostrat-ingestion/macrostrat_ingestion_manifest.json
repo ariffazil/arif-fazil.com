@@ -12,7 +12,9 @@
     "scale": "medium",
     "nominal_scale": 500000,
     "licence": "UNKNOWN — permission requested from JMG (© JMG Malaysia; attribution required; no redistribution)",
-    "coverage_note": "National terrestrial coverage across 13 states + 2 Federal Territories (Kuala Lumpur, Putrajaya); Labuan pending (not present in source layers); per-state polygons served live by JMG MyGEMS ArcGIS MapServer",
+    "coverage_note": "Bedrock polygons cover 13 states + 2 Federal Territories (Kuala Lumpur, Putrajaya); Labuan pending (not present in Litology_by_Negeri). Major Fault FeatureServer/5 serves polyline traces across Malaysia and surrounding SE Asia margins (source scale, licence, and completeness UNVERIFIED).",
+    "fault_resource_register": "/earth/data/fault_resources.json",
+    "evidence_class_policy": "Mapped geological faults, active/potentially active faults, remote-sensing lineaments, and offshore seismic interpretations must remain separate evidence classes and must not be merged into one undifferentiated faults layer.",
     "bbox": [99.5, 0.8, 119.5, 7.5],
     "coordinate_system": "EPSG:4326 (WGS84) / Web Mercator EPSG:3857",
     "contact": {
@@ -46,13 +48,31 @@
     {
       "layer_id": "jmg_major_faults",
       "type": "lines",
-      "description": "Major structural fault systems, suture zones, and tectonic lineaments of Malaysia (75 features)",
-      "service_url": "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/MapServer/5",
+      "target_macrostrat_table": "maps.lines",
+      "evidence_class": "geological_mapped",
+      "description": "JMG Major Fault polyline service across Malaysia and surrounding SE Asia margins. Feature count and national completeness UNVERIFIED; no redistribution without JMG permission.",
+      "service_url": "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/FeatureServer/5",
+      "mapserver_mirror": "https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/MapServer/5",
+      "query_formats": ["JSON", "GeoJSON", "PBF"],
+      "source_crs": "EPSG:3375",
+      "served_crs": "EPSG:3857",
+      "source_scale": "UNKNOWN",
+      "completeness": "UNVERIFIED",
+      "licence": "UNKNOWN",
+      "nam_note": "NAM ≠ state in this layer (aliased 'Name' for fault name, unlike Litology_by_Negeri).",
+      "source_scale_note": "Metadata does not establish 1:500,000 scale; RuleID domain carries string GF1100_Faulting_Mal_L_1M_20_Rep_Rules as a provenance clue only.",
       "attribute_mapping": {
-        "name": "NAM / Name / LABEL",
-        "type": "Type / FNM (legacy alias: FAULT_TYPE)",
-        "direction": "STR / DIP (legacy alias: TREND)",
-        "comments": "GFD / descr (legacy alias: TECTONIC_ZONE)"
+        "orig_id": "OBJECTID / Id",
+        "feature_class": "FNM / FCD (feature class)",
+        "kinematic_type": "FTY via domain (1 Normal, 2 Reverse, 3 Strike-slip, 4 Thrust, 5 Transcurrent, 0 Unknown)",
+        "geological_accuracy": "GAC via domain (1 Observed, 2 Defined, 3 Approximate, 4 Inferred, 0 Unknown)",
+        "direction": "STR / DIP (nullable — store null when missing, never 0)",
+        "names": "NAM / Name / LABEL / LABEL2 (NAM ≠ state in this layer)",
+        "descrip": "GFD / descr (verbatim description)",
+        "cartographic_class": "Line_code (100 Fault, 120 Uncertain, 200 Thrust, 300 Strike-slip, 400 Subduction) / RuleID",
+        "type": "Type / FTY",
+        "new_type": "Normalized fault class derived from FTY + RuleID",
+        "source_id": "Pending upstream Macrostrat source assignment"
       }
     }
   ],

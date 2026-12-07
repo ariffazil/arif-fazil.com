@@ -6,7 +6,7 @@
 **To:** Prof. Shanan Peters, Dr. Daven Quinn & The Macrostrat Team (University of Wisconsin–Madison)  
 **From:** Muhammad Arif bin Fazil (Exploration Geoscientist & arifOS Federation Architect)  
 **Date:** 2026-08-26  
-**Last Updated:** 2026-08-26T09:08:00+08:00 (v1.2 — Section 6 maintainer questions added & source envelope verified)  
+**Last Updated:** 2026-12-07 (v1.3 — `Major_Fault/FeatureServer/5` audit, bedrock vs fault scale separation, 11-zone cross-check, and Macrostrat `maps.lines` mapping)  
 **Target Repository:** `https://github.com/UW-Macrostrat/macrostrat` (Macrostrat Ingestion Track)  
 **Subject:** High-Resolution Map Ingestion Submission: National Geological Map of Malaysia (JMG 1:500k Bedrock & Major Faults)
 
@@ -17,10 +17,11 @@
 Currently, Macrostrat's global coverage over Southeast Asia and Malaysia is largely derived from a generalized global compilation (Chorlton 1998 1:25M global bedrock layer) and localized memoirs.
 
 This submission provides the national geoscientific dataset (draft, unverified) from the **Department of Mineral and Geoscience Malaysia (Jabatan Mineral dan Geosains Malaysia - JMG)** under the **MyGEMS** National Geospatial Framework:
-* **Nominal Scale:** 1:500,000 (Medium/Regional Scale).
+* **Nominal Scale (Bedrock):** 1:500,000 (Medium/Regional Scale — `Litology_by_Negeri`).
+* **Structural Fault Layer Scale:** **UNKNOWN** (`GeologiAsas/Major_Fault/FeatureServer/5` — metadata does not establish 1:500,000; its `RuleID` domain string `GF1100_Faulting_Mal_L_1M_20_Rep_Rules` is a provenance clue, not proof of scale).
 * **Coverage:** 13 states (Perlis, Kedah, Pulau Pinang, Perak, Kelantan, Terengganu, Pahang, Selangor, Negeri Sembilan, Melaka, Johor, Sabah, Sarawak) and 3 Federal Territories (Kuala Lumpur, Putrajaya, Labuan*). *Labuan coverage pending — not present in the source layers.
-* **Structural Lineaments:** Suture zones, major shear systems, and thrust faults (Bentong-Raub Suture, Bukit Tinggi Fault, Bok Bak Fault, Lupar Line, Crocker Fold-Thrust Belt).
-* **Spatial Reference:** EPSG:4326 (WGS84) Geodetic / Web Mercator EPSG:3857.
+* **Structural Lineaments & Evidence Classes:** Mapped geological faults (`Major_Fault/FeatureServer/5` across Malaysia and SE Asia margins), active/potentially active fault studies, remote-sensing lineaments, and offshore seismic interpretations must remain **separate evidence classes** rather than being merged into one undifferentiated layer.
+* **Spatial Reference:** Bedrock served in EPSG:4326 / EPSG:3857; `Major_Fault/FeatureServer/5` source WKID 3375 (GDM2000 MRSO), served WKID 3857 (GeoJSON/JSON/PBF).
 
 ---
 
@@ -29,10 +30,19 @@ This submission provides the national geoscientific dataset (draft, unverified) 
 * **Source Name:** Geological Map of Malaysia (1:500k JMG National Series)
 * **Publishing Agency:** Jabatan Mineral dan Geosains Malaysia (JMG)
 * **Primary Web Portal:** `https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9`
-* **GIS Service Endpoint:** `https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer`
-* **Structural Fault Service:** `https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/MapServer/5`
+* **GIS Service Endpoint (Bedrock):** `https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer`
+* **Structural Fault Service (`maps.lines` candidate):** `https://mygems.jmg.gov.my/server/rest/services/GeologiAsas/Major_Fault/FeatureServer/5` (advertises JSON, GeoJSON, PBF; `STR`/`DIP` nullable; `NAM` = fault name, NOT state)
 * **Licensing:** UNKNOWN — permission requested from JMG.
 * **Bounding Box:** `[99.5, 0.8, 119.5, 7.5]` (WGS84 Lat/Lng).
+
+---
+
+## 2.5 Faults
+
+* **Service & Layer:** `GeologiAsas/Major_Fault/FeatureServer/5` (`esriGeometryPolyline`, served WKID 3857, source WKID 3375, `maxRecordCount: 2000`, formats JSON / GeoJSON / PBF).
+* **Field Schema:** `OBJECTID`, `FCD`, `FNM`, `FTY` (1 Normal, 2 Reverse, 3 Strike-slip, 4 Thrust, 5 Transcurrent, 0 Unknown), `GAC` (1 Observed, 2 Defined, 3 Approximate, 4 Inferred, 0 Unknown), `STR`, `DIP` (nullable — store `null`, never `0`), `NAM`, `GFD`, `Id`, `Type`, `Line_code` (100 Fault, 120 Uncertain, 200 Thrust, 300 Strike-slip, 400 Subduction), `Name`, `descr`, `LABEL`, `LABEL2`, `RuleID`. Note: `NAM` is aliased `"Name"` (fault name), NOT state/negeri.
+* **Unverified Status:** Fault **source scale, licence, and national completeness are UNVERIFIED**. No claim is made regarding total fault count or redistribution rights; public query access does not authorize re-hosting or upstream submission without written JMG clearance.
+* **Active-Fault Acquisition Checklist:** The 11 active-fault zones reported in Nov 2025 (`Bukit Tinggi`, `Bokbak`, `Terengganu`, `Banding`, `Kuala Pilah`, `Mersing`, `Tubau`, `Lobou Lobou`, `Mensaban`, `Lahad Datu`, `Tabin`) are tracked in `/earth/data/fault_resources.json` as an unverified request checklist for underlying JMG 2016–2020 reports, not as a complete inventory.
 
 ---
 
@@ -61,9 +71,10 @@ The dataset is subdivided into key geotectonic domains:
 
 ## 4. Integration Artifacts & Manifest
 
-1. `macrostrat_ingestion_manifest.json`: Standardized Macrostrat Source & Layer mapping specification.
+1. `macrostrat_ingestion_manifest.json`: Standardized Macrostrat Source & Layer mapping specification (`maps.polygons` + `maps.lines`).
 2. `jmg_malaysia_states_summary.json`: Detailed 13-state + 3 FT layer catalog with verified ArcGIS Server endpoints and bounding extents.
-3. `export_jmg_macrostrat.py`: Automated GIS vector extractor script formatting all state/FT layers into Macrostrat GeoPackage/Shapefile schema with clean topological boundary resolution.
+3. `/earth/data/fault_resources.json`: Source-preserving fault-resource register covering Malaysia onshore/offshore and neighbouring SE Asia (JMG `FeatureServer/5` schema audit, 11-zone reconciliation, JMG Koha memoirs, GEM/DMR/PHIVOLCS/PuSGeN, USGS/Sentinel/DEM validation, and offshore seismic track).
+4. `export_jmg_macrostrat.py`: Automated GIS vector metadata & `Major_Fault/FeatureServer/5` audit exporter.
 
 ---
 
@@ -78,6 +89,6 @@ The dataset is subdivided into key geotectonic domains:
 
 ## 6. Schema & Pipeline Coordination Questions for Maintainers
 
-1. **Target Ingestion Specification**: What is the Macrostrat team's preferred table structure / GeoPackage schema for contributor-submitted national vector datasets? (We have currently mapped fields into `jmg_bedrock_lithology` and `jmg_major_faults` layers under standard `source` envelope).
+1. **Target Ingestion Specification**: What is the Macrostrat team's preferred table structure / GeoPackage schema for contributor-submitted national vector datasets (`maps.polygons` for `jmg_bedrock_lithology` and `maps.lines` for `jmg_major_faults` with `orig_id`, `name`, `type`, `new_type`, `direction`, `descrip`, `source_id`)?
 2. **Lithology Dictionary Alignment**: Are there specific lithological vocabularies or strat name IDs in the Macrostrat dictionary you would like us to pre-match against before merging?
 3. **Delivery Mechanism**: We can provide either a direct PostGIS dump, merged GeoPackage (.gpkg), or automated REST harvesting scripts against JMG MyGEMS endpoints.

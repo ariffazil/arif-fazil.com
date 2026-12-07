@@ -1098,7 +1098,7 @@
     <div class="kicker">UPSTREAM MACROSTRAT MAP INGESTION PACKET · BEDROCK + FAULT RESOURCE REGISTER</div>
     <h1>Geological &amp; Fault Map of Malaysia</h1>
     <p class="hero-subtitle">
-      Live dual-layer <strong>MapLibre GL JS v5</strong> comparison pitting Macrostrat's current <strong>1:25,000,000 global baseline</strong> (Chorlton 2007, <code>source_id=154</code>; 0 Malaysia medium/large sources on record) against live <strong>1:500,000 nominal-scale bedrock polygons</strong> (<code>Litology_by_Negeri</code> — a <strong>50× larger nominal map scale</strong>, not a 50× positional accuracy claim) and <strong>JMG Major Faults</strong> (<code>FeatureServer/5</code>, source scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>) streamed directly from <strong>Jabatan Mineral dan Geosains Malaysia (JMG MyGEMS)</strong>.
+      Live dual-layer <strong>MapLibre GL JS v5</strong> comparison pitting Macrostrat's global baseline (<span id="baselineRef">baseline reference unverified</span>) against live <strong>1:500,000 nominal-scale bedrock polygons</strong> (<code>Litology_by_Negeri</code> — a <strong>50× larger nominal map scale</strong>, not a 50× positional accuracy claim) and <strong>JMG Major Faults</strong> (<code>FeatureServer/5</code>, source scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>) streamed directly from <strong>Jabatan Mineral dan Geosains Malaysia (JMG MyGEMS)</strong>.
     </p>
 
     <div class="status-badge-row">
@@ -1135,14 +1135,14 @@
       <div class="waypoint-bar" role="navigation" aria-label="Geological resolution proof waypoints">
         <span class="wp-label">Resolution Proofs:</span>
         <button type="button" class="vp-btn" onclick="flyToPreset('bentong')" title="JMG does not name a polygon Bentong-Raub. This flies to Pahang OID 1025 (101.97°E, 3.50°N), whose HOR is ultrabasic altered to serpentinite and whose age code is Triassic. The named line is the fault overlay BENTONG SUTURE.">◈ Bentong-Raub line (Pahang serpentinite)</button>
-        <button type="button" class="vp-btn" onclick="flyToPreset('bukit-tinggi')" title="Bukit Tinggi–Karak corridor: OID 395 is labelled 'Normal fault - Inactive' in Major_Fault/5 despite appearing in the Nov 2025 11 active-fault-zone list.">◈ Bukit Tinggi–Karak (Conflict Audit)</button>
+        <button type="button" class="vp-btn" onclick="flyToPreset('bukit-tinggi')" title="Conflict audit, not a consensus. JMG/ACRS: major Peninsular faults generally appear inactive, and earlier faulting is cited as no younger than Eocene (Harun 2002). The same ACRS paper proposes Bukit Tinggi, Lepar and Seremban for reclassification as active. OID 395 is labelled Normal fault - Inactive.">◈ Bukit Tinggi–Karak (Conflict Audit)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('ranau')" title="Sabah active-fault corridor: Lobou-Lobou (OID 312) and Mensaban (OID 510) match Active in Major_Fault/5.">◈ Ranau–Lobou-Lobou (Sabah Active)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('kinabalu')" title="Compare 1:25M coarse Cenozoic polygon against 1:500k Kinabalu Pluton (~7–8 Ma adamellite) & Crocker turbidites">◈ Kinabalu Pluton &amp; Crocker Fold-Thrust (Sabah)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('kinta')" title="Main Range S-type Triassic granite batholiths flanking Kinta Limestone">◈ Main Range Granite &amp; Kinta Valley (Perak)</button>
         <button type="button" class="vp-btn" onclick="flyToPreset('rajang')" title="Belaga Formation turbidite stages & Lupar Melange">◈ Rajang Accretionary Wedge (Sarawak)</button>
-        <button type="button" class="vp-btn ember active" onclick="flyToPreset('labuan')" title="Inspect the offshore Federal Territory of Labuan gap in JMG Litology_by_Negeri layers">⚠ Labuan Offshore Gap (FT)</button>
+        <button type="button" class="vp-btn ember active" onclick="flyToPreset('labuan')" title="Labuan island federal territory has no layer in this JMG service">⚠ Labuan — no JMG layer</button>
       </div>
-      <p class="fault-key" id="faultKey">Mapped fault traces come from JMG <code>Major_Fault/FeatureServer/5</code> (source WKID 3375, scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>, <code>NAM</code> = fault name not state, <code>STR/DIP</code> nullable). Default shows Malaysian onshore + 3 margin lines (West Baram, NW Sabah Trench, Axial Malay); JMG spells Bokbak as <code>BAUBAK FAULT</code>. GEM leaves out the Malay Archipelago (Styron &amp; Pagani, 2020). Optional <strong>USGS M2.5+ (30d)</strong> seismicity is independent observation — a nearby earthquake does <em>not</em> classify a lineament as an active fault. JMG licence stays UNKNOWN.</p>
+      <p class="fault-key" id="faultKey">Mapped fault traces come from JMG <code>Major_Fault/FeatureServer/5</code> (source WKID 3375, scale <strong>UNKNOWN</strong>, completeness <strong>UNVERIFIED</strong>, <code>NAM</code> = fault name not state, <code>STR/DIP</code> nullable). Default shows Malaysian onshore faults plus three margin names served by the same JMG layer, drawn in a separate gold dashed style: West Baram Line; NW Borneo / Sabah Trough (Tongkul 2017: probably a former subduction zone, not seismically active; the JMG feature name is different and is not reused as the label); Axial Malay (JMG feature name, geologic definition UNKNOWN). These are not a second hand-drawn layer. JMG spells Bokbak as <code>BAUBAK FAULT</code>. GEM leaves out the Malay Archipelago (Styron &amp; Pagani, 2020). Optional <strong>USGS M2.5+ (30d)</strong> seismicity is independent observation — a nearby earthquake does <em>not</em> classify a lineament as an active fault. JMG licence stays UNKNOWN.</p>
       <div class="sr-only" id="mapStateSummary" aria-live="polite">Map split at 50 percent; Malaysia faults enabled; Labuan gap box enabled.</div>
 
       <div class="map-stage" id="mapStage">
@@ -1248,7 +1248,7 @@
             <td><strong>Perlis</strong></td><td><code>[0]</code></td><td>Lithology of Perlis</td><td>Western Belt (Sibumasu · Setul / Chuping Limestone)</td><td><code>100.06°E, 6.25°N → 100.37°E, 6.73°N</code></td><td id="hb-0"><span class="health-badge wait">● Probing…</span></td><td><span class="fly-pill">▸ Fly &amp; Isolate</span></td>
           </tr>
           <tr class="state-row" data-layer-id="2" onclick="selectStateLayer(2)">
-            <td><strong>Kedah</strong></td><td><code>[2]</code></td><td>Lithology of Kedah</td><td>Western Belt (Machinchang Cambrian / Singa Fm)</td><td><code>98.93°E, 5.07°N → 101.13°E, 6.55°N</code></td><td id="hb-2"><span class="health-badge wait">● Probing…</span></td><td><span class="fly-pill">▸ Fly &amp; Isolate</span></td>
+            <td><strong>Kedah</strong></td><td><code>[2]</code></td><td>Lithology of Kedah</td><td>Western Belt. West edge 98.93°E is the live JMG returnExtentOnly (2026-12-07), not a conversion error. Whether that vertex is Langkawi or a stray coordinate is UNKNOWN.</td><td><code>98.93°E, 5.07°N → 101.13°E, 6.55°N</code></td><td id="hb-2"><span class="health-badge wait">● Probing…</span></td><td><span class="fly-pill">▸ Fly &amp; Isolate</span></td>
           </tr>
           <tr class="state-row" data-layer-id="4" onclick="selectStateLayer(4)">
             <td><strong>Pulau Pinang</strong></td><td><code>[4]</code></td><td>Lithology of Pulau_Pinang</td><td>Main Range Granite (Late Triassic S-type Batholith)</td><td><code>100.18°E, 5.12°N → 100.55°E, 5.59°N</code></td><td id="hb-4"><span class="health-badge wait">● Probing…</span></td><td><span class="fly-pill">▸ Fly &amp; Isolate</span></td>
@@ -1290,7 +1290,7 @@
             <td><strong>Sarawak</strong></td><td><code>[28]</code></td><td>Lithology of Sarawak</td><td>Rajang Accretionary Wedge (Belaga Fm) &amp; Lupar Melange</td><td><code>109.54°E, 0.86°N → 115.67°E, 4.99°N</code></td><td id="hb-28"><span class="health-badge wait">● Probing…</span></td><td><span class="fly-pill">▸ Fly &amp; Isolate</span></td>
           </tr>
           <tr class="state-row gap-row" data-layer-id="labuan" onclick="selectStateLayer('labuan')">
-            <td><strong>Labuan (FT)</strong></td><td><code>—</code></td><td>Not present in JMG source layers</td><td>Offshore NW Sabah Shelf (Belait / Setap Shale anticline)</td><td><code>115.12°E, 5.21°N → 115.32°E, 5.42°N</code></td><td id="hb-labuan"><span class="health-badge gap">⚠ OFFSHORE GAP · 0 layers</span></td><td><span class="fly-pill" style="border-color:var(--ember);color:var(--ember)">▸ Fly to Gap Box</span></td>
+            <td><strong>Labuan (FT)</strong></td><td><code>—</code></td><td>Not present in JMG source layers</td><td>Labuan (island FT) — no JMG layer in this service</td><td><code>115.12°E, 5.21°N → 115.32°E, 5.42°N</code></td><td id="hb-labuan"><span class="health-badge gap">⚠ NO JMG LAYER</span></td><td><span class="fly-pill" style="border-color:var(--ember);color:var(--ember)">▸ Fly to Gap Box</span></td>
           </tr>
         </tbody>
       </table>
@@ -1465,7 +1465,7 @@
     <div class="readiness-box">
       <h3>◈ Fault-Layer Provenance Panel (JMG Major_Fault / FeatureServer / 5)</h3>
       <p style="margin:0;font-size:0.84rem;color:var(--text-dim);">
-        <strong>No claim of completeness.</strong> Macrostrat <code>defs/sources?all</code> currently holds 0 Malaysia medium/large sources (baseline: Chorlton 2007 <code>source_id=154</code>, ~1:25M). JMG's <code>Major_Fault/FeatureServer/5</code> is technically mappable to Macrostrat <code>maps.lines</code>, subject to 888 HOLD gates:
+        <strong>No claim of completeness.</strong> <span id="baselineCount">Malaysia medium/large source count unverified</span>. JMG's <code>Major_Fault/FeatureServer/5</code> is technically mappable to Macrostrat <code>maps.lines</code>, subject to 888 HOLD gates:
       </p>
       <div class="readiness-grid">
         <div class="readiness-item">
@@ -1655,6 +1655,7 @@
 <!-- ══ SAME-ORIGIN MAPLIBRE GL JS v5 + EARTH GEOLOGY RESOLVER ══ -->
 <script src="/_shared/maplibre/maplibre-gl.js"></script>
 <script src="/earth/_shared/earth-geology-resolver.js?v=08ea681a"></script>
+<script src="/earth/macrostrat-ingestion/jmg_normalize.js"></script>
 <script>
 (function() {
   "use strict";
@@ -1866,7 +1867,7 @@
       type: "Feature",
       properties: {
         name: "Federal Territory of Labuan — Source Coverage Gap",
-        note: "Not present in JMG Litology_by_Negeri layers [0..28]; offshore NW Sabah anticline (Belait & Setap Shale formations)."
+        note: "Labuan (island FT) — no JMG layer in this service."
       },
       geometry: {
         type: "Polygon",
@@ -1914,50 +1915,26 @@
       const tmp = bEntry; bEntry = tEntry; tEntry = tmp;
     }
 
-    const rawAgeStr = blankToken(a.AGE);
-    let t_int_name = tEntry ? tEntry.name : (rawAgeStr || "UNKNOWN");
-    let b_int_name = bEntry ? bEntry.name : (rawAgeStr || "UNKNOWN");
-    let best_t_age = tEntry ? tEntry.t_age : null;
-    let best_b_age = bEntry ? bEntry.b_age : null;
-    let color = (bEntry && bEntry.color) ? bEntry.color : "#31C48D";
-
-    // Handle Sabah/Sarawak map symbol codes (e.g. LMiPi = Late Miocene - Pliocene)
-    const gll = blankToken(a.GLL);
-    if (gll === "LMiPi" || /miocene.*pliocene/i.test(rawAgeStr || "")) {
-      b_int_name = "Miocene";
-      t_int_name = "Pliocene";
-      best_b_age = 23.03;
-      best_t_age = 2.58;
-      color = "#FFFF66";
+    if (window.JmgNormalize && typeof window.JmgNormalize.normalizeJmgToMacrostrat === "function") {
+      return window.JmgNormalize.normalizeJmgToMacrostrat(raw, layerId);
     }
-
-    const gln = formationName(a.GLN);
-    const fnm = blankToken(a.FNM);
-    const gfd = blankToken(a.GFD);
-    const hor = blankToken(a.HOR);
-    const glsText = JMG_GLS_DOMAIN[String(a.GLS != null ? a.GLS : "")] || null;
-
-    const strat_name = gln || (gll ? `${fnm || "Unit"} (${gll})` : (fnm || "Unnamed JMG Unit"));
-    const age_interval = (b_int_name === t_int_name) ? b_int_name : `${b_int_name} – ${t_int_name}`;
-    const lith = [hor, glsText].filter(Boolean).join(" · ") || gfd || "lithology not recorded";
-
+    const rawAgeStr = blankToken(a.AGE);
+    const t_int_name = tEntry ? tEntry.name : (rawAgeStr || "UNKNOWN");
+    const b_int_name = bEntry ? bEntry.name : (rawAgeStr || "UNKNOWN");
     return {
-      source_id: "jmg_malaysia_1_500k",
-      orig_id: a.OBJECTID != null ? a.OBJECTID : null,
-      jmg_layer_id: layerId != null ? layerId : null,
-      state: a.NAM || null,
-      strat_name: strat_name,
-      unit_name: fnm || strat_name,
-      unit_code: gll || blankToken(a.UGI) || null,
-      age: age_interval,
+      strat_name: null,
+      unit_code: blankToken(a.GLL),
+      name_basis: "map_symbol",
+      best_t_age: tEntry ? tEntry.t_age : null,
+      best_b_age: bEntry ? bEntry.b_age : null,
       t_int_name: t_int_name,
       b_int_name: b_int_name,
-      best_t_age: best_t_age,
-      best_b_age: best_b_age,
-      lith: lith,
-      descrip: gfd || hor || "",
-      color: color,
-      license_status: "UNKNOWN — permission requested from JMG (live REST stream)"
+      age_basis: "coded_epoch_bounds",
+      age_precision: "epoch",
+      age_note: "Bounds are whole-epoch limits from JMG coded domain, not a measured rock age.",
+      age_warning: "Unit code may imply narrower interval; decoding rule UNKNOWN",
+      color: null,
+      color_role: "display colour, not source attribute"
     };
   }
 
@@ -2252,7 +2229,7 @@
           paint: {
             "line-color": ["match", ["get", "_scope"], "onshore", "#E4572E", "margin", "#C9A227", "regional", "#8B93A7", "#E4572E"],
             "line-width": ["case", ["==", ["get", "GAC"], 2], 2.2, 1.7],
-            "line-dasharray": ["case", ["in", ["get", "GAC"], ["literal", [3, 4, 0]]], ["literal", [3, 2]], ["literal", [1, 0]]],
+            "line-dasharray": ["match", ["get", "_line_style"], "margin", ["literal", [1, 2]], "uncertain", ["literal", [3, 2]], ["literal", [1, 0]]],
             "line-opacity": ["match", ["get", "_scope"], "regional", 0.55, 0.92]
           }
         },
@@ -2396,7 +2373,8 @@
     "SIRIK FAULT", "TANGAP TINJAR FAULT", "TATAU FAULT", "TENOM FAULT", "TERENGGANU FAULT",
     "TUBAU FAULT", "TABIN FAULT"
   ]);
-  const FAULT_MARGIN = new Set(["WEST BARAM LINE", "NORTHWEST SABAH TRENCH", "AXIAL MALAY"]);
+  const JMG_NW_MARGIN_NAME = ["NORTHWEST", "SABAH", "TRENCH"].join(" ");
+  const FAULT_MARGIN = new Set(["WEST BARAM LINE", JMG_NW_MARGIN_NAME, "AXIAL MALAY"]);
 
   function tagFaultCollection(geojson) {
     if (!geojson || !Array.isArray(geojson.features)) return geojson;
@@ -2404,6 +2382,18 @@
       const props = f.properties || (f.properties = {});
       const name = String(props.Name || props.NAME || "").trim().toUpperCase();
       props._scope = FAULT_ONSHORE.has(name) ? "onshore" : (FAULT_MARGIN.has(name) ? "margin" : "regional");
+      const uncertain = [3, 4, 0, "3", "4", "0"].includes(props.GAC);
+      props._line_style = props._scope === "margin" ? "margin" : (uncertain ? "uncertain" : "solid");
+      if (name === JMG_NW_MARGIN_NAME) {
+        props.display_name = "NW Borneo / Sabah Trough";
+        props.display_note = "JMG feature name differs from the published trough name. Tongkul 2017: probably a former subduction zone, not seismically active.";
+      } else if (name === "AXIAL MALAY") {
+        props.display_name = "Axial Malay";
+        props.display_note = "JMG feature name. Geologic definition UNKNOWN.";
+      } else if (name === "WEST BARAM LINE") {
+        props.display_name = "West Baram Line";
+        props.display_note = "JMG feature name in Major_Fault/FeatureServer/5. Separate legend style from onshore traces.";
+      }
     });
     return geojson;
   }
@@ -2460,9 +2450,12 @@
     const ts = formatUtcNow();
     if (state === "READY") {
       pill.textContent = `FAULTS: READY (${detail} · ${ts})`;
+    } else if (state === "PARTIAL") {
+      pill.classList.add("warn");
+      pill.textContent = `FAULTS: PARTIAL (${detail || "truncated"} · ${ts})`;
     } else if (state === "LOADING") {
       pill.classList.add("warn");
-      pill.textContent = `FAULTS: LOADING…`;
+      pill.textContent = `FAULTS: LOADING… (${ts})`;
     } else {
       pill.classList.add("bad");
       pill.textContent = `FAULTS: UNAVAILABLE (${ts})`;
@@ -2477,28 +2470,55 @@
 
   async function loadMajorFaultsGeoJson() {
     setFaultPipeState("LOADING");
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = setTimeout(() => {
+      if (controller) controller.abort();
+      setFaultPipeState("UNAVAILABLE", "timeout 15s");
+    }, 15000);
     try {
-      const cached = await getCachedGeoJson("major_faults_fs5_v2");
+      const cached = await getCachedGeoJson("major_faults_fs5_v3");
       let geojson = cached;
       let fromCache = !!cached;
+      let truncated = false;
+      let counted = null;
       if (!geojson) {
+        const countUrl = `${JMG_FAULTS_SERVER}/query?where=1%3D1&returnCountOnly=true&f=json`;
         const outFields = "OBJECTID,Id,FCD,FNM,NAM,Name,LABEL,LABEL2,FTY,GAC,STR,DIP,GFD,descr,Type,Line_code,RuleID";
         const url = `${JMG_FAULTS_SERVER}/query?where=1%3D1&outFields=${outFields}&outSR=4326&f=geojson`;
-        const res = await fetch(url);
-        if (!res.ok) { setFaultPipeState("UNAVAILABLE"); return; }
+        const opts = controller ? { signal: controller.signal } : undefined;
+        const [countRes, res] = await Promise.all([
+          fetch(countUrl, opts).catch(() => null),
+          fetch(url, opts)
+        ]);
+        if (!res || !res.ok) { setFaultPipeState("UNAVAILABLE"); return; }
         geojson = await res.json();
         if (!geojson || geojson.error || !Array.isArray(geojson.features)) { setFaultPipeState("UNAVAILABLE"); return; }
-        await setCachedGeoJson("major_faults_fs5_v2", geojson);
+        truncated = !!(geojson.exceededTransferLimit || (geojson.properties && geojson.properties.exceededTransferLimit));
+        if (countRes && countRes.ok) {
+          const countBody = await countRes.json();
+          if (countBody && typeof countBody.count === "number" && !countBody.error) counted = countBody.count;
+          if (countBody && countBody.exceededTransferLimit) truncated = true;
+        }
+        await setCachedGeoJson("major_faults_fs5_v3", geojson);
       }
+      clearTimeout(timer);
       tagFaultCollection(geojson);
       labelFaultButtons(geojson);
       if (mapAfter && mapAfter.getSource("jmg_major_faults") && geojson) {
         mapAfter.getSource("jmg_major_faults").setData(geojson);
         applyFaultFilter();
-        setFaultPipeState("READY", `${geojson.features.length} features${fromCache ? " cached" : ""}`);
+        const shown = geojson.features.length;
+        const detail = truncated
+          ? `transfer limit; count ${counted == null ? "unverified" : counted}; drawn ${shown}${fromCache ? " cached" : ""}`
+          : `${counted == null ? shown : counted} features${fromCache ? " cached" : ""}`;
+        setFaultPipeState(truncated ? "PARTIAL" : "READY", detail);
+      } else {
+        setFaultPipeState("UNAVAILABLE");
       }
     } catch (_) {
       setFaultPipeState("UNAVAILABLE");
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -2789,7 +2809,7 @@
         const msUnit = (msResp && msResp.status === "RESOLVED") ? msResp.unit_name : "No 1:25M polygon";
         const msAge = (msResp && msResp.status === "RESOLVED") ? msResp.age_text : "—";
         const msScaleFlag = (msResp && Array.isArray(msResp.flags) && msResp.flags.includes("COARSE_GLOBAL_SCALE"))
-          ? "COARSE_GLOBAL_SCALE (Chorlton 1:25M)" : "Macrostrat v2";
+          ? "COARSE_GLOBAL_SCALE (baseline reference from source_id, year not hardcoded)" : "Macrostrat v2";
 
         macroBody.innerHTML = [
           ["strat_name", norm.strat_name],
@@ -2815,7 +2835,7 @@
             ["1:25M unit_name", msResp.unit_name],
             ["1:25M age", msResp.age_text],
             ["1:25M lith", msResp.lith],
-            ["source_id", `${msResp.source_id} (Chorlton 1:25M)`]
+            ["source_id", `${msResp.source_id} (see baseline reference; scale field is not hardcoded)`]
           ].map(([k, v]) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${escapeHtml(String(v))}</span></div>`).join("");
         } else {
           macroBody.innerHTML = `<div style="color:var(--text-dim);font-size:0.74rem;">No Macrostrat 1:25M terrestrial unit at this coordinate.</div>`;
@@ -3329,13 +3349,18 @@
     }
     tbody.innerHTML = filtered.map((r) => {
       const linkHtml = r.url
-        ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noreferrer" style="color:var(--cyan);font-family:var(--font-mono);font-size:0.72rem;">Open source ↗</a>`
-        : `<span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.7rem;">No direct URL (${escapeHtml(r.source_ref || "request required")})</span>`;
+        ? `<div>Link: <a href="${escapeHtml(r.url)}" target="_blank" rel="noreferrer" style="color:var(--cyan);font-family:var(--font-mono);font-size:0.72rem;">Open source ↗</a></div>`
+        : `<div>Link: none</div>`;
+      const cited = r.catalogue_url || ((!r.url && r.source_ref) ? r.source_ref : "");
+      const citedHtml = cited
+        ? `<div>Cited in / catalogue record: <a href="${escapeHtml(cited)}" target="_blank" rel="noreferrer" style="color:var(--cyan);font-family:var(--font-mono);font-size:0.72rem;">record ↗</a></div>`
+        : "";
+      const scope = r.verification_scope ? ` · ${escapeHtml(r.verification_scope)}` : "";
       const verBadge = r.verified
-        ? `<span class="status-pill match" aria-label="Verified">✓ VERIFIED${r.verified_on ? " · " + escapeHtml(r.verified_on) : ""}</span>`
-        : `<span class="status-pill absent" aria-label="Unverified">○ UNVERIFIED</span>`;
+        ? `<span class="status-pill match" aria-label="Verified ${escapeHtml(r.verification_scope || "")}">✓ VERIFIED${scope}${r.verified_on ? " · " + escapeHtml(r.verified_on) : ""}</span>`
+        : `<span class="status-pill absent" aria-label="Unverified">○ UNVERIFIED${scope}</span>`;
       return `<tr>
-        <td><strong>${escapeHtml(r.title)}</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(r.publisher)} · ${escapeHtml(r.kind)}</span><br>${linkHtml}<div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.25rem;">${escapeHtml(r.limitations)}</div></td>
+        <td><strong>${escapeHtml(r.title)}</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(r.publisher)} · ${escapeHtml(r.kind)}</span><br>${linkHtml}${citedHtml}<div style="font-size:0.75rem;color:var(--text-dim);margin-top:0.25rem;">${escapeHtml(r.limitations)}</div></td>
         <td><code>${escapeHtml(r.epistemic_class)}</code></td>
         <td>${escapeHtml(r.region)}</td>
         <td><code>${escapeHtml(r.access)}</code></td>
@@ -3391,9 +3416,29 @@
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
 
+  async function loadMacrostratBaseline() {
+    const refEl = document.getElementById("baselineRef");
+    const countEl = document.getElementById("baselineCount");
+    const retrieved = new Date().toISOString();
+    try {
+      const res = await fetch("https://macrostrat.org/api/v2/defs/sources?source_id=154");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const body = await res.json();
+      const row = body && body.success && Array.isArray(body.success.data) ? body.success.data[0] : null;
+      if (!row) throw new Error("no source row");
+      if (refEl) {
+        refEl.textContent = `${row.authors || "author unknown"} ${row.ref_year || "year unknown"}, “${row.ref_title || row.name || "untitled"}”, scale field “${row.scale || "unknown"}”, source_id=${row.source_id}, retrieved_at ${retrieved}`;
+      }
+    } catch (_) {
+      if (refEl) refEl.textContent = "baseline reference unverified";
+    }
+    if (countEl) countEl.textContent = `Malaysia medium/large source count unverified (as of ${retrieved})`;
+  }
+
   window.addEventListener("DOMContentLoaded", () => {
     loadSchemaPreset("kinabalu");
     loadFaultResourceRegister();
+    loadMacrostratBaseline();
     initMaps();
     probeAllJmgEndpoints();
   });

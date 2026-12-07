@@ -19,6 +19,8 @@ REQUIRED_TOP = {
     "fault_feature_schema",
 }
 
+SCOPE_RANK = {"exists": 1, "accessible": 2, "content_read": 3, "licence_confirmed": 4}
+
 REQUIRED_RESOURCE = {
     "id",
     "title",
@@ -97,8 +99,19 @@ def main() -> int:
         if res.get("epistemic_class") not in allowed_classes:
             errors.append(f"Resource {rid} has invalid epistemic_class={res.get('epistemic_class')!r}")
 
-        if res.get("verified") is True and (res.get("url") is None or not str(res.get("url")).strip()):
-            errors.append(f"Resource {rid} has verified=true with null/blank url")
+        scope = res.get("verification_scope")
+        if "verification_scope" not in res:
+            errors.append(f"Resource {rid} missing verification_scope")
+        elif scope is not None and scope not in SCOPE_RANK:
+            errors.append(f"Resource {rid} has invalid verification_scope={scope!r}")
+        if res.get("verified") is True and SCOPE_RANK.get(scope, 0) < 1:
+            errors.append(f"Resource {rid} verified=true requires verification_scope >= exists")
+        publisher = f"{rid} {res.get('publisher') or ''}"
+        if scope == "licence_confirmed" and ("jmg-" in rid or "JMG" in publisher or "Jabatan Mineral" in publisher):
+            errors.append(f"JMG resource {rid} must not use verification_scope licence_confirmed")
+        if res.get("verified") is True and not (isinstance(res.get("url"), str) and res.get("url").strip()):
+            if scope != "exists" or not (res.get("catalogue_url") or res.get("source_ref")):
+                errors.append(f"Resource {rid} has verified=true with null/blank url")
 
         lic = res.get("licence")
         if not isinstance(lic, str) or not lic.strip():

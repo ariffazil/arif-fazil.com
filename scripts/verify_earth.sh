@@ -137,6 +137,32 @@ else
   fail "inline_js_node_check"
 fi
 
+echo "=== 8. Normalizer unit tests ==="
+if node "$REPO/scripts/test_jmg_normalizer.mjs"; then
+  pass "jmg_normalizer_unit_tests"
+else
+  fail "jmg_normalizer_unit_tests"
+fi
+
+echo "=== 9. Extent audit (online, non-blocking) ==="
+if python3 "$REPO/scripts/audit_jmg_extents.py"; then
+  pass "bbox_vs_extent_online_nonblocking"
+else
+  fail "bbox_vs_extent_online_nonblocking"
+fi
+
+echo "=== 10. Extra grep guards ==="
+if grep -inE "NW Sabah Trench|NW Borneo Trench" "${EDITED_FILES[@]}" >/dev/null 2>&1; then
+  fail "grep_no_nw_sabah_trench_label"
+else
+  pass "grep_no_nw_sabah_trench_label"
+fi
+if grep -nF "No direct URL (http" "${EDITED_FILES[@]}" >/dev/null 2>&1; then
+  fail "grep_no_direct_url_string"
+else
+  pass "grep_no_direct_url_string"
+fi
+
 if [ "$FAIL" -ne 0 ]; then
   echo "VERIFY_EARTH_RESULT: FAIL"
   exit 1

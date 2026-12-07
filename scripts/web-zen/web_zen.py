@@ -128,6 +128,10 @@ TRUTH_MARKERS: dict[str, list[str]] = {
         "GEOX",
         "Earth",
     ],
+    "https://geox.arif-fazil.com/observe/": [
+        "Earth Witness",
+        "Tanya Bumi",
+    ],
     "https://well.arif-fazil.com/": [
         "Sovereign Homeostasis",
         "OBSERVE",

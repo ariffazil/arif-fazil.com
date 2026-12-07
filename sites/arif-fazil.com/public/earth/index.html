@@ -250,7 +250,7 @@
     <p class="kindline">Live = fetched now. Published = a paper. Model = a calculation. Teaching = a sketch. Field record = my own notes.</p>
     <label><input type="checkbox" id="lyrWells" checked> My wells · field record · basin-level</label>
     <label><input type="checkbox" id="lyrPlates" checked> Plate boundaries · 2003 model</label>
-    <label><input type="checkbox" id="lyrMotion"> Plate motion · schematic</label>
+    <label><input type="checkbox" id="lyrMotion"> Plate motion · schematic · not GPS · 2003</label>
     <label><input type="checkbox" id="lyrQuakes" checked> Earthquakes · observed · <span id="quakeWinLbl">24 h</span></label>
     <div class="quake-window"><span>feed</span>
       <select id="quakeWindow" aria-label="Earthquake feed window">
@@ -261,7 +261,9 @@
     </div>
     <p class="quake-legend"><i style="background:#d4af37"></i>&lt;70 km <i style="background:#e8925a"></i>70–300 <i style="background:#7fb4ff"></i>&gt;300 · ring M≥4.5</p>
     <p class="kindline">A dot is one earthquake. It is not a fault. <span id="quakeFetched"></span></p>
-    <label><input type="checkbox" id="lyrFossils"> Fossils · PBDB</label>
+    <label><input type="checkbox" id="lyrFossils"> Fossils · PBDB · live query</label>
+    <label><input type="checkbox" id="lyrVolcanoes"> Volcanoes · GVP catalog · last eruption year 2020–2026 · fetched 2026-12-07</label>
+    <p class="kindline">A volcano dot is a catalog year, not this week’s eruption report, and not a fault.</p>
     <label><input type="checkbox" id="lyrDeepTime"> Deep time · plate reconstruction</label>
     <div class="deeptime-box" id="dtBox" hidden>
       <div class="dt-head"><span id="dtMa">0 Ma</span><span>ZAHIROVIC2022 · mantle frame</span></div>
@@ -421,7 +423,7 @@
 
       <a class="intent-card" href="#dossiers" aria-label="Explore Basins - read geology history">
         <span class="verb">EXPLORE BASINS</span>
-        <h3>Read the tape recorder.</h3>
+        <h3>Read a basin.</h3>
         <p>The crust sags, fills, cooks. Malay and Kinabalu basins, through founder-signed wells.</p>
         <span class="arrow">OPEN BASIN DOSSIERS ↓</span>
       </a>
@@ -443,7 +445,7 @@
   <div class="container">
     <div class="kicker">Numbers from the source, never weighted guesses</div>
     <h2>What this map is made of</h2>
-    <p class="lede">Every color is a <b>mapped rock unit</b>, not a texture — <b>Macrostrat</b> harmonizes hundreds of published maps into one model. A click returns the same API the research community uses, with its source cited. Counters are read at load; if a pipe dies, the number is withheld, not invented.</p>
+    <p class="lede">Every color is a <b>mapped rock unit</b>, not a texture — <b>Macrostrat</b> harmonizes hundreds of published maps into one model. A click returns the rock under your finger. The three database totals below are not that rock. They are read at load; if a pipe dies, the number is withheld, not invented.</p>
     <div class="stat-grid">
       <div class="stat"><div class="num" id="stCols">—</div><div class="lbl">Geologic columns</div><div class="src">macrostrat.org/api/v2/stats · live</div></div>
       <div class="stat"><div class="num" id="stPkgs">—</div><div class="lbl">Stratigraphic packages</div><div class="src">macrostrat.org/api/v2/stats · live</div></div>
@@ -461,7 +463,7 @@
 <section id="malay" aria-label="Malay Basin - home waters">
   <div class="container">
     <div class="kicker">CASE STUDY · THE FOUNDER'S HOME WATERS</div>
-    <h2>◈ The Malay Basin — a tape recorder that became a gas province</h2>
+    <h2>◈ The Malay Basin — home waters that held gas</h2>
     <p class="lede">So what: a sag in the crust filled with sand and mud, and later held gas. A failed rift under Sundaland, about 40 million years of fill, layers Group A to M. Four wells I worked on myself stay a field record, not public evidence, and the map shows them at basin level, not at the wellhead. The full story lives on its own page.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
       <a class="intent-card" href="/earth/malay-basin/"><span class="verb">DOSSIER</span><h3>Malay Basin · 6 sections</h3><p>Rift fill, Groups A→M, source–reservoir–seal, PSEC.</p><span class="arrow">OPEN DOSSIER ↗</span></a>
@@ -652,7 +654,7 @@
           </ul>
         </div>
         <aside class="geox-ts-provenance" aria-label="timescale provenance">
-          <p class="provenance-head"><strong>Provenance</strong> — Intervals from the <a href="https://stratigraphy.org/ICSchart/ChronostratChart2023-09.jpg" target="_blank" rel="noopener">International Chronostratigraphic Chart (ICS 2023)</a>, condensed from the <a href="https://paleobiodb.org" target="_blank" rel="noopener">Paleobiology Database</a>.</p>
+          <p class="provenance-head"><strong>Provenance</strong> — Intervals from the <a href="https://stratigraphy.org/ICSchart/ChronostratChart2023-09.jpg" target="_blank" rel="noopener">International Chronostratigraphic Chart (ICS 2023)</a>, condensed from the <a href="https://paleobiodb.org" target="_blank" rel="noopener">Paleobiology Database</a>. On 2026-12-07 stratigraphy.org did not answer, so these bounds were not moved to a later chart.</p>
           <details class="audit-drawer"><summary><span class="tier-pill" data-tier="SOURCED">ICS 2023</span> these ages are approximate — how to read them</summary>
             <p class="provenance-body">Per-interval provenance is not provided by upstream. Uncertainties ≥ ±1&nbsp;Ma for Phanerozoic ages, larger for Precambrian. Draft selections stay in read-only local browser storage until reviewed and sealed via the public governance pipeline.</p>
           </details>
@@ -724,7 +726,7 @@
 
 <footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p>Data pipes: live Macrostrat carto tiles (the stored Malaysia mosaic is not on this server) — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · Malaysia bedrock (1:500,000) &amp; Major_Fault/FeatureServer/5 (scale UNKNOWN, licence UNKNOWN — live reference only, no redistribution) — <a href="https://www.jmg.gov.my/en/online-services.html">JMG MyGEMS</a> · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> (24 h all, 7 d M4.5+, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003), subduction or type unset in this file · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference). Seafloor relief and the weekly volcano list are not drawn on this globe.</p>
+  <p>Data pipes: live Macrostrat carto tiles (the stored Malaysia mosaic is not on this server) — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · Malaysia bedrock (1:500,000) &amp; Major_Fault/FeatureServer/5 (scale UNKNOWN, licence UNKNOWN — live reference only, no redistribution) — <a href="https://www.jmg.gov.my/en/online-services.html">JMG MyGEMS</a> · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> (24 h all, 7 d M4.5+, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003), subduction or type unset in this file · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference). Seafloor relief is not drawn. Volcano dots are a GVP catalog extract (last eruption year 2020 or later, retrieved 2026-12-07), not the weekly narrative. The Kinabalu section still cites GEBCO_2019; that depth was not remeasured.</p>
   <p class="tierline"><span class="tier-pill" data-tier="LIVE">Live data</span> · <span class="tier-pill" data-tier="SOURCED">Published</span> · <span class="tier-pill" data-tier="INTERPRETED">Interpreted</span> · <span class="tier-pill" data-tier="SYNTHETIC">Teaching</span> · <span class="tier-pill" data-tier="WITNESS">Field record</span></p>
   <details class="audit-drawer"><summary>Data sources &amp; verification — how to read the labels, well policy, provenance</summary>
     <p>Wells and studies come from one register, kept as a file (<a href="/earth/data/wells.json" data-machine-file="wells.json">the well register</a>). Wells listed by name only carry no coordinates, depths or results. Wells I worked on myself carry a signed field record and nothing more — a private record, not public evidence, and not citable as such. Map markers are approximate, at basin level.</p>
@@ -842,7 +844,7 @@ try{
     .backgroundColor("#0a0a0f")
     .pointsData([]).pointLat("lat").pointLng("lng")
     .pointAltitude(d=>d.alt).pointRadius(d=>d.r).pointColor(d=>d.c).pointLabel(d=>d.label)
-    .onPointClick(d=>{if(d&&d.kind==="fossil")showFossil(d);})
+    .onPointClick(d=>{if(!d)return; if(d.kind==="fossil")showFossil(d); else if(d.kind==="volcano")showVolcano(d);})
     .ringsData([]).ringLat("lat").ringLng("lng").ringColor("c")
     .ringMaxRadius("maxR").ringPropagationSpeed("speed").ringRepeatPeriod("period")
     .pathsData([]).pathPoints("coords")
@@ -873,7 +875,7 @@ if(world)world.pointOfView({lat:8,lng:104,altitude:2.3});
    globe.gl carries ONE layer per primitive type, so every toggle recomposes the
    active arrays instead of owning a layer: points = quakes + fossils, paths =
    plate boundaries + deep-time trails, labels = wells + palaeo-anchors. */
-const lyr={quakes:true,fossils:false,plates:true,wells:true,deeptime:false};
+const lyr={quakes:true,fossils:false,plates:true,wells:true,deeptime:false,volcanoes:false};
 let dtTime=0,dtOk=false;
 const diag={pts:null,rings:null,labels:null,paths:null}; /* last composed layer sizes (read-only probe) */
 /* Temporal bleed guard: while a reconstruction for t>0 Ma is on screen, every
@@ -888,12 +890,12 @@ function updateDtBanner(){
   if(!on)return;
   b.innerHTML=`<b>DEEP TIME · ${dtTime} Ma</b> — the cyan anchors are reconstructed (DER · ${DT_MODEL}). Everything else on this globe is <b>PRESENT-DAY (0 Ma)</b>: the base map${lyr.plates?", the plate boundaries":""} and ${keepNow()?"the visible":"the hidden"} earthquakes, wells and fossils.`;
 }
-let fossilPts=[],paleoTrails=[],paleoLabels=[];
+let fossilPts=[],volcanoPts=[],paleoTrails=[],paleoLabels=[];
 function refreshPoints(){
   if(!world)return;
   const q=quakePack();
   const hide=scrubNow();
-  const pts=[];if(lyr.quakes&&!hide)pts.push(...q.pts);if(lyr.fossils&&!hide)pts.push(...fossilPts);
+  const pts=[];if(lyr.quakes&&!hide)pts.push(...q.pts);if(lyr.fossils&&!hide)pts.push(...fossilPts);if(lyr.volcanoes&&!hide)pts.push(...volcanoPts);
   diag.pts=pts.length;diag.rings=(lyr.quakes&&!hide?q.rings:[]).length;
   world.pointsData(pts);world.ringsData(lyr.quakes&&!hide?q.rings:[]);
 }
@@ -1646,6 +1648,32 @@ fetch(PBDB_ORIGIN+"/data1.2/occs/list.json?lngmin=94&lngmax=122&latmin=-6&latmax
    pipe("pipePbdb","ok","PBDB · "+fossilPts.length+" OCC"+(recs.length>=500?" · CAP":""));
  }).catch(()=>{setTimeout(()=>pipe("pipePbdb","bad","PBDB · "+(cspHit(PBDB_ORIGIN)?"CSP-BLOCKED":"FAIL")),0);});
 $("lyrFossils").addEventListener("change",e=>{lyr.fossils=e.target.checked;refreshPoints();});
+function showVolcano(d){
+  if(!d)return;pauseSpin();
+  panel.className="show";
+  panel.innerHTML=`<button class="close" aria-label="close">✕</button>
+    <div class="src">volcano catalog · GVP · not this week’s report</div>
+    <h3>${esc(d.name)}</h3>
+    <p class="lith">${esc(d.country||"")} · last eruption year in the catalog: ${esc(d.year)}</p>
+    <div class="kv"><b>POINT</b><span>${Number(d.lat).toFixed(3)}° · ${Number(d.lng).toFixed(3)}°</span></div>
+    <div class="coords">Smithsonian GVP Holocene volcanoes · extract retrieved 2026-12-07 · year ≥ 2020 · a catalog year is not proof the volcano is erupting today</div>`;
+  wireClose();
+}
+fetch("/earth/data/gvp_recent_volcanoes.json")
+ .then(r=>r.json()).then(j=>{
+   const rows=Array.isArray(j.volcanoes)?j.volcanoes:[];
+   volcanoPts=rows.map(v=>{
+     const lat=Number(v.lat),lng=Number(v.lon),year=Number(v.year);
+     if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;
+     return {lat,lng,alt:0.008,r:year>=2026?0.22:0.16,c:year>=2026?"#E4572E":"#C46B4A",kind:"volcano",
+       name:v.name||"volcano",country:v.country||"",year,
+       label:`<b style="color:#E4572E">${esc(v.name||"volcano")}</b> · catalog year ${esc(year)}<br><span style="color:#9a9aa8;font-size:.85em">${esc(v.country||"")} · GVP · not a weekly report</span>`};
+   }).filter(Boolean);
+   refreshPoints();
+   pipe("pipeVolcanoes","ok","GVP · "+volcanoPts.length+" · CATALOG");
+ }).catch(()=>pipe("pipeVolcanoes","bad","GVP · FAIL"));
+const volBtn=$("lyrVolcanoes");
+if(volBtn)volBtn.addEventListener("change",e=>{lyr.volcanoes=e.target.checked;refreshPoints();});
 
 /* read-only diagnostics for live probes (no controls exposed) */
 window.__earth4d={counts:()=>({fossils:fossilPts.length,trails:paleoTrails.length,paleoLabels:paleoLabels.length,dtTime,quakeWindow,

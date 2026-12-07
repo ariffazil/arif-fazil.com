@@ -599,7 +599,7 @@
     <!-- ICS 2023 Chronostratigraphic Framework -->
     <div class="chrono-matrix">
       <div style="font-family:var(--mono); font-size:0.75rem; color:var(--accent-gold); letter-spacing:1.5px; text-transform:uppercase; font-weight:700; margin-bottom:1rem;">
-        CHRONOSTRATIGRAPHIC SUCCESSION &amp; MALAYSIAN BEDROCK WITNESS (ICS 2023)
+        CHRONOSTRATIGRAPHIC SUCCESSION &amp; MALAYSIAN BEDROCK WITNESS (international intervals, read 2026-12-08)
       </div>
 
       <!-- Cenozoic -->
@@ -613,7 +613,7 @@
 
       <!-- Mesozoic -->
       <div class="chrono-row">
-        <div class="chrono-label" style="background:#812b92; color:#ffffff;">Mesozoic · 252–66 Ma</div>
+        <div class="chrono-label" style="background:#812b92; color:#ffffff;">Mesozoic · 251.9–66 Ma</div>
         <div class="chrono-desc">
           <span>Pangea breakup · Tethyan subduction · Granitic batholith emplacement</span>
           <b>Main Range Granite (210 Ma) · Gagau Sandstones · Semantan Flysch</b>
@@ -622,7 +622,7 @@
 
       <!-- Paleozoic -->
       <div class="chrono-row">
-        <div class="chrono-label" style="background:#67a599;">Paleozoic · 539–252 Ma</div>
+        <div class="chrono-label" style="background:#67a599;">Paleozoic · 538.8–251.9 Ma</div>
         <div class="chrono-desc">
           <span>Proto-Tethys · Sibumasu &amp; Indochina collision · Suture zone closure</span>
           <b>Bentong-Raub Suture · Machinchang Formation Langkawi (500 Ma)</b>
@@ -631,7 +631,7 @@
 
       <!-- Precambrian -->
       <div class="chrono-row">
-        <div class="chrono-label" style="background:#f02368; color:#ffffff;">Precambrian · 4567–539 Ma</div>
+        <div class="chrono-label" style="background:#f02368; color:#ffffff;">Precambrian · 4567–538.8 Ma</div>
         <div class="chrono-desc">
           <span>Crustal cratonization · Great Oxidation Event · Crystalline Basement</span>
           <b>Pre-Tertiary Metamorphic Basement beneath Malay Basin grabens</b>
@@ -641,7 +641,7 @@
 
 
       <!-- GEOX Timescale · PR #1, 2026-08-26 (in-session staging, F2/F13 audited) -->
-      <div id="geox-ts-mount" class="geox-ts-mount" data-source="ics2023+pbdb" aria-label="Interactive geologic timescale (ICS 2023)">
+      <div id="geox-ts-mount" class="geox-ts-mount" data-source="ics2023+pbdb" aria-label="Interactive geologic timescale, bounds read 2026-12-08">
         <!-- chart mounts here; provenance + queue inspector appended by JS -->
         <div class="geox-ts-queue" id="geox-ts-queue-inspector">
           <div class="geox-ts-queue-head">
@@ -654,14 +654,14 @@
           </ul>
         </div>
         <aside class="geox-ts-provenance" aria-label="timescale provenance">
-          <p class="provenance-head"><strong>Provenance</strong> — Intervals from the <a href="https://stratigraphy.org/ICSchart/ChronostratChart2023-09.jpg" target="_blank" rel="noopener">International Chronostratigraphic Chart (ICS 2023)</a>, condensed from the <a href="https://paleobiodb.org" target="_blank" rel="noopener">Paleobiology Database</a>. On 2026-12-07 stratigraphy.org did not answer, so these bounds were not moved to a later chart.</p>
-          <details class="audit-drawer"><summary><span class="tier-pill" data-tier="SOURCED">ICS 2023</span> these ages are approximate — how to read them</summary>
+          <p class="provenance-head"><strong>Provenance</strong> — Era bounds on this bar were read 2026-12-08 from Macrostrat international intervals: Cenozoic 66–0 Ma, Mesozoic 251.9–66 Ma, Paleozoic 538.8–251.9 Ma. stratigraphy.org did not answer, so this is not a reading of a 2026 chart PDF. The chart image link remains the <a href="https://stratigraphy.org/ICSchart/ChronostratChart2023-09.jpg" target="_blank" rel="noopener">2023 chart</a>.</p>
+          <details class="audit-drawer"><summary><span class="tier-pill" data-tier="SOURCED">2026-12-08</span> these ages are approximate — how to read them</summary>
             <p class="provenance-body">Per-interval provenance is not provided by upstream. Uncertainties ≥ ±1&nbsp;Ma for Phanerozoic ages, larger for Precambrian. Draft selections stay in read-only local browser storage until reviewed and sealed via the public governance pipeline.</p>
           </details>
         </aside>
       </div>
       <div class="geox-ts-flash" id="geox-ts-flash" role="status" aria-live="polite"></div>
-      <div class="scale"><span>4567 Ma · accretion</span><span>linear scale · ICS 2023</span><span>0 · today</span></div>
+      <div class="scale"><span>4567 Ma · accretion</span><span>linear scale · bounds 2026-12-08</span><span>0 · today</span></div>
     </div>
 
     <details class="collapsible" style="margin-top:2rem">
@@ -1620,7 +1620,7 @@ function eraColor(eag){
 function eraName(eag){
   if(eag==null||!Number.isFinite(Number(eag)))return "age unspecified";
   const e=Number(eag);
-  return e<66?"Cenozoic":e<252?"Mesozoic":e<539?"Paleozoic":"Precambrian";
+  return e<66?"Cenozoic":e<251.902?"Mesozoic":e<538.8?"Paleozoic":"Precambrian";
 }
 function showFossil(d){
   if(!d)return;pauseSpin();

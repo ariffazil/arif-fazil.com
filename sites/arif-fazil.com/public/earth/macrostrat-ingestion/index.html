@@ -2226,12 +2226,29 @@
           id: "jmg-major-faults-line",
           type: "line",
           source: "jmg_major_faults",
-          filter: ["match", ["get", "_scope"], "onshore", true, "margin", true, false],
+          filter: ["all",
+            ["match", ["get", "_scope"], "onshore", true, "margin", true, false],
+            ["==", ["get", "_line_style"], "solid"]
+          ],
           paint: {
             "line-color": ["match", ["get", "_scope"], "onshore", "#E4572E", "margin", "#C9A227", "regional", "#8B93A7", "#E4572E"],
-            "line-width": ["case", ["==", ["get", "GAC"], 2], 2.2, 1.7],
-            "line-dasharray": ["match", ["get", "_line_style"], "margin", ["literal", [1, 2]], "uncertain", ["literal", [3, 2]], ["literal", [1, 0]]],
-            "line-opacity": ["match", ["get", "_scope"], "regional", 0.55, 0.92]
+            "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.6, 8, 2.6, 12, 3.4],
+            "line-opacity": ["match", ["get", "_scope"], "regional", 0.55, 0.95]
+          }
+        },
+        {
+          id: "jmg-major-faults-dash",
+          type: "line",
+          source: "jmg_major_faults",
+          filter: ["all",
+            ["match", ["get", "_scope"], "onshore", true, "margin", true, false],
+            ["!=", ["get", "_line_style"], "solid"]
+          ],
+          paint: {
+            "line-color": ["match", ["get", "_scope"], "onshore", "#E4572E", "margin", "#C9A227", "regional", "#8B93A7", "#E4572E"],
+            "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.6, 8, 2.6, 12, 3.4],
+            "line-dasharray": ["match", ["get", "_line_style"], "margin", ["literal", [1.2, 1.4]], ["literal", [2, 1.4]]],
+            "line-opacity": ["match", ["get", "_scope"], "regional", 0.55, 0.95]
           }
         },
         {
@@ -2338,8 +2355,10 @@
     // Click-to-Inspect handler on both maps
     mapAfter.on("click", (e) => handleMapClick(e.lngLat.lat, e.lngLat.lng, e.point));
     mapBefore.on("click", (e) => handleMapClick(e.lngLat.lat, e.lngLat.lng, e.point));
-    mapAfter.on("mouseenter", "jmg-major-faults-line", () => { mapAfter.getCanvas().style.cursor = "pointer"; });
-    mapAfter.on("mouseleave", "jmg-major-faults-line", () => { mapAfter.getCanvas().style.cursor = ""; });
+    ["jmg-major-faults-line", "jmg-major-faults-dash"].forEach((id) => {
+      mapAfter.on("mouseenter", id, () => { mapAfter.getCanvas().style.cursor = "pointer"; });
+      mapAfter.on("mouseleave", id, () => { mapAfter.getCanvas().style.cursor = ""; });
+    });
     mapAfter.on("mouseenter", "usgs-quakes-circle", () => { mapAfter.getCanvas().style.cursor = "pointer"; });
     mapAfter.on("mouseleave", "usgs-quakes-circle", () => { mapAfter.getCanvas().style.cursor = ""; });
 
@@ -2423,10 +2442,13 @@
     const scopes = [];
     if (faultsVisible) scopes.push("onshore", "margin");
     if (regionalFaultsVisible) scopes.push("regional");
-    const filter = scopes.length
+    const scope = scopes.length
       ? ["match", ["get", "_scope"]].concat(scopes.flatMap((s) => [s, true]), [false])
       : ["==", ["get", "_scope"], ""];
-    mapAfter.setFilter("jmg-major-faults-line", filter);
+    mapAfter.setFilter("jmg-major-faults-line", ["all", scope, ["==", ["get", "_line_style"], "solid"]]);
+    if (mapAfter.getLayer("jmg-major-faults-dash")) {
+      mapAfter.setFilter("jmg-major-faults-dash", ["all", scope, ["!=", ["get", "_line_style"], "solid"]]);
+    }
     const myBtn = document.getElementById("btnToggleFaults");
     const regBtn = document.getElementById("btnToggleRegionalFaults");
     if (myBtn) {
@@ -2692,7 +2714,8 @@
     if (!opts.bedrockOnly && mapAfter && screenPt && mapAfter.getLayer("jmg-major-faults-line")) {
       try {
         const box = [[screenPt.x - 7, screenPt.y - 7], [screenPt.x + 7, screenPt.y + 7]];
-        const fHits = mapAfter.queryRenderedFeatures(box, { layers: ["jmg-major-faults-line"] });
+        const faultLayers = ["jmg-major-faults-line", "jmg-major-faults-dash"].filter((id) => mapAfter.getLayer(id));
+        const fHits = mapAfter.queryRenderedFeatures(box, { layers: faultLayers });
         if (fHits && fHits.length > 0 && fHits[0].properties) {
           const fp = fHits[0].properties;
           const normFault = normalizeFaultToMacrostrat(fp);

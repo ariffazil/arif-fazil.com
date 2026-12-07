@@ -535,7 +535,7 @@ ${pieces.map(p => `- [${p.title}](https://arif-fazil.com${p.dest.path}) (${p.dat
     series_number: p.series?.n || 1,
     path: p.dest.path,
     canonical_url: `${SITE_BASE}${p.dest.path}`,
-    seal: p.seal || "999",
+    seal: p.seal ?? null, // an unsealed article must never be stamped "999" (2026-12-07)
     claims_count: Array.isArray(p.claim_register) ? p.claim_register.length : 0,
     tags: p.tags || []
   }));

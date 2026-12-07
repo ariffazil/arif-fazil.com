@@ -154,7 +154,7 @@ ${items}
   <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Mula di sini</h2>
   <p style="margin:0 0 .6rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
   <ol style="margin:0 0 0 1.1rem;">
-    <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
+    <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.1)</a> — kalau hang ajak tadi, aku mai</li>
     <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
     <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
     <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>

@@ -143,6 +143,25 @@
 #transectPill{position:fixed;right:1rem;bottom:1rem;z-index:46;display:flex;gap:.55rem;align-items:center;max-width:min(420px,calc(100vw - 2rem));background:rgba(11,14,23,.94);border:1px solid rgba(42,112,94,.55);border-radius:8px;padding:.5rem .65rem;font-family:var(--mono,monospace);font-size:.66rem;color:#E8E8E8}
 #transectPill a{color:#2AD3A8;text-decoration:none}
 #transectPill button{background:none;border:0;color:#9AA0A8;font-size:1rem;line-height:1;cursor:pointer}
+/* ── 4D deck additions (2026-12-07): quake window, fossils, deep-time slider ── */
+.deck .quake-window{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--text-secondary);margin:.15rem 0 .2rem}
+.deck .quake-window span{font-family:var(--mono);font-size:.58rem;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase}
+.deck select{font-family:var(--mono);font-size:.6rem;background:#0b0e17;color:#e8e8e8;border:1px solid var(--border-dim);border-radius:var(--radius-sm);padding:.22rem .3rem;max-width:100%}
+.deck .quake-legend{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;font-family:var(--mono);font-size:.52rem;color:#9aa4b2;margin:.1rem 0 .45rem}
+.deck .quake-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:.25rem}
+.deck .deeptime-box{margin-top:.55rem;border-top:1px solid var(--border-dim);padding-top:.55rem}
+.deck .dt-head{display:flex;justify-content:space-between;gap:.4rem;font-family:var(--mono);font-size:.56rem;color:var(--accent-gold);letter-spacing:.5px}
+.deck .dt-head #dtMa{color:#fff;font-weight:600;font-size:.7rem}
+.deck input[type=range]{width:100%;margin:.4rem 0 0;accent-color:var(--accent-cyan);cursor:pointer}
+.deck .dt-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.5rem;color:#666672}
+.deck .dt-read{font-size:.62rem;color:#9aa4b2;line-height:1.4;margin-top:.4rem;min-height:3.2em}
+.deck .dt-read .null{color:var(--accent-gold);font-family:var(--mono);font-size:.56rem;letter-spacing:.5px}
+.deck .dt-read a{color:var(--accent-cyan)}
+.deck .dt-keep{display:flex;gap:.4rem;align-items:flex-start;font-size:.66rem;color:#c9c0b2;margin-top:.5rem;line-height:1.4;cursor:pointer}
+.dt-banner{position:absolute;left:2rem;bottom:2.7rem;z-index:10;max-width:560px;background:rgba(16,16,24,.92);border:1px solid rgba(212,175,55,.5);border-radius:8px;padding:.5rem .75rem;font-family:var(--mono);font-size:.66rem;line-height:1.5;color:#e8dcc0}
+.dt-banner b{color:var(--accent-gold)}
+.dt-banner[hidden]{display:none}
+@media (max-width:760px){.deck select,.deck input[type=range]{min-height:44px}.dt-banner{position:relative;left:auto;right:auto;bottom:auto;max-width:none;margin:.6rem 1rem 0}.dt-banner[hidden]{display:none}}
 </style>
 <link rel="stylesheet" href="/_shared/fed-nav.css">
 
@@ -215,8 +234,8 @@
   <div class="hero-title">
     <div class="kicker">EARTH INTELLIGENCE · LIVE MACROSTRAT</div>
     <h1>The Dynamic<br>Earth.</h1>
-    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED</p>
-    <p>A live, evidence-linked reading of the planet—not the planet itself. Macrostrat geologic bedrock, PB2002 plate boundaries, and USGS real-time seismic feeds. Coverage is strongest on continents; oceans are thinly mapped. A click returns lithology at that point, not a prospect verdict. GEOX computes. It does not adjudicate.</p>
+    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-12-07">2026-12-07</time> · labels MEASURED / INTERPRETED / UNTESTED · 2026-12-07: focal-depth quakes, PBDB fossils (OBS) and GPlates reconstruction (DER) labelled</p>
+    <p>A live, evidence-linked reading of the planet—not the planet itself. Macrostrat geologic bedrock, PB2002 plate boundaries, USGS seismic feeds coloured by focal depth, PBDB fossil occurrences, and a deep-time slider that carries Sundaland back 250 million years on a published plate model. Coverage is strongest on continents; oceans are thinly mapped. A click returns lithology at that point, not a prospect verdict. GEOX computes. It does not adjudicate.</p>
     
     <blockquote class="earth-sagan-quote">
       <p>“Look again at that dot. That's here. That's home. That's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives... on a mote of dust suspended in a sunbeam.”</p>
@@ -231,7 +250,23 @@
     <label><input type="checkbox" id="lyrWells" checked> My wells</label>
     <label><input type="checkbox" id="lyrPlates" checked> Plate boundaries</label>
     <label><input type="checkbox" id="lyrMotion"> Plate motion (schematic)</label>
-    <label><input type="checkbox" id="lyrQuakes" checked> Earthquakes · 24 h</label>
+    <label><input type="checkbox" id="lyrQuakes" checked> Earthquakes · <span id="quakeWinLbl">24 h</span></label>
+    <div class="quake-window"><span>feed</span>
+      <select id="quakeWindow" aria-label="Earthquake feed window">
+        <option value="day">24 h · all magnitudes</option>
+        <option value="month">30 d · M2.5+ (1.5 MB)</option>
+      </select>
+    </div>
+    <p class="quake-legend"><i style="background:#d4af37"></i>&lt;70 km <i style="background:#e8925a"></i>70–300 <i style="background:#7fb4ff"></i>&gt;300 · ring M≥4.5</p>
+    <label><input type="checkbox" id="lyrFossils"> Fossils · PBDB</label>
+    <label><input type="checkbox" id="lyrDeepTime"> Deep time · plate reconstruction</label>
+    <div class="deeptime-box" id="dtBox" hidden>
+      <div class="dt-head"><span id="dtMa">0 Ma</span><span>ZAHIROVIC2022 · mantle frame</span></div>
+      <input type="range" id="dtSlider" min="0" max="250" step="1" value="0" aria-label="Reconstruction age in millions of years before present">
+      <div class="dt-ticks" aria-hidden="true"><span>0</span><span>35</span><span>66</span><span>100</span><span>140</span><span>200</span><span>250</span></div>
+      <label class="dt-keep"><input type="checkbox" id="dtKeepNow"> Keep present-day overlays (0 Ma) visible while scrubbing</label>
+      <div class="dt-read" id="dtRead" role="status" aria-live="polite">Drag to carry Sundaland back through time. Positions are model output (DER), not measured.</div>
+    </div>
     <div class="seg">
       <button id="baseGeo" class="on">GEOLOGY</button>
       <button id="baseSat">SATELLITE</button>
@@ -243,7 +278,7 @@
       <button type="button" data-geo-mode="MACROSTRAT" aria-pressed="false" title="Query Macrostrat API v2 only">MACRO</button>
       <button type="button" data-geo-mode="CONTRAST" aria-pressed="false" title="Contrast: JMG MyGEMS live vs Macrostrat, side by side">CONTRAST</button>
     </div>
-    <p style="font-size:.72rem;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
+    <p id="jmgNote" style="font-size:.72rem;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
     <div class="waypoints">
       <button id="wpWells" data-pov="">◈ My wells · Malay Basin</button>
       <button data-pov="4.2,102.2,1.8">◈ Peninsular Malaysia (JMG 1:500k)</button>
@@ -257,12 +292,16 @@
     </div>
   </div>
 
+  <div id="dtBanner" class="dt-banner" hidden role="status" aria-live="polite"></div>
   <div class="pipes" id="pipes">
     <span id="pipeTiles" class="wait">TILES …</span>
     <span id="pipeApi" class="wait">MACROSTRAT API …</span>
     <span id="pipeUsgs" class="wait">USGS FEED …</span>
     <span id="pipePlates" class="wait">PLATES …</span>
     <span id="pipeWells" class="wait">WELLS …</span>
+    <span id="pipeJmg" class="wait">JMG …</span>
+    <span id="pipePbdb" class="wait">PBDB …</span>
+    <span id="pipeGws" class="wait">GPLATES …</span>
     <span id="pipeClock">—</span>
   </div>
 
@@ -656,7 +695,7 @@
 
 <footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p>Data pipes: geologic tiles &amp; API — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> real-time feed · plate boundaries — PB2002 (Bird, 2003) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference).</p>
+  <p>Data pipes: geologic tiles &amp; API — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> real-time feed (24 h all, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003) · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference).</p>
   <p class="tierline"><span class="tier-pill" data-tier="LIVE">Live data</span> · <span class="tier-pill" data-tier="SOURCED">Published</span> · <span class="tier-pill" data-tier="INTERPRETED">Interpreted</span> · <span class="tier-pill" data-tier="SYNTHETIC">Teaching</span> · <span class="tier-pill" data-tier="WITNESS">Field record</span></p>
   <details class="audit-drawer"><summary>Data sources &amp; verification — how to read the labels, well policy, provenance</summary>
     <p>Wells and studies come from one register, kept as a file (<a href="/earth/data/wells.json" data-machine-file="wells.json">the well register</a>). Wells listed by name only carry no coordinates, depths or results. Wells I worked on myself carry a signed field record and nothing more — a private record, not public evidence, and not citable as such. Map markers are approximate, at basin level.</p>
@@ -771,7 +810,8 @@ try{
     .showAtmosphere(true).atmosphereColor("#00d4aa").atmosphereAltitude(0.16)
     .backgroundColor("#0a0a0f")
     .pointsData([]).pointLat("lat").pointLng("lng")
-    .pointAltitude("alt").pointRadius("r").pointColor("c").pointLabel("label")
+    .pointAltitude(d=>d.alt).pointRadius(d=>d.r).pointColor(d=>d.c).pointLabel(d=>d.label)
+    .onPointClick(d=>{if(d&&d.kind==="fossil")showFossil(d);})
     .ringsData([]).ringLat("lat").ringLng("lng").ringColor("c")
     .ringMaxRadius("maxR").ringPropagationSpeed("speed").ringRepeatPeriod("period")
     .pathsData([]).pathPoints("coords")
@@ -797,6 +837,45 @@ try{
 function size(){if(world&&el)world.width(el.clientWidth).height(el.clientHeight);}
 window.addEventListener("resize",size);size();
 if(world)world.pointOfView({lat:8,lng:104,altitude:2.3});
+
+/* ── composed layers ──
+   globe.gl carries ONE layer per primitive type, so every toggle recomposes the
+   active arrays instead of owning a layer: points = quakes + fossils, paths =
+   plate boundaries + deep-time trails, labels = wells + palaeo-anchors. */
+const lyr={quakes:true,fossils:false,plates:true,wells:true,deeptime:false};
+let dtTime=0,dtOk=false;
+const diag={pts:null,rings:null,labels:null,paths:null}; /* last composed layer sizes (read-only probe) */
+/* Temporal bleed guard: while a reconstruction for t>0 Ma is on screen, every
+   present-day overlay (quakes, fossils, wells) is hidden unless the reader opts in —
+   and a banner names what is reconstructed (DER) versus what is PRESENT-DAY (0 Ma). */
+function keepNow(){return !!($("dtKeepNow")&&$("dtKeepNow").checked);}
+function scrubNow(){return lyr.deeptime&&dtTime>0&&dtOk&&!keepNow();}
+function updateDtBanner(){
+  const b=$("dtBanner");if(!b)return;
+  const on=lyr.deeptime&&dtTime>0&&dtOk;
+  b.hidden=!on;
+  if(!on)return;
+  b.innerHTML=`<b>DEEP TIME · ${dtTime} Ma</b> — the cyan anchors are reconstructed (DER · ${DT_MODEL}). Everything else on this globe is <b>PRESENT-DAY (0 Ma)</b>: the base map${lyr.plates?", the plate boundaries":""} and ${keepNow()?"the visible":"the hidden"} earthquakes, wells and fossils.`;
+}
+let fossilPts=[],paleoTrails=[],paleoLabels=[];
+function refreshPoints(){
+  if(!world)return;
+  const q=quakeWindow==="month"?(quakeMonth||{pts:[],rings:[]}):{pts:quakePts,rings:quakeRings};
+  const hide=scrubNow();
+  const pts=[];if(lyr.quakes&&!hide)pts.push(...q.pts);if(lyr.fossils&&!hide)pts.push(...fossilPts);
+  diag.pts=pts.length;diag.rings=(lyr.quakes&&!hide?q.rings:[]).length;
+  world.pointsData(pts);world.ringsData(lyr.quakes&&!hide?q.rings:[]);
+}
+function refreshPaths(){
+  if(!world)return;
+  const ps=[];if(lyr.plates)ps.push(...platePaths);if(lyr.deeptime)ps.push(...paleoTrails);
+  diag.paths=ps.length;world.pathsData(ps);
+}
+function refreshLabels(){
+  if(!world)return;
+  const ls=[];if(lyr.wells&&!scrubNow())ls.push(...wellLabels);if(lyr.deeptime)ls.push(...paleoLabels);
+  diag.labels=ls.length;world.labelsData(ls);
+}
 
 const ctrl=world?world.controls():null;
 if(ctrl){ctrl.autoRotate=true;ctrl.autoRotateSpeed=0.32;}
@@ -844,37 +923,76 @@ document.querySelectorAll(".waypoints button").forEach(btn=>{
   });
 });
 
-/* ── earthquakes (USGS 24h) ── */
-let quakePts=[],quakeRings=[];
-fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson")
- .then(r=>r.json()).then(j=>{
-   const feats=j.features||[];
-   quakePts=feats.map(f=>{
-     const m=f.properties.mag||0,c=f.geometry.coordinates;
-     return {lat:c[1],lng:c[0],alt:Math.max(0.004,m*0.008),r:Math.max(0.16,m*0.2),
-       c:m>=5?"#e05a5a":m>=4?"#d4af37":"rgba(212,175,55,0.75)",
-       label:`<b style="color:#d4af37">M${(m||0).toFixed(1)}</b> · ${esc(f.properties.place||"")}<br><span style="color:#9a9aa8;font-size:.85em">${new Date(f.properties.time).toISOString().slice(0,16).replace("T"," ")} UTC · depth ${(c[2]||0).toFixed(0)} km</span>`};
-   });
-   quakeRings=feats.filter(f=>(f.properties.mag||0)>=4.5).map(f=>{
-     const c=f.geometry.coordinates;
-     return {lat:c[1],lng:c[0],c:t=>`rgba(212,175,55,${Math.sqrt(Math.max(0,1-t))})`,maxR:(f.properties.mag||4.5)*1.3,speed:1.1,period:2200};
-   });
-   if(world&&$("lyrQuakes").checked){world.pointsData(quakePts);world.ringsData(quakeRings);}
-   pipe("pipeUsgs","ok","USGS · "+feats.length+" EVENTS/24H");
-   const stq=$("stQuakes");if(stq)stq.textContent=feats.length.toLocaleString();
-   window.__us="OK";statMeta();
-   setVeilStep("usgs","ok",feats.length+" EV");
- }).catch(()=>{
-   pipe("pipeUsgs","bad","USGS · FAIL");
-   const stq=$("stQuakes");if(stq)stq.textContent="UNVERIFIED";
-   window.__us="FAIL";statMeta();
-   setVeilStep("usgs","bad","FAIL");
- });
-$("lyrQuakes").addEventListener("change",e=>{
-  if(!world)return;
-  world.pointsData(e.target.checked?quakePts:[]);
-  world.ringsData(e.target.checked?quakeRings:[]);
+/* ── earthquakes (USGS) · point colour = focal depth, ring = magnitude ──
+   Shallow <70 km gold · intermediate 70–300 km orange · deep >300 km blue (slab).
+   The 30-day M2.5+ feed (≈1.5 MB) is opt-in; the 24 h feed stays the default. */
+let quakePts=[],quakeRings=[],quakeWindow="day",quakeMonth=null;
+function decodeQuakes(feats){
+  const pts=feats.map(f=>{
+    const m=f.properties.mag||0,c=f.geometry.coordinates,d=c[2]||0;
+    const band=d<70?"shallow":d<300?"intermediate":"deep · slab";
+    const col=m>=5?"#e05a5a":d<70?"#d4af37":d<300?"#e8925a":"#7fb4ff";
+    return {lat:c[1],lng:c[0],alt:Math.max(0.004,m*0.008),r:Math.max(0.16,m*0.2),c:col,kind:"quake",url:f.properties.url,
+      label:`<b style="color:#d4af37">M${(m||0).toFixed(1)}</b> · ${esc(f.properties.place||"")}<br><span style="color:#9a9aa8;font-size:.85em">${new Date(f.properties.time).toISOString().slice(0,16).replace("T"," ")} UTC · depth ${d.toFixed(0)} km · ${band}</span>`};
+  });
+  const rings=feats.filter(f=>(f.properties.mag||0)>=4.5).map(f=>{
+    const c=f.geometry.coordinates;
+    return {lat:c[1],lng:c[0],c:t=>`rgba(212,175,55,${Math.sqrt(Math.max(0,1-t))})`,maxR:(f.properties.mag||4.5)*1.3,speed:1.1,period:2200};
+  });
+  return {pts,rings};
+}
+function quakeFeedUrl(w){return `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/${w==="month"?"2.5_month":"all_day"}.geojson`;}
+function loadQuakes(w){
+  const tag=w==="month"?"/30D":"/24H";
+  return fetch(quakeFeedUrl(w)).then(r=>r.json()).then(j=>{
+    const feats=j.features||[],dec=decodeQuakes(feats);
+    if(w==="month")quakeMonth=dec;else{quakePts=dec.pts;quakeRings=dec.rings;}
+    if(quakeWindow===w){
+      refreshPoints();
+      pipe("pipeUsgs","ok","USGS · "+feats.length+" EVENTS"+tag);
+      if(w==="day"){
+        const stq=$("stQuakes");if(stq)stq.textContent=feats.length.toLocaleString();
+        window.__us="OK";statMeta();setVeilStep("usgs","ok",feats.length+" EV");
+      }
+    }
+  }).catch(()=>{
+    pipe("pipeUsgs","bad","USGS · FAIL"+(w==="month"?" · 30D":""));
+    if(w==="day"){
+      const stq=$("stQuakes");if(stq)stq.textContent="UNVERIFIED";
+      window.__us="FAIL";statMeta();setVeilStep("usgs","bad","FAIL");
+    }
+  });
+}
+loadQuakes("day");
+$("lyrQuakes").addEventListener("change",e=>{lyr.quakes=e.target.checked;refreshPoints();});
+$("quakeWindow").addEventListener("change",e=>{
+  quakeWindow=e.target.value;
+  $("quakeWinLbl").textContent=quakeWindow==="month"?"30 d":"24 h";
+  if(quakeWindow==="month"&&!quakeMonth){pipe("pipeUsgs","wait","USGS · LOADING 30D (1.5 MB)…");loadQuakes("month");}
+  else refreshPoints();
 });
+
+/* ── JMG upstream status (the composite tiles and JMG/CONTRAST depend on it) ──
+   One cheap metadata probe. ArcGIS gates with HTTP 200 + {"error":{"code":499,"message":"Token Required"}}
+   — that is a gated upstream, never "OK". On a miss the tile service falls back to Macrostrat. */
+(async function probeJmgUpstream(){
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),9000);
+  let state="UNREACHABLE",detail="";
+  try{
+    const r=await fetch("https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer/26?f=json",{signal:ctrl.signal});
+    const j=await r.json().catch(()=>null);
+    if(j&&j.error){state="GATED";detail=(j.error.code!=null?j.error.code+" ":"")+(j.error.message||"error");}
+    else if(j&&j.name){state="OK";detail=j.name;}
+    else{state="UNEXPECTED";}
+  }catch(e){state="UNREACHABLE";}
+  finally{clearTimeout(timer);}
+  window.__jmgUpstream=state;
+  pipe("pipeJmg",state==="OK"?"ok":"bad","JMG · "+(state==="OK"?"OK · "+detail:state==="GATED"?"TOKEN REQUIRED ("+detail+")":state));
+  const note=$("jmgNote");
+  if(note&&state!=="OK"){
+    note.innerHTML="<b style='color:#ff8a8a'>JMG upstream "+(state==="GATED"?"requires a token ("+esc(detail)+")":"is "+state.toLowerCase())+"</b> — JMG / CONTRAST modes are unavailable and new bedrock tiles fall back to Macrostrat; only already-cached composite tiles still show JMG 1:500k. "+note.innerHTML;
+  }
+})();
 
 /* ── plate boundaries (PB2002) ── */
 const PLATE_BOUNDARIES_URL="/earth/data/plates/PB2002_boundaries.geojson";
@@ -939,14 +1057,15 @@ async function loadPlates(){
     if(world){
       world.pathsData([])
         .pathPoints("coords").pathPointLat(p=>p[1]).pathPointLng(p=>p[0])
-        .pathColor(d=>plateColor(d.tag)[1])
-        .pathStroke(1.7)
-        .pathDashLength(d=>d.tag==="subduction"?0:0.6)
-        .pathDashGap(d=>d.tag==="subduction"?0:0.4)
-        .pathDashAnimateTime(d=>d.tag==="subduction"?0:2400)
+        .pathColor(d=>d.kind==="paleo"?"rgba(127,208,255,0.9)":plateColor(d.tag)[1])
+        .pathStroke(d=>d.kind==="paleo"?1.1:1.7)
+        .pathDashLength(d=>d.kind==="paleo"?0:(d.tag==="subduction"?0:0.6))
+        .pathDashGap(d=>d.kind==="paleo"?0:(d.tag==="subduction"?0:0.4))
+        .pathDashAnimateTime(d=>d.kind==="paleo"?0:(d.tag==="subduction"?0:2400))
         .pathTransitionDuration(900)
         .onPathClick(d=>{
           if(!d)return;pauseSpin();
+          if(d.kind==="paleo"){showPaleo(d.data);return;}
           lastPlateClickAt=Date.now();
           const[col]=plateColor(d.tag);
           panel.className="show";
@@ -982,7 +1101,7 @@ async function loadPlates(){
         .arcDashAnimateTime(2000)
         .arcsTransitionDuration(1200);
 
-      if($("lyrPlates").checked)world.pathsData(platePaths);
+      refreshPaths();
       if($("lyrMotion").checked)world.arcsData(motionArcs);
     }
 
@@ -996,9 +1115,7 @@ async function loadPlates(){
 }
 loadPlates();
 
-$("lyrPlates").addEventListener("change",e=>{
-  if(world)world.pathsData(e.target.checked?platePaths:[]);
-});
+$("lyrPlates").addEventListener("change",e=>{lyr.plates=e.target.checked;refreshPaths();});
 $("lyrMotion").addEventListener("change",e=>{
   if(world)world.arcsData(e.target.checked?motionArcs:[]);
 });
@@ -1059,7 +1176,7 @@ fetch("/earth/data/wells.json")
    if(pts.length){
      wellCentroid={lat:pts.reduce((a,p)=>a+p.lat,0)/pts.length,lng:pts.reduce((a,p)=>a+p.lng,0)/pts.length};
    }
-   if(world&&$("lyrWells").checked)world.labelsData(wellLabels);
+   if(world&&$("lyrWells").checked)refreshLabels();
    const wc=$("wellCount");if(wc)wc.textContent=wells.length;
    pipe("pipeWells","ok","WELLS · "+wells.length+" SOVEREIGN CANON");
    setVeilStep("wells","ok",wells.length+"");
@@ -1068,12 +1185,11 @@ fetch("/earth/data/wells.json")
    const wc=$("wellCount");if(wc)wc.textContent="UNVERIFIED";
    setVeilStep("wells","bad","FAIL");
  });
-$("lyrWells").addEventListener("change",e=>{
-  if(world)world.labelsData(e.target.checked?wellLabels:[]);
-});
+$("lyrWells").addEventListener("change",e=>{lyr.wells=e.target.checked;refreshLabels();});
 
 function onMarkerClick(d){
   if(!d)return;pauseSpin();
+  if(d.kind==="paleo"){showPaleo(d.data);return;}
   if(d.kind==="region"){
     const rg=d.rg;
     panel.className="show";
@@ -1301,6 +1417,183 @@ async function onRockClick({lat,lng}){
 function wireClose(){const b=panel.querySelector(".close");if(b)b.addEventListener("click",()=>panel.classList.remove("show"));}
 
 /* veil dismiss is owned by boot tracker (setVeilStep / soft+hard timers) — no jump-cut on window.load */
+
+/* ══ 4D · DEEP TIME — GPlates plate reconstruction (GWS, EarthByte) ══
+   Model ZAHIROVIC2022 · anchor plate 0 (mantle reference frame) · 0–250 Ma.
+   Every reconstructed position is DER (model output), never OBS. GWS answers
+   999.99,999.99 when a point has no plate at that time — preserved here as
+   "unassigned" (crust not yet accreted or oceanic in the model), never interpolated. */
+const DT_MODEL="ZAHIROVIC2022";
+const DT_ANCHORS=[
+  {id:"kinabalu",name:"Kinabalu",lat:6.10,lng:116.65,note:"Sabah · Crocker tract, accreted during the Sabah Orogeny (Miocene)"},
+  {id:"kk",name:"Kota Kinabalu",lat:5.98,lng:116.07,note:"NW Sabah coast"},
+  {id:"crocker",name:"Crocker Range",lat:5.55,lng:116.20,note:"Sabah · Crocker turbidites"},
+  {id:"semporna",name:"Semporna",lat:4.48,lng:118.61,note:"NE Borneo · Sulu arc; Moho depth disputed in the literature"},
+  {id:"miri",name:"Miri",lat:4.40,lng:114.00,note:"Sarawak · Baram delta onshore"},
+  {id:"luconia",name:"Luconia",lat:4.30,lng:112.60,note:"Offshore Sarawak · carbonate platform province"},
+  {id:"balingian",name:"Balingian",lat:2.50,lng:112.80,note:"Offshore Sarawak · Balingian province"},
+  {id:"layang",name:"Layang-Layang",lat:7.40,lng:113.80,note:"Spratly Islands · deepwater frontier"},
+  {id:"malaybasin",name:"Malay Basin",lat:5.50,lng:105.50,note:"Gulf of Thailand · Cenozoic failed rift"},
+  {id:"kl",name:"Kuala Lumpur",lat:3.14,lng:101.69,note:"Peninsular Malaysia · Main Range granite eastern flank"},
+  {id:"bentong",name:"Bentong-Raub",lat:3.65,lng:101.90,note:"Suture zone · Sibumasu / Indochina collision"},
+  {id:"natuna",name:"Natuna",lat:3.95,lng:108.15,note:"Natuna arch · southern South China Sea"},
+  {id:"singapore",name:"Singapore",lat:1.35,lng:103.82,note:"Sunda Shelf"}
+];
+let dtSeq=0,dtDebounce=null;
+const dtCache=new Map();
+const GWS_ORIGIN="https://gws.gplates.org",PBDB_ORIGIN="https://paleobiodb.org";
+/* Deterministic CSP evidence: the browser fires securitypolicyviolation when the
+   edge's Content-Security-Policy blocks a fetch. Recorded, never guessed — so a
+   blocked pipe is reported as CSP-BLOCKED, and a down pipe as unreachable. */
+const cspBlocked=new Set();
+document.addEventListener("securitypolicyviolation",e=>{if(e&&e.blockedURI)cspBlocked.add(e.blockedURI);});
+function cspHit(origin){
+  let host;try{host=new URL(origin).host;}catch(e){return false;}
+  for(const b of cspBlocked){try{if(new URL(b).host===host)return true;}catch(e){}}
+  return false;
+}
+function isNullCoord(lng,lat){
+  return !Number.isFinite(lng)||!Number.isFinite(lat)||lng===999.99||lat===999.99||Math.abs(lat)>90.0001||Math.abs(lng)>360.0001;
+}
+async function reconstructAnchors(t){
+  const key=String(t);
+  if(dtCache.has(key))return dtCache.get(key);
+  const q=DT_ANCHORS.map(a=>a.lng.toFixed(2)+","+a.lat.toFixed(2)).join(",");
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),15000);
+  let r;
+  try{
+    r=await fetch(`https://gws.gplates.org/reconstruct/reconstruct_points/?points=${q}&time=${t}&anchor_plate_id=0&model=${DT_MODEL}&fc=true`,{signal:ctrl.signal});
+  }finally{clearTimeout(timer);}
+  if(!r.ok)throw new Error("gws_http_"+r.status);
+  const j=await r.json();
+  /* fc=true → one Feature per anchor: geometry (null before its block exists) plus
+     properties.valid_time [begin Ma, "distant future"] and the plate id (pid).
+     Never force a position with ignore_valid_time — that would draw a ghost. */
+  const feats=Array.isArray(j.features)?j.features:[];
+  if(feats.length!==DT_ANCHORS.length)throw new Error("gws_shape_"+feats.length);
+  const res=feats.map((f,i)=>{
+    const g=(f&&f.geometry)||null,p=(f&&f.properties)||{},vt=Array.isArray(p.valid_time)?p.valid_time:[];
+    const lng=g&&Array.isArray(g.coordinates)?Number(g.coordinates[0]):NaN;
+    const lat=g&&Array.isArray(g.coordinates)?Number(g.coordinates[1]):NaN;
+    return {a:DT_ANCHORS[i],t,lat,lng,unassigned:!g||isNullCoord(lng,lat),
+      vtBegin:typeof vt[0]==="number"?vt[0]:null,vtEnd:typeof vt[1]==="number"?vt[1]:null,pid:(typeof p.pid==="number"?p.pid:(Number.isFinite(Number(p.pid))?Number(p.pid):null))};
+  });
+  dtCache.set(key,res);
+  return res;
+}
+function fmtMa(v){return Number.isInteger(v)?String(v):Number(v).toFixed(1);}
+function showPaleo(rec){
+  if(!rec)return;pauseSpin();
+  const a=rec.a,moved=rec.unassigned?null:Math.hypot(rec.lng-a.lng,rec.lat-a.lat);
+  panel.className="show";
+  panel.innerHTML=`<button class="close" aria-label="close">✕</button>
+    <div class="src">plate reconstruction · DER · ${DT_MODEL} · ${rec.t} Ma</div>
+    <h3>${esc(a.name)} <span style="color:#7fd0ff;font-size:.8em">${rec.unassigned?"· UNASSIGNED":"→ "+rec.lat.toFixed(2)+"°, "+rec.lng.toFixed(2)+"°"}</span></h3>
+    <p class="lith">${esc(a.note)}</p>
+    <div class="kv"><b>NOW</b><span>${a.lat.toFixed(2)}°N · ${a.lng.toFixed(2)}°E</span></div>
+    <div class="kv"><b>THEN</b><span>${rec.unassigned?"no plate assignment — withheld":rec.lat.toFixed(2)+"° · "+rec.lng.toFixed(2)+"° · moved "+moved.toFixed(1)+"°"}</span></div>
+    <div class="kv"><b>FRAME</b><span>anchor plate 0 · mantle reference</span></div>
+    <div class="kv"><b>BLOCK</b><span>${rec.pid!=null?"pid "+rec.pid:"pid ?"} · valid ${rec.vtBegin!=null?"from "+fmtMa(rec.vtBegin)+" Ma":"(begin not returned)"} → ${rec.vtEnd!=null?fmtMa(rec.vtEnd)+" Ma":"present"}</span></div>
+    ${rec.unassigned&&rec.vtBegin!=null?`<div class="withheld">NO POSITION AT ${rec.t} Ma — this block exists from ${fmtMa(rec.vtBegin)} Ma in ${DT_MODEL}; the crust was not yet assembled there. Not interpolated.</div>`:""}
+    <div class="withheld">DER · MODEL OUTPUT · NOT MEASURED · TERRANE MOTIONS VARY BETWEEN PUBLISHED MODELS</div>
+    <div class="coords">GPlates Web Service (gws.gplates.org) · EarthByte · model ${DT_MODEL}</div>`;
+  wireClose();
+}
+async function runDeepTime(t,fly){
+  const my=++dtSeq;
+  dtTime=t;
+  const read=$("dtRead");
+  try{
+    const res=await reconstructAnchors(t);
+    if(my!==dtSeq)return;
+    paleoTrails=[];paleoLabels=[];
+    let sl=0,sg=0,nl=0,nu=0;
+    res.forEach(r=>{
+      if(r.unassigned){
+        nu++;
+        paleoLabels.push({lat:r.a.lat,lng:r.a.lng,text:r.a.name+" · unassigned"+(r.vtBegin!=null?` (block from ${fmtMa(r.vtBegin)} Ma)`:""),color:"rgba(154,154,168,0.9)",size:0.42,alt:0.008,dot:0.25,kind:"paleo",data:r});
+        return;
+      }
+      const disp=Math.hypot(r.lng-r.a.lng,r.lat-r.a.lat);
+      if(disp>0.05)paleoTrails.push({coords:[[r.a.lat,r.a.lng],[r.lat,r.lng]],kind:"paleo",a:r.a,t,data:r});
+      paleoLabels.push({lat:r.lat,lng:r.lng,text:r.a.name,color:"#7fd0ff",size:0.5,alt:0.012,dot:0.35,kind:"paleo",data:r});
+      sl+=r.lat;sg+=r.lng;nl++;
+    });
+    dtOk=true;
+    refreshPaths();refreshLabels();refreshPoints();updateDtBanner();
+    const k=res[0],km=k.unassigned?null:Math.hypot(k.lng-k.a.lng,k.lat-k.a.lat);
+    if(read)read.innerHTML=`<b>${t} Ma</b> · ${DT_MODEL} · mantle frame · <span class="null">DER</span><br>Kinabalu ${k.unassigned?"— unassigned at "+t+" Ma"+(k.vtBegin!=null?" (its block appears at "+fmtMa(k.vtBegin)+" Ma in this model)":""):"→ "+k.lat.toFixed(1)+"°, "+k.lng.toFixed(1)+"° · moved "+km.toFixed(1)+"°"}<br>${nu} of ${DT_ANCHORS.length} anchors unassigned · <a href="https://gws.gplates.org" target="_blank" rel="noopener">GWS</a>`;
+    if(fly&&world&&nl){
+      const pov=world.pointOfView();
+      world.pointOfView({lat:sl/nl,lng:sg/nl,altitude:Math.max(1.6,pov.altitude||2.3)},900);
+    }
+    pipe("pipeGws","ok","GPLATES · "+t+" MA · OK");
+  }catch(err){
+    if(my!==dtSeq)return;
+    /* Never leave an earlier time's reconstruction on screen under a failed one. */
+    paleoTrails=[];paleoLabels=[];
+    dtOk=false;updateDtBanner();refreshPaths();refreshPoints();refreshLabels();
+    await new Promise(r=>setTimeout(r,0));
+    const blocked=cspHit(GWS_ORIGIN);
+    if(read)read.innerHTML=`<span class="null">${blocked?"BLOCKED by the site's Content-Security-Policy (connect-src allowlist) — a Caddy change is pending":"GWS unreachable"+(err&&err.name==="AbortError"?" (15 s timeout)":"")}.</span> Reconstruction withheld. No cached position served.`;
+    pipe("pipeGws","bad","GPLATES · "+(blocked?"CSP-BLOCKED":"FAIL"));
+  }
+}
+$("dtSlider").addEventListener("input",e=>{
+  const t=Number(e.target.value);
+  const ma=$("dtMa");if(ma)ma.textContent=t+" Ma";
+  clearTimeout(dtDebounce);dtDebounce=setTimeout(()=>runDeepTime(t,false),160);
+});
+$("dtSlider").addEventListener("change",e=>{clearTimeout(dtDebounce);runDeepTime(Number(e.target.value),true);});
+$("lyrDeepTime").addEventListener("change",e=>{
+  lyr.deeptime=e.target.checked;
+  $("dtBox").hidden=!lyr.deeptime;
+  if(lyr.deeptime&&!dtCache.size)runDeepTime(dtTime,true);
+  refreshPaths();refreshLabels();refreshPoints();updateDtBanner();
+});
+$("dtKeepNow").addEventListener("change",()=>{updateDtBanner();refreshPoints();refreshLabels();});
+
+/* ── fossils (PBDB) · OBS occurrence records · colour = era · present-day coords ── */
+function eraColor(eag){
+  if(eag==null||!Number.isFinite(Number(eag)))return "#c0c0c8";
+  const e=Number(eag);
+  return e<66?"#ffe619":e<252?"#b06bd6":e<539?"#67a599":"#f02368";
+}
+function eraName(eag){
+  if(eag==null||!Number.isFinite(Number(eag)))return "age unspecified";
+  const e=Number(eag);
+  return e<66?"Cenozoic":e<252?"Mesozoic":e<539?"Paleozoic":"Precambrian";
+}
+function showFossil(d){
+  if(!d)return;pauseSpin();
+  panel.className="show";
+  panel.innerHTML=`<button class="close" aria-label="close">✕</button>
+    <div class="src">fossil occurrence · OBS · PBDB</div>
+    <h3>${esc(d.taxon)}</h3>
+    <p class="lith">${esc(d.oei||eraName(d.eag))}${d.eag!=null?` · ${d.eag}${d.lag!=null?"–"+d.lag:""} Ma`:""} · ${eraName(d.eag)}</p>
+    <div class="kv"><b>OCC</b><span>${esc(d.oid||"")}</span></div>
+    <div class="kv"><b>REF</b><span>${esc(d.rid||"")}</span></div>
+    <div class="kv"><b>POINT</b><span>${d.lat.toFixed(3)}° · ${d.lng.toFixed(3)}° · present-day coordinates, not palaeo</span></div>
+    <div class="coords">Paleobiology Database API v1.2 · a published occurrence; its age is the reported interval, not a measured date</div>`;
+  wireClose();
+}
+fetch(PBDB_ORIGIN+"/data1.2/occs/list.json?lngmin=94&lngmax=122&latmin=-6&latmax=12&limit=500&show=coords,ages")
+ .then(r=>r.json()).then(j=>{
+   const recs=Array.isArray(j.records)?j.records:[];
+   fossilPts=recs.map(x=>{
+     const lat=Number(x.lat),lng=Number(x.lng),eag=x.eag!=null?Number(x.eag):null,lag=x.lag!=null?Number(x.lag):null;
+     if(!Number.isFinite(lat)||!Number.isFinite(lng))return null;
+     return {lat,lng,alt:0.006,r:0.14,c:eraColor(eag),kind:"fossil",taxon:x.tna||x.idn||"occurrence",oid:x.oid,rid:x.rid,eag,lag,oei:x.oei,
+       label:`<b style="color:${eraColor(eag)}">${esc(x.tna||x.idn||"occurrence")}</b> · ${esc(x.oei||eraName(eag))}${eag!=null?` (${eag}${lag!=null?"–"+lag:""} Ma)`:""}<br><span style="color:#9a9aa8;font-size:.85em">${esc(x.oid||"")} · PBDB · ${esc(x.rid||"")}</span>`};
+   }).filter(Boolean);
+   refreshPoints();
+   pipe("pipePbdb","ok","PBDB · "+fossilPts.length+" OCC"+(recs.length>=500?" · CAP":""));
+ }).catch(()=>{setTimeout(()=>pipe("pipePbdb","bad","PBDB · "+(cspHit(PBDB_ORIGIN)?"CSP-BLOCKED":"FAIL")),0);});
+$("lyrFossils").addEventListener("change",e=>{lyr.fossils=e.target.checked;refreshPoints();});
+
+/* read-only diagnostics for live probes (no controls exposed) */
+window.__earth4d={counts:()=>({fossils:fossilPts.length,trails:paleoTrails.length,paleoLabels:paleoLabels.length,dtTime,quakeWindow,
+  quakes:quakeWindow==="month"?(quakeMonth?quakeMonth.pts.length:0):quakePts.length,lyr:Object.assign({},lyr),csp:[...cspBlocked],scrubbing:scrubNow(),dtOk,keepNow:keepNow(),composed:Object.assign({},diag),bannerHidden:(($("dtBanner")||{}).hidden),sample:()=>{const r=(dtCache.get(String(dtTime))||[])[0];return r?{name:r.a.name,unassigned:r.unassigned,vtBegin:r.vtBegin,vtEnd:r.vtEnd,pid:r.pid}:null;}})};
 
 /* ── sticky TOC active state ── */
 (function(){

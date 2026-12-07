@@ -14,6 +14,11 @@ const featuredCases = [
     outcome: 'Shallowest flowing oil discovery recorded in the Malay Basin.',
   },
   {
+    id: 'puteri-basement',
+    decision: 'Originate and test a pre-Tertiary fractured granite basement play in the Malay Basin.',
+    outcome: 'Basement tested water-bearing (calibrating charge/seal risk bounds), while overlying K-5 sands discovered commercial hydrocarbons.',
+  },
+  {
     id: 'lebah-emas-1',
     decision: 'Test a frontier wildcat in the central Malay Basin, Group H–J sands.',
     outcome: '11 hydrocarbon-bearing intervals; opened a new hinge play fairway. Acreage subsequently entered commercial farm-out arrangements.',
@@ -257,7 +262,7 @@ export function Work() {
               </h2>
             </div>
             <span className="hidden sm:inline font-mono text-xs text-[#9AA0A8]">
-              3 Flagship Outcomes
+              4 Flagship Outcomes
             </span>
           </div>
 

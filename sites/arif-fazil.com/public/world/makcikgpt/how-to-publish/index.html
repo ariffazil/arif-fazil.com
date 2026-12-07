@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>How to publish on MakcikGPT</title><meta name="description" content="Exact paths, build order, gates and traps for any agent adding an article to MakcikGPT."><style>body{font-family:"DejaVu Serif",Georgia,serif;max-width:820px;margin:0 auto;padding:1.5rem;background:#0A0B0D;color:#EDEAE2;line-height:1.62}
+h1{font-size:1.7rem;margin:.2rem 0 1rem} h2{font-size:1.1rem;color:#E8B84B;margin:2rem 0 .5rem;border-bottom:1px solid #1F2937;padding-bottom:.3rem}
+pre{background:#0F172A;border:1px solid #1F2937;border-radius:8px;padding:.9rem;overflow-x:auto;font-size:.82rem}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:.86em;background:#161b22;padding:.1em .35em;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.84rem;margin:1rem 0} th,td{border:1px solid #1F2937;padding:.45rem .6rem;text-align:left;vertical-align:top} th{background:#111827}
+blockquote{border-left:3px solid #E8B84B;margin:1rem 0;padding:.2rem 0 .2rem 1rem;color:#c9d1d9} a{color:#E8B84B} ul{margin:.4rem 0 .9rem 1.2rem}</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://arif-fazil.com/world/makcikgpt/how-to-publish//#article",
+   "headline": "How to publish on MakcikGPT",
+   "url": "https://arif-fazil.com/world/makcikgpt/how-to-publish//",
+   "author": {
+    "@type": "Person",
+    "name": "Muhammad Arif bin Fazil",
+    "url": "https://arif-fazil.com/"
+   },
+   "inLanguage": "en",
+   "mainEntityOfPage": "https://arif-fazil.com/world/makcikgpt/how-to-publish//",
+   "description": "Exact paths, build order, gates and traps for any agent adding an article to MakcikGPT."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": "https://arif-fazil.com/world",
+     "name": "World"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": "https://arif-fazil.com/world/makcikgpt",
+     "name": "Makcikgpt"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": "https://arif-fazil.com/world/makcikgpt/how-to-publish",
+     "name": "How To Publish"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": "https://arif-fazil.com/world/makcikgpt/how-to-publish/index.html",
+     "name": "Index.Html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "How to publish on MakcikGPT"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head><body>
+<h1>How to publish an article on MakcikGPT</h1>
+
+<p><strong>Audience:</strong> any agent or human adding or editing an article. Read this before touching a file.</p>
+<p><strong>Last verified:</strong> 2026-11-27 · every path below was probed live that day.</p>
+
+<h2>0. The one rule that prevents the most damage</h2>
+
+<p>The site is <strong>static</strong>, served by Caddy from <code>/var/www/html/arif</code>. A deploy runs</p>
+<p><code>rsync -ac --delete</code> from the repo build output. That means:</p>
+
+<blockquote>Anything you write directly into the webroot and do not also put in the repo</blockquote>
+<blockquote><strong>will be deleted on the next deploy</strong>, and the build will not warn you.</blockquote>
+
+<p>Write to the repo, build, then copy. Or write both — but never only the webroot.</p>
+
+<h2>1. Where things actually are</h2>
+
+<table>
+<tr><th>What</th><th>Path</th></tr>
+<tr><td>Live docroot</td><td>`/var/www/html/arif` (**not** `/var/www/html`)</td></tr>
+<tr><td>Repo</td><td>`/root/arif-fazil.com` (branch `site/earth-clarity`)</td></tr>
+<tr><td>Repo web root</td><td>`sites/arif-fazil.com/public`</td></tr>
+<tr><td>Article source (canonical)</td><td>`sites/arif-fazil.com/src/data/makcikgpt/<slug>.ts`</td></tr>
+<tr><td>Discovery</td><td>`sites/arif-fazil.com/src/data/essays.json`</td></tr>
+<tr><td>Presentation</td><td>`sites/arif-fazil.com/src/data/makcikgpt/meta.presentation.json`</td></tr>
+<tr><td>Root indexes (served)</td><td>`/var/www/html/sitemap.xml`, `/var/www/html/llms.txt` (root, **not** `/arif/`)</td></tr>
+</table>
+
+<h2>2. Add an article — the five edits</h2>
+
+<ul><li><code>&lt;slug&gt;.ts</code> in <code>src/data/makcikgpt/</code>:</li>
+</ul><p>   ```ts</p>
+<p>   import type { ArticleContent } from &#x27;./types&#x27;;</p>
+<p>   const content: ArticleContent = { slug: &#x27;&lt;slug&gt;&#x27;, html: <code>&lt;h2&gt;...&lt;/h2&gt;</code> };</p>
+<p>   export default content;</p>
+<p>   ```</p>
+<ul><li><code>essays.json</code> — append an entry with <code>id</code>, <code>title</code>, <code>date</code>, <code>lang</code>, <code>series</code>, <code>tags</code>, <code>dest</code>,</li>
+</ul><p>   <code>seal</code>, <code>provenance_status</code>, <code>version_lineage</code>, <code>claim_register</code>.</p>
+<ul><li><code>meta.presentation.json</code> — key <code>&lt;slug&gt;</code>, value <code>{subtitle, domain, excerpt}</code>.</li>
+<li>Run the generators, in this order:</li>
+</ul><p>   ```bash</p>
+<p>   node scripts/generate-makcik-meta.cjs</p>
+<p>   node scripts/generate-makcik-index.cjs</p>
+<p>   node scripts/generate-md-mirrors.cjs</p>
+<p>   node scripts/generate-agent-shells.cjs</p>
+<p>   ```</p>
+<ul><li>Copy the build output to the live root:</li>
+</ul><p>   ```bash</p>
+<p>   cp public/world/makcikgpt/&lt;slug&gt;/index.html /var/www/html/arif/world/makcikgpt/&lt;slug&gt;/</p>
+<p>   cp public/makcikgpt-md/&lt;slug&gt;.md   /var/www/html/arif/makcikgpt-md/</p>
+<p>   cp public/makcikgpt-md/&lt;slug&gt;.html /var/www/html/arif/makcikgpt-md/</p>
+<p>   cp public/world/makcikgpt/index.html /var/www/html/arif/world/makcikgpt/index.html</p>
+<p>   ```</p>
+
+<h2>3. The gate that will stop you</h2>
+
+<p><code>generate-makcik-meta.cjs</code> fails closed with:</p>
+
+<pre><code>MAKCIK PARITY FAIL — essays.json ↔ meta.presentation.json slug sets differ
+  in essays.json, missing presentation: [&#x27;&lt;slug&gt;&#x27;]</code></pre>
+
+<p>That is not a bug. It means you skipped step 3. Fix the file, do not bypass the gate.</p>
+
+<h2>4. Before you call it done</h2>
+
+<pre><code>curl -s -o /dev/null -w &#x27;%{http_code}\n&#x27; https://arif-fazil.com/world/makcikgpt/&lt;slug&gt;
+curl -s https://arif-fazil.com/world/makcikgpt/ | grep -c &#x27;&lt;slug&gt;&#x27;      # hub listing
+curl -s https://arif-fazil.com/sitemap.xml | grep -c &#x27;&lt;slug&gt;&#x27;
+sha256sum /var/www/html/arif/world/makcikgpt/&lt;slug&gt;/index.html \
+          /root/arif-fazil.com/sites/arif-fazil.com/public/world/makcikgpt/&lt;slug&gt;/index.html</code></pre>
+
+<p>All four: 200, non-zero, non-zero, equal hashes. If the hashes differ, live and repo have drifted —</p>
+<p>next deploy will revert one of them.</p>
+
+<h2>5. Truth discipline (non-negotiable)</h2>
+
+<ul><li><code>seal: &quot;0&quot;</code> until the article is actually sealed. Never write 999 to look finished.</li>
+<li>Tag every claim: <code>OBS</code> observed · <code>DER</code> derived · <code>INT</code> interpretation · <code>HYP</code> hypothesis.</li>
+<li>Unread references get <code>[SEMAK]</code> and stay in the reference log.</li>
+<li>If a claim cannot lose, it is not a claim. Give it a falsifier and a dated review.</li>
+<li>AI-assisted drafts carry a provenance line. Do not let a machine draft stand as the human&#x27;s words.</li>
+</ul>
+<h2>6. Do not touch</h2>
+
+<p><code>genesis-statement.json</code> / <code>.sig</code> · <code>/999</code> chain · floor semantics (F8/F10/F12) · the <code>agy</code> hold ·</p>
+<p>anything under <code>/000</code> that is signed. Those are sovereign decisions, not editorial ones.</p>
+
+<h2>7. Known traps (each one cost someone an hour)</h2>
+
+<table>
+<tr><th>Trap</th><th>Symptom</th><th>Fix</th></tr>
+<tr><td>Editing `/var/www/html`</td><td>Page unchanged live</td><td>Live root is `/var/www/html/arif`</td></tr>
+<tr><td>Hand-writing the hub</td><td>Card appears, vanishes next build</td><td>Panels live in `generate-agent-shells.cjs`</td></tr>
+<tr><td>Editing `arif/llms.txt`</td><td>Content never served</td><td>Served file is `/var/www/html/llms.txt`</td></tr>
+<tr><td>Assuming one docroot</td><td>Edit lands, page unchanged</td><td>`/human` is served from `/var/www/html` (split-root); everything else from `/var/www/html/arif`. Check the Caddyfile `handle` block before editing.</td></tr>
+<tr><td>Trusting `grep` on one copy</td><td>"It's there" but 404</td><td>Check which file the URL resolves to (hash compare)</td></tr>
+<tr><td>Deploying with a dirty tree</td><td>Other lanes' work ships</td><td>`git status` first; park foreign files</td></tr>
+<tr><td>Same word, two counters</td><td>Numbers "conflict"</td><td>Check namespaces before calling a conflict (see `/000/counters.json`)</td></tr>
+</table>
+
+<p>Contact point for corrections: file a receipt under <code>/root/forge_work/receipts/</code> and link it here.</p>
+
+<p style="margin-top:2.5rem;font-size:.8rem;color:#6B7280">Every path in this page was probed live on 2026-11-27. If a path is wrong, fix the page — do not work around it.</p></body></html>

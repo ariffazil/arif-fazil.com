@@ -42,6 +42,8 @@ const SPA_ROUTES = [
   "graph",
   "evidence",
   "reality",
+  "orchestration",
+  "facts",
 ];
 
 const SKIP_FILES = new Set([
@@ -96,6 +98,18 @@ const ROUTE_META = {
     description: "The reality atlas: Earth, capital, institutions, and governed machines — each domain bounded by evidence.",
     path: "/reality/",
     h1: "Reality Domains",
+  },
+  orchestration: {
+    title: "Orchestration — how a request becomes an audited action · Arif Fazil",
+    description: "Agent deployment, authority boundaries, escalation paths, failure-mode documentation and monitoring inside arifOS: seven organs, thirteen floors, one sealed receipt per action.",
+    path: "/orchestration",
+    h1: "One request. One judge. One receipt.",
+  },
+  facts: {
+    title: "Facts — 20 dated, sourced statements about Arif Fazil and arifOS",
+    description: "Twenty atomic facts on the exploration record and the governed agent federation: each with one number, one date, and an evidence link. Raw material for verification and retrieval.",
+    path: "/facts",
+    h1: "Twenty facts",
   },
   evidence: {
     title: "Evidence Register — Arif Fazil",

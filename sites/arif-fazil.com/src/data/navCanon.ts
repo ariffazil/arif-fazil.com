@@ -1,7 +1,7 @@
 // AUTO-GENERATED from /root/web-canon/canon/navigation.json (generate-nav-canon.cjs)
 // DERIVED — never hand-edit. Edit canon, regenerate.
 // F2: this file must match canon exactly. Drift = entropy.
-// canon version: 7.4.0 · as_of: 2026-11-14 · trinity: DRAFT_FUTURE
+// canon version: 7.5.0 · as_of: 2026-11-29 · trinity: DRAFT_FUTURE
 
 export interface NavItem {
   label: string;
@@ -42,12 +42,6 @@ export const primaryNav: NavItem[] = [
     "external": false
   },
   {
-    "label": "MakcikGPT",
-    "href": "/makcikgpt",
-    "mode": "spa",
-    "external": false
-  },
-  {
     "label": "World",
     "href": "/world",
     "mode": "static",
@@ -78,6 +72,12 @@ export const secondaryNav: NavItem[] = [
     "label": "Map",
     "href": "/map/",
     "mode": "static",
+    "external": false
+  },
+  {
+    "label": "Tulisan peribadi",
+    "href": "/makcikgpt",
+    "mode": "spa",
     "external": false
   },
   {

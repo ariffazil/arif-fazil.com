@@ -42,7 +42,9 @@ function todayISO() {
 function buildSitemap(pieces) {
   const urls = [
     // L0 & Identity / Engagement
-    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "weekly", lastmod: "2026-11-29" },
+    { loc: `${SITE_BASE}/orchestration`, priority: 0.95, changefreq: "monthly", lastmod: "2026-11-29" },
+    { loc: `${SITE_BASE}/facts`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-29" },
     { loc: `${SITE_BASE}/about`, priority: 0.9, changefreq: "monthly" },
     { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly" },
     { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly" },
@@ -76,11 +78,11 @@ function buildSitemap(pieces) {
     // Room 3: World, Shadow Atlases, Geopolitics & 2027 Forecast
     { loc: `${SITE_BASE}/world/`, priority: 0.8, changefreq: "daily" },
     { loc: `${SITE_BASE}/world/petronas/shadow/`, priority: 0.85, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/petronas/shadow/tengku-muhammad-taufik/`, priority: 0.85, changefreq: "weekly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/world/petronas/shadow/tengku-muhammad-taufik/`, priority: 0.55, changefreq: "weekly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/world/politics/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/mahathir-mohamad/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.5, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.45, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/world/politics/shadow/mahathir-mohamad/`, priority: 0.45, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/world/politics/ns-election/`, priority: 0.8, changefreq: "weekly" },
     { loc: `${SITE_BASE}/world/politics/ns-election/compare/`, priority: 0.75, changefreq: "weekly" },
     { loc: `${SITE_BASE}/world/politics/ns-election/playbook/`, priority: 0.75, changefreq: "weekly" },
@@ -124,12 +126,12 @@ function buildSitemap(pieces) {
     { loc: `${SITE_BASE}/machines/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
   ];
   // Canonical landing first, then every onsite BM piece (M-series)
-  urls.push({ loc: CANONICAL_LANDING, priority: 0.85, changefreq: "daily" });
+  urls.push({ loc: CANONICAL_LANDING, priority: 0.5, changefreq: "weekly" });
   for (const p of pieces) {
     urls.push({
       loc: `${SITE_BASE}${p.dest.path}`,
-      priority: 0.7,
-      changefreq: "monthly",
+      priority: 0.3,
+      changefreq: "yearly",
     });
   }
 
@@ -157,7 +159,8 @@ function buildLlmsTxt(_pieces) {
   // MakcikGPT articles live in feed.xml + /llms-full.txt + /world/makcikgpt/.
   return `# arif-fazil.com
 
-> Personal public site of Muhammad Arif bin Fazil: exploration geoscience, evidence-first Earth intelligence, and governed agent-system architecture.
+> Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts.
+> Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries. Seven AI systems with a judge that is allowed to say no.
 
 This file is a curated map, not a sitemap and not a permission grant. Convention: llmstxt.org (not a ratified standard). Full dump: /llms-full.txt.
 Ditempa Bukan Diberi — forged, not given.
@@ -167,11 +170,12 @@ Brand: ARIF FAZIL
 Primary hubs:
 - Earth: https://arif-fazil.com/earth
 - Words: https://arif-fazil.com/words
-- MakcikGPT: https://arif-fazil.com/world/makcikgpt/
 - World: https://arif-fazil.com/world
 - Work: https://arif-fazil.com/work
 
 ## Start Here (Three Human Doors)
+- [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — seven organs, thirteen floors, one sealed receipt.
+- [Facts](https://arif-fazil.com/facts): Twenty-one dated, sourced statements with a number and an evidence link each.
 - [Ground / Earth](https://arif-fazil.com/earth/): Source-linked Earth model (GEOX). Computes. Does not adjudicate.
 - [Systems / Governance](https://arif-fazil.com/arifos/): Governance kernel — judge before execute. Not a model.
 - [Writing / Words](https://arif-fazil.com/words/): Essays, derivations, and doctrine.
@@ -211,8 +215,8 @@ Primary hubs:
 - [GitHub](https://github.com/ariffazil)
 - Three-link offer: [who](https://github.com/ariffazil) · [GEOX](https://github.com/ariffazil/GEOX) · [arifOS](https://github.com/ariffazil/arifOS)
 
-## Optional
-Civic commentary (MakcikGPT) is editorial, not the professional identity contract.
+## Optional — Tulisan peribadi (editorial)
+Personal writing and civic commentary: [MakcikGPT](https://arif-fazil.com/world/makcikgpt/). Editorial, not the professional identity contract, and deliberately not weighted above the field record.
 Canonical landing: ${CANONICAL_LANDING}
 Voice card: https://arif-fazil.com/world/makcikgpt/soul.md
 Index: https://arif-fazil.com/feed.xml (RSS) and https://arif-fazil.com/llms-full.txt (full dump).
@@ -284,6 +288,8 @@ function buildLlmsJson(pieces) {
     "/about": "who Arif is",
     "/human": "agent start-here contract — retrieve vs approval",
     "/institution/": "human / institutional briefing and engagement path",
+    "/orchestration": "how a request becomes an audited action — agent deployment, authority boundaries, escalation paths, failure-mode documentation, monitoring",
+    "/facts": "twenty dated, sourced atomic facts about the exploration record and the agent federation",
     "/earth/": "live source-linked Earth model; computes, does not adjudicate",
     "/000/": "genesis and wisdom archive — origin context for agents",
     "/999/": "trust and proof chamber — verification artifacts",
@@ -366,6 +372,8 @@ function buildPageJson() {
     route_model: {
       "/": "human L1 — three doors + briefing",
       "/about": "who",
+      "/orchestration": "operating answer to the agent-orchestrator question — with numbers",
+      "/facts": "atomic dated facts — RAG substrate",
       "/human": "agent start-here",
       "/institution/": "institutional briefing",
       "/earth/": "GEOX human globe",

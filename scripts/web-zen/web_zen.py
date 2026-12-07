@@ -7,10 +7,12 @@ do not re-discover 2026-07-23 deploy scars.
 Modes (GREEN unless noted):
   sense              Map source/live, commodity APIs, SPA routes, missions
   verify             Content-truth crawl (HTTP + body markers)
+  parity             Origin --resolve SHA-256 parity + split-root + organ contracts
+  browser            Headless Chrome (/usr/bin/google-chrome) desktop+mobile UI check
   orphan             Dry-run rsync --delete preview (YELLOW read)
   ephemeral          Generate → test → destroy disposable script (GREEN sandbox)
-  doctor             sense + verify + commodity + missions contract
-  caddy-reload-hint  Print safe reload path (does NOT mutate)
+  doctor             sense + verify + ephemeral smoke (--full adds parity + browser)
+  caddy-reload-hint  Print safe reload path (does NOT mutate; Caddy reload = T3 HOLD)
 
 Doctrine:
   Agent may create capability. Agent may NOT create authority.
@@ -121,6 +123,14 @@ TRUTH_MARKERS: dict[str, list[str]] = {
         "writing",
         "SERIES",
         "collection",
+    ],
+    "https://geox.arif-fazil.com/": [
+        "GEOX",
+        "Earth",
+    ],
+    "https://well.arif-fazil.com/": [
+        "Sovereign Homeostasis",
+        "OBSERVE",
     ],
 }
 
@@ -664,6 +674,20 @@ def cmd_doctor(args: argparse.Namespace) -> Report:
                 r.ok = False
         r.meta[part.mode] = part.meta
 
+    if args.full:
+        for sub in (cmd_parity, cmd_browser):
+            ns = argparse.Namespace(
+                timeout=max(args.timeout, 15),
+                url=None,
+                settle_ms=1200,
+            )
+            part = sub(ns)
+            for c in part.checks:
+                r.checks.append(c)
+                if not c.ok:
+                    r.ok = False
+            r.meta[part.mode] = part.meta
+
     # Ephemeral self-smoke (safe default task)
     eargs = argparse.Namespace(
         task="doctor-smoke: fetch missions verbs",
@@ -690,11 +714,204 @@ def cmd_doctor(args: argparse.Namespace) -> Report:
 
     # One-line agent instruction
     r.meta["agent_next"] = (
-        "If doctor OK: use missions not tool explorer. "
+        "If doctor OK: use web_zen.py parity + web_zen.py browser (or doctor --full) after edits. "
         "If oil/gas compute ENOENT: PYTHON_PATH (/root/venv missing); units may already be active — do not systemctl start. "
-        "If missions 404: check Caddy @spa_routes + caddy reload (in-process if systemd NAMESPACE fails). "
+        "Never reload Caddy without F13 approval (T3 HOLD). "
         "Never rsync --delete without: python3 scripts/web-zen/web_zen.py orphan --src ... --dest ..."
     )
+    return r
+
+
+_CF_CHALLENGE_RE = re.compile(
+    rb"<script[^>]*>(?:(?!</script>).)*?(?:__CF\$cv\$params|cdn-cgi/challenge-platform)(?:(?!</script>).)*?</script>",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def _fetch_origin_bytes(host: str, url: str, timeout: int = DEFAULT_TIMEOUT) -> tuple[int, bytes, str]:
+    """Fetch raw response bytes directly from local Caddy via curl --resolve <host>:443:127.0.0.1."""
+    marker = b"\n__HTTP_CODE__:"
+    cmd = [
+        "curl",
+        "-sS",
+        "-L",
+        "--max-time",
+        str(timeout),
+        "--resolve",
+        f"{host}:443:127.0.0.1",
+        "-H",
+        "User-Agent: Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0.0.0 Safari/537.36",
+        "-w",
+        "\n__HTTP_CODE__:%{http_code}",
+        url,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, timeout=timeout + 5)
+    except Exception as e:
+        return 0, b"", str(e)
+    raw = proc.stdout or b""
+    idx = raw.rfind(marker)
+    if proc.returncode != 0 or idx == -1:
+        err = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
+        return 0, b"", err or f"curl rc={proc.returncode}"
+    body = raw[:idx]
+    code_str = raw[idx + len(marker) :].decode("ascii", errors="replace").strip()
+    try:
+        code = int(code_str)
+    except ValueError:
+        code = 0
+    return code, body, ""
+
+
+def _normalized_sha256(data: bytes) -> str:
+    cleaned = _CF_CHALLENGE_RE.sub(b"", data)
+    return hashlib.sha256(cleaned).hexdigest()
+
+
+def cmd_parity(args: argparse.Namespace) -> Report:
+    """Origin SHA-256 parity (--resolve 127.0.0.1), split-root mirror parity, and organ contracts."""
+    r = Report(mode="parity", ts=utc_now(), ok=True)
+    origin_targets = [
+        ("arif-fazil.com", "https://arif-fazil.com/", Path("/var/www/html/arif/index.html")),
+        ("arif-fazil.com", "https://arif-fazil.com/human/", Path("/var/www/html/human/index.html")),
+        ("arif-fazil.com", "https://arif-fazil.com/institution/", Path("/var/www/html/institution/index.html")),
+        ("arif-fazil.com", "https://arif-fazil.com/llms.txt", Path("/var/www/html/llms.txt")),
+        ("arif-fazil.com", "https://arif-fazil.com/999/", Path("/var/www/html/arif/999/index.html")),
+        (
+            "arif-fazil.com",
+            "https://arif-fazil.com/earth/kinabalu-cross-section.html",
+            Path("/var/www/html/earth/kinabalu-cross-section.html"),
+        ),
+        ("geox.arif-fazil.com", "https://geox.arif-fazil.com/", Path("/var/www/html/geox/index.html")),
+        ("well.arif-fazil.com", "https://well.arif-fazil.com/", Path("/var/www/html/well/index.html")),
+        ("well.arif-fazil.com", "https://well.arif-fazil.com/llms.txt", Path("/var/www/html/well/llms.txt")),
+    ]
+    for host, url, disk_path in origin_targets:
+        if not disk_path.is_file():
+            r.add(f"origin.{url}", False, f"MISSING disk file {disk_path}", "RED")
+            continue
+        code, body, err = _fetch_origin_bytes(host, url, timeout=args.timeout)
+        disk_sha = _normalized_sha256(disk_path.read_bytes())
+        orig_sha = _normalized_sha256(body) if body else ""
+        match = code == 200 and bool(orig_sha) and orig_sha == disk_sha
+        detail = f"HTTP {code} origin={orig_sha[:12]} disk={disk_sha[:12]} ({disk_path})"
+        if err:
+            detail += f" err={err}"
+        r.add(f"origin.{url}", match, detail, "GREEN" if match else "RED")
+
+    # Disk-to-disk source/mirror invariants that must stay aligned
+    mirror_pairs = [
+        ("mirror.well_repo_vs_webroot", Path("/root/WELL/index.html"), Path("/var/www/html/well/index.html"), True),
+        (
+            "mirror.split.institution",
+            Path("/var/www/html/institution/index.html"),
+            Path("/var/www/html/arif/institution/index.html"),
+            True,
+        ),
+        (
+            "mirror.split.llms_txt",
+            Path("/var/www/html/llms.txt"),
+            Path("/var/www/html/arif/llms.txt"),
+            True,
+        ),
+        (
+            "mirror.split.kinabalu_section",
+            Path("/var/www/html/earth/kinabalu-cross-section.html"),
+            Path("/var/www/html/arif/earth/kinabalu-cross-section.html"),
+            True,
+        ),
+        (
+            "mirror.split.human_note",
+            Path("/var/www/html/human/index.html"),
+            Path("/var/www/html/arif/human/index.html"),
+            False,
+        ),
+    ]
+    for name, a, b, strict in mirror_pairs:
+        if not a.is_file() or not b.is_file():
+            r.add(name, not strict, f"missing copy a={a.exists()} b={b.exists()}", "ORANGE" if strict else "YELLOW")
+            continue
+        sa = hashlib.sha256(a.read_bytes()).hexdigest()[:12]
+        sb = hashlib.sha256(b.read_bytes()).hexdigest()[:12]
+        same = sa == sb
+        if strict:
+            r.add(name, same, f"{sa} vs {sb} ({a.name})", "GREEN" if same else "RED")
+        else:
+            r.add(
+                name,
+                True,
+                f"Caddy serves /var/www/html/human/ ({sa}); arif/human/={sb} ({'MATCH' if same else 'INTENTIONAL_RICH_ROOT'})",
+                "GREEN" if same else "YELLOW",
+            )
+
+    # Live organ contracts via origin
+    organ_endpoints = [
+        ("well.arif-fazil.com", "https://well.arif-fazil.com/health", None),
+        ("well.arif-fazil.com", "https://well.arif-fazil.com/mcp", "WELL"),
+        ("geox.arif-fazil.com", "https://geox.arif-fazil.com/health", None),
+    ]
+    for host, url, expected_text in organ_endpoints:
+        code, body, err = _fetch_origin_bytes(host, url, timeout=args.timeout)
+        txt = body.decode("utf-8", errors="replace")
+        json_ok = False
+        try:
+            json.loads(txt)
+            json_ok = True
+        except Exception:
+            json_ok = False
+        has_marker = (expected_text in txt) if expected_text else True
+        ok = code == 200 and json_ok and has_marker
+        detail = f"HTTP {code} json={json_ok} bytes={len(body)}"
+        if err:
+            detail += f" err={err}"
+        r.add(f"organ.{url}", ok, detail, "GREEN" if ok else "YELLOW")
+
+    return r
+
+
+def cmd_browser(args: argparse.Namespace) -> Report:
+    """Run headless /usr/bin/google-chrome Playwright verification via browser_probe.mjs."""
+    r = Report(mode="browser", ts=utc_now(), ok=True)
+    probe = SCRIPT_DIR / "browser_probe.mjs"
+    if not probe.is_file():
+        r.add("browser.probe_script", False, f"missing {probe}", "RED")
+        return r
+    cmd = ["node", str(probe), "--json", f"--settle-ms={args.settle_ms}"]
+    for u in args.url or []:
+        cmd.append(f"--url={u}")
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except Exception as e:
+        r.add("browser.exec", False, str(e), "RED")
+        return r
+
+    try:
+        data = json.loads(proc.stdout or "{}")
+    except Exception as e:
+        r.add("browser.parse", False, f"rc={proc.returncode} parse={e} stderr={proc.stderr[:300]}", "RED")
+        return r
+
+    if data.get("error"):
+        r.add("browser.runtime", False, str(data["error"]), "RED")
+        return r
+
+    results = data.get("results", [])
+    r.meta["total"] = len(results)
+    r.meta["passed"] = data.get("passed", 0)
+    r.meta["failed"] = data.get("failed", 0)
+    for item in results:
+        ok = bool(item.get("ok"))
+        label = f"browser.{item.get('viewport')}.{item.get('url')}"
+        if ok:
+            detail = f"HTTP {item.get('status')} text={item.get('textLen')} overflow={item.get('overflowPx')}px"
+            if item.get("wellChecks"):
+                detail += f" well={item['wellChecks']}"
+        else:
+            detail = f"FAIL {item.get('failures')} pageErrors={item.get('pageErrors')} consoleErrors={item.get('consoleErrors')}"
+        r.add(label, ok, detail, "GREEN" if ok else "RED")
+
+    if not results:
+        r.add("browser.results", False, "no results returned from browser_probe.mjs", "RED")
     return r
 
 
@@ -872,10 +1089,28 @@ def main(argv: list[str] | None = None) -> int:
     e.set_defaults(func=cmd_ephemeral)
 
     d = sub.add_parser(
-        "doctor", parents=[common], help="sense + verify + ephemeral smoke"
+        "doctor", parents=[common], help="sense + verify + ephemeral smoke (--full adds parity + browser)"
     )
     d.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+    d.add_argument("--full", action="store_true", help="also run origin parity and headless browser checks")
     d.set_defaults(func=cmd_doctor)
+
+    pr = sub.add_parser(
+        "parity",
+        parents=[common],
+        help="Origin --resolve SHA-256 parity + split-root mirrors + organ contracts",
+    )
+    pr.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+    pr.set_defaults(func=cmd_parity)
+
+    br = sub.add_parser(
+        "browser",
+        parents=[common],
+        help="Headless /usr/bin/google-chrome desktop+mobile check via browser_probe.mjs",
+    )
+    br.add_argument("--url", action="append", help="URL to check (repeatable; defaults to constellation suite)")
+    br.add_argument("--settle-ms", type=int, default=1200)
+    br.set_defaults(func=cmd_browser)
 
     c = sub.add_parser(
         "caddy-reload-hint", parents=[common], help="safe reload path (no mutation)"

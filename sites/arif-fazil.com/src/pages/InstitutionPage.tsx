@@ -81,7 +81,7 @@ export function InstitutionPage() {
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-[#C9C4B8]">
             <strong className="text-[#EDEAE2] font-semibold">ARIF FAZIL</strong> —
-            exploration geoscientist at PETRONAS Carigali, and builder of evidence-bounded agent
+            exploration geoscientist (13 years, offshore Malaysia) and builder of evidence-bounded AI
             systems. This page is the professional conversation path. It is not a sales funnel and
             not a doctrine dump.
           </p>

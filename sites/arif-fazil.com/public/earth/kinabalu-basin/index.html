@@ -245,6 +245,8 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 .map-btn.cyan.active{background:var(--accent-cyan);border-color:var(--accent-cyan)}
 
 #kinabaluMap{width:100%;height:580px;background:#080b12;position:relative}
+/* The dark base is OpenStreetMap's raster, darkened in the tile pane only, and only while it is the chosen base (class base-dark on the map). The overlays sit in their own panes and keep their colours. */
+#kinabaluMap.base-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.22) brightness(.8) contrast(1.02)}
 .map-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;padding:1rem 1.2rem;background:rgba(10,10,15,.95);border-top:1px solid var(--border-dim);font-size:.76rem}
 .hud-item{display:flex;flex-direction:column;gap:.2rem}
 .hud-item .lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;color:var(--text-secondary);text-transform:uppercase}
@@ -840,12 +842,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 <!-- Leaflet served from the same origin (_shared); external CDN fallback removed 2026-11-27: CSP script-src forbids unpkg and the local copy is the sanctioned lane -->
 <script src="/_shared/leaflet/leaflet.js"></script>
 <script>
-let kMap, kBaseLayer, kInspectMode = false;
+let kMap, kBaseLayer, kDarkCredit = null, kInspectMode = false;
 let kWellsGroup, kTransectGroup, kStructGroup, kQuakesGroup;
 
+// The dark base is OpenStreetMap's own raster tiles (keyless). CARTO's basemaps now need an API key:
+// they answer HTTP 200 with an "API KEY REQUIRED" watermark on every tile. The dark look is one rule
+// on the tile pane (#kinabaluMap.base-dark above), switched on in setKBaseLayer.
 const K_BASE_TILES = {
   macro: 'https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  dark: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
 };
 
@@ -991,6 +996,10 @@ function initKinabaluMap() {
 
 function setKBaseLayer(type) {
   if (kBaseLayer) kMap.removeLayer(kBaseLayer);
+  // The dark look belongs to the dark base only: the map carries the class while that base is shown.
+  kMap.getContainer().classList.toggle('base-dark', type === 'dark');
+  // The dark base's credit is shown by Leaflet's attribution control while that base is shown.
+  if (kDarkCredit) { kMap.removeControl(kDarkCredit); kDarkCredit = null; }
   document.getElementById('btnKLayerGeo').classList.remove('active');
   document.getElementById('btnKLayerSat').classList.remove('active');
   document.getElementById('btnKLayerDark').classList.remove('active');
@@ -1004,9 +1013,10 @@ function setKBaseLayer(type) {
     document.getElementById('btnKLayerSat').classList.add('active');
     document.getElementById('kinMapPipeStatus').textContent = 'BASE: ESRI HIGH-RES SATELLITE';
   } else if (type === 'dark') {
-    kBaseLayer = L.tileLayer(K_BASE_TILES.dark, { maxZoom: 16 }).addTo(kMap);
+    kBaseLayer = L.tileLayer(K_BASE_TILES.dark, { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(kMap);
+    kDarkCredit = L.control.attribution({ position: 'bottomright' }).addTo(kMap);
     document.getElementById('btnKLayerDark').classList.add('active');
-    document.getElementById('kinMapPipeStatus').textContent = 'BASE: CARTODB DARK MATTER';
+    document.getElementById('kinMapPipeStatus').textContent = 'BASE: OPENSTREETMAP · DARKENED';
   }
 }
 

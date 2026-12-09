@@ -185,6 +185,8 @@ body { padding: 0; background: var(--earth-paper); font-family: var(--sans); fon
 .gis-btn:hover { color: var(--earth-ink); border-color: var(--earth-ink-soft); }
 .gis-btn.active, .gis-btn.cyan.active { background: none; border-color: var(--earth-ember); color: var(--earth-ink); font-weight: 600; }
 #transectMap { background: var(--earth-paper); }
+/* The dark base is OpenStreetMap's raster, darkened in the tile pane only, and only while it is the chosen base (class base-dark on the map). The transect and the wells sit in their own panes and keep their colours. */
+#transectMap.base-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.22) brightness(.8) contrast(1.02); }
 .info-panel { gap: 0 32px; margin-top: 8px; }
 .card { padding: 18px 0 14px; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; }
 .card h3 { margin-bottom: 10px; padding-bottom: 0; border-bottom: 0; font: 600 16px/1.35 var(--sans); text-transform: none; letter-spacing: 0; color: var(--earth-ink); }
@@ -825,11 +827,14 @@ body { padding: 0; background: var(--earth-paper); font-family: var(--sans); fon
 <!-- Leaflet served from the same origin (_shared); external CDN fallback removed 2026-11-27: CSP script-src forbids unpkg and the local copy is the sanctioned lane -->
 <script src="/_shared/leaflet/leaflet.js"></script>
 <script>
-let tMap, tBaseLayer, tWellGroup;
+let tMap, tBaseLayer, tDarkCredit = null, tWellGroup;
+// The dark base is OpenStreetMap's own raster tiles (keyless). CARTO's basemaps now need an API key:
+// they answer HTTP 200 with an "API KEY REQUIRED" watermark on every tile. The dark look is one rule
+// on the tile pane (#transectMap.base-dark above), switched on in setTransectBase.
 const T_TILES = {
   macro: 'https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png',
   sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+  dark: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 };
 
 const T_POINTS = [
@@ -894,11 +899,20 @@ function initTransectMap() {
 
 function setTransectBase(type) {
   if (tBaseLayer) tMap.removeLayer(tBaseLayer);
+  // The dark look belongs to the dark base only: the map carries the class while that base is shown.
+  tMap.getContainer().classList.toggle('base-dark', type === 'dark');
+  // The dark base's credit is shown by Leaflet's attribution control while that base is shown.
+  if (tDarkCredit) { tMap.removeControl(tDarkCredit); tDarkCredit = null; }
   document.getElementById('btnTMapMacro').classList.remove('active');
   document.getElementById('btnTMapSat').classList.remove('active');
   document.getElementById('btnTMapDark').classList.remove('active');
 
-  tBaseLayer = L.tileLayer(T_TILES[type], { maxZoom: 15 }).addTo(tMap);
+  if (type === 'dark') {
+    tBaseLayer = L.tileLayer(T_TILES.dark, { maxZoom: 15, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(tMap);
+    tDarkCredit = L.control.attribution({ position: 'bottomright' }).addTo(tMap);
+  } else {
+    tBaseLayer = L.tileLayer(T_TILES[type], { maxZoom: 15 }).addTo(tMap);
+  }
   if (type === 'macro') document.getElementById('btnTMapMacro').classList.add('active');
   if (type === 'sat') document.getElementById('btnTMapSat').classList.add('active');
   if (type === 'dark') document.getElementById('btnTMapDark').classList.add('active');

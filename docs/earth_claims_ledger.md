@@ -766,7 +766,110 @@ the OUP page is 403 and the record above is the Crossref deposit.
 
 ---
 
-## 9. What this ledger does not do
+## 9. Part I — corrections after W3a, and the second witness
+
+### 9.1 CORRECTION — this lane's P0 live claim was FALSE
+
+The W2 report and `docs/earth_upgrade_plan.md` §P0.1 stated:
+
+> "A click on Mount Kinabalu currently tells the visitor the rock is Triassic, off
+> by roughly 200 million years."
+
+**That is false for the live site.** Re-probed 2026-12-10 against the live
+service at G. Kinabalu (6.05 N, 116.56 E), `POST .../MapServer/identify` returns
+**decoded labels, not codes**:
+
+```
+layerId 26 "Lithology of Sabah"
+  OBJECTID = '791'      GAM = 'Pliocene'    GAX = 'Miocene'
+  GLR = 'Lithodeme'     GLS = 'Intrusive'   (all str)
+```
+
+Running the shipped resolver on exactly those attributes:
+
+```
+age_basis   = string_period
+age_display = Miocene – Pliocene        <-- correct
+lithology_display (a.GLS) = "Intrusive" <-- correct, not the raw code 410
+```
+
+The `/query` shape is the one that carries **numeric codes** (`GAM: 222`), and
+that call site already passed the domain, so it decoded correctly too. The
+`numeric_ma` branch was **latent, not live**: reachable only if numeric codes
+arrived with no domain, which neither call site did.
+
+**What was actually wrong, and is now fixed** (`8a8ef88b`): the branch existed at
+all; `maForPeriodName` carried invented midpoints and a `9999` sentinel; `GLR`
+was never read; `GLS` could be printed as a raw code. The patch deletes the
+branch (fail closed → `AGE DECODING UNVERIFIED`), removes the invented numbers,
+and decodes rank and lithology. `scripts/test_earth_age_codes.mjs` pins all six
+behaviours and is wired into `verify_earth.sh` as check 8b.
+
+**The mission's interim mitigation — "output null for best_t_age/best_b_age" —
+was premised on the site being wrong, and would have deleted correct decoding.
+It was NOT applied.**
+
+### 9.2 Live state changed during this lane — deploy #3 landed
+
+| | before (W0, 01:38–01:55) | now (02:3x) |
+|---|---|---|
+| live earth tree | `3c31038f`, 54/54 | **`72df3554`, 54/54** |
+| `carbonate-provinces/index.html` sha | `e5a6e9a842b44e2e…` | `7ab27f6e72de180f…` |
+| branch-ahead-of-live | 11 earth commits | **0** |
+
+The 11 provenance-block commits are now **deployed**. Every "live is behind"
+statement in §1 of `docs/earth_sitemap.md` and in the W2 report is **superseded**.
+
+### 9.3 New defects found by the second witness, graded
+
+| # | witness claim | verdict | evidence |
+|---|---|---|---|
+| G-01 | §5 P0 premise refuted | **CONFIRMED** — matches this lane's own correction (§10.1) | live `/identify` returns labels |
+| G-02 | "wrong DOI live on sabah-observatory" | **REFUTED as stated** | The page reads `Hall (2013) doi:10.1016/j.jseaes.2013.04.010 · Vijayan, Foss & Stagg (2013)`. Crossref: that DOI **is** Hall's — *Contraction and extension in northern Borneo driven by subduction rollback*, JAES 76:399–411. It is attached to Hall, not to Vijayan. **The real gap:** Vijayan/Foss/Stagg is cited **with no DOI** while every neighbour carries one. Correct DOI is `10.1016/j.jseaes.2013.06.004` |
+| G-03 | Caddy `@bak_files` names only `.pre-obs-release-` / `.pre-deploy-` | **CONFIRMED** — verified at `/etc/caddy/vhosts/arif-fazil.com.conf` L63–69; `.pre-*` → 200, `.bak*` → 403; 11 vs 33 files; 0 secret matches | live probes |
+| G-04 | "G6 breach in zen — one geological sentence changed without approval" | **REFUTED** | Commit `04cf4f9b` carries the sovereign's order verbatim: *"Sovereign order 2026-12-09, verbatim: in the body, 'He also ties their start to the Middle Miocene Unconformity.' becomes 'He also ties the start of the major Miocene buildups to the Middle Miocene Unconformity.'"* Attribution before and hedge after are kept word for word. The witness read the diff without reading the commit message. The reworded sentence is also exactly the brief's own wording rule ("write 'major Miocene buildups'") |
+| G-05 | seed defects | partly confirmed, already in this ledger | — |
+
+### 9.4 Three new defects this lane had not found
+
+1. **The page claims a 61-value domain; the shipped code has 11.**
+   `macrostrat-ingestion/index.html` says *"Resolves JMG 61-value coded domain"*
+   and `jmg_normalize.js` carries the comment *"61-value JMG Coded Age Domain
+   (GAM / GAX)"* — while `JMG_AGE_DOMAIN` holds **11** entries. The page and the
+   comment both overstate the code. **Not fixed in W3a** — see §10.5.
+
+2. **Free-air gravity figures on a public page with no ledger row.**
+   `borneo-sections.html` prints *"+94 mGal over the Borneo hinterland, falls to
+   −37 mGal across the trough and fold belt, then recovers to about +20 mGal over
+   the Dangerous Grounds blocks"* and *"+94 to −37 to +20 mGal along B–B′"*,
+   described as *"sampled from global grids"*. The brief forbids publishing
+   unverified gravity figures. These are different numbers from the forbidden
+   −70 mGal, but they are the same class: a number on a public page with no
+   source row. **Needs a ledger row or removal.**
+
+3. **`jmg-viewport-layers.json` was 15 of 30 layers.** Fixed in W3a by adding a
+   top-level `domains` block fetched from all 30 layers (GAM 61, GAX 61, GLR 17,
+   GLS 33). The 15 layer records and their bboxes are byte-identical — `outSR`
+   does **not** reproject the service extent, so bboxes were deliberately not
+   regenerated.
+
+### 9.5 Not fixed in W3a, and why
+
+`jmg_normalize.js` still maps **11 of 61** codes with **3 label mismatches**
+(100 `Recent`→`Holocene`, 220 `Tertiary`→`Cenozoic`, 224 `Palaeogene`→`Paleogene`).
+Closing that needs an epoch-bound pair for every served label — Lopingian,
+Guadalupian, Cisuralian, Pridoli, Ludlow, Wenlock, Llandovery, the six
+Pennsylvanian/Mississippian sub-epochs, and the rest.
+
+**Those numbers were not written from memory.** The repo ships a bundled ICS
+timescale at `_shared/timescale/index.module.js` that carries them
+(`{name:"Tortonian",level:5,start:11.62,end:7.246}` and so on), and that is the
+source to read. Until they are extracted and cited, the honest state is: the
+label is right, the bound is absent, and `age_basis` says so.
+
+---
+
+## 10. What this ledger does not do
 
 - It does not rewrite any page.
 - It does not re-verify the builder's 11 provenance blocks claim-by-claim. The

@@ -350,7 +350,7 @@ drawn. The PB2002 label was already correct and was left alone.
 | replace the "4% unverified" figure | **nothing to replace** — 0 occurrences | none |
 | internal labels (Ω₀, A2UI, MCP) to a technical footer | **nothing to move** — all three are 0 occurrences | none |
 | "for the extra curious" folds for jargon | **1 exists**, on the hub; other pages have `<details>` folds not labelled that way | not changed |
-| short paragraphs | 43 prose paragraphs over 400 chars across 11 pages | **W3e-2 split 46 of them** |
+| short paragraphs | 43 prose paragraphs over 400 chars across 11 pages | **W3e-2 split 40 of them** |
 | Malay one-line gloss on the three doors | — | **NOT DONE — the brief says "optional, ask me"** |
 
 ### W3e.2 The splits — and the guarantee
@@ -390,6 +390,27 @@ tree. It is not this lane's defect and was not introduced by any edit here.
   possible and safe, but the page is protected and untouched.
 - **The Malay gloss on the three doors was not added.** The brief marks it
   "optional, ask me".
+
+### W3e.4a CORRECTION — the split count was wrong
+
+The W3e report and this document said **46 paragraphs split**. That number was
+never derived from anything; the measured count is **40**.
+
+Re-derived 2026-12-10 by counting `<p>` elements before and after each commit:
+
+| page | before | after | splits |
+|---|---|---|---|
+| `kinabalu-cross-section.html` | 65 | 78 | 13 |
+| `index.html` | 76 | 83 | 7 |
+| `kinabalu-basin/index.html` | 53 | 63 | 10 |
+| `macrostrat-ingestion/index.html` | 50 | 53 | 3 |
+| `borneo-sections.html` | 39 | 42 | 3 |
+| `malay-basin/index.html` | 41 | 45 | 4 |
+| **total** | | | **40** |
+
+The tool's own per-page output was 13 + 7 + 10 + 3 + 3 + 4 = 40, which matches
+the element count exactly. The "46" was an error in the prose, not in the work.
+A witness independently counted 42 by a different method; that is also not 40.
 
 ### W3e.5 Receipt correction
 

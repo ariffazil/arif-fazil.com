@@ -9,9 +9,6 @@
 <link rel="stylesheet" href="/_shared/design-system/components.css">
 <title>EARTH — The Dynamic Planet | Arif Fazil</title>
 <meta name="description" content="A live map of what the rocks are, where they are, and how sure we are. Click land. The answer names its source.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <style>
 /* ── PAGE-SPECIFIC: Globe, Hero, Deck, Veil, Pipes, Unit Panel ── */
@@ -199,38 +196,179 @@
 <meta property="og:image" content="https://arif-fazil.com/og-identity.png" />
 <link rel="canonical" href="https://arif-fazil.com/earth/" />
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=eb86bd65">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209b">
+
+<style>
+/* ── zen 2026-12-09 · the Earth hub in the family shell (SITE_CONSTITUTION RULE 1, RULE 3).
+   Shell (rail, type, footer, drawers) = /earth/earth-family-coat.css. This block keeps the globe
+   instrument and restores the hub's own sections, which had lost their stylesheet: hairline rows,
+   not boxes; ink, paper, ember and gold only. ── */
+
+/* hero: the globe on the left, the control deck in its own column, scrolling inside the viewport.
+   Before: the deck was 1273px tall inside a 900px hero and hung over the next section. */
+main#main-content { max-width: none; margin: 0; padding: 0; }
+.hero { height: calc(100vh - 101px); min-height: 640px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 24px; padding: 0 24px; box-sizing: border-box; }
+#globeViz { position: relative; inset: auto; height: max(640px, calc(100vh - 101px)); min-height: 0; min-width: 0; overflow: hidden; }
+.hero-title { top: 20px; left: 44px; max-width: min(500px, calc(100% - 464px)); padding: 22px 24px; border-radius: 2px; border-color: var(--hair); box-shadow: none; }
+.hero-title .kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+.hero-title h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem); line-height: 1.05; font-weight: 400 !important; letter-spacing: -.02em !important; }
+.hero-title p { margin: 0; max-width: 38rem; font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: var(--earth-ink-soft); }
+.hero-title .hint { margin: 14px 0 0; font: 500 12.5px/1.5 var(--mono); letter-spacing: .02em; color: var(--earth-gold); }
+.hero-title .onpage { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13.5px; line-height: 1.5; }
+.hero-title .onpage span { color: var(--earth-ink-soft); }
+.hero-title .onpage a { color: var(--earth-ink-soft); text-decoration: none; white-space: nowrap; }
+.hero-title .onpage a:hover, .hero-title .onpage a.active { color: var(--earth-ink); text-decoration: underline; text-decoration-color: var(--earth-ember); text-underline-offset: 3px; }
+
+.deck { position: relative; top: auto; right: auto; width: auto; max-height: calc(100vh - 125px); overflow-y: auto; overscroll-behavior: contain; margin: 12px 0; padding: 14px 16px; border-radius: 2px; border-color: var(--hair); scrollbar-width: thin; }
+.deck h4 { margin: 0 0 8px; font: 500 13px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ink); }
+.deck label { gap: 10px; padding: 6px 0; font-size: 14px; color: var(--earth-ink); }
+.deck .kindline { margin: 6px 0; font-size: 12.5px; line-height: 1.45; color: var(--earth-ink-soft); }
+.deck .seg button, .deck .waypoints button { min-height: 34px; font-size: 12.5px; letter-spacing: .02em; }
+.deck .quake-window { font-size: 13px; }
+.deck .quake-legend { font-size: 12px; }
+.deck select { font-size: 13px; }
+.deck .dt-ticks { font-size: 11px; }
+.deck .dt-read { font-size: 13px; }
+.deck .dt-keep { font-size: 13px; }
+.pipes { left: 44px; right: 372px; bottom: 16px; }
+#unitPanel { right: 368px; bottom: 16px; border-radius: 2px; }
+.dt-banner { left: 44px; max-width: min(560px, calc(100% - 464px)); }
+#transectPill { right: 368px; }
+
+@media (max-width: 768px) {
+  .hero { height: auto; min-height: 0; display: block; padding: 0; }
+  #globeViz { position: relative; height: 58vh; min-height: 380px; }
+  .hero-title { position: relative; top: auto; left: auto; right: auto; max-width: none; margin: 12px 16px 0; padding: 18px 18px 20px; }
+  .deck { position: relative; width: auto; max-height: none; overflow: visible; margin: 12px 16px; }
+  .pipes { left: 16px; right: 16px; bottom: auto; top: 12px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 12px; font-size: 11px; letter-spacing: .2px; }
+  #unitPanel { left: 16px; right: 16px; bottom: 16px; width: auto; }
+  #transectPill { right: 16px; }
+  .dt-banner { position: relative; left: auto; right: auto; bottom: auto; max-width: none; margin: 12px 16px 0; }
+}
+
+/* sections: one reading width, a hairline between, the family's kicker · h2 · lede */
+main > section { padding: clamp(34px, 5vw, 60px) 24px; border-top: 1px solid var(--hair); scroll-margin-top: 112px; }
+main > section > .container { max-width: 1100px; margin: 0 auto; padding: 0; }
+main .kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+main h2 { margin: 0 0 14px; font: 600 20px/1.25 var(--sans); letter-spacing: -.005em; }
+main .lede { margin: 0; max-width: 42rem; font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: var(--earth-ink-soft); }
+main .lede b { color: var(--earth-ink); }
+@media (max-width: 800px) { main > section { padding-left: 16px; padding-right: 16px; } }
+
+/* cards: hairline rows in a grid. One verb, one name, the page's own words. */
+.page-grid, .intent-grid, .dossier-grid, .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); column-gap: 24px; margin: 26px 0 8px; }
+.intent-grid, .dossier-grid, .study-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.page-card, .intent-card, .dossier-card, .study { display: flex; flex-direction: column; min-width: 0; padding: 18px 0 20px; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; box-shadow: none; color: inherit; text-decoration: none; }
+.page-card:hover, .intent-card:hover, .dossier-card:hover { transform: none; border-top-color: var(--earth-ember); box-shadow: none; }
+.page-card:hover h3, .intent-card:hover h3 { color: var(--earth-ember); }
+.page-card .verb, .intent-card .verb { margin: 0 0 8px; font: 500 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ember); }
+.page-card h3, .intent-card h3 { margin: 0 0 8px; font: 600 17px/1.3 var(--sans); letter-spacing: -.005em; color: var(--earth-ink); }
+.page-card p, .intent-card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--earth-ink-soft); }
+.intent-card .arrow { margin: 12px 0 0; font: 500 13px/1.4 var(--sans); letter-spacing: 0; color: var(--earth-gold); }
+.dossier-tag { display: inline-block; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; font: 500 12.5px/1.4 var(--mono); letter-spacing: .04em; text-transform: none; color: var(--earth-ink-soft); }
+.dossier-tag.gold { color: var(--earth-gold); background: none; }
+.dossier-card h3 { margin: 0 0 8px; font: 600 17px/1.3 var(--sans); color: var(--earth-ink); }
+.dossier-subtitle { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--earth-ink-soft); }
+.dossier-cta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
+.dossier-cta .arrow { font: 500 13px/1.5 var(--sans); letter-spacing: 0; color: var(--earth-gold); text-decoration: none; }
+.dossier-cta .arrow:hover { color: var(--earth-ink); }
+.also { margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--earth-ink-soft); }
+
+/* what the map is made of: four counts as hairline rows */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 24px; margin: 26px 0 8px; }
+.stat { padding: 16px 0 18px; border: 0; border-top: 1px solid var(--hair); background: none; }
+.stat .num { font: 400 34px/1.1 var(--serif); letter-spacing: -.01em; color: var(--earth-ink); font-variant-numeric: tabular-nums; }
+.stat .num.gold { color: var(--earth-gold); }
+.stat .lbl { margin: 6px 0 0; font-size: 14.5px; letter-spacing: 0; text-transform: none; color: var(--earth-ink-soft); }
+.stat .src { margin: 6px 0 0; font: 400 12.5px/1.4 var(--mono); color: var(--earth-ink-soft); }
+
+/* the real query: the question on the left, the answer on the right */
+.example-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; margin: 26px 0 8px; border: 0; border-radius: 0; background: none; overflow: visible; }
+.term, .result { min-width: 0; padding: 18px 0 20px; border-top: 1px solid var(--hair); }
+.term .dots { display: none; }
+.term .label { display: block; margin: 0 0 10px; font: 500 12.5px/1.4 var(--mono); color: var(--earth-ink-soft); }
+.term .query { font: 400 13px/1.7 var(--mono); color: var(--earth-ink); }
+.query .c-dim { color: var(--earth-ink-soft); }
+.query .c-cyan { color: var(--earth-gold); }
+.query .cursor { display: inline-block; width: .6em; height: 1em; background: var(--earth-gold); vertical-align: -.12em; }
+.result .swatch { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 2px; vertical-align: baseline; }
+.result h3 { margin: 0 0 6px; font: 600 17px/1.3 var(--sans); color: var(--earth-ink); }
+.result .age { margin: 0 0 8px; font: 500 13px/1.4 var(--mono); color: var(--earth-gold); }
+.result .lith { margin: 0; font-size: 15px; line-height: 1.55; color: var(--earth-ink); }
+.result .ref { margin: 10px 0 0; font-size: 13.5px; line-height: 1.55; font-style: normal; color: var(--earth-ink-soft); }
+.result .coords { margin: 8px 0 0; font: 400 12.5px/1.4 var(--mono); color: var(--earth-ink-soft); }
+@media (max-width: 760px) { .example-panel { grid-template-columns: 1fr; } }
+
+/* where you are on this page: the five steps as one quiet line */
+main nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 18px 0 0; padding: 0; font-size: 13.5px; line-height: 1.5; color: var(--earth-ink-soft); }
+main nav.crumbs .crumb.now { color: var(--earth-ink); }
+main nav.crumbs .sep { color: var(--earth-ember); }
+
+/* deep time, the curious drawer, the paper trail */
+.eon-note { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--earth-ink-soft); }
+.eon-note b { color: var(--earth-ink); }
+.deeptime .scale { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 10px; font: 400 12.5px/1.4 var(--mono); color: var(--earth-ink-soft); }
+details.collapsible { margin-top: 20px; border: 0; border-top: 1px solid var(--hair); }
+details.collapsible summary { padding: 14px 0; cursor: pointer; list-style: none; font: 500 15px/1.4 var(--sans); color: var(--earth-ink-soft); }
+details.collapsible summary::-webkit-details-marker { display: none; }
+details.collapsible summary::before { content: "+"; margin-right: 10px; color: var(--earth-ember); }
+details.collapsible[open] summary::before { content: "−"; }
+details.collapsible .body { padding: 0 0 18px; }
+.prose { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--earth-ink); }
+.study .tag { align-self: flex-start; margin: 0 0 10px; padding: 2px 8px; border: 1px solid var(--hair); border-radius: 999px; font: 500 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--earth-ink-soft); }
+.study .tag.gold { border-color: var(--earth-gold); color: var(--earth-gold); }
+.study h3 { margin: 0 0 6px; font: 600 16px/1.35 var(--sans); color: var(--earth-ink); }
+.study .meta { margin: 0 0 8px; font: 400 12.5px/1.4 var(--mono); color: var(--earth-gold); }
+.study p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--earth-ink-soft); }
+.study a.go { margin: 12px 0 0; font: 500 13px/1.4 var(--sans); letter-spacing: 0; color: var(--earth-gold); }
+.study-empty { margin: 26px 0 8px; padding: 20px 0 22px; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: none; text-align: left; }
+.study-empty .n { font: 400 22px/1.2 var(--serif); color: var(--earth-ink); }
+.study-empty p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--earth-ink-soft); }
+
+/* audit drawers: the family's quiet row */
+.audit-drawer { max-width: none; margin-top: 18px; padding: 0; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; }
+.audit-drawer summary { font: 500 15px/1.4 var(--sans); letter-spacing: 0; color: var(--earth-ink-soft); }
+.audit-drawer p { margin: 0 0 10px; font-size: 14px; line-height: 1.6; color: var(--earth-ink-soft); }
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ══ CANONICAL FEDERATION NAVBAR (ALIGNED WITH ALL SURFACES) ══ -->
 <div id="fed-nav-root"></div>
-<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+
 <script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
 <script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/" aria-current="page">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock &amp; faults</a>
-  <a href="/earth/carbonate-provinces/">Carbonates</a>
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>The Dynamic Earth</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
-<!-- ══ ZEN FLOATING SUB-DOCK (PAGE JUMP) ══ -->
-<nav class="earth-zen-dock" aria-label="Earth sections" id="earthToc">
-  <a href="#top" class="active">◈ Globe</a>
-  <a href="#example">Click Sabah</a>
-  <a href="#what">Three doors</a>
-  <a href="#dossiers">Dossiers</a>
-  <a href="#deeptime">Deep time</a>
-  <a href="#geox-agentic-web">GEOX</a>
-</nav>
-
-<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <main id="main-content">
 
@@ -242,7 +380,8 @@
     <div class="kicker">LIVE MAP OF THE ROCKS</div>
     <h1>The Dynamic<br>Earth.</h1>
     <p>A live map of what the rocks are, where they are, and how sure we are. Click land. Get the rock under your finger. Oceans are still thinly mapped.</p>
-    <div class="hint">▸ CLICK ANYWHERE ON LAND — ASK THE ROCKS WHAT THEY ARE · ◈ <span id="wellCount">…</span> WELLS MAPPED · COORDINATES WITHHELD</div>
+    <div class="hint">▸ Click anywhere on land — ask the rocks what they are · ◈ <span id="wellCount">…</span> wells mapped · coordinates withheld</div>
+    <nav class="onpage" id="earthToc" aria-label="On this page"><span>On this page</span><a href="#pages">Every page</a><a href="#example">Click Sabah</a><a href="#what">Three doors</a><a href="#dossiers">Dossiers</a><a href="#deeptime">Deep time</a><a href="#geox-agentic-web">GEOX</a></nav>
   </div>
 
   <div class="deck">
@@ -286,7 +425,7 @@
       <button type="button" data-geo-mode="MACROSTRAT" aria-pressed="false" title="Query Macrostrat API v2 only">MACRO</button>
       <button type="button" data-geo-mode="CONTRAST" aria-pressed="false" title="Contrast: JMG MyGEMS live vs Macrostrat, side by side">CONTRAST</button>
     </div>
-    <p id="jmgNote" style="font-size:.72rem;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
+    <p id="jmgNote" style="font-size:13px;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
     <div class="waypoints">
       <button id="wpWells" data-pov="">◈ My wells · Malay Basin</button>
       <button data-pov="4.2,102.2,1.8">◈ Peninsular Malaysia (JMG 1:500k)</button>
@@ -360,6 +499,28 @@
   </noscript>
 </div>
 
+<!-- ══ EVERY EARTH PAGE · one click to each page of the family (zen 2026-12-09) ══ -->
+<section id="pages" aria-label="Every Earth page">
+  <div class="container">
+    <div class="kicker">Earth pages</div>
+    <h2>Every Earth page, one click away</h2>
+    <p class="lede">Nine of these ten pages sit in the rail at the top of every Earth page. The tenth is the survey-map reference.</p>
+    <div class="page-grid">
+      <a class="page-card" href="/earth/malay-basin/"><span class="verb">Read the dossier</span><h3>Malay Basin</h3><p>The founder's home waters — 13+ years reading rocks offshore Peninsular Malaysia. Mature gas province with significant oil in Groups H and I.</p></a>
+      <a class="page-card" href="/earth/malay-basin-cross-section.html"><span class="verb">Open the section</span><h3>Malay section</h3><p>SRTM topography over the Group A–M stratigraphy, a Cenozoic failed rift with Miocene inversion, and the four founder wells.</p></a>
+      <a class="page-card" href="/earth/kinabalu-basin/"><span class="verb">Read the dossier</span><h3>Kinabalu Basin</h3><p>The Kinabalu Basin sits on the NW Sabah shelf, a fold-thrust belt that took ~55 million years to fold, fault, fill, and forget.</p></a>
+      <a class="page-card" href="/earth/kinabalu-cross-section.html"><span class="verb">Open the section</span><h3>Sabah section</h3><p>Regional 833 km geological cross-section across Northwest Borneo: Dangerous Grounds microcontinent, deepwater Sabah Trough, fold-thrust belt, Crocker Range, Mount Kinabalu, and Sulu Sea.</p></a>
+      <a class="page-card" href="/earth/borneo-sections.html"><span class="verb">Open the transects</span><h3>NW Borneo</h3><p>A 487 km dip section and a 295 km strike section across the Baram–North Luconia and NW Sabah deepwater margins, sourced from open geoscience datasets.</p></a>
+      <a class="page-card" href="/earth/sabah-observatory/"><span class="verb">Open the observatory</span><h3>Observatory</h3><p>Seven competing models, one section, each with the observation that would kill it.</p></a>
+      <a class="page-card" href="/earth/macrostrat-ingestion/"><span class="verb">Open the map</span><h3>Bedrock &amp; faults</h3><p>Malaysia’s bedrock and major faults at 1:500,000, from JMG MyGEMS, shown side by side with Macrostrat’s global baseline.</p></a>
+      <a class="page-card" href="/earth/carbonate-provinces/"><span class="verb">Read the provinces</span><h3>Carbonates</h3><p>Central Luconia, the Dangerous Grounds, and the Spratly reefs. Three published endings inside two provinces. Seismic shape is not the crust underneath.</p></a>
+      <a class="page-card" href="/earth/lifecycle/"><span class="verb">See the coverage</span><h3>What GEOX covers</h3><p>Honest lifecycle coverage and live build-time telemetry of GEOX subsurface tools from Exploration through Abandonment / CCS-MRV.</p></a>
+      <a class="page-card" href="/earth/jmg-reference.html"><span class="verb">Open the reference map</span><h3>JMG MyGEMS bedrock map</h3><p>The JMG MyGEMS 1:500,000 bedrock map of Malaysia, shown live from JMG’s own server in a reference viewer. Nothing is copied or re-hosted.</p></a>
+    </div>
+    <p class="also">Also here: <a href="/earth/kinabalu-basin.pdf">Kinabalu Basin — Geological Dossier (PDF)</a> · Earth on the <a href="/map/#earth">site map</a></p>
+  </div>
+</section>
+
 <!-- ══ LIVE EXAMPLE ══ -->
 <section id="example" aria-label="Live example - what clicking the Earth returns">
   <div class="container">
@@ -415,24 +576,24 @@
 
     <div class="intent-grid">
       <a class="intent-card" href="#top" aria-label="Explore Earth - click anywhere on land">
-        <span class="verb">EXPLORE EARTH</span>
+        <span class="verb">Explore Earth</span>
         <h3>Click the planet.</h3>
         <p>Drop a pin on land. Bedrock unit, age, and source — live from the pipe.</p>
-        <span class="arrow">SCROLL UP · CLICK THE GLOBE</span>
+        <span class="arrow">Scroll up and click the globe</span>
       </a>
 
       <a class="intent-card" href="#dossiers" aria-label="Explore Basins - read geology history">
-        <span class="verb">EXPLORE BASINS</span>
+        <span class="verb">Explore basins</span>
         <h3>Read a basin.</h3>
         <p>The crust sags, fills, cooks. Malay and Kinabalu basins, through founder-signed wells.</p>
-        <span class="arrow">OPEN BASIN DOSSIERS ↓</span>
+        <span class="arrow">Open the basin dossiers ↓</span>
       </a>
 
       <a class="intent-card" href="https://geox.arif-fazil.com/" aria-label="Open GEOX - evidence engine">
-        <span class="verb">OPEN GEOX</span>
+        <span class="verb">Open GEOX</span>
         <h3>Ask, and see the source.</h3>
         <p>GEOX shows where an answer came from. It does not decide for you.</p>
-        <span class="arrow">LAUNCH GEOX ↗</span>
+        <span class="arrow">Launch GEOX ↗</span>
       </a>
     </div>
 
@@ -466,8 +627,8 @@
     <h2>◈ The Malay Basin — home waters that held gas</h2>
     <p class="lede">So what: a sag in the crust filled with sand and mud, and later held gas. A failed rift under Sundaland, about 40 million years of fill, layers Group A to M. Four wells I worked on myself stay a field record, not public evidence, and the map shows them at basin level, not at the wellhead. The full story lives on its own page.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
-      <a class="intent-card" href="/earth/malay-basin/"><span class="verb">DOSSIER</span><h3>Malay Basin · 6 sections</h3><p>Rift fill, Groups A→M, source–reservoir–seal, PSEC.</p><span class="arrow">OPEN DOSSIER ↗</span></a>
-      <a class="intent-card" href="/earth/malay-basin-cross-section.html"><span class="verb">TRANSECT</span><h3>NW–SE cross-section</h3><p>Four wells tied to the regional transect A–A′.</p><span class="arrow">OPEN CROSS-SECTION ↗</span></a>
+      <a class="intent-card" href="/earth/malay-basin/"><span class="verb">Read the dossier</span><h3>Malay Basin · 6 sections</h3><p>Rift fill, Groups A→M, source–reservoir–seal, PSEC.</p><span class="arrow">Open the dossier ↗</span></a>
+      <a class="intent-card" href="/earth/malay-basin-cross-section.html"><span class="verb">Open the section</span><h3>NW–SE cross-section</h3><p>Four wells tied to the regional transect A–A′.</p><span class="arrow">Open the cross-section ↗</span></a>
     </div>
   </div>
 </section>
@@ -484,8 +645,8 @@
         <a href="/earth/kinabalu-basin/" style="text-decoration:none;color:inherit"><h3>◈ Kinabalu Basin</h3></a>
         <p class="dossier-subtitle">Offshore NW Sabah · Cenozoic active fold-thrust belt and post-MMU clastic play.</p>
         <div class="dossier-cta">
-          <a class="arrow" href="/earth/kinabalu-basin/">▸ READ THE DOSSIER</a>
-          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ CROSS-SECTION</a>
+          <a class="arrow" href="/earth/kinabalu-basin/">Read the dossier</a>
+          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">Open the cross-section</a>
         </div>
       </div>
       <div class="dossier-card">
@@ -493,8 +654,8 @@
         <a href="/earth/malay-basin/" style="text-decoration:none;color:inherit"><h3>◈ Malay Basin</h3></a>
         <p class="dossier-subtitle">Offshore Peninsular Malaysia · Cenozoic failed rift + Miocene inversion; mature gas province.</p>
         <div class="dossier-cta">
-          <a class="arrow" href="/earth/malay-basin/">▸ READ THE DOSSIER</a>
-          <a class="arrow xs" href="/earth/malay-basin-cross-section.html">▸ CROSS-SECTION</a>
+          <a class="arrow" href="/earth/malay-basin/">Read the dossier</a>
+          <a class="arrow xs" href="/earth/malay-basin-cross-section.html">Open the cross-section</a>
         </div>
       </div>
       <div class="dossier-card">
@@ -502,8 +663,8 @@
         <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer" style="text-decoration:none;color:inherit"><h3>◈ JMG MyGEMS</h3></a>
         <p class="dossier-subtitle">Official 1:500,000 Malaysian national bedrock mapping across 13 states + FT, wired live into AUTO / JMG / CONTRAST, alongside the Macrostrat ingestion workbench.</p>
         <div class="dossier-cta">
-          <a class="arrow" href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">▸ LAUNCH OFFICIAL PORTAL ↗</a>
-          <a class="arrow xs" href="/earth/macrostrat-ingestion/">▸ MACROSTRAT WORKBENCH</a>
+          <a class="arrow" href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">Launch the official portal ↗</a>
+          <a class="arrow xs" href="/earth/macrostrat-ingestion/">Macrostrat workbench</a>
         </div>
       </div>
       <div class="dossier-card">
@@ -511,8 +672,8 @@
         <a href="/earth/macrostrat-ingestion/#fault-register" style="text-decoration:none;color:inherit"><h3>◈ Fault &amp; Map Resources</h3></a>
         <p class="dossier-subtitle">Malaysia &amp; surrounding SE Asia fault, memoir, seismic, and regional compilation pointer inventory — resource register, not a fault database; licence status per source.</p>
         <div class="dossier-cta">
-          <a class="arrow" href="/earth/macrostrat-ingestion/#fault-register">▸ OPEN FAULT REGISTER</a>
-          <a class="arrow xs" href="/earth/data/fault_resources.json">▸ REGISTER JSON</a>
+          <a class="arrow" href="/earth/macrostrat-ingestion/#fault-register">Open the fault register</a>
+          <a class="arrow xs" href="/earth/data/fault_resources.json">Open the register as a data file</a>
         </div>
       </div>
       <div class="dossier-card">
@@ -520,8 +681,8 @@
         <a href="/earth/carbonate-provinces/" style="text-decoration:none;color:inherit"><h3>◈ Two carbonate provinces</h3></a>
         <p class="dossier-subtitle">Central Luconia, Dangerous Grounds, and the Spratly reefs. Three published endings. Shape on seismic is not the crust underneath.</p>
         <div class="dossier-cta">
-          <a class="arrow" href="/earth/carbonate-provinces/">▸ READ THE THREE ENDINGS</a>
-          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">▸ SABAH SECTION</a>
+          <a class="arrow" href="/earth/carbonate-provinces/">Read the three endings</a>
+          <a class="arrow xs" href="/earth/kinabalu-cross-section.html">Open the Sabah section</a>
         </div>
       </div>
     </div>
@@ -680,28 +841,28 @@
     <p class="lede">GEOX shows its sources and does not decide for you. This page is the map. GEOX is the engine behind the questions.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin-top:.8rem">
       <a class="intent-card" href="https://geox.arif-fazil.com/mcp" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Ask the engine</span>
-        <h3 style="font-size:1rem">Question in, evidence out</h3>
-        <p style="font-size:.8rem">A read-only Earth engine. Every answer arrives with the source that produced it.</p>
-        <span class="arrow">OPEN THE ENGINE ↗</span>
+        <span class="verb">Ask the engine</span>
+        <h3>Question in, evidence out</h3>
+        <p>A read-only Earth engine. Every answer arrives with the source that produced it.</p>
+        <span class="arrow">Open the engine ↗</span>
       </a>
       <a class="intent-card" href="https://geox.arif-fazil.com/apps/evidence-v1/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Evidence cards</span>
-        <h3 style="font-size:1rem">See what is known</h3>
-        <p style="font-size:.8rem">Each card shows what is known, how certain it is, and where it came from.</p>
-        <span class="arrow">OPEN SURFACES ↗</span>
+        <span class="verb">Evidence cards</span>
+        <h3>See what is known</h3>
+        <p>Each card shows what is known, how certain it is, and where it came from.</p>
+        <span class="arrow">Open the surfaces ↗</span>
       </a>
       <a class="intent-card" href="https://geox.arif-fazil.com/basins/kinabalu/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">BASIN COCKPIT</span>
-        <h3 style="font-size:1rem">Kinabalu basin</h3>
-        <p style="font-size:.8rem">Stratigraphy, wells, prospect framing — every number carries a source.</p>
-        <span class="arrow">OPEN COCKPIT ↗</span>
+        <span class="verb">Basin cockpit</span>
+        <h3>Kinabalu basin</h3>
+        <p>Stratigraphy, wells, prospect framing — every number carries a source.</p>
+        <span class="arrow">Open the cockpit ↗</span>
       </a>
       <a class="intent-card" href="https://geox.arif-fazil.com/viewer/" target="_blank" rel="noreferrer">
-        <span class="verb" style="font-family:var(--mono);font-size:.62rem;letter-spacing:1px">Rendered views</span>
-        <h3 style="font-size:1rem">GEOX viewer</h3>
-        <p style="font-size:.8rem">Live surfaces, rendered. If a pipe is down, the card says so.</p>
-        <span class="arrow">OPEN VIEWER ↗</span>
+        <span class="verb">Rendered views</span>
+        <h3>GEOX viewer</h3>
+        <p>Live surfaces, rendered. If a pipe is down, the card says so.</p>
+        <span class="arrow">Open the viewer ↗</span>
       </a>
     </div>
   </div>
@@ -729,8 +890,10 @@
   <p>Data pipes: live Macrostrat carto tiles (the stored Malaysia mosaic is not on this server) — <a href="https://macrostrat.org">Macrostrat</a> (CC-BY 4.0) · Malaysia bedrock (1:500,000) &amp; Major_Fault/FeatureServer/5 (scale UNKNOWN, licence UNKNOWN — live reference only, no redistribution) — <a href="https://www.jmg.gov.my/en/online-services.html">JMG MyGEMS</a> · earthquakes — <a href="https://earthquake.usgs.gov">USGS</a> (24 h all, 7 d M4.5+, 30 d M2.5+), coloured by focal depth · plate boundaries — PB2002 (Bird, 2003), subduction or type unset in this file · plate reconstructions — <a href="https://gws.gplates.org">GPlates Web Service</a> (EarthByte), model ZAHIROVIC2022, anchor plate 0 (mantle frame) · fossils — <a href="https://paleobiodb.org">Paleobiology Database</a> API v1.2 (Sundaland box, 94–122°E / 6°S–12°N, up to 500 occurrences) · globe engine — globe.gl. Satellite base — Esri World Imagery (for reference). Seafloor relief is not drawn. Volcano dots are a GVP catalog extract (last eruption year 2020 or later, retrieved 2026-12-07), not the weekly narrative. The Kinabalu section still cites GEBCO_2019; that depth was not remeasured.</p>
   <p class="tierline"><span class="tier-pill" data-tier="LIVE">Live data</span> · <span class="tier-pill" data-tier="SOURCED">Published</span> · <span class="tier-pill" data-tier="INTERPRETED">Interpreted</span> · <span class="tier-pill" data-tier="SYNTHETIC">Teaching</span> · <span class="tier-pill" data-tier="WITNESS">Field record</span></p>
   <details class="audit-drawer"><summary>Data sources &amp; verification — how to read the labels, well policy, provenance</summary>
+    <div class="audit-body">
     <p>Wells and studies come from one register, kept as a file (<a href="/earth/data/wells.json" data-machine-file="wells.json">the well register</a>). Wells listed by name only carry no coordinates, depths or results. Wells I worked on myself carry a signed field record and nothing more — a private record, not public evidence, and not citable as such. Map markers are approximate, at basin level.</p>
     <p>Every number carries a source: <b>Live</b> = read from public data services at load time (withheld if a service fails, with a fetch-time receipt) · <b>Published</b> = literature with citation · <b>Interpreted</b> = human geological reading · <b>Teaching</b> = schematic geometry, not data · <b>Field record</b> = my own experience, not externally verifiable. Some of this page is a sketch or unreviewed, and it is labelled. A demonstration point on this page is not a disclosed well site, and no well tie is asserted unless stated. The universal “nothing here is claimed unobserved” wording was withdrawn 2026-10-26 because it conflicted with this page’s mixed sources.</p>
+    </div>
   </details>
   <p>An organ of the arifOS federation · <a href="/map/#earth">site map</a> · <a href="https://arif-fazil.com">arif-fazil.com</a> · <a href="https://geox.arif-fazil.com/">GEOX ↗</a></p>
 </footer>
@@ -868,7 +1031,7 @@ try{
 }
 
 function size(){if(world&&el)world.width(el.clientWidth).height(el.clientHeight);}
-window.addEventListener("resize",size);size();
+window.addEventListener("resize",size);size();window.addEventListener("load",size);
 if(world)world.pointOfView({lat:8,lng:104,altitude:2.3});
 
 /* ── composed layers ──

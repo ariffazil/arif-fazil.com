@@ -132,7 +132,21 @@ details.audit-drawer > summary:hover { color: var(--earth-ink); }
 .toc a { display: block; padding: 4px 0; font: 400 15px/1.5 var(--sans); letter-spacing: 0; color: var(--earth-ink-soft); text-decoration: none; }
 .toc a:hover { color: var(--earth-ink); }
 .toc a .num { display: inline-block; min-width: 1.7em; margin-right: 4px; font: 500 12.5px/1.5 var(--mono); color: var(--earth-ember); }
-@media (min-width: 1200px) { .toc { top: 7.5625rem; } }
+/* Fixed from 1200px up: a 220px column, one line per label. */
+@media (min-width: 1200px) {
+  .toc { top: 7.5625rem; width: 220px; }
+  .toc a { white-space: nowrap; }
+}
+/* Room for the column. The dossiers centre their content in a 1152px column, whose right edge
+   (viewport + 1152) / 2 runs under the fixed list until the viewport is 1688px wide. From 1200px
+   to 1687px the page's <main> (the head, the map, every section) keeps a 24px gap to the list's
+   hairline and takes the rest of its margin on the left (max(24px, viewport - 1420px)); below
+   1444px it also narrows to fit. The column costs 268px: 24px edge + 220px list + 24px gap. From
+   1688px the natural margin is wide enough and nothing is added. The family rail and the footer
+   are outside <main> and keep the full width. Only the two dossiers carry this list. */
+@media (min-width: 1200px) and (max-width: 1687.98px) {
+  body:has(aside.toc) > main { padding-left: max(24px, calc(100% - 1420px)); padding-right: 268px; }
+}
 /* Below 1200px the list sits after the page head (it is fixed at the right from 1200px up). */
 @media (max-width: 1199px) {
   .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 18px; margin: 0 0 6px; }

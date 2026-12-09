@@ -45,9 +45,9 @@
   background:transparent;border:1px solid var(--border-dim);color:var(--text-secondary);transition:all .2s}
 .deck .waypoints button:hover{border-color:var(--accent-gold);color:var(--accent-gold)}
 
-/* pipe status strip */
-.pipes{position:absolute;left:2rem;bottom:1.2rem;z-index:10;font-family:var(--mono);font-size:.62rem;letter-spacing:.5px;
-  color:var(--text-secondary);background:rgba(16,16,24,.85);border:1px solid var(--border-dim);border-radius:8px;padding:.5rem .8rem;display:flex;gap:1.1rem;flex-wrap:wrap}
+/* pipe status line — since site-zen 2026-12-09 it sits inside the "Service status and telemetry" disclosure at the end of the page, not on the globe */
+.pipes{font-family:var(--mono);font-size:.8125rem;letter-spacing:.4px;line-height:1.6;
+  color:var(--text-secondary);display:flex;gap:.35rem 1.1rem;flex-wrap:wrap}
 .pipes .ok{color:var(--accent-cyan)}
 .pipes .bad{color:var(--accent-rust)}
 .pipes .wait{color:var(--accent-gold)}
@@ -117,7 +117,7 @@
   .hero-title{position:relative;top:auto;left:auto;right:auto;max-width:none;margin:1rem 1rem 0}
   .deck{position:relative;top:auto;right:auto;bottom:auto;width:auto;margin:1rem}
   .deck label,.deck .seg button,.deck .waypoints button{min-height:44px}
-  .pipes{left:1rem;right:1rem;bottom:auto;top:.8rem;max-width:none;font-size:.55rem}
+  .pipes{font-size:.75rem}
   #unitPanel{left:1rem;right:1rem;width:auto}
 }
 /* E1 viewport legend (collapsed by default) */
@@ -239,7 +239,6 @@ main#main-content { max-width: none; margin: 0; padding: 0; }
 .deck .dt-ticks { font-size: 11px; }
 .deck .dt-read { font-size: 13px; }
 .deck .dt-keep { font-size: 13px; }
-.pipes { left: 44px; right: 372px; bottom: 16px; }
 #unitPanel { right: 368px; bottom: 16px; border-radius: 2px; }
 .dt-banner { left: 44px; max-width: min(560px, calc(100% - 464px)); }
 #transectPill { right: 368px; }
@@ -249,7 +248,7 @@ main#main-content { max-width: none; margin: 0; padding: 0; }
   .hero-globe { position: relative; height: 58vh; min-height: 380px; }
   .hero-title { position: relative; top: auto; left: auto; right: auto; max-width: none; margin: 12px 16px 0; padding: 18px 18px 20px; }
   .deck { position: relative; width: auto; max-height: none; overflow: visible; margin: 12px 16px; }
-  .pipes { left: 16px; right: 16px; bottom: auto; top: 12px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 12px; font-size: 11px; letter-spacing: .2px; }
+  .pipes { gap: 8px 12px; font-size: 12px; letter-spacing: .2px; }
   #unitPanel { left: 16px; right: 16px; bottom: 16px; width: auto; }
   #transectPill { right: 16px; }
   .dt-banner { position: relative; left: auto; right: auto; bottom: auto; max-width: none; margin: 12px 16px 0; }
@@ -453,17 +452,6 @@ details.collapsible .body { padding: 0 0 18px; }
   </div>
 
   <div id="dtBanner" class="dt-banner" hidden role="status" aria-live="polite"></div>
-  <div class="pipes" id="pipes">
-    <span id="pipeTiles" class="wait">TILES …</span>
-    <span id="pipeApi" class="wait">MACROSTRAT API …</span>
-    <span id="pipeUsgs" class="wait">USGS FEED …</span>
-    <span id="pipePlates" class="wait">PLATES …</span>
-    <span id="pipeWells" class="wait">WELLS …</span>
-    <span id="pipeJmg" class="wait">JMG …</span>
-    <span id="pipePbdb" class="wait">PBDB …</span>
-    <span id="pipeGws" class="wait">GPLATES …</span>
-    <span id="pipeClock">—</span>
-  </div>
 
   <noscript>
     <div style="max-width:900px;margin:1rem auto;padding:1rem 1.2rem;border:1px solid rgba(212,168,83,.45);border-radius:8px;background:#0B0E17;color:#E8E8E8;font-family:system-ui,sans-serif;line-height:1.55">
@@ -900,6 +888,27 @@ details.collapsible .body { padding: 0 0 18px; }
       <p>Each page in this family lists its own sources and limits.</p>
     </div>
   </section>
+
+<section aria-label="Engine status">
+  <div class="container">
+    <details class="zen-drawer" id="service-status">
+      <summary><span class="d-title">Service status and telemetry</span><span class="d-note">the data pipes, read from public services at load time</span></summary>
+      <div class="drawer-body">
+        <div class="pipes" id="pipes">
+          <span id="pipeTiles" class="wait">TILES …</span>
+          <span id="pipeApi" class="wait">MACROSTRAT API …</span>
+          <span id="pipeUsgs" class="wait">USGS FEED …</span>
+          <span id="pipePlates" class="wait">PLATES …</span>
+          <span id="pipeWells" class="wait">WELLS …</span>
+          <span id="pipeJmg" class="wait">JMG …</span>
+          <span id="pipePbdb" class="wait">PBDB …</span>
+          <span id="pipeGws" class="wait">GPLATES …</span>
+          <span id="pipeClock">—</span>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
 
 </main>
 <!-- /#main-content -->

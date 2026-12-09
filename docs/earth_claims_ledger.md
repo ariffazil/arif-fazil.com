@@ -853,32 +853,40 @@ statement in §1 of `docs/earth_sitemap.md` and in the W2 report is **superseded
    does **not** reproject the service extent, so bboxes were deliberately not
    regenerated.
 
-### 9.4a C-4 — ledger rows for the free-air gravity figures
+### 9.4a C-4 — the free-air gravity figures, and a correction to this lane's own rows
 
-`borneo-sections.html` prints three free-air gravity values with no ledger row.
-The page's own Sources line names the grid; the figures had no row. Rows added
-below. **No page text was changed** — the numbers stay exactly as printed.
+**CORRECTION.** The W3b C-4 rows G-1…G-4 said these figures "had no ledger row".
+**They do.** `data/claims_ledger.json` — the machine ledger this lane found in
+W1 and explicitly declined to duplicate — already carries them:
 
-| # | claim | layer | scope | source (as named on the page) | status |
-|---|---|---|---|---|---|
-| G-1 | `+94 mGal` over the Borneo hinterland | observation (of a public grid) | B–B′ dip line, 487.0 km | "Sandwell & Smith V34.1 gravity (Scripps)" — named in the page's own Sources line | **UNVERIFIED** — the grid version is named but no citation is given, and the value was not re-sampled |
-| G-2 | `−37 mGal` across the trough and fold belt | observation (of a public grid) | B–B′ dip line | same | **UNVERIFIED** — same |
-| G-3 | `about +20 mGal` over the Dangerous Grounds blocks | observation (of a public grid) | B–B′ dip line | same | **UNVERIFIED** — same |
-| G-4 | the three values are "sampled from global grids across a 487 km dip line and 295 km strike line" | derivation (method statement) | both transects | page's Reproducibility note | **VERIFIED against the page's own text** — transect definitions and 701-point sampling are stated on the page |
+| claim_id | claim | label | source |
+|---|---|---|---|
+| `CL-BO-GRAV-SWING-131` | "Free-air gravity along the B–B′ dip transect swings 131 mGal: +94 mGal (Borneo…" | `OBS (L0, grid-sampled at real coordinates)` | `earth/borneo-sections.html` gravity panels |
+| `CL-BO-FOSSIL-TRENCH` | — | — | — |
+| `CL-BO-YOUNG-MORPH` | — | — | — |
+| `CL-SW-CYCLES-CROSSWALK` | — | — | — |
 
-`fetched_from` `/var/www/html/earth/borneo-sections.html`, 2026-12-10.
+**All four ids referenced on `borneo-sections.html` resolve in
+`data/claims_ledger.json`. Zero missing.** The W3b rows minted a second registry
+for a problem that already had an owner — a LAW 8 violation (one problem, one
+owner, one path). They are withdrawn below.
 
-**Why these are not the forbidden −70 mGal.** The brief forbids publishing
-"−70 mGal (unverified; Milsom says among the lowest free-air in the Borneo
-region)". That figure is Milsom's, for the Sabah Trough, and §8.4 established
-that **the printed page has no minus sign** — it reads "70 mGal". The three
-values here are different numbers, from a different source, on a different
-transect. They are the same *class* of defect — a number on a public page
-without a row — which is why rows now exist.
+**The real gap is narrower, and it is in the machine ledger's own source field:**
+`CL-BO-GRAV-SWING-131` cites *"earth/borneo-sections.html gravity panels"* — the
+page citing itself. The grid the values are sampled from (Sandwell & Smith V34.1,
+Scripps) is named in the page's Sources line but is not the ledger's source. That
+is the row to fix, and it is the machine ledger's row, not a new one.
 
-**Still open:** the grid citation itself. "Sandwell & Smith V34.1" is a version
-string, not a bibliographic reference. A row with a real citation would let
-these three values move from UNVERIFIED.
+**What the page actually prints** — 9 distinct `mGal` values, not the 3 the W3b
+audit counted:
+
+```
++94  −37  +20  +22  +25  −9  −21  −13  131 (swing)
+```
+
+**Rows G-1…G-4 in this document are WITHDRAWN.** They duplicated
+`CL-BO-GRAV-SWING-131` and its siblings. The correct action is to give that
+existing claim a real source — the grid citation — not to mint a parallel set.
 
 ### 9.5 Not fixed in W3a, and why
 

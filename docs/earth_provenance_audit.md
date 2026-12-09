@@ -110,8 +110,28 @@ different name, alongside a competing four-tag system. `/earth/learn/` step 7
 | 7 | — | `index.html` | Label PB2002 as "plate boundaries, 2003 model" and add rows for ZAHIROVIC2022, Esri World Imagery, Paleobiology Database | LOW |
 | 8 | C-7 | 3 pages | Refresh the "claim audit unaudited since 2026-11-26" stamps after this audit is accepted | LOW |
 
-**Nothing above is applied.** §3's gate is explicit: *"wait for my approval of
-corrections."*
+### 4.1 Outcome — all seven applied, 2026-12-10
+
+Sovereign order: *"jalan semua C-1 sampai C-7"*. One commit each.
+
+| id | commit | what changed | what did NOT change |
+|---|---|---|---|
+| C-1 | `7a14687a` | `sabah-observatory/` — Vijayan, Foss & Stagg (2013) now carries `doi:10.1016/j.jseaes.2013.06.004` | no number, no wording; the 25–30 km figure is untouched |
+| C-2 | `9e125850` | `kinabalu-basin/`, `lifecycle/` — name the current edition GEBCO_2026 with its DOI | **the −3,016 m value is NOT re-labelled.** The WMS offers no GetFeatureInfo, so it could not be re-sampled against the 2026 grid. The page now says the value came from GEBCO_2019 *and* has not been re-sampled |
+| C-3 | `3989aa5c` | `macrostrat-ingestion/` — "Resolves JMG 61-value coded domain" → "**11 of the 61**"; inline comment corrected | the 50 unmapped codes still return null bounds. Their epoch pairs were **not** written from memory |
+| C-4 | `1ec6309d` | ledger rows G-1…G-4 for the +94 / −37 / +20 mGal figures, all **UNVERIFIED** | no page text changed; the numbers stay exactly as printed |
+| C-5 | `ce0b4154` | `data/wells.json` — `observed_on_pages` records that the ATTESTED tier is live on two pages, with the verbatim page text | **the tier label was NOT removed.** It is a reader-facing disclosure; removing it would strip a warning. `status` is unchanged — still `PROPOSED_PENDING_SOVEREIGN_RATIFICATION` |
+| C-6 | `85d41212` | `sabah-observatory/` — Madon, Linang & Pilia (2025) `doi:10.1016/j.tecto.2025.230916` added in both places | **the audit's finding was wrong.** Madon 2025 is real. The citation was incomplete, not incorrect |
+| C-7 | `d1e96b03` | 5 stamp sites on 3 pages | the stamp says *provenance-block* audit, not a full claim audit — a full-page audit was not performed |
+
+**Still open after all seven:**
+
+- **C-5 ratification.** The tier is live; `wells.json` still says proposed. That is a canonical-record act, not this lane's.
+- **C-4 grid citation.** "Sandwell & Smith V34.1" is a version string, not a bibliographic reference. Until it has a citation the three values stay UNVERIFIED.
+- **C-3's 50 codes.** Need the bundled ICS timescale at `_shared/timescale/index.module.js` read and cited.
+- **Eight label vocabularies** across eleven pages — untouched, still blocking `/earth/learn/` step 7.
+
+**Regression after all seven:** `test_earth_age_codes.mjs` PASS · `test_jmg_normalizer.mjs` PASS · `wells.json` and `jmg-viewport-layers.json` lint clean · no HTML tag imbalance on any touched page.
 
 ---
 

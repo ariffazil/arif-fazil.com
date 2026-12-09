@@ -853,6 +853,33 @@ statement in §1 of `docs/earth_sitemap.md` and in the W2 report is **superseded
    does **not** reproject the service extent, so bboxes were deliberately not
    regenerated.
 
+### 9.4a C-4 — ledger rows for the free-air gravity figures
+
+`borneo-sections.html` prints three free-air gravity values with no ledger row.
+The page's own Sources line names the grid; the figures had no row. Rows added
+below. **No page text was changed** — the numbers stay exactly as printed.
+
+| # | claim | layer | scope | source (as named on the page) | status |
+|---|---|---|---|---|---|
+| G-1 | `+94 mGal` over the Borneo hinterland | observation (of a public grid) | B–B′ dip line, 487.0 km | "Sandwell & Smith V34.1 gravity (Scripps)" — named in the page's own Sources line | **UNVERIFIED** — the grid version is named but no citation is given, and the value was not re-sampled |
+| G-2 | `−37 mGal` across the trough and fold belt | observation (of a public grid) | B–B′ dip line | same | **UNVERIFIED** — same |
+| G-3 | `about +20 mGal` over the Dangerous Grounds blocks | observation (of a public grid) | B–B′ dip line | same | **UNVERIFIED** — same |
+| G-4 | the three values are "sampled from global grids across a 487 km dip line and 295 km strike line" | derivation (method statement) | both transects | page's Reproducibility note | **VERIFIED against the page's own text** — transect definitions and 701-point sampling are stated on the page |
+
+`fetched_from` `/var/www/html/earth/borneo-sections.html`, 2026-12-10.
+
+**Why these are not the forbidden −70 mGal.** The brief forbids publishing
+"−70 mGal (unverified; Milsom says among the lowest free-air in the Borneo
+region)". That figure is Milsom's, for the Sabah Trough, and §8.4 established
+that **the printed page has no minus sign** — it reads "70 mGal". The three
+values here are different numbers, from a different source, on a different
+transect. They are the same *class* of defect — a number on a public page
+without a row — which is why rows now exist.
+
+**Still open:** the grid citation itself. "Sandwell & Smith V34.1" is a version
+string, not a bibliographic reference. A row with a real citation would let
+these three values move from UNVERIFIED.
+
 ### 9.5 Not fixed in W3a, and why
 
 `jmg_normalize.js` still maps **11 of 61** codes with **3 label mismatches**

@@ -105,7 +105,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .drawer-note { margin: 14px 0 0; max-width: 60rem; font-size: 15px; line-height: 1.6; color: var(--earth-ink-soft); }
 
 /* ── Footer: provenance, the motto, one audit drawer ───────────────────────────────────── */
-footer.earth-footer { margin-top: 16px; padding: 36px 24px 60px; border-top: 1px solid var(--hair); border-radius: 0; text-align: left; font-family: var(--sans); background: transparent; }
+footer.earth-footer { margin-top: 16px; padding: 36px max(24px, calc((100% - 1240px) / 2 + 24px)) 60px; border-top: 1px solid var(--hair); border-radius: 0; text-align: left; font-family: var(--sans); background: transparent; }
+@media (max-width: 800px) { footer.earth-footer { padding-left: 16px; padding-right: 16px; } }
 footer.earth-footer > * { max-width: var(--col); margin-left: 0; margin-right: 0; }
 footer.earth-footer p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
 footer.earth-footer a { color: var(--earth-ink-soft); text-decoration-color: var(--earth-ember); text-underline-offset: 3px; }

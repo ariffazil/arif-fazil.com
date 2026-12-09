@@ -107,11 +107,19 @@ the article page and not from memory.
 **Correction at the claim site:** the delegation prompt this lane wrote named the
 paper *"The Bornéo oil and gas province: lessons from the South China Sea"*. That
 title was **my error, invented from memory**. It appears nowhere in the paper and
-nowhere on the GSM site. It never reached any page, the site, or the brief — the
-brief gives only author, journal, volume and pages, and the site gives only
-"Charles Hutchison, Bulletin of the Geological Society of Malaysia 60 (2014),
-pages 19–26". **The site is not affected.** The working route was the newer
-`gsm.org.my` archive; the `gsmpubl.wordpress.com` mirror tops out at Volume 59.
+nowhere on the GSM site.
+
+**And the site never needed correcting — it already had the right title.**
+`carbonate-provinces/index.html` carries, verbatim:
+
+> `Hutchison, C.S. (2014). South China Sea carbonate build-up seismic characteristics.`
+> `Bulletin of the Geological Society of Malaysia` 60, 19–26.
+
+Grep for the wrong title across all live HTML: **0 hits**. An earlier line in this
+ledger said the site "gives only author, journal, volume and pages" — that was
+**incomplete and is corrected here**. The site's citation is complete and correct.
+The working route for the PDF was the newer `gsm.org.my` archive; the
+`gsmpubl.wordpress.com` mirror tops out at Volume 59.
 
 ### B.1 The single REFUTED seed row, and its replacement wording
 
@@ -376,20 +384,167 @@ This lane changed nothing and asserts no violation — it surfaces the questions
 
 ---
 
-## 6. Part F — research workstreams still running
+## 6. Part F — research workstreams
 
 | workstream | scope | state |
 |---|---|---|
-| **Hutchison 2014** | 12 claims against Bull. Geol. Soc. Malaysia 60:19–26, whitespace-normalised | **DONE** — 11 VERIFIED, 1 REFUTED (Epting year). See §B.1–B.4 |
-| **non-Hutchison sources** | Jamaludin 2021 · Vijayan/Foss/Stagg 2013 · Madon & Jong · Milsom · "Magde & Sparks" · "Scarani" · SWIR 64°30′E · Gakkel 2026 | running |
-| **external layers + links** | GEBCO edition + WMS · PB2002 · USGS feeds · Smithsonian weekly volcano report · IRIS/WHOI/NOAA learning links · MOR science claims | running |
+| **Hutchison 2014** | 12 claims against Bull. Geol. Soc. Malaysia 60:19–26, whitespace-normalised | **DONE** — 11 VERIFIED, 1 REFUTED (Epting year). See §B.0–B.7 |
+| **non-Hutchison sources** | Jamaludin 2021 · Vijayan/Foss/Stagg 2013 · Madon & Jong · Milsom · "Magde" 1997 · "Scarani" · SWIR 64°30′E · Gakkel 2026 | running |
+| **external layers + links** | GEBCO edition + WMS · PB2002 · USGS feeds · Smithsonian · IRIS/WHOI/NOAA · MOR science claims | **DONE** — see §7 |
 
-Rows in §B.5 marked `PENDING-RESEARCH` are **not** VERIFIED and must not be
+Rows in §B.8 marked `PENDING-RESEARCH` are **not** VERIFIED and must not be
 treated as such. This document is not signed by an independent VERIFIER.
 
 ---
 
-## 7. What this ledger does not do
+## 7. Part G — external layers, feeds and teaching links
+
+Every status below came from a fetch made on **2026-12-10**. Nothing here is
+assumed from a prior session.
+
+### G.1 GEBCO — the site cites a stale edition 14 times
+
+| field | value | fetched from |
+|---|---|---|
+| current edition | **GEBCO_2026 Grid** — 15 arc-second, 43,200 × 86,400, published **April 2026**, 8th Seabed 2030 grid | `https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid` (200) |
+| DOI | `10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa` | doi.org (302 → BODC) |
+| WMS | **`https://wms.gebco.net/mapserv?request=getcapabilities&service=wms&version=1.3.0`** → 200, `text/xml`, 24,420 B. GetMap → 200, `image/png`, 256×256 | live probe |
+| WMS layers | `GEBCO_LATEST`, `GEBCO_LATEST_2`, `GEBCO_LATEST_3`, `GEBCO_LATEST_SUB_ICE_TOPO`, `GEBCO_LATEST_TID`. CRS EPSG:4326 / 3857 / 3395 | capabilities doc |
+| licence | public domain, free of charge; **use with attribution**; must not imply IHO/IOC/GEBCO endorsement; **not for navigation** | `https://www.gebco.net/data-products/gridded-bathymetry/terms-of-use` (200) |
+| WMS attribution string | *"Imagery reproduced from the GEBCO_2026 Grid, GEBCO Compilation Group (2026) GEBCO 2026 Grid (doi:10.5285/4f68d5c7-…)"* | terms page |
+
+**Two traps.** `www.gebco.net/…/mapserv` returns **404** — only the `wms.gebco.net`
+host works. And every legacy `gebco_20XX_info.html` URL is now **404**.
+
+**Site impact.** The live tree cites **14 × `GEBCO_2019`** and **3 × `GEBCO 2026`**
+(measured). Fourteen citations name a superseded edition. The WMS needs no key,
+so the brief's "verify WMS availability myself" is answered: **available, keyless,
+but only at `wms.gebco.net`.**
+
+### G.2 PB2002 — the site's file cannot be coloured by boundary type
+
+| field | value | fetched from |
+|---|---|---|
+| citation | Bird, P. (2003), "An updated digital model of plate boundaries", *Geochemistry, Geophysics, Geosystems* 4(3), 2001GC000252 | `https://doi.org/10.1029/2001GC000252` (302; publisher page **403**) |
+| data | `http://peterbird.name/oldFTP/PB2002/PB2002_boundaries.dig.txt` (200, 188,008 B) · `PB2002_steps.dat.txt` (200, 570,262 B) | live probe |
+| mirror | `https://github.com/fraxen/tectonicplates` (200) | live probe |
+
+**HTTPS on `peterbird.name` fails entirely (curl exit 000) — plain HTTP only.**
+
+**The load-bearing finding.** The brief asks for boundaries "colour by boundary
+type". **The boundaries file carries no usable type.** I measured the file the
+site already ships, `data/plates/PB2002_boundaries.geojson`:
+
+```
+features: 241
+property keys: LAYER, Name, PlateA, PlateB, Source, Type
+Type distribution: { '': 176, 'subduction': 65 }
+```
+
+**176 of 241 features have an empty `Type`.** The type lives in the **steps**
+file (5,824 steps) under field **`STEPCLASS`**:
+
+`OSR` 1875 · `OTF` 1147 · `SUB` 1129 · `CRB` 474 · `CTF` 457 · `CCB` 401 · `OCB` 341
+
+Colouring by boundary type therefore requires **joining the steps file**, not
+reading the boundaries file. The steps also carry `BOUNDCONT`, `STEPCONTIN`,
+`OROGEN`, `VELOCITYLE/AZ/DI/RI`, `ELEVATION`, `SEAFLOORAG`, `AZIMUTHCEN`,
+`STEPLENGTH`, `PLATEBOUND`, `SEQNUM`.
+
+### G.3 Feeds
+
+| feed | URL | status | measured |
+|---|---|---|---|
+| USGS quakes 24 h | `…/summary/all_day.geojson` | **200** | 259 events, 184,691 B |
+| USGS quakes 7 d | `…/summary/all_week.geojson` | **200** | 2,544 events, 1,801,782 B |
+| USGS quakes 30 d | `…/summary/all_month.geojson` | **200** | 10,470 events, 7,429,478 B |
+| USGS volcano | `https://volcanoes.usgs.gov/hans-public/api/volcano/getElevatedVolcanoes` | **200** `application/json` | Great Sitkin (AVO, ORANGE/WATCH, 2026-12-04) · Kilauea (HVO, ORANGE/WATCH, 2026-12-08) |
+| Smithsonian GVP weekly | `https://volcano.si.edu/reports_weekly.cfm` | **403 Cloudflare, every path** | **NOT FETCHABLE FROM A SERVER** |
+
+Quake feature properties include `mag`, `magType`, `time` (epoch-ms), `place`,
+`depth` via `geometry.coordinates=[lon,lat,depth_km]`. Newest event
+2026-12-09T17:34Z; feed generated 2026-12-09T17:51Z.
+
+**Two traps.** `getVolcanoes` / `getNotices` / `getNoticeTypes` return **HTTP 200
+with an `{"error": …}` payload** — a 200 that is really a 404. And
+`www.usgs.gov/*` is CloudFront-blocked (403), while `earthquake.usgs.gov` is fully
+open. No USGS volcano RSS exists at any probed path (404).
+
+**GVP report date: UNKNOWN.** The Cloudflare wall blocked every path, plain curl
+and two independent browser-render tools. Coverage is *partial by design* — but
+that was confirmed only from Wikipedia's GVP article (fetched, 200), **second-hand,
+not read from GVP**. Do not design a server-side fetch against GVP.
+
+### G.4 Learning links for step 2 — one is a trap
+
+| item | working URL | status | note |
+|---|---|---|---|
+| IRIS fast-spreading ridge | `https://www.iris.edu/hq/inclass/animation/plate_boundary_divergent_fastspreading_ridge` | **200** (+ MP4 200, 215,728 B) | "Plate Boundary: Divergent (Fast-spreading Ridge)", level Novice |
+| WHOI slow-spreading interactive | `https://divediscover.whoi.edu/interactives/SlowSpreading.html` | **200** | labels: Sheeted Dikes, Lavas, Rift Valley Floor, Fault Scarps, Feeder Dike, Magma Chamber |
+| NOAA mid-ocean ridge fact page | `https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/` | **200** | "What is a mid-ocean ridge?" |
+
+**Correction to this lane's own prompt.** I told the researcher that IRIS "was
+merged into EarthScope in 2023" and to check whether `iris.edu` redirects. **That
+premise was wrong.** `https://www.iris.edu/` → 301 → `/hq/` (200), **internal
+only** — it does not redirect to earthscope.org. The site is branded NSF SAGE,
+"operated by EarthScope", and `earthscope.org/education/` still links out to
+`iris.edu/hq/inclass/`. The 404s the researcher first hit were its own guessed
+slugs. **IRIS is live.**
+
+**The NOAA trap.** `https://oceanservice.noaa.gov/facts/mid-ocean-ridge.html`
+returns **HTTP 200 with a 404 page body**. A status-code-only link check passes it.
+This is the single most dangerous item in the set — the brief's W4 "zero dead
+hrefs" check must read page bodies, not just status codes. NOAA also carries a
+shutdown banner: *"The U.S. government is closed. This site will not be updated."*
+
+**WHOI licence:** digital assets are non-commercial use on request/approval —
+**check before embedding.**
+
+### G.5 Mid-ocean-ridge science claims — one fails verification
+
+None of these four claims is on the live site (measured: `33°S` 0, `mantle Bouguer`
+0, `melt migration` 0, `slab pull` 0; the `bull` hits are all the word
+"Bulletin"; the `diapir` hits are shale/mud diapirs in the Kinabalu section, not
+the MOR debate). They are W3f learning-path material.
+
+| claim | verdict | source | layer |
+|---|---|---|---|
+| Bull's-eye mantle Bouguer lows at MAR segments | **OBSERVATION, with a caveat** | Kuo & Forsyth (1988), *Mar. Geophys. Res.* 10(3-4), 205-232 · Tolstoy, Harding & Orcutt (1993), *Science* 262(5134), 726-729 | The *pattern* is observed from shipboard gravity + bathymetry, but the reduction assumes a reference crustal density — measured-data-derived and model-dependent |
+| Thicker crust at segment centres — "a 33°S refraction result" | **NOT VERIFIED AS WRITTEN — likely mis-stated** | nearest verifiable 33° MAR paper: Detrick, Needham & Renard (1995), *JGR* 100(B3), 3767-3787 — **33°N, gravity-based, not refraction** | **DERIVATION** — crustal thickness inferred from an observable, never measured. But **no 33°S MAR seismic-refraction study was found.** Correct the latitude and the method, or drop the attribution |
+| Diapir vs 3D melt migration causes the bull's-eye | **CONTESTED — confirmed, two named positions** | A: Whitehead, Dick & Schouten (1984), *Nature* 312(5990), 146-148 · B: Phipps Morgan & Forsyth (1988), *JGR* 93(B4), 2955-2966 | interpretation-contested |
+| Slab pull is the dominant driver of plate motion | **MAINSTREAM INTERPRETATION — confirmed, not observation** | Forsyth & Uyeda (1975), *Geophys. J. Int.* 43(1), 163-200 (empirical correlation) · Conrad & Lithgow-Bertelloni (2002), *Science* 298(5591), 207-209 (numerical model) | interpretation-mainstream |
+
+**Do not cite `10.1038/344431a0` for Lin et al. (1990).** It was fetched and
+resolves to Fraser, Keynes & Lumsden, *"Segmentation in the chick embryo hindbrain
+is defined by cell lineage restrictions"* — an unrelated developmental-biology
+paper. **Lin et al. (1990), *Nature* 344:431-434, DOI UNVERIFIED**; Crossref,
+OpenAlex and a Nature-volume-344 sweep all failed to locate it. Cite by full
+bibliographic reference only, or omit.
+
+### G.6 Hard-dead and blocked, for the W4 link check
+
+**Dead (404 / soft-404 / wrong host):** `gebco.net/data_and_products/…/gebco_20XX_info.html`
+(all years) · `www.gebco.net/…/mapserv` · `oceanservice.noaa.gov/facts/mid-ocean-ridge.html`
+(**soft 404**) · `oceanexplorer.noaa.gov/edu/learning/2_midocean_ridges/activities/midocean_ridge.html`
+· `volcanoes.usgs.gov/rss/VolcanoUpdates.xml` · `earthscope.org/resources/` and
+`/resources/animations`.
+
+**Redirected but working:** `gebco.net/data_and_products/gridded_bathymetry_data/`
+→ `/data-products/gridded-bathymetry-data` · `www.whoi.edu/multimedia/*` →
+`/ocean-learning-hub/multimedia/*` · `oceanexplorer.noaa.gov/facts/mid-ocean-ridge.html`
+→ `/ocean-fact/mid-ocean-ridge/`.
+
+**Bot-walled:** `volcano.si.edu/*` (403 Cloudflare) · `www.usgs.gov/*` (403
+CloudFront) · `agupubs.onlinelibrary.wiley.com/doi/10.1029/2001GC000252` (403 —
+the DOI resolves; only the landing page is walled).
+
+**Connection failures:** `https://peterbird.name/oldFTP/PB2002/` (exit 000, no TLS
+— use plain HTTP) · `https://divediscover-vm.whoi.edu/…` (exit 000 — use
+`divediscover.whoi.edu`) · `https://www.volcano.si.edu/…` (no such host).
+
+---
+
+## 8. What this ledger does not do
 
 - It does not rewrite any page.
 - It does not re-verify the builder's 11 provenance blocks claim-by-claim. The

@@ -264,3 +264,74 @@ bash /root/backups/earth-agentic-20261210/rollback.sh
 
 Baseline: `/root/backups/earth-agentic-20261210/baseline-earth-tree.sha256`,
 54 entries, self-checked clean at creation.
+
+---
+
+## W3d — globe legend and layer labels (executed 2026-12-10)
+
+### W3d.1 What the brief asked for and what already existed
+
+Measured against the live hub before touching anything. **Most of W3d was
+already built** — the deck labels every toggle inline with its type, prints the
+fetch time, and already carries the brief's own rule verbatim.
+
+| brief ask | state before | action |
+|---|---|---|
+| layer legend with type + date per layer | deck labels each toggle inline, but the deck needs JS | **W3d-2 added a native disclosure legend that opens with JS off** — 9 layers × type / date / source / evidence tag |
+| the five evidence tags | already defined on the hub | legend uses the same five |
+| PB2002 labelled "plate boundaries, 2003 model" | **already done** — deck reads "Plate boundaries · 2003 model"; footer reads "PB2002 (Bird, 2003), subduction or type unset in this file" | none needed |
+| quake window 24 h / 7 d / 30 d + magnitude + fetch time | **already done** — a `<select>` with the three windows, magnitude bands in the labels, and a `quakeFetched` stamp | none needed |
+| "a quake dot is an observation; do not draw a fault from it" | **already done verbatim** — "A dot is one earthquake. It is not a fault." | none needed |
+| volcano disclosure | **already done** — "A volcano dot is a catalog year, not this week's eruption report, and not a fault." | none needed |
+| lite mode for slow phones | **did not exist** — the 15 "lite" hits were all `aria-live="polite"` | **W3d-3 built it** |
+| static fallback image | **already done** — `earth-night.jpg`, 629 KB, with a caption | none needed |
+| no-JS text version of the Sabah demo | **already done** — the `<noscript>` block points at it | none needed |
+| counters never show 0 on failure | **partly** — the USGS counter already reads `UNVERIFIED`; the JMG legend counter read `0` | **W3d-1 fixed it** |
+
+### W3d.2 PB2002 colour by boundary type — HELD, and here is why
+
+The brief asks to "colour by boundary type". The shipped
+`data/plates/PB2002_boundaries.geojson` cannot do it, and the reason is not the
+empty `Type` field alone.
+
+Measured 2026-12-10 against `PB2002_steps.dat.txt` (570,262 B, plain HTTP only —
+HTTPS on `peterbird.name` fails with curl exit 000):
+
+```
+steps parsed                     5,819
+STEPCLASS distribution           OSR 1712 · OTF 1059 · SUB 844 · CTF 339 ·
+                                 CRB 331 · OCB 275 · CCB 237 · SUB* 283 · CCB* 164 ·
+                                 OSR* 163 · CRB* 143 · CTF* 117 · OTF* 86 · OCB* 66
+distinct plate boundaries        182
+boundaries with MORE THAN ONE
+  step class                     137 of 182  (75%)
+```
+
+**137 of 182 boundaries carry more than one class.** A boundary between two
+plates is part ridge, part transform, part subduction. **A single colour per
+boundary would misrepresent the data.** The correct unit is the *step*, not the
+boundary — which means rendering 5,819 segments instead of 241 lines.
+
+A minimal steps geojson (geometry + class only) measures **774,300 bytes**. That
+is a real payload cost for a visual improvement on a layer the footer already
+describes honestly.
+
+**Held for a ruling.** The brief also requires every proposed layer to be
+browser-tested before approval, which has not been done.
+
+### W3d.3 Proposed layers — status
+
+| layer | status | evidence |
+|---|---|---|
+| quake window 24 h / 7 d / 30 d | **already live** | deck `<select>` + `quakeFetched` stamp |
+| weekly volcano report | **not buildable server-side** | `volcano.si.edu` returns **403 Cloudflare on every path**, plain curl and two browser-render tools. Report date UNKNOWN. The hub already uses a GVP *catalog* extract and says so |
+| GEBCO bathymetry | **available, not added** | GEBCO_2026 WMS is live and keyless at `wms.gebco.net` (200; GetMap 200). `www.gebco.net/…/mapserv` is 404. Attribution required; not for navigation |
+| strain-rate model | **not added** | optional in the brief; no source verified |
+
+**No layer was added.** The brief gates every proposed layer on a browser test
+before approval, and none has been run.
+
+### W3d.4 Not changed
+
+No layer was added, removed or re-coloured. The legend describes what is already
+drawn. The PB2002 label was already correct and was left alone.

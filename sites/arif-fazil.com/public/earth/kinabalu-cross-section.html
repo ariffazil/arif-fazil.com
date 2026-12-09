@@ -19,9 +19,10 @@
 </script>
 <style>
 :root {
-  --canvas:#07090E; --ink:var(--earth-ink, #EDEAE2); --muted:#c4beb4;
+  /* No private palette for the page shell: these names serve the page's own rules and resolve to shared tokens. */
+  --canvas:var(--earth-paper); --ink:var(--earth-ink, #EDEAE2); --muted:var(--earth-ink-soft);
   --ember:var(--earth-ember, #E4572E);
-  --line:#2a3140; --card:#12161e; --paper:#f3efe6; --paper-ink:#1c2430;
+  --line:var(--earth-hairline); --card:var(--bg-surface); --paper:#f3efe6; --paper-ink:#1c2430;
   --focus:var(--earth-ember, #E4572E);
 }
 * { box-sizing:border-box; }
@@ -34,11 +35,6 @@ a:hover { color:#fff; }
 :focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 .skip { position:absolute; left:-999px; top:0; background:#fff; color:#000; padding:.5rem 1rem; z-index:5; }
 .skip:focus { left:.5rem; top:.5rem; }
-header.fed-navbar { height:auto; min-height:56px; flex-wrap:wrap; row-gap:.35rem; padding:.4rem 1rem; align-items:center; }
-.fed-navbar .nav-links { flex-wrap:wrap; gap:.35rem .9rem; }
-@media (max-width: 768px) {
-  header.fed-navbar .nav-links { display: flex; flex-wrap: nowrap; }
-}
 nav.earth-site-nav { position:static; font-family:"IBM Plex Sans","Liberation Sans",system-ui,sans-serif;
   font-size:.92rem; letter-spacing:0; text-transform:none; }
 nav.earth-site-nav a[aria-current="page"] { color:var(--earth-ink, #EDEAE2); }
@@ -277,34 +273,71 @@ ol.route li.zone-callout[data-active="true"]{border-left-color:#2a705e;backgroun
 .ts-strip svg { border:1px solid #334155; }
 .step-prof, .ts-strip { margin:1rem 0; }
 .ts-ends { display:flex; justify-content:space-between; font-size:.72rem; color:#9aa3b2; margin-top:.15rem; }
+
+/* ── zen 2026-12-09 · shell (rail, header type, footer) = /earth/earth-family-coat.css; the overrides below keep this page's figures, controls and reading order ── */
+body { background: var(--earth-paper); }
+header.hero.page-head.wrap { padding: 26px 1rem 8px; }
+header.page-head h1 { max-width: 30ch; font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem); }
+.badge-group { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; }
+.geo-badge, .geo-badge.accent { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); }
+.geo-badge.accent { color: var(--earth-ink); }
+/* verdict lines keep their line-style code (solid = measured, dashed = interpreted, dotted = untested) as a quiet left rule */
+.verdict-chips { display: grid; gap: 6px; margin: 14px 0 0; }
+.vchip, .vchip.measured, .vchip.interpreted, .vchip.untested { display: block; padding: 0 0 0 12px; border: 0; border-left: 2px solid var(--earth-ink-soft); border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); }
+.vchip.interpreted { border-left-style: dashed; }
+.vchip.untested { border-left-style: dotted; }
+.hero-cta { margin: 14px 0 0; }
+.hero-cta .btn.primary { min-height: 44px; padding: 6px 0; border: 0; border-bottom: 2px solid var(--earth-ember); border-radius: 0; background: none; color: var(--earth-ember); font: 500 15px/1.3 var(--sans); }
+.hero-cta .btn.primary:hover { color: var(--earth-ink); border-color: var(--earth-ink); }
+details.mind-panel { border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; padding: 0; margin: 12px 0 0; color: var(--earth-ink); }
+details.mind-panel > summary { gap: 10px; padding: 12px 0; font: 500 15px/1.4 var(--sans); color: var(--earth-ink); }
+details.mind-panel > summary::before { content: "+"; color: var(--earth-ember); }
+details.mind-panel[open] > summary::before { content: "−"; }
+details.mind-panel ul { margin: 0 0 12px; font-size: 15px; }
 </style>
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209b">
 <!-- CORRECTION 2026-11-27 (FI-008, F13-authorised): granite K-Ar ages contested; SRU/DRU marked INTERPRETED (unresolved) per GEOX claim store kin_clm_16/kin_clm_23. Source of truth = resources/basins/kinabalu_basin/claims.json. -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="fed-nav-root"></div>
-<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
 <script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
 <script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html" aria-current="page">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
-  <a href="/earth/carbonate-provinces/">Carbonates</a>
+
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Sabah section</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html" aria-current="page">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
-<nav class="crumbs" aria-label="Breadcrumb">
-  <a href="/earth/">Earth</a> /
-  <a href="/earth/kinabalu-basin/">Kinabalu Basin</a> /
-  <span aria-current="page">Sabah Trough cross-section</span>
-</nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 <main id="main">
-  <header class="hero wrap">
+  <header class="hero page-head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><a href="/earth/kinabalu-basin/">Kinabalu Basin</a><span aria-hidden="true">›</span><span aria-current="page">Sabah Trough cross-section</span>
+    </nav>
     <p class="kicker">NW SABAH · REGIONAL STRUCTURAL TRANSECT (T-KIN-XS-833)</p>
     <h1 data-en="No crustal root under Kinabalu. A slab sits under central Sabah — not under the peak.">No crustal root under Kinabalu. A slab sits under central Sabah — not under the peak.</h1>
     <p class="lede">The peak is 4,095 m. The Moho beneath it measures 30–35 km. To float that peak on crustal thickness alone it would need ~55 km. Something else holds this mountain up, and it is not a root.</p>
@@ -329,175 +362,6 @@ ol.route li.zone-callout[data-active="true"]{border-left-color:#2a705e;backgroun
       </ul>
     </details>
   </header>
-
-  <section id="hook" class="wrap" aria-labelledby="hk-h">
-    <h2 id="hk-h">One picture: what the numbers say</h2>
-    <div class="hook-grid">
-
-      <figure class="locator">
-        <svg viewBox="0 0 300 220" role="img" aria-labelledby="locT locD">
-          <title id="locT">Locator: the transect across Sabah and the three Moho anchors</title>
-          <desc id="locD">Simplified Sabah outline, not to scale. The transect runs north-west to south-east across the trough, the coast at Kota Kinabalu, Mount Kinabalu and central Sabah. KMY 32.8 km, KINA 30 to 35 km, MTM 60 km.</desc>
-          <rect width="300" height="220" fill="#f3efe6"/>
-          <text x="14" y="26" fill="#1E4A6B" font-size="11" font-family="Liberation Sans, sans-serif">S. China Sea</text>
-          <text x="214" y="212" fill="#1E4A6B" font-size="11" font-family="Liberation Sans, sans-serif">Sulu Sea</text>
-          <polygon points="190,30 205,55 218,80 232,105 240,130 236,152 215,168 190,176 170,180 150,186 128,178 110,170 92,162 78,150 72,138 78,128 70,120 82,112 76,102 90,96 100,84 112,72 128,62 146,52 166,40"
-                   fill="#c4a07c" stroke="#5c5348" stroke-width="1.2"/>
-          <text x="160" y="160" fill="#3b342c" font-size="11" font-weight="700" font-family="Liberation Sans, sans-serif">SABAH</text>
-          <polyline points="35,55 100,86 118,96 160,117 215,145" fill="none" stroke="#1c2430" stroke-width="2.2" stroke-dasharray="7 3"/>
-          <text x="16" y="204" fill="#3b342c" font-size="9.5" font-family="Liberation Sans, sans-serif">T-KIN-XS-833 — NW to SE</text>
-          <circle cx="100" cy="86" r="4.2" fill="#111"/>
-          <text x="97" y="105" fill="#111" font-size="10.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">KMY 32.8</text>
-          <circle cx="118" cy="96" r="4.2" fill="#111"/>
-          <polygon points="118,88 114,96 122,96" fill="#8C3B2E"/>
-          <text x="124" y="92" fill="#111" font-size="10.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA 30–35</text>
-          <circle cx="160" cy="117" r="4.2" fill="#111"/>
-          <text x="166" y="113" fill="#111" font-size="10.5" font-weight="700" font-family="Liberation Sans, sans-serif">MTM 60</text>
-          <text x="138" y="128" fill="#8C3B2E" font-size="13" font-weight="700" font-family="Liberation Sans, sans-serif">?</text>
-        </svg>
-        <figcaption>Schematic outline — coastlines simplified, not to scale. Dots carry the Moho depth measured at that station; the question mark is the 480–530 km step.</figcaption>
-      </figure>
-
-      <figure class="hook-fig">
-        <div class="scrollx" id="hook-scroll" role="group" aria-label="Depth section. On a narrow screen, scroll sideways to follow the transect east.">
-          <svg viewBox="0 80 760 420" role="img" aria-labelledby="hookTitle hookDesc">
-            <title id="hookTitle">Depth section under Kinabalu: measured Moho against the Airy prediction, with the slab to the south-east</title>
-            <desc id="hookDesc">Topography across the transect sits on top. Measured Moho beneath the peak is 30 to 35 kilometres; an Airy root would need 52 to 57. That leaves 17 to 22 kilometres of missing root. The 45 to 55 kilometre slab lies east of the peak. Offshore, and east of 600 kilometres, the Moho is untested.</desc>
-            <rect width="760" height="500" fill="#FBFAF7"/>
-            <defs>
-              <pattern id="hk-unk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="0" y2="7" stroke="#8b93a1" stroke-width="2"/>
-              </pattern>
-              <pattern id="hk-slab" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="0" y2="7" stroke="#C2410C" stroke-width="1.6" opacity="0.5"/>
-              </pattern>
-            </defs>
-
-            <!-- untested Moho intervals -->
-            <rect x="56" y="300" width="347" height="150" fill="url(#hk-unk)" opacity="0.5"/>
-            <rect x="546" y="300" width="190" height="150" fill="url(#hk-unk)" opacity="0.5"/>
-
-            <!-- sea level -->
-            <line x1="56" y1="150" x2="736" y2="150" stroke="#7d868f" stroke-width="1" stroke-dasharray="4 4"/>
-            <text x="60" y="146" fill="#7d868f" font-size="11" font-family="Liberation Sans, sans-serif">sea level</text>
-
-            <!-- water + topography (true depth scale, 5 px per km) -->
-            <path d="M56,150 L56,157.5 L140,159 L200,160 L253,165 L293,153 L330,151.5 L360,151 L400,150.2 L430,150 L470,147 L484.9,129.5 L500,145 L540,148 L600,149 L640,150 L715.6,150.4 L736,156 L736,150 Z"
-                  fill="#8eafc4" opacity="0.55"/>
-            <path d="M56,157.5 L140,159 L200,160 L253,165 L293,153 L330,151.5 L360,151 L400,150.2 L430,150 L470,147 L484.9,129.5 L500,145 L540,148 L600,149 L640,150 L715.6,150.4 L736,156"
-                  fill="none" stroke="#1c2430" stroke-width="2"/>
-            <text x="452" y="122" fill="#111" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Liberation Sans, sans-serif">4,095 m</text>
-            <text x="150" y="176" fill="#1E4A6B" font-size="11.5" font-family="Liberation Sans, sans-serif">trough</text>
-
-            <!-- Airy band 52-57 at the peak -->
-            <rect x="440" y="410" width="26" height="25" fill="#C2410C" opacity="0.14"/>
-            <line x1="432" y1="410" x2="474" y2="410" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <line x1="432" y1="435" x2="474" y2="435" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <text x="428" y="414" fill="#8C3B2E" font-size="11.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">Airy root 52–57</text>
-
-            <!-- measured KMY -->
-            <line x1="401" y1="301.5" x2="413" y2="301.5" stroke="#111" stroke-width="4"/>
-            <line x1="407" y1="301.5" x2="407" y2="326.5" stroke="#111" stroke-width="4"/>
-            <line x1="401" y1="326.5" x2="413" y2="326.5" stroke="#111" stroke-width="4"/>
-            <text x="398" y="296" fill="#111" font-size="12" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">KMY 32.8±2.5</text>
-
-            <!-- measured KINA -->
-            <line x1="446" y1="300" x2="460" y2="300" stroke="#111" stroke-width="4"/>
-            <line x1="453" y1="300" x2="453" y2="325" stroke="#111" stroke-width="4"/>
-            <line x1="446" y1="325" x2="460" y2="325" stroke="#111" stroke-width="4"/>
-            <text x="462" y="298" fill="#111" font-size="12.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA 30–35</text>
-
-            <!-- measured MTM -->
-            <circle cx="487" cy="450" r="4.5" fill="#111"/>
-            <text x="494" y="454" fill="#111" font-size="12" font-weight="700" font-family="Liberation Sans, sans-serif">MTM 60</text>
-
-            <!-- interpreted slab 45-55 -->
-            <rect x="470" y="375" width="86" height="50" fill="url(#hk-slab)" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <text x="562" y="392" fill="#8C3B2E" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">slab 45–55</text>
-            <text x="562" y="406" fill="#8C3B2E" font-size="11" font-family="Liberation Sans, sans-serif">interpreted</text>
-
-            <!-- missing root + step -->
-            <path d="M430,325 L430,410 M426,325 L434,325 M426,410 L434,410" stroke="#8C3B2E" stroke-width="1.8" fill="none"/>
-            <text x="424" y="372" fill="#8C3B2E" font-size="11.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">17–22 km</text>
-
-            <text x="230" y="440" fill="#4b5563" font-size="11" text-anchor="middle" font-family="Liberation Sans, sans-serif">untested — no on-line RF Moho (0–425 km)</text>
-            <text x="640" y="440" fill="#4b5563" font-size="11" text-anchor="middle" font-family="Liberation Sans, sans-serif">untested (600–833 km)</text>
-
-            <!-- axes -->
-            <line x1="56" y1="150" x2="56" y2="450" stroke="#666" stroke-width="1"/>
-            <text x="50" y="154" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">0</text>
-            <text x="50" y="229" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">15</text>
-            <text x="50" y="304" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">30</text>
-            <text x="50" y="379" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">45</text>
-            <text x="50" y="454" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">60</text>
-            <text x="14" y="304" font-size="10.5" fill="#666" transform="rotate(-90 14 304)" text-anchor="middle" font-family="Liberation Sans, sans-serif">depth km</text>
-            <line x1="56" y1="462" x2="736" y2="462" stroke="#666" stroke-width="0.8"/>
-            <text x="56" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">0</text>
-            <text x="219" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">200</text>
-            <text x="383" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">400</text>
-            <text x="546" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">600</text>
-            <text x="736" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">833</text>
-            <text x="700" y="492" font-size="10.5" fill="#666" text-anchor="end" font-family="Liberation Sans, sans-serif">km along transect</text>
-          </svg>
-        </div>
-        <figcaption>
-          <span class="key"><i></i>MEASURED</span><span class="key k-int"><i></i>INTERPRETED</span><span class="key k-unk"><i></i>UNTESTED</span>
-          <p style="margin:.5rem 0 0">MEASURED Moho (solid) is 17–22 km shallower than an Airy root would require (<span style="color:#8C3B2E">dashed band</span>). The INTERPRETED slab (orange hatch) sits in the mantle under central Sabah, east of the peak. Hatched ground has no on-line receiver-function control.</p>
-          <p class="meta">Transect T-KIN-XS-833 · 832.84 km geodesic · 11 geodetic stations · Mt. Kinabalu chainage 484.9 km (4,095 m) · Dual scale: 17.2× VE (0–15 km) · 3.2× VE (15–60 km) · <a href="/earth/?transect=T-KIN-XS-833" title="Flies the globe to the transect anchor at Kota Kinabalu. The 833 km line is hand-plotted, so no synthetic line is drawn.">View the anchor on the 3D globe ↗</a> · <a href="#matrix">Evidence matrix ↓</a></p>
-          <p class="meta">Sources: Sidek et al. 2016 (KMY); Gilligan et al. 2026 (KINA, MTM); Cornwell et al. 2025 (slab, 45–55 km).</p>
-        </figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <section id="step" class="wrap" aria-labelledby="sp-h">
-    <h2 id="sp-h">The step that needs explaining</h2>
-    <p>Along this transect the Moho goes from <b>30–35 km at KINA</b> (km 486.7, under the summit) to <b>60 km at MTM</b> (≈km 528). That is a <b>≈25 km step over ≈43 km</b> — and the ground between them does not stand higher than the peak. Either the crust really steps down there, or MTM's 60 km is the same body as Cornwell's dipping 45–55 km discontinuity: the slab read as Moho.</p>
-    <figure class="step-prof">
-      <svg viewBox="0 0 420 250" role="img" aria-labelledby="spT spD">
-        <title id="spT">Moho depth between km 480 and km 530: KINA 30–35 km, MTM 60 km, nothing measured between</title>
-        <desc id="spD">A short profile of the transect. At KINA, km 486.7, the Moho is 30 to 35 kilometres deep. At MTM, about km 528, it is 60 kilometres. No station measures the ground between them.</desc>
-        <rect width="420" height="250" fill="#FBFAF7"/>
-        <defs><pattern id="sp-unk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="7" stroke="#8b93a1" stroke-width="2"/></pattern></defs>
-        <rect x="119" y="140" width="258" height="70" fill="url(#sp-unk)" opacity="0.45"/>
-        <line x1="70" y1="40" x2="390" y2="40" stroke="#7d868f" stroke-width="1" stroke-dasharray="4 4"/>
-        <text x="74" y="36" fill="#7d868f" font-size="10" font-family="Liberation Sans, sans-serif">surface</text>
-        <line x1="70" y1="40" x2="70" y2="230" stroke="#666" stroke-width="1"/>
-        <text x="64" y="44" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">0</text>
-        <text x="64" y="129" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">30</text>
-        <text x="64" y="214" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">60</text>
-        <text x="22" y="135" font-size="10" fill="#666" transform="rotate(-90 22 135)" text-anchor="middle" font-family="Liberation Sans, sans-serif">depth km</text>
-        <line x1="108" y1="125" x2="120" y2="125" stroke="#111" stroke-width="4"/>
-        <line x1="114" y1="125" x2="114" y2="139" stroke="#111" stroke-width="4"/>
-        <line x1="108" y1="139" x2="120" y2="139" stroke="#111" stroke-width="4"/>
-        <text x="114" y="118" text-anchor="middle" fill="#111" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA</text>
-        <text x="114" y="157" text-anchor="middle" fill="#111" font-size="10.5" font-family="Liberation Sans, sans-serif">30–35</text>
-        <text x="377" y="200" text-anchor="middle" fill="#111" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">MTM</text>
-        <circle cx="377" cy="210" r="4.5" fill="#111"/>
-        <text x="377" y="226" text-anchor="middle" fill="#111" font-size="10.5" font-family="Liberation Sans, sans-serif">60</text>
-        <line x1="120" y1="139" x2="377" y2="210" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <text x="248" y="166" fill="#8C3B2E" font-size="24" font-weight="700" text-anchor="middle" font-family="Liberation Sans, sans-serif">?</text>
-        <text x="248" y="199" fill="#8C3B2E" font-size="10" text-anchor="middle" font-family="Liberation Sans, sans-serif">no station here</text>
-        <line x1="70" y1="242" x2="390" y2="242" stroke="#666" stroke-width="0.8"/>
-        <text x="70" y="238" font-size="10" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">480</text>
-        <text x="390" y="238" font-size="10" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">530</text>
-        <text x="230" y="248" font-size="9.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">km along transect</text>
-      </svg>
-      <figcaption>Km 480–530, true depth scale. The dashed line is the INTERPRETED reading; the hatch is UNTESTED ground — no receiver-function or ocean-bottom station sits between the two anchors.</figcaption>
-    </figure>
-    <p><b class="lab lab-i">INTERPRETED</b> (open): two readings, both admissible on present data. <b class="lab lab-u">UNTESTED</b>: a receiver-function or OBS profile between km 486 and km 528 — one that shows either a continuous deepening or a second, deeper conversion at MTM — would settle which.</p>
-    <p style="font-size:.9rem;color:var(--muted)">This is arithmetic on the numbers already cited above (KINA and MTM), not a new claim.</p>
-  </section>
-
-  <section id="counter-evidence" class="wrap" aria-labelledby="ce-h">
-    <h2 id="ce-h">The counter-evidence I take seriously</h2>
-    <p class="kill"><b>This page is wrong if a station within ~10 km of the peak shows Moho &gt;45 km, or if the 45–55 km discontinuity is shown to be the Moho itself beneath Kinabalu.</b></p>
-    <p>Madon, Linang &amp; Pilia (2025, <i>Tectonophysics</i> 914: 230916) invert gravity constrained by seismics and obtain Moho <b>32.8–52.5 km, mean 40.8 km</b> beneath Sabah, concluding that Sabah is <b>“not in complete isostatic equilibrium… highly overcompensated.”</b></p>
-    <p>The 52.5 km figure is a single cell in that inversion, not the mean — the mean is 40.8 km. It does not sit under the peak: KINA reads 30–35 km. The open question is where that deepest cell is and whether it coincides with the slab footprint. That is testable: compare Madon’s deepest cell against Cornwell et al. (2025).</p>
-    <p style="font-size:.9rem;color:var(--muted)">This is the strongest evidence against a simple reading of this page. It is presented unresolved, because it is unresolved.</p>
-  </section>
 
   <section id="section" class="wrap" aria-labelledby="xs-h">
     <h2 id="xs-h">Regional cross-section</h2>
@@ -790,6 +654,175 @@ ol.route li.zone-callout[data-active="true"]{border-left-color:#2a705e;backgroun
     </div>
 
 
+  </section>
+
+  <section id="hook" class="wrap" aria-labelledby="hk-h">
+    <h2 id="hk-h">One picture: what the numbers say</h2>
+    <div class="hook-grid">
+
+      <figure class="locator">
+        <svg viewBox="0 0 300 220" role="img" aria-labelledby="locT locD">
+          <title id="locT">Locator: the transect across Sabah and the three Moho anchors</title>
+          <desc id="locD">Simplified Sabah outline, not to scale. The transect runs north-west to south-east across the trough, the coast at Kota Kinabalu, Mount Kinabalu and central Sabah. KMY 32.8 km, KINA 30 to 35 km, MTM 60 km.</desc>
+          <rect width="300" height="220" fill="#f3efe6"/>
+          <text x="14" y="26" fill="#1E4A6B" font-size="11" font-family="Liberation Sans, sans-serif">S. China Sea</text>
+          <text x="214" y="212" fill="#1E4A6B" font-size="11" font-family="Liberation Sans, sans-serif">Sulu Sea</text>
+          <polygon points="190,30 205,55 218,80 232,105 240,130 236,152 215,168 190,176 170,180 150,186 128,178 110,170 92,162 78,150 72,138 78,128 70,120 82,112 76,102 90,96 100,84 112,72 128,62 146,52 166,40"
+                   fill="#c4a07c" stroke="#5c5348" stroke-width="1.2"/>
+          <text x="160" y="160" fill="#3b342c" font-size="11" font-weight="700" font-family="Liberation Sans, sans-serif">SABAH</text>
+          <polyline points="35,55 100,86 118,96 160,117 215,145" fill="none" stroke="#1c2430" stroke-width="2.2" stroke-dasharray="7 3"/>
+          <text x="16" y="204" fill="#3b342c" font-size="9.5" font-family="Liberation Sans, sans-serif">T-KIN-XS-833 — NW to SE</text>
+          <circle cx="100" cy="86" r="4.2" fill="#111"/>
+          <text x="97" y="105" fill="#111" font-size="10.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">KMY 32.8</text>
+          <circle cx="118" cy="96" r="4.2" fill="#111"/>
+          <polygon points="118,88 114,96 122,96" fill="#8C3B2E"/>
+          <text x="124" y="92" fill="#111" font-size="10.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA 30–35</text>
+          <circle cx="160" cy="117" r="4.2" fill="#111"/>
+          <text x="166" y="113" fill="#111" font-size="10.5" font-weight="700" font-family="Liberation Sans, sans-serif">MTM 60</text>
+          <text x="138" y="128" fill="#8C3B2E" font-size="13" font-weight="700" font-family="Liberation Sans, sans-serif">?</text>
+        </svg>
+        <figcaption>Schematic outline — coastlines simplified, not to scale. Dots carry the Moho depth measured at that station; the question mark is the 480–530 km step.</figcaption>
+      </figure>
+
+      <figure class="hook-fig">
+        <div class="scrollx" id="hook-scroll" role="group" aria-label="Depth section. On a narrow screen, scroll sideways to follow the transect east.">
+          <svg viewBox="0 80 760 420" role="img" aria-labelledby="hookTitle hookDesc">
+            <title id="hookTitle">Depth section under Kinabalu: measured Moho against the Airy prediction, with the slab to the south-east</title>
+            <desc id="hookDesc">Topography across the transect sits on top. Measured Moho beneath the peak is 30 to 35 kilometres; an Airy root would need 52 to 57. That leaves 17 to 22 kilometres of missing root. The 45 to 55 kilometre slab lies east of the peak. Offshore, and east of 600 kilometres, the Moho is untested.</desc>
+            <rect width="760" height="500" fill="#FBFAF7"/>
+            <defs>
+              <pattern id="hk-unk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#8b93a1" stroke-width="2"/>
+              </pattern>
+              <pattern id="hk-slab" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="7" stroke="#C2410C" stroke-width="1.6" opacity="0.5"/>
+              </pattern>
+            </defs>
+
+            <!-- untested Moho intervals -->
+            <rect x="56" y="300" width="347" height="150" fill="url(#hk-unk)" opacity="0.5"/>
+            <rect x="546" y="300" width="190" height="150" fill="url(#hk-unk)" opacity="0.5"/>
+
+            <!-- sea level -->
+            <line x1="56" y1="150" x2="736" y2="150" stroke="#7d868f" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="60" y="146" fill="#7d868f" font-size="11" font-family="Liberation Sans, sans-serif">sea level</text>
+
+            <!-- water + topography (true depth scale, 5 px per km) -->
+            <path d="M56,150 L56,157.5 L140,159 L200,160 L253,165 L293,153 L330,151.5 L360,151 L400,150.2 L430,150 L470,147 L484.9,129.5 L500,145 L540,148 L600,149 L640,150 L715.6,150.4 L736,156 L736,150 Z"
+                  fill="#8eafc4" opacity="0.55"/>
+            <path d="M56,157.5 L140,159 L200,160 L253,165 L293,153 L330,151.5 L360,151 L400,150.2 L430,150 L470,147 L484.9,129.5 L500,145 L540,148 L600,149 L640,150 L715.6,150.4 L736,156"
+                  fill="none" stroke="#1c2430" stroke-width="2"/>
+            <text x="452" y="122" fill="#111" font-size="12.5" font-weight="700" text-anchor="middle" font-family="Liberation Sans, sans-serif">4,095 m</text>
+            <text x="150" y="176" fill="#1E4A6B" font-size="11.5" font-family="Liberation Sans, sans-serif">trough</text>
+
+            <!-- Airy band 52-57 at the peak -->
+            <rect x="440" y="410" width="26" height="25" fill="#C2410C" opacity="0.14"/>
+            <line x1="432" y1="410" x2="474" y2="410" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <line x1="432" y1="435" x2="474" y2="435" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <text x="428" y="414" fill="#8C3B2E" font-size="11.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">Airy root 52–57</text>
+
+            <!-- measured KMY -->
+            <line x1="401" y1="301.5" x2="413" y2="301.5" stroke="#111" stroke-width="4"/>
+            <line x1="407" y1="301.5" x2="407" y2="326.5" stroke="#111" stroke-width="4"/>
+            <line x1="401" y1="326.5" x2="413" y2="326.5" stroke="#111" stroke-width="4"/>
+            <text x="398" y="296" fill="#111" font-size="12" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">KMY 32.8±2.5</text>
+
+            <!-- measured KINA -->
+            <line x1="446" y1="300" x2="460" y2="300" stroke="#111" stroke-width="4"/>
+            <line x1="453" y1="300" x2="453" y2="325" stroke="#111" stroke-width="4"/>
+            <line x1="446" y1="325" x2="460" y2="325" stroke="#111" stroke-width="4"/>
+            <text x="462" y="298" fill="#111" font-size="12.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA 30–35</text>
+
+            <!-- measured MTM -->
+            <circle cx="487" cy="450" r="4.5" fill="#111"/>
+            <text x="494" y="454" fill="#111" font-size="12" font-weight="700" font-family="Liberation Sans, sans-serif">MTM 60</text>
+
+            <!-- interpreted slab 45-55 -->
+            <rect x="470" y="375" width="86" height="50" fill="url(#hk-slab)" stroke="#C2410C" stroke-width="1.6" stroke-dasharray="6 4"/>
+            <text x="562" y="392" fill="#8C3B2E" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">slab 45–55</text>
+            <text x="562" y="406" fill="#8C3B2E" font-size="11" font-family="Liberation Sans, sans-serif">interpreted</text>
+
+            <!-- missing root + step -->
+            <path d="M430,325 L430,410 M426,325 L434,325 M426,410 L434,410" stroke="#8C3B2E" stroke-width="1.8" fill="none"/>
+            <text x="424" y="372" fill="#8C3B2E" font-size="11.5" font-weight="700" text-anchor="end" font-family="Liberation Sans, sans-serif">17–22 km</text>
+
+            <text x="230" y="440" fill="#4b5563" font-size="11" text-anchor="middle" font-family="Liberation Sans, sans-serif">untested — no on-line RF Moho (0–425 km)</text>
+            <text x="640" y="440" fill="#4b5563" font-size="11" text-anchor="middle" font-family="Liberation Sans, sans-serif">untested (600–833 km)</text>
+
+            <!-- axes -->
+            <line x1="56" y1="150" x2="56" y2="450" stroke="#666" stroke-width="1"/>
+            <text x="50" y="154" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">0</text>
+            <text x="50" y="229" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">15</text>
+            <text x="50" y="304" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">30</text>
+            <text x="50" y="379" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">45</text>
+            <text x="50" y="454" text-anchor="end" font-size="11" fill="#666" font-family="Liberation Sans, sans-serif">60</text>
+            <text x="14" y="304" font-size="10.5" fill="#666" transform="rotate(-90 14 304)" text-anchor="middle" font-family="Liberation Sans, sans-serif">depth km</text>
+            <line x1="56" y1="462" x2="736" y2="462" stroke="#666" stroke-width="0.8"/>
+            <text x="56" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">0</text>
+            <text x="219" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">200</text>
+            <text x="383" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">400</text>
+            <text x="546" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">600</text>
+            <text x="736" y="476" font-size="10.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">833</text>
+            <text x="700" y="492" font-size="10.5" fill="#666" text-anchor="end" font-family="Liberation Sans, sans-serif">km along transect</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="key"><i></i>MEASURED</span><span class="key k-int"><i></i>INTERPRETED</span><span class="key k-unk"><i></i>UNTESTED</span>
+          <p style="margin:.5rem 0 0">MEASURED Moho (solid) is 17–22 km shallower than an Airy root would require (<span style="color:#8C3B2E">dashed band</span>). The INTERPRETED slab (orange hatch) sits in the mantle under central Sabah, east of the peak. Hatched ground has no on-line receiver-function control.</p>
+          <p class="meta">Transect T-KIN-XS-833 · 832.84 km geodesic · 11 geodetic stations · Mt. Kinabalu chainage 484.9 km (4,095 m) · Dual scale: 17.2× VE (0–15 km) · 3.2× VE (15–60 km) · <a href="/earth/?transect=T-KIN-XS-833" title="Flies the globe to the transect anchor at Kota Kinabalu. The 833 km line is hand-plotted, so no synthetic line is drawn.">View the anchor on the 3D globe ↗</a> · <a href="#matrix">Evidence matrix ↓</a></p>
+          <p class="meta">Sources: Sidek et al. 2016 (KMY); Gilligan et al. 2026 (KINA, MTM); Cornwell et al. 2025 (slab, 45–55 km).</p>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <section id="step" class="wrap" aria-labelledby="sp-h">
+    <h2 id="sp-h">The step that needs explaining</h2>
+    <p>Along this transect the Moho goes from <b>30–35 km at KINA</b> (km 486.7, under the summit) to <b>60 km at MTM</b> (≈km 528). That is a <b>≈25 km step over ≈43 km</b> — and the ground between them does not stand higher than the peak. Either the crust really steps down there, or MTM's 60 km is the same body as Cornwell's dipping 45–55 km discontinuity: the slab read as Moho.</p>
+    <figure class="step-prof">
+      <svg viewBox="0 0 420 250" role="img" aria-labelledby="spT spD">
+        <title id="spT">Moho depth between km 480 and km 530: KINA 30–35 km, MTM 60 km, nothing measured between</title>
+        <desc id="spD">A short profile of the transect. At KINA, km 486.7, the Moho is 30 to 35 kilometres deep. At MTM, about km 528, it is 60 kilometres. No station measures the ground between them.</desc>
+        <rect width="420" height="250" fill="#FBFAF7"/>
+        <defs><pattern id="sp-unk" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#8b93a1" stroke-width="2"/></pattern></defs>
+        <rect x="119" y="140" width="258" height="70" fill="url(#sp-unk)" opacity="0.45"/>
+        <line x1="70" y1="40" x2="390" y2="40" stroke="#7d868f" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="74" y="36" fill="#7d868f" font-size="10" font-family="Liberation Sans, sans-serif">surface</text>
+        <line x1="70" y1="40" x2="70" y2="230" stroke="#666" stroke-width="1"/>
+        <text x="64" y="44" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">0</text>
+        <text x="64" y="129" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">30</text>
+        <text x="64" y="214" text-anchor="end" font-size="10.5" fill="#666" font-family="Liberation Sans, sans-serif">60</text>
+        <text x="22" y="135" font-size="10" fill="#666" transform="rotate(-90 22 135)" text-anchor="middle" font-family="Liberation Sans, sans-serif">depth km</text>
+        <line x1="108" y1="125" x2="120" y2="125" stroke="#111" stroke-width="4"/>
+        <line x1="114" y1="125" x2="114" y2="139" stroke="#111" stroke-width="4"/>
+        <line x1="108" y1="139" x2="120" y2="139" stroke="#111" stroke-width="4"/>
+        <text x="114" y="118" text-anchor="middle" fill="#111" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">KINA</text>
+        <text x="114" y="157" text-anchor="middle" fill="#111" font-size="10.5" font-family="Liberation Sans, sans-serif">30–35</text>
+        <text x="377" y="200" text-anchor="middle" fill="#111" font-size="11.5" font-weight="700" font-family="Liberation Sans, sans-serif">MTM</text>
+        <circle cx="377" cy="210" r="4.5" fill="#111"/>
+        <text x="377" y="226" text-anchor="middle" fill="#111" font-size="10.5" font-family="Liberation Sans, sans-serif">60</text>
+        <line x1="120" y1="139" x2="377" y2="210" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="248" y="166" fill="#8C3B2E" font-size="24" font-weight="700" text-anchor="middle" font-family="Liberation Sans, sans-serif">?</text>
+        <text x="248" y="199" fill="#8C3B2E" font-size="10" text-anchor="middle" font-family="Liberation Sans, sans-serif">no station here</text>
+        <line x1="70" y1="242" x2="390" y2="242" stroke="#666" stroke-width="0.8"/>
+        <text x="70" y="238" font-size="10" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">480</text>
+        <text x="390" y="238" font-size="10" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">530</text>
+        <text x="230" y="248" font-size="9.5" fill="#666" text-anchor="middle" font-family="Liberation Sans, sans-serif">km along transect</text>
+      </svg>
+      <figcaption>Km 480–530, true depth scale. The dashed line is the INTERPRETED reading; the hatch is UNTESTED ground — no receiver-function or ocean-bottom station sits between the two anchors.</figcaption>
+    </figure>
+    <p><b class="lab lab-i">INTERPRETED</b> (open): two readings, both admissible on present data. <b class="lab lab-u">UNTESTED</b>: a receiver-function or OBS profile between km 486 and km 528 — one that shows either a continuous deepening or a second, deeper conversion at MTM — would settle which.</p>
+    <p style="font-size:.9rem;color:var(--muted)">This is arithmetic on the numbers already cited above (KINA and MTM), not a new claim.</p>
+  </section>
+
+  <section id="counter-evidence" class="wrap" aria-labelledby="ce-h">
+    <h2 id="ce-h">The counter-evidence I take seriously</h2>
+    <p class="kill"><b>This page is wrong if a station within ~10 km of the peak shows Moho &gt;45 km, or if the 45–55 km discontinuity is shown to be the Moho itself beneath Kinabalu.</b></p>
+    <p>Madon, Linang &amp; Pilia (2025, <i>Tectonophysics</i> 914: 230916) invert gravity constrained by seismics and obtain Moho <b>32.8–52.5 km, mean 40.8 km</b> beneath Sabah, concluding that Sabah is <b>“not in complete isostatic equilibrium… highly overcompensated.”</b></p>
+    <p>The 52.5 km figure is a single cell in that inversion, not the mean — the mean is 40.8 km. It does not sit under the peak: KINA reads 30–35 km. The open question is where that deepest cell is and whether it coincides with the slab footprint. That is testable: compare Madon’s deepest cell against Cornwell et al. (2025).</p>
+    <p style="font-size:.9rem;color:var(--muted)">This is the strongest evidence against a simple reading of this page. It is presented unresolved, because it is unresolved.</p>
   </section>
 
   <section id="one-minute" class="wrap" aria-labelledby="sum-h">

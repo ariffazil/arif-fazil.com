@@ -335,3 +335,72 @@ before approval, and none has been run.
 
 No layer was added, removed or re-coloured. The legend describes what is already
 drawn. The PB2002 label was already correct and was left alone.
+
+---
+
+## W3e — plain-language rewrites (executed 2026-12-10)
+
+### W3e.1 What the brief asked for, and what already existed
+
+| brief ask | state before | action |
+|---|---|---|
+| order above the fold: one sentence → globe + one instruction → three doors → rest | hero already had globe + sentence + instruction; **but two sections stood between the hero and the doors** | **W3e-1 moved `#what` above `#pages` and `#example`**; TOC reordered to match |
+| retitle "Why this is the real Earth" → "What this map is made of" | **already done** — 0 occurrences of the old title | none |
+| move the Sagan quote below the globe | **already done** — globe line 399, quote line 785 | none |
+| replace the "4% unverified" figure | **nothing to replace** — 0 occurrences | none |
+| internal labels (Ω₀, A2UI, MCP) to a technical footer | **nothing to move** — all three are 0 occurrences | none |
+| "for the extra curious" folds for jargon | **1 exists**, on the hub; other pages have `<details>` folds not labelled that way | not changed |
+| short paragraphs | 43 prose paragraphs over 400 chars across 11 pages | **W3e-2 split 46 of them** |
+| Malay one-line gloss on the three doors | — | **NOT DONE — the brief says "optional, ask me"** |
+
+### W3e.2 The splits — and the guarantee
+
+Split at sentence boundaries only, at inline-tag depth 0. **Not one word
+changed.** The tool asserts the full file's text is identical after whitespace
+normalisation and refuses to write if it is not, and the committed pages were
+re-verified by **verbatim script-block comparison** against HEAD.
+
+| page | paragraphs split |
+|---|---|
+| `kinabalu-cross-section.html` | 13 |
+| `index.html` | 7 |
+| `kinabalu-basin/index.html` | 10 |
+| `macrostrat-ingestion/index.html` | 3 |
+| `borneo-sections.html` | 3 |
+| `malay-basin/index.html` | 4 |
+
+### W3e.3 A hole in this lane's own instrument — and the page it held
+
+The first version of the splitter compared text with `<script>` blocks
+**stripped**, so it could not see damage done inside a script. That check passed
+while the tool was rewriting `<p>` tags inside a JavaScript string.
+
+The hardened version masks `<script>`/`<style>` before splitting and compares the
+**full** file. Re-run against `sabah-observatory/index.html` it **aborts** — so
+that page is **held, not forced**.
+
+Separately, `sabah-observatory/index.html` carries a **pre-existing** `<p>`
+imbalance: 27 open, 26 close, at the branch base `72df3554` **and** on the live
+tree. It is not this lane's defect and was not introduced by any edit here.
+
+### W3e.4 Two things deliberately not done
+
+- **`carbonate-provinces/` was not split.** G6 protects every sentence on that
+  page by name. It has three paragraphs over 400 chars; splitting them is
+  possible and safe, but the page is protected and untouched.
+- **The Malay gloss on the three doors was not added.** The brief marks it
+  "optional, ask me".
+
+### W3e.5 Receipt correction
+
+Three commit messages in this wave name `index.html` but touched a different
+page — a shell expansion collapsed the directory pages. The commits are correct;
+the messages are not. Mapping:
+
+| commit | message says | actually touched |
+|---|---|---|
+| `956a4eb5` | `index.html` | `index.html` — correct |
+| `07bfcff2` | `index.html` | `kinabalu-basin/index.html` |
+| `94d357c3` | `index.html` | `macrostrat-ingestion/index.html` |
+| `b97dbba7` | `borneo-sections.html` | `borneo-sections.html` — correct |
+| `02556109` | `malay-basin/index.html` | `malay-basin/index.html` — corrected by amend |

@@ -173,6 +173,18 @@ body { background: var(--earth-paper); color: var(--earth-ink); font-family: var
 .plate td { border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--earth-ink-soft); }
 .plate td.n { color: var(--earth-ink); }
 .plate tr:hover td { background: rgba(255, 255, 255, .02); }
+/* Phones (site-zen 2026-12-09, gap G6): four columns with unbreakable state words are wider
+   than 390 px can hold, and the table's right column was cut at the viewport edge. Up to
+   560 px the state words may wrap, the cell padding and type give back the width, and each
+   table is its own sideways scroll box as a floor for narrower screens. Measured at 390:
+   table 511 -> 358 px wide (the box), nothing beyond the edge, "UNCONSTRAINED" on its own
+   line, whole. No content changes. */
+@media (max-width: 560px) {
+  .plate table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .plate th, .plate td { padding-left: 5px; padding-right: 5px; }
+  .plate table, .plate td { font-size: 13px; }
+  .plate td.n { white-space: normal; }
+}
 .plate .key span { font-size: 13.5px; color: var(--earth-ink-soft); }
 .plate ol.ann li { border-bottom: 1px solid var(--hair); font-size: 14.5px; color: var(--earth-ink-soft); }
 .plate ol.ann li:before { background: none; border: 1px solid var(--hair); color: var(--earth-ember); }

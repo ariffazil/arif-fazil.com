@@ -210,7 +210,14 @@
    Before: the deck was 1273px tall inside a 900px hero and hung over the next section. */
 main#main-content { max-width: none; margin: 0; padding: 0; }
 .hero { height: calc(100vh - 101px); min-height: 640px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 24px; padding: 0 24px; box-sizing: border-box; }
-#globeViz { position: relative; inset: auto; height: max(640px, calc(100vh - 101px)); min-height: 0; min-width: 0; overflow: hidden; }
+.hero-globe { position: relative; height: max(640px, calc(100vh - 101px)); min-height: 0; min-width: 0; overflow: hidden; }
+#globeViz { position: absolute; inset: 0; z-index: 1; cursor: crosshair; overflow: hidden; }
+/* Carried from the live hub (2026-12-08): a static globe for a slow or blocked script. The 3D
+   globe draws over it; until it does (or if it never does), the reader sees an image of the Earth
+   instead of an empty box. In this hero the globe has its own box, so the fallback lives in it. */
+#globeFallback { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: .55; filter: saturate(.75) contrast(1.05); }
+#globeFallbackNote { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; margin: 0; padding: .6rem 1rem; font-family: var(--mono, system-ui, monospace); font-size: .6rem; color: #9aa0a8; letter-spacing: .05em; background: linear-gradient(transparent, rgba(10, 11, 15, .85)); text-align: center; display: none; }
+#globeFallbackNote.show { display: block; }
 .hero-title { top: 20px; left: 44px; max-width: min(500px, calc(100% - 464px)); padding: 22px 24px; border-radius: 2px; border-color: var(--hair); box-shadow: none; }
 .hero-title .kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
 .hero-title h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem); line-height: 1.05; font-weight: 400 !important; letter-spacing: -.02em !important; }
@@ -239,7 +246,7 @@ main#main-content { max-width: none; margin: 0; padding: 0; }
 
 @media (max-width: 768px) {
   .hero { height: auto; min-height: 0; display: block; padding: 0; }
-  #globeViz { position: relative; height: 58vh; min-height: 380px; }
+  .hero-globe { position: relative; height: 58vh; min-height: 380px; }
   .hero-title { position: relative; top: auto; left: auto; right: auto; max-width: none; margin: 12px 16px 0; padding: 18px 18px 20px; }
   .deck { position: relative; width: auto; max-height: none; overflow: visible; margin: 12px 16px; }
   .pipes { left: 16px; right: 16px; bottom: auto; top: 12px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 12px; font-size: 11px; letter-spacing: .2px; }
@@ -376,7 +383,11 @@ details.collapsible .body { padding: 0 0 18px; }
 
 <!-- ══ HERO · LIVING GLOBE ══ -->
 <div class="hero" id="top">
-  <div id="globeViz"></div>
+  <div class="hero-globe">
+    <div id="globeViz"></div>
+    <img id="globeFallback" src="/earth/_shared/img/earth-night.jpg?v=c30344ee" alt="Earth at night — static view of the globe while the interactive map loads" decoding="async">
+    <p id="globeFallbackNote">Static view — the interactive map did not load (script blocked or too slow). The data below is the same data.</p>
+  </div>
 
   <div class="hero-title">
     <div class="kicker">LIVE MAP OF THE ROCKS</div>
@@ -1025,15 +1036,41 @@ try{
     setVeilStep("engine","ok","READY");
     setVeilCopy("FORGING GLOBE · PULLING PIPES","WebGL up · waiting on live pipes…");
   }));
+  /* carried from the live hub (2026-12-08): the globe is alive — retire the static fallback so it
+     is not a ghost behind a live canvas. */
+  {const fb=$("globeFallback"),fn=$("globeFallbackNote");
+   if(fb)fb.style.display="none";
+   if(fn)fn.classList.remove("show");}
 }catch(err){
   console.error("Globe boot failed",err);
   setVeilStep("engine","bad","FAIL");
   setVeilCopy("GLOBE ENGINE FAILED","globe.gl did not boot — scroll for dossiers and static maps.","bad");
   const skip=$("veilSkip");if(skip){skip.hidden=false;skip.textContent="Dismiss overlay";}
+  /* carried from the live hub (2026-12-08): the globe did not boot, so the static fallback stays
+     and says so. A picture with no caption reads as a broken page. The note's place is set by
+     placeFallbackNote, below: the pipes strip sits at the foot of the globe on wide screens. */
+  {const fb=$("globeFallback"),fn=$("globeFallbackNote");
+   if(fb)fb.style.opacity=".45";
+   if(fn){fn.classList.add("show");placeFallbackNote();
+     fn.textContent="Static view of the Earth — the interactive map could not start ("+(err&&err.message?err.message:"engine unavailable")+"). The data below is the same data.";}}
 }
 
 function size(){if(world&&el)world.width(el.clientWidth).height(el.clientHeight);}
 window.addEventListener("resize",size);size();window.addEventListener("load",size);
+/* The fallback note sits at the foot of the globe box. On wide screens the pipes strip is there
+   too, so the note goes just above it. Placed again when the page is resized or has finished
+   loading, because the strip can grow a row after the fonts arrive. */
+function placeFallbackNote(){
+  const fn=$("globeFallbackNote"),fb=$("globeFallback"),ps=document.querySelector(".pipes");
+  if(!fn||!fb||!fn.classList.contains("show"))return;
+  fn.style.bottom="";
+  if(!ps||!ps.offsetHeight)return;
+  const g=fb.parentElement.getBoundingClientRect(),p=ps.getBoundingClientRect();
+  if(p.top<g.bottom&&p.bottom>g.bottom-140)fn.style.bottom=Math.round(g.bottom-p.top+8)+"px";
+}
+window.addEventListener("resize",placeFallbackNote);
+window.addEventListener("load",placeFallbackNote);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeFallbackNote);
 if(world)world.pointOfView({lat:8,lng:104,altitude:2.3});
 
 /* ── composed layers ──

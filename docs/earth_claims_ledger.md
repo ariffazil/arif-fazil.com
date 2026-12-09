@@ -264,21 +264,23 @@ positive-control phrase checks before searching.
 
 ### B.8 The remaining seed rows, against the live site
 
+Verdicts now closed. See §8 for the full non-Hutchison source audit.
+
 | # | seed claim | on-site? | what the site actually says | layer | scope | status |
 |---|---|---|---|---|---|---|
-| 12 | ~8 Ma demise at Lapan Unconformity (Jamaludin et al. 2021) | **no** | `Jamaludin` 0 | interpretation-mainstream | — | not on site · PENDING-RESEARCH |
-| 13 | 18–19 Ma Sr date, Cycle II limestone, well G2-1 | **no** | — | observation | well G2-1 | not on site · PENDING-RESEARCH |
-| 14 | Upper Eocene–Lower Oligocene limestone on anticlines | **no** | — | observation | — | not on site · PENDING-RESEARCH |
-| 15 | DG + NW Borneo Trough crust 20–30 km (Vijayan, Foss & Stagg 2013) | **yes, as 25–30 km** | "Vijayan, Foss and Stagg… report about **25–30 km** of total crust across the Central Luconia Platform and the Dangerous Grounds" | derivation | DG / CLP | **site says 25–30, brief says 20–30 — conflict** · PENDING-RESEARCH |
-| 16 | Sabah transect 15–20 km | **yes** | "A mean Dangerous Grounds thickness of 15–20 km is also in the literature… (Ding and others, 2013, as cited by Liang and others, 2019, Tectonics)." | derivation | DG | site shows both, no winner — matches brief |
-| 17 | Sabah Trough heat flow 42 mW/m² (Madon & Jong) | **no** | page states "prints no heat-flow number" | observation | Sabah Trough | **correctly withheld** |
+| 12 | ~8 Ma demise at Lapan Unconformity (Jamaludin et al. 2021) | **no** | `Jamaludin` 0 | interpretation-mainstream | Luconia | not on site · **VERIFIED in source** (§8.1) |
+| 13 | 18–19 Ma Sr date, Cycle II limestone, well G2-1 | **no** | — | observation | well G2-1 | not on site · **VERIFIED, secondary** (§8.1) |
+| 14 | Upper Eocene–Lower Oligocene limestone on anticlines | **no** | — | observation | Luconia | not on site · **VERIFIED** (§8.1) |
+| 15 | DG + NW Borneo Trough crust 20–30 km (Vijayan, Foss & Stagg 2013) | **yes, as 25–30 km** | "Vijayan, Foss and Stagg… report about **25–30 km** of total crust across the Central Luconia Platform and the Dangerous Grounds" | derivation | DG / CLP | **publisher UNREACHABLE — number NOT READ from the paper.** Site's 25–30 matches the only publisher-authored text obtainable (§8.2) |
+| 16 | Sabah transect 15–20 km | **yes** | "A mean Dangerous Grounds thickness of 15–20 km is also in the literature… (Ding and others, 2013, as cited by Liang and others, 2019, Tectonics)." | derivation | DG | **brief's premise REFUTED** — 15–20 km is Dangerous Ground, not a Sabah transect. The site is right; the brief mislabels it (§8.2) |
+| 17 | Sabah Trough heat flow 42 mW/m² (Madon & Jong) | **no** | page states "prints no heat-flow number" | observation | Sabah Trough | **correctly withheld** · number exists in source (§8.3) |
 | 18 | 65 Tcf Luconia gas | **no** | `65 Tcf` 0 | — | — | **correctly withheld — NO SOURCE** |
 | 19 | buildup thickness >1 km | **no** | — | — | — | **correctly withheld — NO SOURCE** |
 | 20 | "−200 m DG peaks" | **no** | — | — | — | **correctly withheld — NO SOURCE** |
-| 21 | −70 mGal free-air | **no** | `Milsom` 0 | — | — | **correctly withheld — UNVERIFIED** |
-| 22 | Gakkel detachment | **no** | `Gakkel` 0 | — | — | not on site · PENDING-RESEARCH |
-| 23 | SWIR 64°30′E detachment | **no** | `SWIR` 0, `64°30` 0 | — | — | not on site · PENDING-RESEARCH |
-| 24 | "Magde & Sparks", "Scarani" | **no** | 0 / 0 | — | — | **not on site — good, both UNVERIFIED** |
+| 21 | −70 mGal free-air | **no** | `Milsom` 0 | — | — | **correctly withheld.** The printed page reads **"70 mGal", no minus sign** — checked three ways incl. a 400 dpi raster crop (§8.4) |
+| 22 | Gakkel detachment | **no** | `Gakkel` 0 | — | — | not on site · **brief's wording wrong on scope AND wrong on substance** (§8.7) |
+| 23 | SWIR 64°30′E detachment | **no** | `SWIR` 0, `64°30` 0 | — | — | not on site · **brief's premise REFUTED — it is OBSERVED, not thesis-interpretation** (§8.6) |
+| 24 | "Magde & Sparks", "Scarani" | **no** | 0 / 0 | — | — | **not on site — correct.** Both names are real (§8.5) |
 
 ### B.9 Banned phrases — measured, all clean
 
@@ -389,11 +391,15 @@ This lane changed nothing and asserts no violation — it surfaces the questions
 | workstream | scope | state |
 |---|---|---|
 | **Hutchison 2014** | 12 claims against Bull. Geol. Soc. Malaysia 60:19–26, whitespace-normalised | **DONE** — 11 VERIFIED, 1 REFUTED (Epting year). See §B.0–B.7 |
-| **non-Hutchison sources** | Jamaludin 2021 · Vijayan/Foss/Stagg 2013 · Madon & Jong · Milsom · "Magde" 1997 · "Scarani" · SWIR 64°30′E · Gakkel 2026 | running |
+| **non-Hutchison sources** | Jamaludin 2021 · Vijayan/Foss/Stagg 2013 · Madon & Jong · Milsom · "Magde" 1997 · "Scarani" · SWIR 64°30′E · Gakkel 2026 | **DONE** — see §8. Three brief premises REFUTED, one NOT-FOUND, two publisher pages unreachable |
 | **external layers + links** | GEBCO edition + WMS · PB2002 · USGS feeds · Smithsonian · IRIS/WHOI/NOAA · MOR science claims | **DONE** — see §7 |
 
 Rows in §B.8 marked `PENDING-RESEARCH` are **not** VERIFIED and must not be
 treated as such. This document is not signed by an independent VERIFIER.
+
+**All three research lanes are now closed.** The remaining `PENDING-RESEARCH`
+strings in this file are the three items in §8.8 that no fetch could reach — they
+are open because the source is unreachable, not because a lane is still running.
 
 ---
 
@@ -544,7 +550,223 @@ the DOI resolves; only the landing page is walled).
 
 ---
 
-## 8. What this ledger does not do
+## 8. Part H — non-Hutchison sources
+
+Every field below came from a Crossref record or a publisher page fetched
+**2026-12-10**. Where a publisher page could not be reached, that is stated and
+the number is **not** treated as read.
+
+### 8.1 Jamaludin et al. 2021 — citation VERIFIED, and it refutes one of the brief's premises
+
+| field | value | fetched from |
+|---|---|---|
+| authors | Jamaludin, S.N.F., Sautter, B., Pubellier, M., Beg, M.A. | Crossref `10.3389/feart.2021.588629` (200) |
+| year / title | 2021, *The Succession of Upper Eocene-Upper Miocene Limestone Growth and Corresponding Tectonic Events in Luconia Shelf, Sarawak, Malaysia* | Frontiers page (200) |
+| journal | **Frontiers in Earth Science 9: 588629** | same |
+| DOI | `10.3389/feart.2021.588629` | same |
+| pages | none — online-only, article number 588629 | same |
+
+| claim | verdict | verbatim |
+|---|---|---|
+| (a) ~8 Ma demise at the Lapan Unconformity | **VERIFIED** | "At the end of Cycle V, at about 8 Ma, a major event overseeing the demise of Luconia limestone, is associated with rapid uplift of onshore Sarawak and increase of sediment supply to the offshore… This event corresponds to the Lapan Unconformity" |
+| (b) 18–19 Ma Sr date, Cycle II limestone, well G2-1 | **VERIFIED — but secondary** | "The age of this limestone is established in the G2-1 well core within the middle Cycle II limestone on two samples which yield 87Sr/86Sr ratio of 0.708490, that roughly indicate age of 18–19 Ma (range 17.0–19.8 Ma -Lower Miocene) (Figure 11) **(Allan et al., 2009)**." |
+| (c) Upper Eocene–Lower Oligocene limestone on anticlines | **VERIFIED** | "this paper highlights the presence of an Upper Eocene- Lower Oligocene limestone on anticlines that demonstrates the occurrence of a major compressional event in the Eocene" |
+
+**The brief's negative is REFUTED.** The brief told this lane to confirm that
+*"18–19 Ma is NOT 'main expansion of all buildups'"*. The paper **does** contain a
+main-expansion sentence tied to 18–19 Ma:
+
+> "The main expansion of limestone growth in Central Luconia begins at 18–19 Ma (Cycle III) based on the Strontium isotopic dating from limestone samples of G2-1 and G10–1…"
+
+Two caveats survive and both matter: (i) it is scoped to **Central Luconia**, not
+"all buildups"; (ii) the paper is **internally inconsistent** — this sentence calls
+18–19 Ma "(Cycle III)" while the dated limestone is described elsewhere as "middle
+**Cycle II** limestone". Neither claim is on the site.
+
+### 8.2 Vijayan, Foss & Stagg 2013 — the number could NOT be read from the paper
+
+| field | value | fetched from |
+|---|---|---|
+| authors | Vijayan, V.R., Foss, C., Stagg, H. | Crossref `10.1016/j.jseaes.2013.06.004` (200) |
+| year / title | 2013, *Crustal character and thickness over the Dangerous Grounds and beneath the Northwest Borneo Trough* | same |
+| journal | **Journal of Asian Earth Sciences 76: 389–398** | same |
+| DOI | `10.1016/j.jseaes.2013.06.004` | same |
+
+**Publisher page unreachable.** `sciencedirect.com/…/S1367912013003180` → **403** on
+every route tried (direct, browser render, A-FORGE `forge_fetch`, Steel headless
+Chromium, `r.jina.ai` proxy). Elsevier text-mining API → **400**. ADS → 202 with 0
+bytes. OpenAlex and Semantic Scholar → 200 but **no abstract**. Crossref →
+`abstract_present: false`.
+
+**Therefore the "20–30 km for DG and NW Borneo Trough" figure was NOT read from the
+paper.** The only publisher-authored text obtainable is the ScienceDirect
+Highlights, via a search index:
+
+> "Crustal thickness across the Luconia Province and Dangerous Grounds is **25–30 km**."
+
+That is **25–30 km for Luconia Province + Dangerous Grounds** — not 20–30 km for
+DG + NW Borneo Trough. **The site's 25–30 km matches the obtainable text; the
+brief's 20–30 km does not.** The site is not wrong here, but the number is
+single-sourced and the primary source is unread from this box.
+
+**Method: second-hand only.** Liang et al. 2019 (*Tectonics* 38(6):1863–1883, DOI
+`10.1029/2018TC005418`, HAL PDF fetched, 200) says *"based on gravity modeling and
+refraction seismic (Franke et al., 2008; Hinz & Schlüter, 1985; Milsom et al.,
+1997; Vijayan et al., 2013)"*. That is **Liang's** attribution, not Vijayan's own
+words.
+
+**"Sabah transect 15–20 km" is NOT-FOUND — and the site is right, the brief is
+wrong.** Liang et al. 2019 attributes 15–20 km to **Dangerous Ground**, not to a
+Sabah transect:
+
+> "The mean crustal thickness in Dangerous Ground is 15 to 20 km based on deep seismic, refraction, and gravity inversion (Ding et al., 2013; Gozzard et al., 2018; Peng et al., 2018; Pichot et al., 2014; Wei et al., 2015)."
+
+The only Sabah number reachable is *"Moho thickness varies between 26 km and 33 km
+across the NW Sabah Basin area"* — and that is index-sourced, not publisher-fetched.
+**These are three different numbers for three different places. They are not
+competing estimates of one thing.** The brief's instruction to "show both, no
+winner, different methods/locations until shown otherwise" is satisfied — but the
+framing that one is "the Sabah transect" should be corrected.
+
+### 8.3 Madon & Jong 2021 — citation and number both VERIFIED
+
+| field | value | fetched from |
+|---|---|---|
+| authors | **Madon, M., Jong, J.** (human authors; Crossref also lists two institutional entities) | Crossref `10.7186/bgsm71202114` (200) |
+| year / title | 2021, *Geothermal gradient and heat flow maps of offshore Malaysia: Some updates and observations* | publisher page `gsm.org.my/articles/702001-101890/` (200) |
+| journal | **Bulletin of the Geological Society of Malaysia 71: 159–183** | same |
+| DOI | `10.7186/bgsm71202114` | same |
+
+> "the average heat flows for the deep-water areas are as follows: Sabah deep-water fold-thrust belt (66 mW/m2), **Sabah Trough (42 mW/m2)**, Sabah Platform (63 mW/m2) and North Luconia (60 mW/m2)." — p. 159, abstract
+
+Existence only, as ordered — no publishing advice. The abstract itself says the
+data are *"compiled from PETRONAS and operator archives"*, which is why the number
+stays off the public page.
+
+**Site conflict:** the live tree cites **"Madon & Jong (2022)"** on
+`kinabalu-basin/` and **"Madon (2021)"** on `malay-basin-cross-section.html`. The
+verified year is **2021**. The site's 2022 is likely wrong.
+
+### 8.4 Milsom 1997 — verified, and the "−70 mGal" has no minus sign
+
+| field | value | fetched from |
+|---|---|---|
+| author | Milsom, J. — Department of Geological Sciences, University College London | PDF p. 21 |
+| year / title | 1997, *The gravity field of Borneo and its region* | PDF |
+| journal | **Bulletin of the Geological Society of Malaysia 40: 21–36** (July 1997) | PDF |
+| DOI | **none on the article** | PDF |
+| PDF | `https://gsm.org.my/wp-content/uploads/gsm_file_2/702001-100891-PDF.pdf` (200, read natively) | live probe |
+
+| claim | verdict | verbatim | page |
+|---|---|---|---|
+| (a) Sabah Trough free-air among the lowest in the Borneo region | **VERIFIED** | "Some of the lowest free-air gravity fields in the Borneo region are to be found approximately 200 km off the north west coast of Sabah and are associated with a deep marine depression known as the NW Borneo or Sabah Trough." | 24 |
+| (b) a **−70 mGal** figure appears | **NOT-FOUND as printed** | "Minimum values of as low as **70 mGal** are recorded over the deepest part of the trough (Fig. 3)." | 24 |
+| (c) where an old trench would have to lie | **VERIFIED** | "any trench which might have been the site of past subduction beneath Sabah must have lain much closer to the coast than does the present day Sabah Trough, which is floored by extended continental crust" | 26 |
+
+**(b) was checked three ways** — native PDF text layer, `pdftotext -layout`, and a
+**400 dpi raster crop of p. 24 viewed directly**. There is **no minus sign on the
+printed page**, and the string "−70 mGal" does not occur anywhere in the 16-page
+PDF. The source is a ScanSnap scan + Acrobat Paper Capture OCR, so the text layer
+is OCR — but the raster is the printed artefact and shows no sign. **The brief's
+"−70 mGal (unverified)" is unverified because it is not what the page says.**
+
+### 8.5 "Magde & Sparks" and "Scarani" — both names are real
+
+**Magde** — Laura S. Magde; **Sparks** — David W. Sparks. Two confirmed 1997 works:
+
+| citation | DOI |
+|---|---|
+| Magde, L.S., Sparks, D.W., Detrick, R.S. (1997). *The relationship between buoyant mantle flow, melt migration, and gravity bull's eyes at the Mid-Atlantic Ridge between 33°N and 35°N.* **Earth and Planetary Science Letters 148: 59–67.** | `10.1016/S0012-821X(97)00039-3` |
+| Magde, L.S., Sparks, D.W. (1997). *Three-dimensional mantle upwelling, melt generation, and melt migration beneath segment slow spreading ridges.* **JGR: Solid Earth 102: 20571–20583.** | `10.1029/97JB01278` |
+
+**Two hazards.** "Sparks" is ambiguous — R.S.J. Sparks (Cambridge) is far more cited
+and Crossref returns him for most "Sparks" queries, so a bare "Magde & Sparks"
+must name the paper. And a **"Magde & Sparks, *Geology* 1997, 'Causes of variations
+in magmatic and tectonic activity at mid-ocean ridges'"** was **NOT-FOUND** in
+Crossref (1996–1999 filtered). If any page cites that title, it is wrong.
+
+**Scarani** — Sarah Scarani, University of Pavia, first author of the 2026 Gakkel
+paper (§8.7). Spelling is correct. Crossref author-search for "Scarani" returns 331
+hits dominated by Valerio Scarani (quantum physics) and Paolo Scarani (pathology),
+**none of the top 20 in geoscience** — which is exactly how a false "not found"
+happens. The direct DOI lookup confirms the geoscientist.
+
+**Per the order, the Magde 1997 author list stays UNVERIFIED-until-publisher-page:**
+the record above is from **Crossref, the publisher deposit registry**, not from a
+fetched publisher landing page. It is recorded as supporting evidence, not as the
+authorised author list.
+
+### 8.6 SWIR 64°30′E — the brief's premise is REFUTED
+
+The brief holds that a detachment at SWIR 64°30′E is *"interpretation (thesis
+source), not observation"*. **It is observed.**
+
+> Wang, Z., et al. (2021), *Seismic Velocity Structure Along and Across the Ultraslow-Spreading Southwest Indian Ridge at 64°30′E Showcases Flipping Detachment Faults*, **JGR Solid Earth 126, e2021JB022177** — fetched from GEOMAR `oceanrep.geomar.de/id/eprint/54264/8/Clean_Manuscript.pdf` (200): "One active and five abandoned detachment faults are identified on the ridge-perpendicular profile."
+
+**OBSERVED** — mapped from shipboard bathymetry, TOBI side-scan and submersible:
+breakaways B1–B6, emergences E1–E6, corrugated surface, smooth seafloor, extensive
+mantle-peridotite exposure, plus the tomographic velocity structure.
+**INTERPRETED** — that these are *successive flip-flop* detachment faults, and the
+deep fault geometry / damage zone.
+
+The thesis does exist — Chen, J. (2021) PhD, Université Paris Cité,
+`theses.hal.science/tel-04004048v1` — but it is one contributor, not the sole basis.
+The same system is in Sauter et al. 2013 (*Nature Geoscience* 6: 314–320,
+`10.1038/ngeo1771`), Chen et al. 2023 (*Nature Communications* 14,
+`10.1038/s41467-023-36169-w`) and Mahato & Cannat 2025 (*G3* 26,
+`10.1029/2024GC011769`, *"Flip-Flop Mid-Ocean Ridge Detachment Faults: 64°35′E
+Southwest Indian Ridge"*).
+
+**Do not conflate 64°30′E with the FUJI Dome.** FUJI Dome (Searle et al. 2003, *G3*
+4(8): 09105, `10.1029/2003GC000519`) is "near 64°E", ~20 km south of the axis in
+segment 11 — a different feature at a different longitude.
+
+### 8.7 Gakkel 2026 — verified, and the brief's wording is wrong twice over
+
+| field | value | fetched from |
+|---|---|---|
+| authors | Scarani, S., Basch, V., Genske, F., Böhnke, M., Berndt-Gerdes, J., Zanetti, A., Stracke, A., Sanfilippo, A. | Crossref `10.1093/petrology/egag071` (200) |
+| year / title | 2026, *Lower Oceanic Crust from the Ultraslow-Spreading Gakkel Ridge, Arctic Ocean* | same |
+| journal | **Journal of Petrology 67(9): egag071** | same |
+| DOI | `10.1093/petrology/egag071` | same |
+
+> "Notably, only one sample (PS59/266–36) out of the **86 investigated gabbros** shows evidence of crystal-plastic deformation, which remains weak and localized… the tectonic framework of the GKR argues against an OCC-related origin. The ridge lacks the bathymetric and structural evidence for long-lived low-angle detachment faults… Consequently, the observed protomylonitic fabric is not interpreted as the result of detachment faulting."
+
+**Access caveat:** `academic.oup.com/petrology/article/67/9/egag071/8769271` → **403**;
+PDF endpoint → **403**; browser render → bot check. The verbatim text above is a
+**search index of the OUP PDF, not a page this lane fetched.** Crossref
+independently confirms title, all eight authors, journal, volume 67, issue 9,
+article egag071, year 2026, DOI.
+
+**Scope correction — it is not "one gabbro site".** The study investigated **86
+gabbro samples** from AMORE 2001 across three tectono-magmatic segments (WVZ, SMZ,
+EVZ); **only one** showed crystal-plastic deformation, and *that* fabric was not
+interpreted as detachment. The accurate sentence is:
+
+> *one 2026 study of 86 Gakkel gabbro samples found crystal-plastic deformation in only one sample, and did not interpret that fabric as detachment faulting.*
+
+**And a second 2026 paper cuts the other way.** Yu, Z., Li, J., Ding, W., et al.
+(2026), *In situ microseismicity reveals lithospheric accretion at the ultraslow-spreading
+Gakkel Ridge, Arctic Ocean*, **National Science Review 13(4): nwag034**, DOI
+`10.1093/nsr/nwag034` — surfaced only as a search-index excerpt plus a Chinese
+institutional press release, **not publisher-fetched** — proposes *"an incipient
+detachment fault or a deep shear zone"* near 88°E. So "Gakkel has no detachments"
+is wrong on **two independent counts**.
+
+**Per the order, the Petrology 2026 author list stays UNVERIFIED-until-publisher-page:**
+the OUP page is 403 and the record above is the Crossref deposit.
+
+### 8.8 Still UNKNOWN after this pass
+
+1. **Vijayan et al. 2013 abstract and method** — paywalled and Cloudflare-gated. "20–30 km" was **not** read from the publisher.
+2. **"Sabah transect 15–20 km"** — NOT-FOUND; the value belongs to Dangerous Ground.
+3. **"Magde & Sparks, *Geology* 1997, 'Causes of variations in magmatic and tectonic activity at mid-ocean ridges'"** — NOT-FOUND in Crossref.
+4. **Scarani 2026 page-level quotes** — from a search index, not a fetched page.
+5. **Yu et al. 2026 (NSR)** — index excerpt only, not publisher-fetched.
+
+---
+
+## 9. What this ledger does not do
 
 - It does not rewrite any page.
 - It does not re-verify the builder's 11 provenance blocks claim-by-claim. The

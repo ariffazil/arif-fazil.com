@@ -13,12 +13,22 @@
 {"@context":"https://schema.org","@type":"CreativeWork","name":"Deepwater NW Borneo — Strike & Dip Transects","description":"A 487 km dip section and a 295 km strike section across the Baram–North Luconia and NW Sabah deepwater margins.","url":"https://arif-fazil.com/earth/borneo-sections.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"arif-fazil.com","url":"https://arif-fazil.com/"},"publisher":{"@type":"Person","name":"Muhammad Arif bin Fazil","url":"https://arif-fazil.com/"}}
 </script>
 <style>
-:root{
-  --ink:#0a1219; --panel:#08131f; --panel2:#0b1a28; --line:#17334b;
-  --txt:#c9dceb; --dim:#7d9cb3; --bright:#eaf4fb;
-  --sea:#8fd3ff; --sand:#d9b56a; --thrust:#ff7a55; --gold:#ffd166;
-  --rule:#1d3d59;
+:root {
+  /* No private palette for the NW Borneo transects: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --ink:var(--earth-band);
+  --panel:var(--earth-band);
+  --panel2:var(--earth-canvas);
+  --line:var(--earth-hairline);
+  --txt:var(--earth-ink);
+  --dim:var(--earth-ink-soft);
+  --bright:var(--earth-ink);
+  --sea:var(--earth-ember);
+  --sand:var(--earth-gold);
+  --thrust:var(--earth-ember);
+  --gold:var(--earth-gold);
+  --rule:var(--earth-hairline);
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -129,9 +139,66 @@ ol.ann li b{color:var(--bright)}
 .t-d{background:#12304a;color:#8fd3ff}   /* derived */
 .t-i{background:#3a2f12;color:#ffd166}   /* interpreted */
 .t-s{background:#3a1a14;color:#ff9f7a}   /* schematic */
-</style><link rel="stylesheet" href="/_shared/fed-nav.css"><link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+</style><link rel="stylesheet" href="/_shared/fed-nav.css"><link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
+<link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209b">
+
+<style>
+/* ── zen 2026-12-09 · NW Borneo transects in the family shell (SITE_CONSTITUTION RULE 1, RULE 3).
+   Shell (rail, page head, footer, drawers) = /earth/earth-family-coat.css. The page's own palette
+   names resolve to shared tokens; the figures keep their plates; chrome is hairlines, not boxes. ── */
+body { background: var(--earth-paper); color: var(--earth-ink); font-family: var(--sans); }
+.plate { max-width: 1240px; background: none; box-shadow: none; }
+.plate > header.page-head { position: relative; padding: 28px 40px 6px; border-bottom: 0; background: none; }
+.plate .eyebrow { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+.plate > header h1 { margin: 0 0 18px; font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem); line-height: 1.05; font-weight: 400 !important; letter-spacing: -.02em !important; }
+.plate .sub { margin: 0; max-width: 42rem; font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; font-weight: 400; color: var(--earth-ink-soft); }
+.plate .meta { margin: 18px 0 0; gap: 4px 28px; font: 400 12.5px/1.6 var(--mono); color: var(--earth-ink-soft); }
+.plate .meta b { color: var(--earth-ink); }
+.plate section { padding: 40px; border-bottom: 1px solid var(--hair); scroll-margin-top: 112px; }
+.plate section:last-of-type { border-bottom: 0; }
+.plate h2 { margin: 0 0 6px; font: 600 24px/1.2 var(--sans); letter-spacing: -.005em; color: var(--earth-ink); }
+.plate h2 .num { margin: 0 0 8px; font: 500 12.5px/1.5 var(--mono); letter-spacing: .06em; color: var(--earth-ember); }
+.plate .lede { margin: 0 0 14px; max-width: 42rem; font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: var(--earth-ink-soft); }
+.plate h3 { margin: 30px 0 10px; font: 600 15px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ink); }
+.plate code { border-radius: 2px; background: rgba(255, 255, 255, .05); }
+.plate .figure { border-color: var(--hair); border-radius: 2px; }
+.plate .cap { border-top: 1px solid var(--hair); font-size: 13px; color: var(--earth-ink-soft); }
+.plate .cap b { color: var(--earth-ink); }
+.plate .grid3 > .card { padding: 16px 0 18px; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; }
+.plate .grid3 > .card .k { margin: 0 0 8px; font: 500 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ember); }
+.plate .grid3 > .card .n { margin-top: 0; font-size: 14.5px; line-height: 1.55; }
+.plate th { padding: 10px 12px 8px; font: 500 12.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--earth-ink-soft); border-bottom: 1px solid var(--earth-ink-soft); }
+.plate td { border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--earth-ink-soft); }
+.plate td.n { color: var(--earth-ink); }
+.plate tr:hover td { background: rgba(255, 255, 255, .02); }
+.plate .key span { font-size: 13.5px; color: var(--earth-ink-soft); }
+.plate ol.ann li { border-bottom: 1px solid var(--hair); font-size: 14.5px; color: var(--earth-ink-soft); }
+.plate ol.ann li:before { background: none; border: 1px solid var(--hair); color: var(--earth-ember); }
+.plate ol.ann li b { color: var(--earth-ink); }
+.plate .note { padding: 2px 0 2px 18px; font-size: 15px; color: var(--earth-ink-soft); background: none; }
+.plate .note.warn { border-left-color: var(--earth-ember); background: none; color: var(--earth-ink-soft); }
+.plate .note.blue { border-left-color: var(--earth-ink-soft); background: none; color: var(--earth-ink-soft); }
+.plate .note b { color: var(--earth-ink); }
+.plate .src { font-size: 13.5px; color: var(--earth-ink-soft); }
+.plate .tag { border-radius: 2px; letter-spacing: .08em; }
+/* the analogue firewall: the caution stays loud in the family's materials */
+.analogue-note { margin: 22px 40px 0; padding: 2px 0 2px 18px; max-width: none; border: 0; border-left: 3px solid var(--earth-ember); border-radius: 0; background: none; }
+.analogue-title { display: block; font: 500 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ember); }
+.analogue-body { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--earth-ink); }
+.plate footer.earth-footer { padding: 28px 40px 48px; font-size: 14px; line-height: 1.6; color: var(--earth-ink-soft); border-top: 1px solid var(--hair); }
+.plate footer.earth-footer b { color: var(--earth-ink); }
+.plate footer.earth-footer p { max-width: var(--col); }
+@media (max-width: 800px) {
+  .plate > header.page-head, .plate section { padding-left: 16px; padding-right: 16px; }
+  .analogue-note { margin-left: 16px; margin-right: 16px; }
+  .plate footer.earth-footer { padding-left: 16px; padding-right: 16px; }
+}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:0;top:0;overflow:hidden">
 <defs>
 <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -151,26 +218,47 @@ ol.ann li b{color:var(--bright)}
 </defs>
 </svg>
 <div id="fed-nav-root"></div>
-<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
 <script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
 <script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html" aria-current="page">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
-  <a href="/earth/carbonate-provinces/">Carbonates</a>
+
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>NW Borneo</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html" aria-current="page">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 <div class="plate">
 
-<header>
+<main id="main-content">
+
+<header class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">NW Borneo</span>
+    </nav>
   <div class="eyebrow">Two regional transects · open data · 23 October 2026</div>
   <h1>Deepwater NW Borneo<br><em>strike and dip</em></h1>
-    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Version <time datetime="2026-12-07">2026-12-07</time> · Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC · Claim audit unaudited since 2026-11-26</p>
   <p class="sub">A 487 km dip section and a 295 km strike section across the Baram–North Luconia
   margin, built from global bathymetry and satellite-derived free-air gravity, with the
   deep structure interpreted against the published seismic literature.</p>
@@ -180,9 +268,9 @@ ol.ann li b{color:var(--bright)}
   </div>
 </header>
 
-<div style="margin:1.1rem auto 0;max-width:1340px;background:#2a1608;border:1px solid #b45309;border-left:4px solid #f59e0b;border-radius:8px;padding:.8rem 1rem;">
-  <b style="color:#fbbf24;font-family:var(--mono,ui-monospace,monospace);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;">⚠ Analogue firewall — read before using this page</b>
-  <p style="margin:.45rem 0 0;font-size:.86rem;color:#fed7aa;">These transects cross the <b>Baram–North Luconia / NW Borneo fold-thrust belt</b> (dip line starts 3.85°N 115.30°E, ~500 km south of the Kinabalu/Sabah Trough domain). This page is a <b>MECHANICAL ANALOGUE and regional boundary condition</b> for <a style="color:#fde68a" href="/earth/kinabalu-cross-section.html">the Kinabalu regional cross-section (T-KIN-XS-833)</a> and <a style="color:#fde68a" href="/earth/kinabalu-basin/">Kinabalu Basin dossier</a>. Shortening balance, detachment depth, structural style, drivers and crustal architecture <b>must not be transferred</b> to the Kinabalu / Sabah Trough domain without local seismic calibration — offshore Kinabalu stratigraphy and tectonic-vs-gravity domain boundaries remain unresolved in public literature. Registry: <a style="color:#fde68a" href="/earth/data/transects.json" data-machine-file="transects.json">the transect registry</a> · evidence ledger: <a style="color:#fde68a" href="/earth/data/claims_ledger.json" data-machine-file="claims_ledger.json">the claim ledger</a></p>
+<div class="analogue-note">
+  <b class="analogue-title">⚠ Analogue firewall — read before using this page</b>
+  <p class="analogue-body">These transects cross the <b>Baram–North Luconia / NW Borneo fold-thrust belt</b> (dip line starts 3.85°N 115.30°E, ~500 km south of the Kinabalu/Sabah Trough domain). This page is a <b>MECHANICAL ANALOGUE and regional boundary condition</b> for <a style="color:#fde68a" href="/earth/kinabalu-cross-section.html">the Kinabalu regional cross-section (T-KIN-XS-833)</a> and <a style="color:#fde68a" href="/earth/kinabalu-basin/">Kinabalu Basin dossier</a>. Shortening balance, detachment depth, structural style, drivers and crustal architecture <b>must not be transferred</b> to the Kinabalu / Sabah Trough domain without local seismic calibration — offshore Kinabalu stratigraphy and tectonic-vs-gravity domain boundaries remain unresolved in public literature. Registry: <a style="color:#fde68a" href="/earth/data/transects.json" data-machine-file="transects.json">the transect registry</a> · evidence ledger: <a style="color:#fde68a" href="/earth/data/claims_ledger.json" data-machine-file="claims_ledger.json">the claim ledger</a></p>
 </div>
 
 <div class="grid3" style="margin:1rem auto 0;max-width:1340px" role="region" aria-label="Plain-language summary">
@@ -919,25 +1007,34 @@ ol.ann li b{color:var(--bright)}
   PETRONAS / Geological Society of Malaysia.</p>
 </section>
 
-<div class="foot">
-  <b>Transect definitions.</b> Both lines are true great-circle transects, sampled at 701 points.
+</main>
+
+<footer class="earth-footer">
+  <div class="doctrine">DITEMPA BUKAN DIBERI</div>
+  <p role="note">Version <time datetime="2026-12-07">2026-12-07</time> · Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC · Claim audit unaudited since 2026-11-26</p>
+  <p><b>Transect definitions.</b> Both lines are true great-circle transects, sampled at 701 points.
   Dip line B–B′ runs 3.8500°N 115.3000°E to 7.1000°N
   112.3500°E, 487.0 km, initial azimuth 318.0°.
   Strike line A–A′ runs 5.3000°N 113.2000°E to 7.0000°N
   115.2500°E, 295.1 km, azimuth 50.1°.
-  <br><br>
+  </p>
+  <p>
   <b>Reproducibility.</b> Elevation and gravity are sampled at exact coordinates from the two
   global grids named above; no hand-entered numbers enter the profile panels. Interpreted depths
   are interpolated from the cited publications and are stated as ranges wherever the source gives a
   range.
-  <br><br>
+  </p>
+  <p>
   <b>Provenance.</b> Compiled 23 October 2026. Open data only. No proprietary or licensed material
   used, and none of the figures reproduce a third party's published section.
-  <br><br>
-  For Kinabalu Basin work (<a style="color:#fde68a" href="/earth/kinabalu-cross-section.html">Sabah Trough cross-section T-KIN-XS-833</a> · <a style="color:#fde68a" href="/earth/kinabalu-basin/">Kinabalu Basin dossier</a>) this page is a mechanical analogue only (~500 km south; do not transfer) — see the analogue firewall at the top. · Built 2026-12-07 · claim audit unaudited since 2026-11-26.
+  </p>
+  <p>
+  For Kinabalu Basin work (<a style="color:#fde68a" href="/earth/kinabalu-cross-section.html">Sabah Trough cross-section T-KIN-XS-833</a> · <a style="color:#fde68a" href="/earth/kinabalu-basin/">Kinabalu Basin dossier</a>) this page is a mechanical analogue only (~500 km south; do not transfer) — see the analogue firewall at the top. · Built 2026-12-07 · claim audit unaudited since 2026-11-26.</p>
   <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <div class="audit-body">
     <p>This page's transect geometry and domain permissions are registered as <code>T-BNW-DIP-BB</code> / <code>T-BNW-STRIKE-AA</code> in <a style="color:#fde68a" href="/earth/data/transects.json" data-machine-file="transects.json">the transect registry</a>; load-bearing numbers and interpretations are claim-addressable in <a style="color:#fde68a" href="/earth/data/claims_ledger.json" data-machine-file="claims_ledger.json">the claim ledger</a> (CL-BO-GRAV-SWING-131 · CL-BO-YOUNG-MORPH · CL-BO-FOSSIL-TRENCH · CL-SW-CYCLES-CROSSWALK). Interpreted depths are interpolated from the cited publications and stated as ranges wherever the source gives a range.</p>
+  </div>
   </details>
-</div>
+</footer>
 
 </div></body></html>

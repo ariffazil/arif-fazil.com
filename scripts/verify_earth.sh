@@ -144,6 +144,13 @@ else
   fail "jmg_normalizer_unit_tests"
 fi
 
+echo "=== 8b. Age-code integrity (JMG legend codes are never millions of years) ==="
+if node "$REPO/scripts/test_earth_age_codes.mjs"; then
+  pass "earth_age_code_integrity"
+else
+  fail "earth_age_code_integrity"
+fi
+
 echo "=== 9. Extent audit (online, non-blocking) ==="
 if python3 "$REPO/scripts/audit_jmg_extents.py"; then
   pass "bbox_vs_extent_online_nonblocking"

@@ -125,11 +125,21 @@
     return t !== "" && /^-?\d+(\.\d+)?$/.test(t);
   }
 
+  // Sort key for a period name, from the ICS band table above.
+  //
+  // Returns null when the name is not an ICS period in that table. It used to
+  // return 9999 for unknown names and to carry an alias table of midpoints
+  // (RECENT 0.01, HOLOCENE 0.005, QUATERNARY 0.5, NEOGENE 14.0, PALEOGENE 45.0,
+  // TERTIARY 30.0) that no source in this repo supports. Both are removed: a
+  // fabricated midpoint sorts a real unit against a number nobody measured, and
+  // 9999 sorted every unknown to the far end of the timescale.
+  //
+  // Callers must handle null. Supra-period JMG labels (Neogene, Palaeogene,
+  // Tertiary, Recent, Holocene) are not ICS bands and now return null rather
+  // than an invented age; they still display their served label.
   function maForPeriodName(name) {
     const key = String(name || "").toUpperCase().replace(/[^A-Z]/g, "");
-    // Names that are not ICS periods but appear as JMG coded ages.
-    const alias = { RECENT: 0.01, HOLOCENE: 0.005, QUATERNARY: 0.5, NEOGENE: 14.0, PALEOGENE: 45.0, TERTIARY: 30.0 };
-    if (Object.prototype.hasOwnProperty.call(alias, key)) return alias[key];
+    if (!key) return null;
     // Sub-epochs ("Early Triassic", "Late Cretaceous") sort with their period.
     const sub = key.match(/^(EARLY|MIDDLE|LATE)([A-Z]+)$/);
     if (sub) return maForPeriodName(sub[2]);
@@ -137,7 +147,7 @@
       const b = ICS_NUMERIC_BANDS[i];
       if (b[2] === key) return (b[0] + b[1]) / 2;
     }
-    return 9999;
+    return null;
   }
 
   function periodForMa(ma) {
@@ -157,11 +167,22 @@
 
   // Normalises one JMG record (identify attributes OR query feature attributes)
   // into a single shape. Never invents: unknown stays "unmapped".
+  //
+  // The two live shapes are NOT the same and must not be normalised the same way
+  // (measured 2026-12-10):
+  //   GET  .../MapServer/{id}/query  -> GAM/GAX arrive as NUMERIC LEGEND CODES
+  //   POST .../MapServer/identify    -> GAM/GAX arrive as DECODED LABELS
+  // A legend code is never a number of millions of years. Reading one as Ma
+  // rendered a Quaternary unit as "~100 Ma (Cretaceous)" (measured 2026-11-27)
+  // and a Miocene-Pliocene intrusive as "223-222 Ma (Triassic)". There is no
+  // arithmetic fallback: without a domain the record fails closed.
   function normalizeJmgFeature(raw, layerId, domains) {
     const a = raw || {};
     const dom = domains || {};
     const gamName = dom.GAM ? dom.GAM[String(a.GAM)] : undefined;
     const gaxName = dom.GAX ? dom.GAX[String(a.GAX)] : undefined;
+    const glrName = dom.GLR ? dom.GLR[String(a.GLR)] : undefined;
+    const glsName = dom.GLS ? dom.GLS[String(a.GLS)] : undefined;
     const gamNumeric = isNumericMa(a.GAM);
     const gaxNumeric = isNumericMa(a.GAX);
     const unitLabel = stripNull(a.FNM) || stripNull(a.GLN) || stripNull(a.GFD) || "Unnamed JMG unit";
@@ -171,18 +192,28 @@
       unit_label: unitLabel,
       formation: stripNull(a.GLN) || null,
       description: stripNull(a.GFD) || null,
+      // GLR (stratigraphic rank) and GLS (lithology) are coded values too. The
+      // /identify shape already carries their labels; the /query shape carries
+      // codes, which must be mapped, never printed.
+      rank_display: glrName || (typeof a.GLR === "string" ? stripNull(a.GLR) : null) || null,
+      lithology_display: glsName || (typeof a.GLS === "string" ? stripNull(a.GLS) : null) || null,
     };
 
-    // Coded-value path: JMG's /query emits codes (100 = RECENT, 212 = Pleistocene),
-    // NOT millions of years. Measured 2026-11-27: reading them as Ma rendered a
-    // Quaternary unit as "~100 Ma (Cretaceous)". Domains win over arithmetic.
+    // Coded-value path: /query emits codes, and the served domain decodes them.
     if ((gamNumeric || gaxNumeric) && (gamName || gaxName)) {
       const names = [gaxName, gamName].filter(Boolean);
-      const ordered = names.slice().sort((x, y) => maForPeriodName(y) - maForPeriodName(x)); // older first
+      const ordered = names.slice().sort((x, y) => {
+        const mx = maForPeriodName(x), my = maForPeriodName(y);
+        if (mx == null && my == null) return 0;
+        if (mx == null) return 1;   // unknown sorts last
+        if (my == null) return -1;
+        return my - mx;             // older first
+      });
       const older = ordered[0] || names[0];
       const younger = ordered[ordered.length - 1] || older;
       const maOlder = maForPeriodName(older);
       const maYounger = maForPeriodName(younger);
+      const sortMa = (maOlder == null || maYounger == null) ? null : Math.min(maOlder, maYounger);
       return {
         ...base,
         age_basis: "coded_period",
@@ -192,28 +223,22 @@
         period: ICS_AGE_COLORS[String(older).toUpperCase()] ? String(older).toUpperCase() : null,
         age_code_older: gaxName || gamName,
         age_code_younger: gamName || gaxName,
-        sort_ma: Math.min(maOlder, maYounger),
+        sort_ma: sortMa,
       };
     }
 
-    if (gamNumeric && gaxNumeric) {
-      // No domain supplied (e.g., a future layer): fall back to the Ma reading.
-      const oldMa = Number(a.GAX);
-      const youngMa = Number(a.GAM);
-      const pOld = periodForMa(oldMa);
-      const pYoung = periodForMa(youngMa);
-      if (!pOld && !pYoung) {
-        return { ...base, age_basis: "unmapped", age_display: "UNKNOWN", period: null };
-      }
-      const pretty = (x) => (x ? x.charAt(0) + x.slice(1).toLowerCase() : "UNKNOWN");
-      const period = pOld === pYoung ? pOld : `${pOld || "?"}–${pYoung || "?"}`;
-      const fmt = (n) => (Math.round(n * 100) / 100).toString();
-      const display = oldMa === youngMa
-        ? `~${fmt(oldMa)} Ma (${pretty(pOld)})`
-        : `${fmt(oldMa)}–${fmt(youngMa)} Ma (${(pOld === pYoung ? pretty(pOld) : `${pretty(pOld)}–${pretty(pYoung)}`)})`;
-      return { ...base, age_basis: "numeric_ma", age_display: display, period: pOld || pYoung, age_old_ma: oldMa, age_young_ma: youngMa };
+    // Numeric code with no domain to decode it. Fail closed — the code is a
+    // legend key, not a measurement, and no arithmetic may be applied to it.
+    if (gamNumeric || gaxNumeric) {
+      return {
+        ...base,
+        age_basis: "unmapped",
+        age_display: "AGE DECODING UNVERIFIED",
+        period: null,
+      };
     }
 
+    // Decoded-label path: /identify returns "Pliocene", not 222.
     const ageText = [stripNull(a.GAX), stripNull(a.GAM)].filter(Boolean).join(" – ");
     const colour = ageColorFor(ageText);
     return {
@@ -446,7 +471,14 @@
         const a = hit.attributes || {};
         const layerName = String(hit.layerName || "");
         const jurisdiction = layerName.replace(/^Lithology of\s+/i, "") || null;
-        const norm = normalizeJmgFeature(a, hit.layerId);
+        // /identify returns DECODED LABELS today (measured 2026-12-10), so this
+        // path normally lands on string_period. The domain is passed anyway: if
+        // a layer ever returns codes here, they must decode, never be read as Ma.
+        const vpTable = await loadJmgViewportLayers();
+        const shared = (vpTable && vpTable.domains) || {};
+        const norm = normalizeJmgFeature(a, hit.layerId, {
+          GAM: shared.GAM, GAX: shared.GAX, GLR: shared.GLR, GLS: shared.GLS,
+        });
         const ageDisplay = norm.age_display;
         const symbol = await jmgSymbolFor(hit.layerId, [a.GFD, a.FNM, a.GLN]);
         return {
@@ -475,7 +507,8 @@
           age_basis: norm.age_basis,
           age_period: norm.period,
           age_display: ageDisplay,
-          lithology_display: a.GLS || "UNKNOWN",
+          lithology_display: norm.lithology_display || "UNKNOWN",
+          rank_display: norm.rank_display || null,
           normalization_status: "LIVE_RAW_MYGEMS",
           geological_review_status: "LIVE_MYGEMS_UNREVIEWED",
           symbol_hex: symbol ? symbol.hex : (norm.period ? ICS_AGE_COLORS[norm.period] : null),
@@ -505,6 +538,10 @@
 
     function layerForPoint(lat, lng, table) {
       if (!table || !Array.isArray(table.layers)) return null;
+      // Domains are service-wide and stored once at table.domains (v2). The
+      // per-layer copies are kept for compatibility; fall back to the shared
+      // block so a layer added without per-layer domains still decodes.
+      const shared = table.domains || {};
       let best = null;
       for (let i = 0; i < table.layers.length; i++) {
         const l = table.layers[i];
@@ -514,7 +551,10 @@
         const area = (b[2] - b[0]) * (b[3] - b[1]);
         if (!best || area < best.area) {
           best = { id: l.id, name: l.name, bbox: b, area,
-                   gam_domain: l.gam_domain || {}, gax_domain: l.gax_domain || {} };
+                   gam_domain: l.gam_domain || shared.GAM || {},
+                   gax_domain: l.gax_domain || shared.GAX || {},
+                   glr_domain: l.glr_domain || shared.GLR || {},
+                   gls_domain: l.gls_domain || shared.GLS || {} };
         }
       }
       return best;
@@ -557,7 +597,8 @@
         const byKey = new Map();
         for (const f of feats) {
           const norm = normalizeJmgFeature(f && f.attributes, layer.id,
-            { GAM: layer.gam_domain, GAX: layer.gax_domain });
+            { GAM: layer.gam_domain, GAX: layer.gax_domain,
+              GLR: layer.glr_domain, GLS: layer.gls_domain });
           const key = norm.unit_code || norm.formation || norm.unit_label;
           if (!byKey.has(key)) {
             const hex = norm.period ? ICS_AGE_COLORS[norm.period]
@@ -568,14 +609,25 @@
               label_raw: norm.unit_label,
               code: norm.unit_code, age: norm.age_display,
               basis: norm.age_basis, hex, count: 0,
+              // Unknown ages sort last and are labelled, never silently ranked.
               sortMa: typeof norm.sort_ma === "number" ? norm.sort_ma
                 : (typeof norm.age_young_ma === "number" ? norm.age_young_ma
-                : (norm.period ? maForPeriodName(norm.period) : maForPeriodName(String(norm.age_display || "").split(" ")[0]))),
+                : (norm.period ? maForPeriodName(norm.period)
+                : maForPeriodName(String(norm.age_display || "").split(" ")[0]))),
+              sort_known: typeof norm.sort_ma === "number"
+                || typeof norm.age_young_ma === "number"
+                || maForPeriodName(norm.period || String(norm.age_display || "").split(" ")[0]) != null,
             });
           }
           byKey.get(key).count += 1;
         }
-        const units = Array.from(byKey.values()).sort((a, b2) => a.sortMa - b2.sortMa);
+        const units = Array.from(byKey.values()).sort((a, b2) => {
+          const ak = a.sort_known ? 0 : 1, bk = b2.sort_known ? 0 : 1;
+          if (ak !== bk) return ak - bk;                 // unknowns last
+          const av = typeof a.sortMa === "number" ? a.sortMa : Infinity;
+          const bv = typeof b2.sortMa === "number" ? b2.sortMa : Infinity;
+          return av - bv;
+        });
         return {
           status: "OK", layer_id: layer.id, layer_name: layer.name,
           feature_count: feats.length, units,
@@ -873,6 +925,7 @@
       jmgSymbolFor,
       ageColorFor,
       normalizeJmgFeature,
+      maForPeriodName,
       periodForMa,
       detectMalaysiaJurisdiction,
       evaluateMacrostratFlags,
@@ -891,6 +944,7 @@
     ICS_NUMERIC_BANDS,
     ageColorFor,
     normalizeJmgFeature,
+    maForPeriodName,
     periodForMa,
     createResolver,
     detectMalaysiaJurisdiction,

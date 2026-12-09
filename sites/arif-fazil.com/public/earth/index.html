@@ -1062,8 +1062,29 @@ function tileFor(b,x,y,z){return b==="sat"?TILE_SAT(x,y,z):b==="macro"?TILE_MACR
 
 /* ── globe ── */
 const el=$("globeViz");
+/* W3d-3 lite mode. prefers-reduced-data is the browser's own "this connection is
+   expensive" signal; ?lite is the explicit opt-in. Either skips the WebGL engine
+   and keeps the static view, so a slow phone never pays for a globe it cannot
+   draw. This is a deliberate choice, not a failure — it must never render the
+   engine-failed copy. */
+const LITE=(function(){
+  try{
+    if(/[?&]lite\b/.test(location.search))return "url";
+    if(window.matchMedia&&matchMedia("(prefers-reduced-data: reduce)").matches)return "media";
+  }catch(_){}
+  return "";
+})();
+window.__lite=LITE;
+if(LITE){
+  {const fn=$("globeFallbackNote");
+   if(fn){fn.textContent="Lite mode — the interactive globe is off ("+(LITE==="url"?"?lite in the address":"your browser asked for reduced data")+"). The static view and the text demonstration below are the same data.";
+           fn.classList.add("show");}}
+  setVeilStep("engine","ok","LITE");
+  setVeilCopy("LITE MODE · STATIC VIEW","The globe is off by choice. Everything below is the same data.","ok");
+}
 let world=null;
 try{
+  if(LITE)throw new Error("lite-mode");
   if(typeof Globe!=="function")throw new Error("globe.gl not loaded");
   world=Globe({rendererConfig:{antialias:true}})(el)
     .globeImageUrl("/earth/_shared/img/earth-night.jpg?v=c30344ee")
@@ -1094,6 +1115,10 @@ try{
    if(fb)fb.style.display="none";
    if(fn)fn.classList.remove("show");}
 }catch(err){
+  if(err&&err.message==="lite-mode"){
+    /* deliberate opt-out, already announced above — not a failure */
+    tryDismissVeil();
+  }else{
   console.error("Globe boot failed",err);
   setVeilStep("engine","bad","FAIL");
   setVeilCopy("GLOBE ENGINE FAILED","globe.gl did not boot — scroll for dossiers and static maps.","bad");
@@ -1105,6 +1130,7 @@ try{
    if(fb)fb.style.opacity=".45";
    if(fn){fn.classList.add("show");placeFallbackNote();
      fn.textContent="Static view of the Earth — the interactive map could not start ("+(err&&err.message?err.message:"engine unavailable")+"). The data below is the same data.";}}
+  }
 }
 
 function size(){if(world&&el)world.width(el.clientWidth).height(el.clientHeight);}

@@ -151,6 +151,13 @@ else
   fail "earth_age_code_integrity"
 fi
 
+echo "=== 8c. Globe lite-mode detection ==="
+if node "$REPO/scripts/test_earth_lite_mode.mjs"; then
+  pass "earth_lite_mode_detection"
+else
+  fail "earth_lite_mode_detection"
+fi
+
 echo "=== 9. Extent audit (online, non-blocking) ==="
 if python3 "$REPO/scripts/audit_jmg_extents.py"; then
   pass "bbox_vs_extent_online_nonblocking"

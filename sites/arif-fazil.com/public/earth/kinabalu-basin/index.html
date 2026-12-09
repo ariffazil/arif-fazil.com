@@ -17,19 +17,18 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-dark:#0a0a0f;
-  --bg-panel:#101018;
-  --border-dim:#1a1a25;
-  --accent-gold:#d4af37;
-  --accent-cyan:#00d4aa;
-  --text-primary:#e8e8ef;
-  --text-secondary:#9a9aa8;
-  --mono:'Fira Code',monospace;
-  --sans:'Inter',-apple-system,sans-serif;
+:root {
+  /* No private palette for the page shell: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --bg-dark:var(--earth-paper);
+  --bg-panel:var(--bg-surface);
+  --border-dim:var(--earth-hairline);
+  --accent-gold:var(--earth-gold);
+  --accent-cyan:var(--earth-ember);
+  --text-primary:var(--earth-ink);
+  --text-secondary:var(--earth-ink-soft);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg-dark);color:var(--text-primary);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
@@ -268,6 +267,16 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 /* Custom Leaflet Dark popup styling */
 .leaflet-popup-content-wrapper{background:rgba(16,16,24,.95);border:1px solid var(--accent-gold);color:var(--text-primary);border-radius:8px;font-family:var(--sans)}
 .leaflet-popup-tip{background:var(--bg-panel)}
+
+/* ── zen 2026-12-09 · shell (rail, header, footer, contents list) = /earth/earth-family-coat.css; the overrides keep this dossier's layout ── */
+body { padding: 0; background: var(--earth-paper); font-family: var(--sans); font-size: 17px; }
+.hero-page-head { padding: 0; margin: 0; background: none; border: 0; }
+.hero-page-head .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; font-size: 14px; color: var(--earth-ink-soft); }
+.hero-meta .chip, .hero-meta .chip.gold, .hero-meta .chip.cyan { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.hero-meta .chip.gold { color: var(--earth-ink); }
+#next { background: none; border-top: 1px solid var(--hair); border-radius: 0; }
+@media (max-width: 800px) { .hero-page-head .container { padding: 0 16px; } }
 </style>
 
 
@@ -294,50 +303,58 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   }
 }
 </script>
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209b">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content" style="position:absolute;left:-9999px">Skip to main content</a>
 
 <div id="fed-nav-root"></div>
-<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+
 <script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
 <script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/" aria-current="page">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
-  <a href="/earth/carbonate-provinces/">Carbonates</a>
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Kinabalu Basin</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/" aria-current="page">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
 <!-- ══ MAIN CONTENT ══ -->
 <main id="main-content">
 
-<aside class="toc" aria-label="Table of contents">
-  <h4>IN THIS DOSSIER</h4>
-  <a href="#map-section"><span class="num">01</span>INTERACTIVE MAP</a>
-  <a href="#tectonic"><span class="num">02</span>TECTONIC EVOLUTION</a>
-  <a href="#stratigraphy"><span class="num">03</span>STRATIGRAPHY</a>
-  <a href="#petroleum"><span class="num">04</span>PETROLEUM SYSTEM</a>
-  <a href="#crosssection"><span class="num">05</span>CROSS-SECTION</a>
-  <a href="#discoveries"><span class="num">06</span>RECENT DISCOVERIES</a>
-  <a href="#questions"><span class="num">07</span>OPEN QUESTIONS</a>
-</aside>
-
 <!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="container">
-    <div class="ver-banner" role="note">
-      <span><strong>Version 2026-12-07</strong> · Reconciled to cross-section event spine (<a href="/earth/data/claims_ledger.json" style="color:var(--accent-cyan)">claims_ledger.json</a>)</span>
-      <span>· Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC</span>
-    </div>
+<div class="hero-page-head">
+  <div class="container page-head col">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">Kinabalu Basin</span>
+    </nav>
     <div class="kicker">KINABALU BASIN DOSSIER · NW SABAH, OFFSHORE MALAYSIA</div>
     <h1>Kinabalu Basin.<br>One of three.</h1>
     <p class="lede">Malaysia has <b>three producing basins</b> — Malay, Sarawak, and this one. The Kinabalu Basin sits on the NW Sabah shelf, a fold-thrust belt that took <b>~55 million years</b> to fold, fault, fill, and forget. This dossier reads the tape recorder: tectonic evolution, stratigraphy, petroleum system, and the discoveries that just changed the gas-dominant story (Ab Ghani et al., EAGE 2026, doi:10.3997/2214-4609.202670036; PETRONAS MPM 2025).</p>
@@ -369,16 +386,18 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   </div>
 </div>
 
-<!-- ══ BREADCRUMB · cognitive ladder ══ -->
-<nav class="container crumbs" aria-label="Where you are">
-  <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-  <span class="sep">→</span>
-  <span class="crumb now">② Kinabalu Basin Dossier · you are here</span>
-  <span class="sep">→</span>
-  <a class="crumb next" href="#crosssection">③ Cross-section ↓</a>
-  <span class="sep">→</span>
-  <a class="crumb next" href="https://geox.arif-fazil.com/basins/kinabalu/">④ GEOX Prospect ↗</a>
-</nav>
+<div class="family-wrap">
+<aside class="toc" aria-label="Table of contents">
+  <h4>IN THIS DOSSIER</h4>
+  <a href="#map-section"><span class="num">01</span>INTERACTIVE MAP</a>
+  <a href="#tectonic"><span class="num">02</span>TECTONIC EVOLUTION</a>
+  <a href="#stratigraphy"><span class="num">03</span>STRATIGRAPHY</a>
+  <a href="#petroleum"><span class="num">04</span>PETROLEUM SYSTEM</a>
+  <a href="#crosssection"><span class="num">05</span>CROSS-SECTION</a>
+  <a href="#discoveries"><span class="num">06</span>RECENT DISCOVERIES</a>
+  <a href="#questions"><span class="num">07</span>OPEN QUESTIONS</a>
+</aside>
+</div>
 
 <!-- ══ SECTION 01 · INTERACTIVE MAP TOOLS ══ -->
 <section id="map-section">
@@ -737,7 +756,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 </section>
 
 <!-- ══ WHERE TO NEXT? · intent cards ══ -->
-<section id="next" style="background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(212,175,55,.04))">
+<section id="next">
   <div class="container">
     <div class="kicker">Continue</div>
     <h2>Where to go next</h2>
@@ -766,47 +785,28 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       </a>
     </div>
 
-    <nav class="crumbs" aria-label="Where to next">
-      <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-      <span class="sep">→</span>
-      <span class="crumb now">② Kinabalu Basin Dossier</span>
-      <span class="sep">→</span>
-      <a class="crumb next" href="/earth/kinabalu-cross-section.html">③ Cross-section ↗</a>
-      <span class="sep">→</span>
-      <a class="crumb next" href="/earth/sabah-observatory/">Sabah observatory</a>
-      <span class="sep">→</span>
-      <a class="crumb next" href="/earth/borneo-sections.html">NW Borneo (Baram analogue, ~500 km S)</a>
-      <span class="sep">→</span>
-      <a class="crumb next" href="https://geox.arif-fazil.com/basins/kinabalu/">④ GEOX ↗</a>
-    </nav>
-  </div>
+    </div>
 </section>
-
-<!-- ═══ GEOX CONTRAST BRIDGE — editorial dossier ends, intelligence layer begins ═══ -->
-<div style="padding:2.8rem 2rem;background:linear-gradient(135deg,#0A0B0D 0%,#1A1E24 100%);border-top:2px solid #E8733B;border-bottom:1px solid #2A2F37">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center">
-    <div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#5C636C;margin-bottom:.5rem">GEOX INTELLIGENCE LAYER · geox.arif-fazil.com</div>
-      <h3 style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EDEAE2;margin-bottom:.5rem">This page is the reading layer. GEOX is the intelligence layer.</h3>
-      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you can <em>test</em> it — model runs, an evidence ledger that separates what was observed from what was inferred, competing hypotheses, and the money side of the decision. Evidence first; it never issues a verdict.</p>
-      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX is live &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> read-only by default &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> every claim carries its source</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.7rem;min-width:180px">
-      <a href="https://geox.arif-fazil.com/basins/kinabalu/" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#E8733B;color:#0A0B0D;padding:.65rem 1.2rem;text-align:center;font-weight:700;text-decoration:none;display:block">ENTER GEOX ↗</a>
-    </div>
-  </div>
-</div>
 
 </main>
 <!-- /#main-content -->
 
-<footer>
+<footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p><b>Provenance:</b> PETRONAS MPM (2025) · Balaguru &amp; Hall (2009) · Balaguru et al. (2003) · Bait (2003) · Lunt (2022) · Morley et al. (2023) · Wu, McClay &amp; de Vera (2020) · Madon &amp; Jong (2022) · Choi, Tad et al. EAGE 2026 · Ab Ghani et al. EAGE 2026 (doi:10.3997/2214-4609.202670036) · Cornwell et al. JGR 2025 · Geological Survey of Malaysia Memoir 19.</p>
+  <p><span><strong>Version 2026-12-07</strong> · Reconciled to cross-section event spine (<a href="/earth/data/claims_ledger.json">claims_ledger.json</a>)</span>
+      <span>· Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC</span></p>
+  <p>Next: <a href="https://arif-fazil.com/earth/">Earth / Globe</a> · <a href="/earth/kinabalu-cross-section.html">Cross-section ↗</a> · <a href="/earth/sabah-observatory/">Sabah observatory</a> · <a href="/earth/borneo-sections.html">NW Borneo (Baram analogue, ~500 km S)</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">GEOX ↗</a> · <a href="#crosssection">Cross-section ↓</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">GEOX Prospect ↗</a></p>
+  <p><a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a> — This page is the reading layer. GEOX is the intelligence layer</p>
+<p><b>Provenance:</b> PETRONAS MPM (2025) · Balaguru &amp; Hall (2009) · Balaguru et al. (2003) · Bait (2003) · Lunt (2022) · Morley et al. (2023) · Wu, McClay &amp; de Vera (2020) · Madon &amp; Jong (2022) · Choi, Tad et al. EAGE 2026 · Ab Ghani et al. EAGE 2026 (doi:10.3997/2214-4609.202670036) · Cornwell et al. JGR 2025 · Geological Survey of Malaysia Memoir 19.</p>
   <p>SRTM topography via <a href="https://open-meteo.com">open-meteo.com</a> · Bathymetry −3,016 m (GEBCO_2019) · Cross-section is SCHEMATIC / INTERPRETED, not measured — <b>The vertical scale is exaggerated about 17.2× above 15 km and about 3.2× below it; body shapes are schematics, not seismic picks.</b> · <a href="/earth/borneo-sections.html">NW Borneo sections (Baram analogue, ~500 km south — do not transfer)</a></p>
   <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a> · Version 2026-12-07 · claim audit unaudited since 2026-11-26</p>
   <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
     <p>The dossier reads from public literature and official survey products only. Wells are listed at two levels: wells known by name only carry no coordinates, depths or results; wells I worked on myself carry a signed field record — a private record, not public evidence, and not citable as such. Prospect locations are approximate until the next data room. Cross-section geometry is interpretive and is published with its machine registry so any figure can be re-checked against the same numbers.</p>
+      <div class="audit-body">
+      <p>Version note as carried at the top of the page: Version 2026-12-07 · Reconciled to cross-section event spine ( claims_ledger.json ) · Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC</p>
+      <p>This page is the reading layer. GEOX is the intelligence layer. arif-fazil.com/earth is where you read the basin. geox.arif-fazil.com is where you can test it — model runs, an evidence ledger that separates what was observed from what was inferred, competing hypotheses, and the money side of the decision. Evidence first; it never issues a verdict.</p>
+      <p>GEOX INTELLIGENCE LAYER · geox.arif-fazil.com — status line as carried: ● GEOX is live &nbsp;|&nbsp; ◆ read-only by default &nbsp;|&nbsp; ▸ every claim carries its source · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>
+    </div>
   </details>
 </footer>
 

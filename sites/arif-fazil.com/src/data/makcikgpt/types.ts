@@ -37,7 +37,9 @@ export interface VersionLineage {
   version: string;
   published: string;
   last_updated: string;
-  supersedes?: string;
+  // essays.json carries a list for articles that supersede more than one prior
+  // version. Narrowing this back to `string` re-breaks the build.
+  supersedes?: string | string[];
   superseded_by?: string;
 }
 
@@ -61,7 +63,9 @@ export interface MakcikArticleMeta {
   language: 'ms' | 'en' | 'bilingual';
   excerpt: string;
   tags: string[];
-  seal: string;
+  // An unsealed article carries null, not "0". Consumers already read this
+  // null-tolerantly (`meta.seal || '999'`, `e.seal === '999'`).
+  seal: string | null;
 
   // APEX Provenance & Claim Register Schema
   provenance_status?: ProvenanceStatus;

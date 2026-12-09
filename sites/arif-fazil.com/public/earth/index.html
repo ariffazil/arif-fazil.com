@@ -1125,8 +1125,11 @@ try{
    if(fn)fn.classList.remove("show");}
 }catch(err){
   if(err&&err.message==="lite-mode"){
-    /* deliberate opt-out, already announced above — not a failure */
-    tryDismissVeil();
+    /* Deliberate opt-out, already announced above — not a failure.
+       tryDismissVeil() gates on boot.ready.engine, which never becomes true
+       here, so it would leave the veil up until the hard clock. Dismiss now. */
+    boot.ready.engine=true;
+    dismissVeil("ready");
   }else{
   console.error("Globe boot failed",err);
   setVeilStep("engine","bad","FAIL");

@@ -80,6 +80,22 @@ Also available for full site / route checks:
 - Surface catalog check: `node /root/arif-fazil.com/scripts/verify-surfaces.cjs --base=https://arif-fazil.com`
 - Served hash attribution: `python3 /root/arif-fazil.com/scripts/verify-served-state.py --url ... --source ...`
 
+## Release identity — which commit is the public site serving? (2026-12-10)
+
+`npm run build` ends by stamping `dist/index.html` with two meta tags: the source
+commit, whether the tree was dirty, and the sha256 of every `/assets/*` file the
+shell loads. A tree that was dirty when built is stamped `dirty=true`, and the
+check below reads that as UNKNOWN — commit first, then build.
+
+| Ask | Command | Exit |
+|-----|---------|------|
+| What is live? | `make verify-release-identity` | 0 MATCH · 1 FAIL · 2 UNKNOWN |
+| Can the check fail? | `make verify-release-identity-selftest` | 0 iff all cases hold |
+| From outside the VPS | GitHub Actions → *Release Identity* (dispatch) | same |
+| After a deploy | `python3 scripts/verify-release-identity.py --expect-commit <full sha>` | 1 on lag or drift |
+
+The stamp is a claim by the build pipeline. The deploy receipt is what proves it.
+
 ---
 
 *DITEMPA BUKAN DIBERI — Forged, Not Given.*

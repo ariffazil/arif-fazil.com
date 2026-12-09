@@ -1,0 +1,29 @@
+# External post-deploy comparison (2026-12-10).
+# Asks the PUBLIC site which source commit it serves, from a runner outside the
+# VPS, and checks the bytes against the digests the build stamped into the shell.
+# Dispatch or call only. It builds nothing and deploys nothing.
+name: Release Identity
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Full source sha the site should be serving (empty = report only)"
+        required: false
+        type: string
+  workflow_call:
+    inputs:
+      commit:
+        required: false
+        type: string
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/verify-release-identity.py
+          sparse-checkout-cone-mode: false
+      - name: Which commit is the public site serving?
+        run: python3 scripts/verify-release-identity.py --url https://arif-fazil.com/ ${{ inputs.commit != '' && format('--expect-commit {0}', inputs.commit) || '' }}

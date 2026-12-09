@@ -187,3 +187,16 @@ verify-served-selftest:
 	@echo "[verify-served-selftest] Proving the served-state gate can fail..."
 	@python3 scripts/verify-served-state.selftest.py
 	@echo ""
+
+# ── Release identity gate (2026-12-10) ──────────────────────────────
+# 2026-12-07: a bare `npm run build` from a dirty checkout went live with no
+# deploy receipt and no marker, so nothing served named its own release.
+# postbuild now stamps dist/index.html (source commit + dirty + asset digests).
+# This asks the PUBLIC site which commit it serves — from outside the host.
+# Exit 0 MATCH · 1 FAIL · 2 UNKNOWN (never a pass).
+verify-release-identity:
+	@python3 scripts/verify-release-identity.py --url https://arif-fazil.com/
+
+verify-release-identity-selftest:
+	@python3 scripts/verify-release-identity.selftest.py
+	@echo ""

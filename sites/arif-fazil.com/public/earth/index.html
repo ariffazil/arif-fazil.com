@@ -140,6 +140,8 @@
 #transectPill{position:fixed;right:1rem;bottom:1rem;z-index:46;display:flex;gap:.55rem;align-items:center;max-width:min(420px,calc(100vw - 2rem));background:rgba(11,14,23,.94);border:1px solid rgba(42,112,94,.55);border-radius:8px;padding:.5rem .65rem;font-family:var(--mono,monospace);font-size:.66rem;color:#E8E8E8}
 #transectPill a{color:#2AD3A8;text-decoration:none}
 #transectPill button{background:none;border:0;color:#9AA0A8;font-size:1rem;line-height:1;cursor:pointer}
+/* The hidden attribute must win over the display:flex above: without this line an empty pill floats over the page on every fresh load at phone and tablet widths. */
+#transectPill[hidden]{display:none}
 /* ── 4D deck additions (2026-12-07): quake window, fossils, deep-time slider ── */
 .deck .quake-window{display:flex;align-items:center;gap:.4rem;font-size:.7rem;color:var(--text-secondary);margin:.15rem 0 .2rem}
 .deck .quake-window span{font-family:var(--mono);font-size:.58rem;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase}

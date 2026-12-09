@@ -59,7 +59,10 @@ function buildSitemap(pieces) {
     { loc: `${SITE_BASE}/earth/kinabalu-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/borneo-sections.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/sabah-observatory/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/macrostrat-ingestion/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    // /earth/macrostrat-ingestion/ is not listed: that page is noindex,nofollow by design
+    // (JMG reuse permission UNKNOWN — its own audit drawer says so), and a sitemap must
+    // not list a noindex page. It stays reachable from the hub and the family rail.
+    // site-zen 2026-12-09, gap G10.
     { loc: `${SITE_BASE}/earth/carbonate-provinces/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-12-07" },
     { loc: `${SITE_BASE}/earth/lifecycle/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/jmg-reference.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-12-09" },

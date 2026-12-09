@@ -466,11 +466,11 @@ details.collapsible .body { padding: 0 0 18px; }
     <h4 style="margin-top:.75rem">Geology Source</h4>
     <div class="seg" role="group" aria-label="Geology query source mode" id="geoSourceGroup">
       <button type="button" data-geo-mode="AUTO" class="on" aria-pressed="true" title="Prefer JMG MyGEMS 1:500k live REST within Malaysia; Macrostrat fallback elsewhere">AUTO</button>
-      <button type="button" data-geo-mode="JMG" aria-pressed="false" title="JMG MyGEMS 1:500k live REST identify (Malaysia only)">JMG</button>
+      <button type="button" data-geo-mode="JMG" aria-pressed="false" title="JMG 1:500k query needs the local JMG dataset — awaiting permission" disabled style="opacity:.45;cursor:not-allowed">JMG</button>
       <button type="button" data-geo-mode="MACROSTRAT" aria-pressed="false" title="Query Macrostrat API v2 only">MACRO</button>
-      <button type="button" data-geo-mode="CONTRAST" aria-pressed="false" title="Contrast: JMG MyGEMS live vs Macrostrat, side by side">CONTRAST</button>
+      <button type="button" data-geo-mode="CONTRAST" aria-pressed="false" title="Contrast needs the local JMG dataset — awaiting permission" disabled style="opacity:.45;cursor:not-allowed">CONTRAST</button>
     </div>
-    <p id="jmgNote" style="font-size:13px;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query the official JMG MyGEMS 1:500k ArcGIS REST identify endpoint inside Malaysia; elsewhere AUTO falls back to Macrostrat. JMG data: attribution required, no redistribution.</p>
+    <p id="jmgNote" style="font-size:13px;color:#9aa4b2;margin:.35rem 0 0">JMG / CONTRAST query modes need the JMG 1:500k local dataset — awaiting permission. Bedrock tiles already render JMG 1:500k. AUTO falls back to Macrostrat outside Malaysia. JMG data: attribution required, no redistribution.</p>
     <div class="waypoints">
       <button id="wpWells" data-pov="">◈ My wells · Malay Basin</button>
       <button data-pov="4.2,102.2,1.8">◈ Peninsular Malaysia (JMG 1:500k)</button>

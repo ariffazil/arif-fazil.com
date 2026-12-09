@@ -501,7 +501,7 @@
                 <td><code>GAM</code> (Min Age Code) &amp; <code>GAX</code> (Max Age Code)</td>
                 <td><code>ROCK_AGE</code></td>
                 <td><code>t_int_name</code>, <code>b_int_name</code>, <code>best_t_age</code>, <code>best_b_age</code></td>
-                <td>Resolves JMG 61-value coded domain (e.g., <code>212</code>→Pleistocene, <code>222</code>→Pliocene, <code>223</code>→Miocene, <code>225</code>→Oligocene, <code>330</code>→Triassic) to ICS 2023 bounds in Ma (e.g., Miocene–Pliocene → <code>best_b_age: 23.03</code>, <code>best_t_age: 2.58</code>). Never misreads coded integer <code>100</code> (Recent) as 100 Ma.</td>
+                <td>Resolves <b>11 of the 61</b> JMG coded age values (e.g., <code>212</code>→Pleistocene, <code>222</code>→Pliocene, <code>223</code>→Miocene, <code>225</code>→Oligocene, <code>330</code>→Triassic) to ICS 2023 bounds in Ma (e.g., Miocene–Pliocene → <code>best_b_age: 23.03</code>, <code>best_t_age: 2.58</code>). Never misreads coded integer <code>100</code> (Recent) as 100 Ma.</td>
               </tr>
               <tr>
                 <td><code>HOR</code> (Horizon Lithology) &amp; <code>GLS</code> (33-value Domain)</td>
@@ -890,7 +890,9 @@
     };
   }
 
-  // 61-value JMG Coded Age Domain (GAM / GAX) + ICS 2023 numeric intervals [best_b_age (older Ma), best_t_age (younger Ma)]
+  // 11 of the 61 JMG Coded Age Domain values (GAM / GAX) + ICS 2023 numeric intervals [best_b_age (older Ma), best_t_age (younger Ma)].
+  // The served domain carries 61 codes; this table resolves 11. Codes outside it return null bounds,
+  // not an invented age. Verified against the live MapServer 2026-12-10.
   const JMG_AGE_DOMAIN = {
     "100": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0" },
     "210": { name: "Quaternary", b_age: 2.58, t_age: 0.0, color: "#F9F97F" },

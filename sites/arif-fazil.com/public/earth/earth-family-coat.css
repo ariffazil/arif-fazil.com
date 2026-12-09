@@ -131,6 +131,11 @@ details.audit-drawer > summary:hover { color: var(--earth-ink); }
    the vertical padding where the page has no section rule of its own. Shared tokens only. */
 .ds-block.band { border-top: 1px solid var(--hair); margin-top: 34px; padding-top: 34px; padding-bottom: 36px; scroll-margin-top: 112px; }
 section.ds-block h2.kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+/* The shared coat forces every "main h2" to ink with !important (earth-coat.css, @media
+   screen). The kicker is an h2 so the section stays in the heading outline, and it must read
+   in the family's kicker colour, so those two declarations are answered in kind, scoped to
+   this one element. Measured before this rule: computed colour rgb(237, 234, 226). */
+section.ds-block h2.kicker { -webkit-text-fill-color: var(--earth-ember) !important; color: var(--earth-ember) !important; }
 section.ds-block p { margin: 0 0 12px; max-width: 42rem; font-size: 16px; line-height: 1.6; color: var(--earth-ink-soft); }
 section.ds-block p:last-child { margin-bottom: 0; }
 section.ds-block p b { color: var(--earth-ink); font-weight: 600; }

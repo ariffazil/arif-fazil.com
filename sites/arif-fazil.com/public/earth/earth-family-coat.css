@@ -123,6 +123,18 @@ details.audit-drawer > summary:hover { color: var(--earth-ink); }
 .audit-body p { margin: 0 0 10px; }
 .audit-body strong { color: var(--earth-ink); }
 
+/* ── Data sources & verification: the last section of the reading path (site-zen 2026-12-09) ─
+   One block on every Earth page: <section id="data-sources" class="ds-block"> with the family
+   kicker inside, then short labelled paragraphs at the lede's measure. A page whose own
+   sections already carry a hairline and padding (the hub, the two dossiers, NW Borneo, the
+   Bedrock & faults reading column) lends the block that rhythm; .band adds the hairline and
+   the vertical padding where the page has no section rule of its own. Shared tokens only. */
+.ds-block.band { border-top: 1px solid var(--hair); margin-top: 34px; padding-top: 34px; padding-bottom: 36px; scroll-margin-top: 112px; }
+section.ds-block h2.kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+section.ds-block p { margin: 0 0 12px; max-width: 42rem; font-size: 16px; line-height: 1.6; color: var(--earth-ink-soft); }
+section.ds-block p:last-child { margin-bottom: 0; }
+section.ds-block p b { color: var(--earth-ink); font-weight: 600; }
+
 /* ── Dossier table of contents (Malay Basin, Kinabalu Basin) ────────────────────────────
    The dossiers' own CSS fix it at the right edge from 1200px up and give it no rule at all
    below that, where it rendered as run-together text. One quiet list on every width, and a top

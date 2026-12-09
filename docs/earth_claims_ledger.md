@@ -23,6 +23,24 @@ georeference_status containing a point or a declared footprint that overlaps the
 prediction, AND matching interface_definition."* This lane does not restate or
 override them.
 
+### 0.1 Provenance convention — `fetched_from` and fetch date
+
+**Rule: no bibliographic field in this ledger is written from memory.** Every
+title, author list, journal, volume, page range and DOI is copied from a page this
+lane fetched, and each row carries where it came from and when.
+
+| row class | `fetched_from` | fetch date |
+|---|---|---|
+| §A page-source declarations | `/var/www/html/earth/<path>` — the **served** file, read directly | 2026-12-10 |
+| §B.0–B.7 Hutchison rows | `https://gsm.org.my/wp-content/uploads/gsm_file_2/702001-101652-PDF.pdf` (sha256 `4e88e3db…4525`) and `https://gsm.org.my/articles/702001-101652/` | 2026-12-10 |
+| §B.8 site-presence rows | case-insensitive `grep` over live HTML under `/var/www/html/earth`, `.bak`/`.pre-` excluded | 2026-12-10 |
+| §D P0 age-code rows | `_shared/earth-geology-resolver.js` + `macrostrat-ingestion/jmg_normalize.js` (branch `72df3554`), and `https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer/{0,26,27}?f=json` | 2026-12-10 |
+| §E G4 rows | `/var/www/html/earth/data/wells.json` | 2026-12-10 |
+
+Rows still marked `PENDING-RESEARCH` have **no** `fetched_from` yet, because no
+page has been fetched for them. They are not VERIFIED and must not be treated as
+such.
+
 ---
 
 ## 1. Part A — what each page declares as its sources

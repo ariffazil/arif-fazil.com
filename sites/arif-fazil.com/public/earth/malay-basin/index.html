@@ -17,25 +17,24 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!-- Leaflet CSS -->
 <link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
 <style>
-:root{
-  --bg-dark:#0a0a0f;
-  --bg-panel:#101018;
-  --bg-panel-2:#161624;
-  --border-dim:#1a1a25;
-  --border-bright:#2a2a3d;
-  --accent-gold:#d4af37;
-  --accent-cyan:#00d4aa;
-  --accent-rust:#f43f5e;
-  --text-primary:#e8e8ef;
-  --text-secondary:#9a9aa8;
-  --text-dim:#666675;
-  --mono:'JetBrains Mono','Fira Code',monospace;
-  --sans:'Inter',-apple-system,sans-serif;
+:root {
+  /* No private palette for the page shell: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --bg-dark:var(--earth-paper);
+  --bg-panel:var(--bg-surface);
+  --bg-panel-2:var(--bg-elevated);
+  --border-dim:var(--earth-hairline);
+  --border-bright:var(--border-default);
+  --accent-gold:var(--earth-gold);
+  --accent-cyan:var(--earth-ember);
+  --accent-rust:var(--earth-ember);
+  --text-primary:var(--earth-ink);
+  --text-secondary:var(--earth-ink-soft);
+  --text-dim:var(--earth-ink-soft);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg-dark);color:var(--text-primary);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
@@ -222,6 +221,18 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 .nav-links{flex-wrap:wrap;gap:.5rem 1rem}
 }
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ── zen 2026-12-09 · shell (rail, header, footer) = /earth/earth-family-coat.css; overrides keep this dossier's layout ── */
+body { padding: 0; background: var(--earth-paper); font-family: var(--sans); font-size: 17px; }
+.hero-page-head { padding: 0; margin: 0; background: none; border: 0; }
+.hero-page-head .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; font-size: 14px; color: var(--earth-ink-soft); }
+.hero-meta .chip, .hero-meta .chip.gold, .hero-meta .chip.cyan { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.hero-meta .chip.gold { color: var(--earth-ink); }
+#next { background: none; border-top: 1px solid var(--hair); border-radius: 0; }
+@media (max-width: 800px) { .hero-page-head .container { padding: 0 16px; } }
+.toc { border: 0; background: none; box-shadow: none; border-left: 1px solid var(--hair); border-radius: 0; padding-left: 14px; }
+.toc h4 { color: var(--earth-ink-soft); }
 </style>
 
 <!-- DTI gate (verify-surfaces.cjs L4/L5/L6): generated 2026-09-21 from this page's
@@ -247,28 +258,48 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   }
 }
 </script>
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209a">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div id="fed-nav-root"></div>
-<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+
 <script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
 <script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/" aria-current="page">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
-  <a href="/earth/carbonate-provinces/">Carbonates</a>
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Malay Basin</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/" aria-current="page">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
 <main id="main-content">
 
@@ -284,16 +315,17 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 </aside>
 
 <!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="container">
+<div class="hero-page-head">
+  <div class="container page-head col">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">Malay Basin</span>
+    </nav>
     <div class="kicker">MALAY BASIN SPATIAL DOSSIER · OFFSHORE PENINSULAR MALAYSIA</div>
     <h1>Malay Basin.<br>Home waters.</h1>
-    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED</p>
     <p class="lede">A Cenozoic <b>failed rift / pull-apart basin</b> ~500 km long, ~200 km wide, NW–SE trend. The founder's home waters — <b>13+ years</b> reading rocks offshore Peninsular Malaysia. Mature gas province with significant oil in Groups H and I. Eight groups (A youngest → M oldest) tell the story of a basin that sagged, filled, inverted, and still leaks today.</p>
     <div class="hero-meta">
       <span class="chip gold">~500 km × ~200 km</span>
       <span class="chip gold">80,000 km² AREA</span>
-      <span class="chip cyan">MACROSTRAT GEOLOGIC PIPE</span>
       <span class="chip cyan">3 PRODUCING PLAY TYPES</span>
       <span class="chip">4 FOUNDER WELLS</span>
       <span class="chip">GROUP A → M</span>
@@ -301,17 +333,6 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     </div>
   </div>
 </div>
-
-<!-- ══ BREADCRUMB · cognitive ladder ══ -->
-<nav class="container crumbs" aria-label="Where you are">
-  <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-  <span class="sep">→</span>
-  <span class="crumb now">② Malay Basin Dossier · you are here</span>
-  <span class="sep">→</span>
-  <a class="crumb next" href="#map-section">③ Real Map Tools ↓</a>
-  <span class="sep">→</span>
-  <a class="crumb next" href="/earth/kinabalu-basin/">④ Kinabalu Basin ↗</a>
-</nav>
 
 <!-- ══ SECTION 01 · INTERACTIVE MAP TOOLS ══ -->
 <section id="map-section">
@@ -625,7 +646,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 </section>
 
 <!-- ══ WHERE TO NEXT? ══ -->
-<section id="next" style="background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(212,175,55,.04))">
+<section id="next">
   <div class="container">
     <div class="kicker">Continue</div>
     <h2>Where to go next</h2>
@@ -656,21 +677,6 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   </div>
 </section>
 
-<!-- ═══ GEOX CONTRAST BRIDGE — editorial dossier ends, intelligence layer begins ═══ -->
-<div style="padding:2.8rem 2rem;background:linear-gradient(135deg,#0A0B0D 0%,#1A1E24 100%);border-top:2px solid #E8733B;border-bottom:1px solid #2A2F37">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center">
-    <div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#5C636C;margin-bottom:.5rem">GEOX INTELLIGENCE LAYER · geox.arif-fazil.com</div>
-      <h3 style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EDEAE2;margin-bottom:.5rem">This page is the reading layer. GEOX is the intelligence layer.</h3>
-      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you <em>compute</em> it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
-      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX MCP LIVE · :8081 &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> 888_HOLD ACTIVE &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> Kill Matrix ARMED</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.7rem;min-width:180px">
-      <a href="https://geox.arif-fazil.com/basins/kinabalu/" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#E8733B;color:#0A0B0D;padding:.65rem 1.2rem;text-align:center;font-weight:700;text-decoration:none;display:block">ENTER GEOX ↗</a>
-    </div>
-  </div>
-</div>
-
 <style>
 #psec table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.6rem}
 #psec th,#psec td{border:1px solid rgba(255,255,255,.12);padding:.45rem .55rem;text-align:left;vertical-align:top;color:#E8E8E8}
@@ -679,7 +685,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 </style>
 <section id="psec" aria-label="Petroleum system event chart">
   <div class="container">
-    <h2 style="font-family:'Cabinet Grotesk',sans-serif;font-size:1.35rem;margin-top:2rem">◈ Petroleum system event chart (PSEC) · Group A→M</h2>
+    <h2 style="font-size:1.35rem;margin-top:2rem">◈ Petroleum system event chart (PSEC) · Group A→M</h2>
 <!-- PETROLEUM SYSTEM EVENT CHART (PSEC) -->
     <div class="psec-container">
       <div class="psec-header">
@@ -741,11 +747,18 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 
 </main>
 
-<footer>
+<footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
+  <p>    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED</p></p>
+  <p>Next: <a href="#map-section">Real map tools</a> · <a href="/earth/kinabalu-basin/">Kinabalu Basin ↗</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>
+  <p>This page is the reading layer. GEOX is the intelligence layer.</p>
   <p><b>Sources:</b> PETRONAS Group A–M stratigraphy (Madon 2013, Ishlah 2015) · tectonic history (Tjia 1989, Madon 2013) · play fairways (Scherer 2018) · well records from a private register · <b>13+ years of my own field reading</b>.</p>
   <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
     <p>Basin geology is drawn from published literature. Well records are my own signed field notes, held on a private register at <span data-machine-file="wells.json">the well register</span>: names only, with basin-approximate markers — no coordinates, depths or results. Those outcomes are a private record, not public evidence, and must not be cited as such. Public facts (block awards, PSCs) are stated separately and can be checked against the sources named above.</p>
+      <div class="audit-body">
+      <p>Map layers on this page: MACROSTRAT GEOLOGIC PIPE.</p>
+      <p>This page is the reading layer. GEOX is the intelligence layer. arif-fazil.com/earth is where you read the basin. geox.arif-fazil.com is where you compute it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
+      <p>GEOX INTELLIGENCE LAYER · geox.arif-fazil.com — status line as carried: ● GEOX MCP LIVE · :8081 &nbsp;|&nbsp; ◆ 888_HOLD ACTIVE &nbsp;|&nbsp; ▸ Kill Matrix ARMED · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>    </div>
   </details>
   <p>Real Map GIS engine powered by Leaflet &amp; Macrostrat API (CC-BY 4.0) · CartoDB Dark Matter &amp; Esri World Imagery.</p>
   <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a></p>

@@ -67,12 +67,24 @@ attach to similar names on one site. Needs a single ruling.
 The **Hutchison rows are now VERIFIED against the primary PDF** (below). Rows
 12–24 remain `PENDING-RESEARCH` — two lanes are still running.
 
-### B.0 Source identity — and a correction to this lane's own prompt
+### B.0 Source identity — every field copied from a fetched page
 
-**The paper at Bull. Geol. Soc. Malaysia 60:19–26 (2014), Charles S. Hutchison, is
-titled "South China Sea carbonate build-up seismic characteristics".**
-DOI `10.7186/bgsm60201402`. PDF read in full, 8 pages, from
-`gsm.org.my/wp-content/uploads/gsm_file_2/702001-101652-PDF.pdf`.
+| field | value | fetched from |
+|---|---|---|
+| title | **South China Sea carbonate build-up seismic characteristics** | PDF p.1 byline, 2026-12-10 |
+| author | **Charles S. Hutchison** (sole author) | PDF p.1 byline, 2026-12-10 |
+| affiliation | Department of Geology, University of Malaya, 50603 Kuala Lumpur, Malaysia | PDF p.1, 2026-12-10 |
+| journal | Bulletin of the Geological Society of Malaysia | PDF p.1 running head, 2026-12-10 |
+| volume / date | Volume 60, December 2014 | PDF p.1 running head, 2026-12-10 |
+| pages | 19–26 | PDF p.1 running head, 2026-12-10 |
+| DOI | `10.7186/bgsm60201402` | publisher page, 2026-12-10 |
+| PDF | `https://gsm.org.my/wp-content/uploads/gsm_file_2/702001-101652-PDF.pdf` | HTTP 200, 806,000 B, 2026-12-10 |
+| PDF sha256 | `4e88e3dbcb608a07b51c598d7bada81529918249e1d61cb455c38b7633664525` | computed locally, 2026-12-10 |
+| article page | `https://gsm.org.my/articles/702001-101652/` | HTTP 200, 2026-12-10 |
+
+**The publisher's HTML page does not render the author byline** (`author: ""` in
+the fetched JSON). The author was therefore taken from **PDF page 1**, not from
+the article page and not from memory.
 
 **Correction at the claim site:** the delegation prompt this lane wrote named the
 paper *"The Bornéo oil and gas province: lessons from the South China Sea"*. That
@@ -83,9 +95,46 @@ brief gives only author, journal, volume and pages, and the site gives only
 pages 19–26". **The site is not affected.** The working route was the newer
 `gsm.org.my` archive; the `gsmpubl.wordpress.com` mirror tops out at Volume 59.
 
-### B.1 Hutchison 2014 — verified claim by claim
+### B.1 The single REFUTED seed row, and its replacement wording
 
-Page = journal page (PDF page + 18).
+**REFUTED row — seed #5, "Epting categories".** The seed ledger carried
+`Epting 1989`. Hutchison cites **Epting (1980)** throughout, and his reference
+list (p.25) gives it in full:
+
+> `Epting, M., 1980. Sedimentology of Miocene carbonate build-ups, Central Luconia, offshore Sarawak. Bulletin of the Geological Society of Malaysia 12, 17–30.`
+
+This is a **secondary citation** — copied from Hutchison's reference list, not
+from a fetched Epting publisher page. It is marked as such.
+
+**Replacement wording (proposal, not applied — W3 is not authorised):**
+
+> ~~"Epting categories"~~ → **"Epting's (1980) four reef-behaviour categories, plus
+> two more that Hutchison (2014) adds himself."**
+
+The split is load-bearing: categories 1–4 are Epting's, 5–6 are Hutchison's. A
+page that attributes all six to Epting misattributes two of them.
+
+**The split, verbatim from journal p.19** (re-fetched 2026-12-10, whitespace
+normalised; the `-layout` extractor interleaves the two columns and drops item 5,
+so the normalised single-column text is authoritative):
+
+> "The categories of reef behaviour discussed by Epting (1980) are:
+> **1.** Build-up ― balance between rate of reef growth and that of water deepening.
+> **2.** Build-out ― the growth rate of the corals/algae exceed the rate of water deepening resulting in upwards widening of the build-up.
+> **3.** Build-in ― growth rate cannot keep up with the rate of water deepening
+> **4.** Reef extinction ― ultimately a build-in results in extinction of the reef. The top of the dead submerged carbonate bank will become topped by spikes of restricted coral/algal colonies, calcareous algal balls, or diverse marine fauna/flora. I refer to this extinction mechanism as drowning.
+> **To be complete, two additional categories should be added:**
+> **5.** Reef exposure — Tectonic uplift of a region (equivalent to falling sea-level). The living reef is raised progressively above sea level and dies off. These are commonly referred to as "raised coral reefs". **No examples have been found in the South China Sea.**
+> **6.** Reef burial because of an influx of muddy sediment causing the water environment to become unsuitable. The build-ups die and become buried."
+
+Note item 5 carries Hutchison's own negative finding — no South China Sea examples.
+That is a claim a page could use; it is not currently on the site.
+
+### B.2 Hutchison 2014 — verified claim by claim
+
+Page = journal page (PDF page + 18). **Every row below was re-fetched and
+re-read by this lane on 2026-12-10** from the PDF at the URL in §B.0, after
+whitespace normalisation of each page.
 
 | # | seed claim | verdict | verbatim | page | where |
 |---|---|---|---|---|---|
@@ -93,45 +142,81 @@ Page = journal page (PDF page + 18).
 | 1b | DG + NW Borneo Trough buildups drowned, occasionally thinly draped | **VERIFIED** | "Build-ups within the continental rise (Dangerous Grounds) and North-West Borneo Trough were drowned by rapidly deepening water then occasionally draped over by a thin layer of deep water sediments." | 19 | abstract |
 | 1c | Spratly reefs kept pace, still alive | **VERIFIED** | "Spratly Islands reef builders colonized cuesta highs and kept pace with the deepening sea. The build-ups now continued to be active and none were drowned." | 19 | abstract (+ body p.22) |
 | 2 | >600 Spratly reefs | **VERIFIED** | "More than 600 active reefs in the Spratly Islands" | 19 | abstract; **also body p.22** and Conclusions p.24 |
-| 3 | >200 Luconia buildups | **VERIFIED — in body text** | "There are more than 200 carbonate build-ups and Vahrenkamp (1998, 2000) has described their stratigraphic dating" | 20 | **body**. Abstract p.19 says only "200", without "more than" |
+| 3 | >200 Luconia buildups | **VERIFIED — in body text** | "There are more than 200 carbonate build-ups and Vahrenkamp (1998, 2000) has described their stratigraphic dating" | 20 | **body**. Abstract p.19 says only "200 build-ups in Central Luconia", without "more than" |
 | 4 | 64 drowned buildups in the trough | **VERIFIED** | "Large sea-floor conical edifices rise above the flat ~2 km deep trough (Hutchison, 2010a) and are now analysed for the first time as 64 drowned carbonate build-ups." | 19 | body |
-| 5 | Epting categories | **REFUTED on the year — Epting 1980, not 1989** | "The categories of reef behaviour discussed by Epting (1980) are:" | 19 | body |
-| 6 | reef depth "commonly as deep as 1.9 km"; inter-reef water ≥1.8 km | **VERIFIED — two different quantities** | "The reefs occur within a province of very deep water, commonly as deep as 1.9 km (Figure 6)" / "within the sea between the reefs that had deepened to at least 1.8 km" | 22 / 19 | body / abstract |
+| 5 | Epting categories | **REFUTED on the year — Epting 1980, not 1989** | "The categories of reef behaviour discussed by Epting (1980) are:" | 19 | body — see §B.1 |
+| 6 | reef depth "commonly as deep as 1.9 km"; inter-reef water ≥1.8 km | **VERIFIED — two different quantities** | see §B.4 | 22 / 19 | body / abstract |
 | 7 | Sunda Shelf crust 25–30 km, locally 16 km (Holt 1998) | **VERIFIED, attribution explicit** | "Holt (1998) has shown that on average the Sunda Shelf is characteristically of crustal thickness between 25 and 30 km but may locally be as thin as 16 km beneath the deeper basins, such as the Malay Basin." | 20 | body |
 | 8 | gradients 43 °C/km west, 28 °C/km east of West Baram Line | **VERIFIED** | "West of the Line the average geothermal gradient is 43°C km-1 and east of the line the average geothermal gradient is only 28°C km-1 (Hutchison, 2007)." | 21 | body |
 | 9 | Taipingdao 165 m core | **VERIFIED** | "Only one reef has been drilled. A core to a depth of 165 m on the island of Taipingdao on the Zhanghe Bank (Figure 6) logged a succession of coral-algal limestone with several caliche horizons indicating frequent subaerial exposure." | 22 | body |
 | 10 | hydrocarbons in Spratly buildups "very unlikely"; unpenetrated | **VERIFIED** | "However the total build-up remains unpenetrated. It seems very unlikely that any of the build-ups would have reservoired hydrocarbons because of the absence of a seal and frequent subaerial exposure." | 22 | body |
-| 11 | all buildups began at the MMU (~15.97 Ma) | **VERIFIED — and internally contradicted** | "All may be concluded to have begun at the Middle Miocene Unconformity (Langhian, 15.97 Ma)." | 24 | body (Conclusions) |
+| 11 | all buildups began at the MMU (~15.97 Ma) | **VERIFIED — and internally contradicted** | see §B.3 | 24 | body (Conclusions) |
 
-### B.2 Three findings that change how the site should read
+### B.3 MMU age — both statements, with page numbers
 
-1. **Epting is 1980, not 1989 — and only categories 1–4 are Epting's.** Hutchison
-   adds 5 (Reef exposure) and 6 (Reef burial) himself: *"To be complete, two
-   additional categories should be added"*. Any page citing "Epting categories"
-   without that split misattributes two of the six.
+`15.97` occurs **exactly twice in the whole paper, both on journal p.24** (re-grepped
+per page after whitespace normalisation, 2026-12-10). Neither is a standalone
+dating of the unconformity itself; both attach the Langhian stage age to the
+*onset of build-ups*.
 
-2. **The MMU age contradicts itself inside the paper.** Conclusions p.24 says the
-   build-ups began at the MMU "(Langhian, 15.97 Ma)". But p.21 says the MMU *"most
-   likely occurred in the very late Lower Miocene"*, and p.19 cites Krebs & Van
-   Vliet (2009) and Robinson et al. (2009) as showing *"the unconformity is indeed
-   late Lower Miocene"*. Hutchison's own reference list carries the counter-title:
-   *"The Middle Miocene Unconformity (MMU): neither Middle Miocene nor
-   unconformity?"*
-   **The live site is already more careful than the paper's conclusion** — it says
-   only "He also ties their start to the Middle Miocene Unconformity. That tie is
-   his regional correlation, not an age measured on every mound," and prints no
-   15.97. Keep it that way.
+| statement | verbatim | page |
+|---|---|---|
+| **Conclusions — Langhian 15.97 Ma** | "All may be concluded to have begun at the Middle Miocene Unconformity (Langhian, 15.97 Ma)." | **24** |
+| **Body — Langhian 15.97 Ma (Spratly)** | "the Spratly Islands build-ups are assumed to have begun in the Middle Miocene (Langhian 15.97 Ma) persisting actively to the present day." | **24** |
+| **Body — very late Lower Miocene** | "The beginning of the carbonate build-ups results from the prominent Middle Miocene Unconformity (MMU) that most likely occurred in the very late Lower Miocene (Figure 3)." | **21** |
+| **Introduction — late Lower Miocene, citing others** | "It continues to be referred to as the MMU, although Krebs and Van Vliet (2009) and Robinson et al. (2009) have shown from the palaeontology of cores that the unconformity is indeed late Lower Miocene." | **19** |
 
-3. **Hutchison gives no crustal thickness for the Dangerous Grounds or the NW
-   Borneo Trough.** The only crustal-thickness number in the paper is the Sunda
-   Shelf (25–30 km, locally 16 km). For the continental rise he gives *water
-   depth*: *"the crust of the succeeding continental rise has subsided to an
-   isostatic depth of between 200m and 3.5 km"* (p.20); for the abyssal plain,
-   *"the continental crust has been completely attenuated"*; for the Trough, *"the
-   flat ~2 km deep trough"*. **The Vijayan, Foss & Stagg (2013) 25–30 km figure
-   therefore stands alone for DG/CLP — Hutchison cannot corroborate it.**
+Hutchison's own reference list (p.25) carries the counter-position in its title:
+`Krebs, W.N. and Van Vliet, A., 2009. The Middle Miocene Unconformity (MMU):
+neither Middle Miocene nor unconformity?` and
+`Robinson, K., Baltensperger, P., Thomas, A. and Noon, S., 2009. The Middle
+Miocene Unconformity (MMU) and globigerinid …`.
 
-### B.3 Terms Hutchison does not use — measured after whitespace normalisation
+**Site wording.** The live page currently says, verbatim:
+
+> "He also ties their start to the Middle Miocene Unconformity. That tie is his
+> regional correlation, not an age measured on every mound."
+
+It prints **no 15.97**. That is already more careful than the paper's own
+Conclusions. Ordered target wording — **"dated differently across sources"** —
+is recorded here as a W3 proposal and **has not been applied**.
+
+### B.4 Water-depth numbers — each labelled with what it measures
+
+Three different quantities travel together in this paper and are routinely
+conflated. Each is labelled below with what it actually measures.
+
+| number | what it measures | verbatim | page |
+|---|---|---|---|
+| **200 m – 3.5 km** | **isostatic subsidence depth of the continental rise** — not a crustal thickness | "As a result of more advanced rifting and crustal attenuation, the crust of the succeeding continental rise has subsided to an isostatic depth of between 200m and 3.5 km (Figure 1)." | 20 |
+| **1.9 km** | **water depth of the reef province** (where the reefs sit) | "The reefs occur within a province of very deep water, commonly as deep as 1.9 km (Figure 6)" | 22 |
+| **≥ 1.8 km** | **depth of the sea floor *between* the reefs**, where thin turbidites ponded | "Young sediment influx could only settle as thin ponded turbidites within the sea between the reefs that had deepened to at least 1.8 km." | 19 |
+| **~2 km** | **depth of the flat NW Borneo Trough floor** | "Large sea-floor conical edifices rise above the flat ~2 km deep trough" | 19 |
+
+The live site says *"Hutchison puts that water at 1.8 km or more"* — correct, and
+correctly scoped to the inter-reef sea.
+
+### B.5 Crustal thickness for DG / NW Borneo Trough — SINGLE-SOURCED
+
+**Hutchison gives no crustal thickness for the Dangerous Grounds or the NW Borneo
+Trough.** The only crustal-thickness number in the paper is the Sunda Shelf
+(25–30 km, locally 16 km, Holt 1998, p.20). Everything he gives for DG and the
+Trough is water depth (§B.4) or the qualitative *"the continental crust has been
+completely attenuated"* (p.20).
+
+Therefore:
+
+- **20–30 km (brief) / 25–30 km (site) for DG + NW Borneo Trough is
+  SINGLE-SOURCED to Vijayan, Foss & Stagg (2013)** and stays that way **until a
+  second independent source is verified.** Hutchison cannot corroborate it.
+- The site's competing 15–20 km figure is attributed to *"Ding and others, 2013,
+  as cited by Liang and others, 2019, Tectonics"* — a **citation of a citation**,
+  not a fetched primary source. It is not an independent second source for the
+  same number; it is a different number from an unverified chain.
+- The site shows both readings with no winner, which is what the brief requires.
+  **Keep both. Do not resolve.**
+
+### B.6 Terms Hutchison does not use — measured after whitespace normalisation
 
 - **"double ocean paradox" — absent.** The word `paradox` does not occur anywhere
   in the 8 pages.
@@ -141,7 +226,7 @@ Page = journal page (PDF page + 18).
   to as"*) and all citing his own Hutchison (2010a). This supports the brief's
   rule that "fossil trench" must never be stated as fact.
 
-### B.4 Method note (audit trail)
+### B.7 Method note (audit trail)
 
 The researcher hit the exact wrapped-line failure class the brief warns about —
 its first corpus build returned all-zero for every search — detected it with
@@ -151,7 +236,7 @@ re-ran. Two independent extractors disagreed on the Epting list (`pdftotext
 recovered it. Every verdict above rests on the corrected corpus, with 10
 positive-control phrase checks before searching.
 
-### B.5 The remaining seed rows, against the live site
+### B.8 The remaining seed rows, against the live site
 
 | # | seed claim | on-site? | what the site actually says | layer | scope | status |
 |---|---|---|---|---|---|---|
@@ -169,7 +254,7 @@ positive-control phrase checks before searching.
 | 23 | SWIR 64°30′E detachment | **no** | `SWIR` 0, `64°30` 0 | — | — | not on site · PENDING-RESEARCH |
 | 24 | "Magde & Sparks", "Scarani" | **no** | 0 / 0 | — | — | **not on site — good, both UNVERIFIED** |
 
-### B.6 Banned phrases — measured, all clean
+### B.9 Banned phrases — measured, all clean
 
 `75 faults` · `carbonate means continental crust` · `steep margin proves` ·
 `icehouse proved` · `bright reflector is gas` · `ridges are made of blobs` ·
@@ -179,7 +264,7 @@ positive-control phrase checks before searching.
 so the literature term the brief prefers is not on the site either; the site
 simply makes no subduction-terminology claim.
 
-### B.7 Two wording targets the brief asks to change are already done
+### B.10 Two wording targets the brief asks to change are already done
 
 | brief instruction | measured state |
 |---|---|

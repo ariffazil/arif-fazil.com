@@ -51,7 +51,7 @@ function buildSitemap(pieces) {
     { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
     { loc: `${SITE_BASE}/privacy/`, priority: 0.6, changefreq: "yearly", lastmod: "2026-11-14" },
 
-    // Room 1: Earth (8 canonical subpages + lifecycle + PDF)
+    // Room 1: Earth (hub first, then the family rail order, then the JMG reference viewer, then the PDF)
     { loc: `${SITE_BASE}/earth/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
@@ -60,7 +60,9 @@ function buildSitemap(pieces) {
     { loc: `${SITE_BASE}/earth/borneo-sections.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/sabah-observatory/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/macrostrat-ingestion/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/carbonate-provinces/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-12-07" },
     { loc: `${SITE_BASE}/earth/lifecycle/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-28" },
+    { loc: `${SITE_BASE}/earth/jmg-reference.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-12-09" },
     { loc: `${SITE_BASE}/earth/kinabalu-basin.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
 
     // Room 2: Economics & Wealth (Coupled Sovereign-Corporate + Live Boards)

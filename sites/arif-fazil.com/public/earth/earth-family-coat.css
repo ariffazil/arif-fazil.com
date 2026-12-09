@@ -67,9 +67,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 /* ── Header: breadcrumb · kicker · h1 · lede. Nothing else. ────────────────────────────── */
 .page-head { padding: 28px 0 26px; }
 .page-head.col { max-width: 56rem; }
-.crumbs { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 0 22px; font-size: 14px; line-height: 1.4; color: var(--earth-ink-soft); }
-.crumbs a { color: inherit; text-decoration: none; }
-.crumbs a:hover { color: var(--earth-ink); text-decoration: underline; }
+/* .page-head in the selector: the dossiers' own ladder rule boxes .crumbs in a dashed card. */
+.page-head .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0 0 22px; padding: 0; background: none; border: 0; border-radius: 0; font-size: 14px; line-height: 1.4; color: var(--earth-ink-soft); }
+.page-head .crumbs a { color: inherit; text-decoration: none; }
+.page-head .crumbs a:hover { color: var(--earth-ink); text-decoration: underline; }
 .page-head .kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
 .page-head h1 {
   margin: 0 0 18px; max-width: 56rem; color: var(--earth-ink);
@@ -121,6 +122,45 @@ details.audit-drawer > summary:hover { color: var(--earth-ink); }
 .audit-body { padding: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--earth-ink-soft); }
 .audit-body p { margin: 0 0 10px; }
 .audit-body strong { color: var(--earth-ink); }
+
+/* ── Dossier table of contents (Malay Basin, Kinabalu Basin) ────────────────────────────
+   The dossiers' own CSS fix it at the right edge from 1200px up and give it no rule at all
+   below that, where it rendered as run-together text. One quiet list on every width, and a top
+   that clears the federation bar (56px) plus the family rail (45px). */
+.toc { border: 0; border-left: 1px solid var(--hair); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; padding: 2px 0 2px 14px; }
+.toc h4 { margin: 0 0 8px; font: 500 14px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ink-soft); }
+.toc a { display: block; padding: 4px 0; font: 400 15px/1.5 var(--sans); letter-spacing: 0; color: var(--earth-ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--earth-ink); }
+.toc a .num { display: inline-block; min-width: 1.7em; margin-right: 4px; font: 500 12.5px/1.5 var(--mono); color: var(--earth-ember); }
+@media (min-width: 1200px) { .toc { top: 7.5625rem; } }
+/* Below 1200px the list sits after the page head (it is fixed at the right from 1200px up). */
+@media (max-width: 1199px) {
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 18px; margin: 0 0 6px; }
+  .toc h4 { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .toc { grid-template-columns: 1fr 1fr; } }
+
+/* ── Shared scripts the dossiers load (never edited in this lane) ───────────────────────
+   zen-all.js appends a "← HOME" chip (inline display:inline-block; margin-left:1rem) to the
+   first <header>. From 769px up it fits at the end of the federation bar. At phone widths the
+   56px bar cannot hold it, so it wrapped out of the bar and landed on the Earth rail toggle.
+   The chip keeps its place and gets a row of its own inside the bar; the rail then starts under
+   the taller bar. Only pages that actually carry the chip are affected (:has), so pages without
+   it keep the 56px bar and the rail at 56px. trinity-nav.js's disclosure is already hidden by
+   earth-coat.css. */
+@media (max-width: 768px) {
+  body:has(header.fed-navbar .zs-back-home) header.fed-navbar {
+    height: auto; min-height: 56px; flex-wrap: wrap; row-gap: 6px; padding-top: 10px; padding-bottom: 10px;
+  }
+  /* the brand takes all of row one but the menu cluster (146px), so the chip always wraps to row two:
+     10 + 44 + 6 + 30 + 10 + 1 = 101px */
+  body:has(header.fed-navbar .zs-back-home) header.fed-navbar .nav-brand { flex: 1 1 calc(100% - 10rem); }
+  header.fed-navbar .zs-back-home {
+    display: inline-flex !important; align-items: center; height: 30px; box-sizing: border-box;
+    margin: 0 0 0 auto !important;
+  }
+  body:has(header.fed-navbar .zs-back-home) nav.earth-room-nav { top: 101px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

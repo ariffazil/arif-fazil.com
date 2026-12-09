@@ -53,6 +53,8 @@ function buildSitemap(pieces) {
 
     // Room 1: Earth (hub first, then the family rail order, then the JMG reference viewer, then the PDF)
     { loc: `${SITE_BASE}/earth/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-28" },
+    // W3f 2026-12-10: the seven-step learning path. Static, no JS, every claim VERIFIED in the ledger.
+    { loc: `${SITE_BASE}/earth/learn/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-12-10" },
     { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
     { loc: `${SITE_BASE}/earth/kinabalu-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },

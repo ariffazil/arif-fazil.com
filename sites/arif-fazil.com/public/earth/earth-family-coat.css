@@ -197,3 +197,23 @@ section.ds-block p b { color: var(--earth-ink); font-weight: 600; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Sibling navigation — Back to Earth + previous/next within the family rail.
+   Static HTML: works with JS off. Tap targets are 44px minimum. */
+.earth-sibling-nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem;
+  padding: .35rem 1rem; margin: 0;
+  font: 600 13px/1.4 var(--sans);
+  border-top: 1px solid var(--earth-rule, rgba(0,0,0,.12));
+}
+.earth-sibling-nav a {
+  display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 44px; padding: 0 .35rem;
+  color: var(--earth-ink); text-decoration: none;
+}
+.earth-sibling-nav a:hover { text-decoration: underline; }
+.earth-sibling-nav a:focus-visible {
+  outline: 2px solid var(--earth-ember); outline-offset: 2px;
+}
+.earth-sibling-nav .earth-back { margin-right: auto; }
+.earth-sibling-nav .earth-next { margin-left: auto; }

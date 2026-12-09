@@ -404,3 +404,78 @@ the messages are not. Mapping:
 | `94d357c3` | `index.html` | `macrostrat-ingestion/index.html` |
 | `b97dbba7` | `borneo-sections.html` | `borneo-sections.html` — correct |
 | `02556109` | `malay-basin/index.html` | `malay-basin/index.html` — corrected by amend |
+
+---
+
+## W3f — the learning path (executed 2026-12-10)
+
+`5277b21e` · `/earth/learn/` · static, no JavaScript.
+
+### W3f.1 What shipped
+
+Seven steps, each with a one-line "so what", five sentences of body, jargon
+glossed on first use, one question the visitor can answer, the answer on a
+`<details>` fold, a source line and a status tag.
+
+| step | topic | tags | key VERIFIED source |
+|---|---|---|---|
+| 1 | What is under your feet | Live | the hub's click path — proved to return "Miocene – Pliocene" at Kinabalu |
+| 2 | How an ocean opens | Published · Interpreted | Kuo & Forsyth 1988 · Tolstoy et al. 1993 · Whitehead et al. 1984 · Phipps Morgan & Forsyth 1988 · Forsyth & Uyeda 1975 · Conrad & Lithgow-Bertelloni 2002 |
+| 3 | Why crust thins | Published | Hutchison 2014 p. 20 |
+| 4 | What carbonates record | Published · Interpreted | Hutchison 2014 |
+| 5 | Three endings | Published | Hutchison 2014, doi:10.7186/bgsm60201402 |
+| 6 | What we do not know | Published · Interpreted | Hutchison 2014 (self-contradicting) · Milsom 1997 · Scarani et al. 2026 · Yu et al. 2026 |
+| 7 | How to read an evidence label | Teaching | the brief's five tags + four epistemic layers |
+
+### W3f.2 The static guarantee is measured, not asserted
+
+```
+<script> elements          0
+on* event handlers         0
+javascript: URLs           0
+```
+
+The one `<script` string in the file is inside an HTML comment saying there are
+none — a grep hit that would read as a failure.
+
+### W3f.3 Diagrams carry the label on the image
+
+Three inline SVGs. Each renders **SCHEMATIC · NOT TO SCALE · NOT DATA** as SVG
+`<text>`, so the label travels with the image if it is copied, linked or
+screenshotted. It is not a caption beside the image.
+
+### W3f.4 The video links — and the trap that was rejected
+
+All three were probed live **before** inclusion:
+
+| link | status |
+|---|---|
+| IRIS fast-spreading ridge | 200 |
+| WHOI slow-spreading interactive | 200 |
+| NOAA `oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/` | 200 |
+| ~~NOAA `oceanservice.noaa.gov/facts/mid-ocean-ridge.html`~~ | **rejected** — HTTP 200 with a 404 body |
+
+The oceanservice URL is the soft-404 the W1 research found. A status-only link
+check would have passed it into a teaching page.
+
+### W3f.5 Deliberately not included
+
+The brief's rule: *"Mixed claims never enter a step without a ledger row marked
+VERIFIED."* Two things the brief's own step 6 proposed are therefore absent:
+
+- **The spreading-age numbers** ("32→20.5 Ma vs ~23→15–16 Ma"). No verified row.
+- **Any crustal-thickness figure for the Dangerous Grounds.** The primary source
+  (Vijayan, Foss & Stagg 2013) is paywalled and Cloudflare-gated from this box;
+  the number was never read from the paper.
+
+Step 6 instead teaches what *is* verified about the same uncertainties: the MMU
+age dispute inside Hutchison's own paper, the contested Sabah Trough origin, the
+single-sourced crustal thickness, and the two 2026 Gakkel papers that point
+opposite ways.
+
+### W3f.6 Wiring
+
+- Linked from the hub footer, so the page is not an orphan.
+- Added to `scripts/generate-discovery.cjs`, so it enters the XML sitemap.
+- The three external links carry `target="_blank" rel="noreferrer"`, the
+  convention W3c-3 established.

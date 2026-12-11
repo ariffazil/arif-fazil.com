@@ -1,10 +1,10 @@
 # AAA — Attention Cockpit / A2A gateway
-> Server-rendered attention cockpit + A2A mesh gateway for the 9-organ arifOS federation.
+> Server-rendered attention cockpit + A2A mesh gateway for the 13-organ arifOS federation.
 > Port: 3001. License: AGPL-3.0. Transport: JSON-RPC unified · ΔS ≤ 0 · DISPLAY_ONLY.
 > This file is GENERATED from live state by scripts/sync-aaa-surface.mjs. Do not hand-edit.
 
-## Live posture (generated 2026-11-21T07:09:16.180543+00:00)
-kernel degraded · readiness held · verdict HOLD · holds 0 · attention 2 · metabolism FLOWING (FQ 1.206) · deploy drift YES
+## Live posture (generated 2026-12-11T03:05:31.288187+00:00)
+kernel degraded · readiness held · verdict HOLD · holds 2 · attention 3 · metabolism FEEL_UNANCHORED (FQ 2.548) · deploy drift no
 
 ## What this surface is
 - **What:** Server-rendered attention cockpit + A2A message broker. One path, two contracts:
@@ -19,14 +19,18 @@ kernel degraded · readiness held · verdict HOLD · holds 0 · attention 2 · m
 | Organ | Port | Role | Status | Health | Public tools | Public surface |
 |-------|------|------|--------|--------|--------------|---------------|
 | arifos | 8088 | Constitutional kernel — F1-F13, 888 JUDGE, VAULT999 | UP | DEGRADED | 9 | 9 `arif_*` public tools · door `/mcp` |
-| a-forge | 7071/:7072 | Execution shell — build, deploy, forge, MCP gateway | UP | DEGRADED | 99 | public `forge_*` tools |
+| a-forge | 7071/:7072 | Execution shell — build, deploy, forge, MCP gateway | UP | HEALTHY | 99 | public `forge_*` tools |
 | geox | 8081 | Earth intelligence — wells, seismic, petrophysics, basin | UP | DEGRADED | 29 | public GEOX tools |
 | wealth | 18082 | Capital intelligence — NPV, IRR, EMV, conservation, flow | UP | HEALTHY | 14 | public WEALTH tools |
 | well | 18083 | Vitality mirror — readiness, homeostasis, dignity | UP | HEALTHY | 10 | public WELL tools |
-| aaa | 3001 | DISPLAY_ONLY attention cockpit + A2A gateway (this surface) | UP | HEALTHY | UNKNOWN | A2A JSON-RPC — not MCP |
+| aaa | 3001 | DISPLAY_ONLY attention cockpit + A2A gateway (this surface) | UP | DEGRADED | UNKNOWN | A2A JSON-RPC — not MCP |
 | arifflow | 7073 | Metabolism plane — receipt authority, FQ quotient | UP | HEALTHY | UNKNOWN | internal |
 | fed | 8080 | Federation router — provider cascade, budgets | UP | HEALTHY | UNKNOWN | internal |
 | chron | — | Temporal ledger — events, predictions, calibration | UP | HEALTHY | UNKNOWN | internal |
+| signal | 18084 | Signal membrane — priority-classified alert broadcast | UP | HEALTHY | UNKNOWN | internal |
+| frame | 18085 | Federation measurement — drift and witness plane | UP | HEALTHY | UNKNOWN | internal |
+| hermes | 18087 | Multimodal Telegram bridge — sovereign relay surface | UP | HEALTHY | UNKNOWN | internal |
+| kabarkan | 18902 | Telemetry plane — observability health and receipts | UP | HEALTHY | UNKNOWN | internal |
 | VAULT999 | — | Immutable audit ledger — sealed past, hash-chained | — | — | — | kernel-owned |
 
 ## Machine-readable truth

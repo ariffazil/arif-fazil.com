@@ -234,3 +234,33 @@ body:has(> nav.earth-room-nav) > .container {
     overflow-x: auto;
   }
 }
+
+/* 2026-11-27 — micro-interaction + motion budget (donor digest, no new skills).
+   Motion is a hint, not decoration: one movement per intent, reduced-motion wins,
+   and hover only lifts two pixels so reading position never shifts. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--earth-ember, #E4572E);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.intent-card,
+.dossier-card {
+  transition: transform .18s ease, border-color .18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .intent-card:hover,
+  .dossier-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(237, 234, 226, .30);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .intent-card:hover,
+  .dossier-card:hover { transform: none; }
+}

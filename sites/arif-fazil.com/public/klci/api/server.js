@@ -11,7 +11,7 @@ const path = require('path');
 const url = require('url');
 
 const PORT = 3459;
-const PYTHON = '/root/venv/bin/python3';
+const PYTHON = process.env.PYTHON_PATH || '/root/WEALTH/.venv/bin/python3';
 const SCRIPT = path.join(__dirname, 'fetch_klci.py');
 const CACHE_TTL = 300_000;
 

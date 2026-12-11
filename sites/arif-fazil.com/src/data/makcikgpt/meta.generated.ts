@@ -6,6 +6,197 @@ import type { MakcikArticleMeta } from './types';
 
 export const makcikArticlesMeta: MakcikArticleMeta[] = [
   {
+    "slug": "cerita-selepas-fakta",
+    "title": "Cerita Selepas Fakta",
+    "subtitle": "Hang tak tahu kenapa hang pilih. Hang reka sebab lepas tu — dan hang pertahankan ia.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × NARATIF × PILIHAN × CERMIN",
+    "language": "ms",
+    "excerpt": "Hang tak tahu kenapa hang pilih. Hang reka sebab lepas tu — dan hang pertahankan ia.",
+    "tags": [
+      "naratif",
+      "pilihan",
+      "cermin",
+      "sebab",
+      "falsifikasi"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "2925b85e63bc7cd4a226e7f0d9c72f7143062a61bc4da15113ac457bb93bfa6a"
+  },
+  {
+    "slug": "apa-yang-diwarisi",
+    "title": "Apa Yang Diwarisi",
+    "subtitle": "Hang boleh simpan semua yang hang tulis. Hang tak boleh simpan orang yang akan masak sambal hang sekali lagi esok.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × WARIS × PUSAKA × KEMATIAN × PENJAGAAN",
+    "language": "ms",
+    "excerpt": "Invariant ketiga: manusia mahu ada orang yang akan bawa dia bila dia dah tak mampu. Satu perkataan Melayu, dua kerja — menerima dan menjaga.",
+    "tags": [
+      "waris",
+      "pusaka",
+      "penjagaan",
+      "kematian",
+      "makcikgpt"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier; invariant ketiga paling lemah buktinya.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1 Hermes; rujukan SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "64f7c90876240761ddfb229adb3ed0a1546c113a49ddfcb34b0f7f49c8933dbb"
+  },
+  {
+    "slug": "apa-yang-disaksikan",
+    "title": "Apa Yang Disaksikan",
+    "subtitle": "Orang tak mintak ditengok. Orang mintak ada seorang yang kalau hang hilang, dia rasa.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × SAKSI × KOS × KEWUJUDAN",
+    "language": "ms",
+    "excerpt": "Orang tak mintak ditengok. Orang mintak ada seorang yang kalau hang hilang, dia rasa.",
+    "tags": [
+      "saksi",
+      "kesaksian",
+      "kos",
+      "kesunyian",
+      "kewujudan"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "1dde9742c1b4260339b1fd83554750fe36505eb46f15ed8d032d7317175e83de"
+  },
+  {
+    "slug": "apa-yang-ada-harga",
+    "title": "Apa Yang Ada Harga",
+    "subtitle": "Sesi RM300 dengan malam jaga anak demam — dua-dua ada kos. Tapi hanya satu ada pembayar yang menanggung akibat.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × HARGA × PENJAGAAN × KEBERGUNAAN",
+    "language": "ms",
+    "excerpt": "Sesi RM300 dengan malam jaga anak demam — dua-dua ada kos. Tapi hanya satu ada pembayar yang menanggung akibat.",
+    "tags": [
+      "harga",
+      "penjagaan",
+      "cinta",
+      "pasaran",
+      "kebolehan-ganti"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Bab ini hipotesis dengan falsifier bertarikh; bukan penemuan yang disahkan.",
+        "tag": "HYP",
+        "confidence_basis": "Draf v0.1; rujukan bertanda SEMAK belum dibaca.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "0.1",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "bdddd9e2b930cf10c6386730e97c7be926263a097b2488f3acdd9e1a895fbe19"
+  },
+  {
+    "slug": "ada-apa-dengan-cinta",
+    "title": "Ada Apa Dengan Cinta",
+    "subtitle": "Cinta bukan benda untuk didefinisikan. Ia jejak untuk dibaca — dan harga yang dibayar cuma sebahagian kecilnya.",
+    "date": "2026-11-27",
+    "domain": "MAKCIKGPT × CINTA × EPISTEMOLOGI × MARUAH × HARGA",
+    "language": "ms",
+    "excerpt": "Dua belas bahagian tentang apa yang sebenarnya kita tanya bila kita tanya pasal cinta: dua objek yang tak boleh dicantum, harga yang mesti dinormalisasi, bingkai yang lebih penting daripada nilai, cermin yang dua versinya bertentangan, dan pintu terbuka yang bukan pelukan. Tiada manusia bernama dalam tulisan ini.",
+    "tags": [
+      "cinta",
+      "epistemologi",
+      "maruah",
+      "harga",
+      "cermin",
+      "makcikgpt",
+      "falsifikasi"
+    ],
+    "seal": "0",
+    "provenance_status": "migrating",
+    "claim_register": [
+      {
+        "claim_id": "C001",
+        "text": "Cinta boleh diperiksa melalui dua objek berasingan: kehangatan yang dilaporkan dan kos yang dibayar.",
+        "tag": "DER",
+        "confidence_basis": "Kerangka analisis; tiada ukuran empirik dalam esei ini.",
+        "maruah_review": "not_applicable"
+      },
+      {
+        "claim_id": "C002",
+        "text": "Hipotesis 'cermin' mempunyai dua versi yang bertentangan (homogami dan pelengkap), jadi ia tidak boleh difalsifikasi tanpa memilih satu.",
+        "tag": "DER",
+        "confidence_basis": "Analisis logik ke atas dua rumusan yang beredar dalam penulisan popular.",
+        "maruah_review": "not_applicable"
+      },
+      {
+        "claim_id": "C003",
+        "text": "Harga mesti dinormalisasi kepada sumber yang ada dalam tetingkap yang sama; harga mutlak bukan bukti.",
+        "tag": "DER",
+        "confidence_basis": "Kaedah, bukan pemerhatian.",
+        "maruah_review": "not_applicable"
+      }
+    ],
+    "source_ledger": [],
+    "counter_evidence": [],
+    "version_lineage": {
+      "version": "1.0",
+      "published": "2026-11-27",
+      "last_updated": "2026-11-27"
+    },
+    "merkle_leaf": "01cacf289067702a1d8acbb96d311271c09f3b23ce5d821cc885a769ad52d00c"
+  },
+  {
     "slug": "amanah-tawakkal-takdir-luck",
     "title": "Amanah, Tawakkal, Sabar, Takdir, Luck",
     "subtitle": "Bila untung panggil rezeki hasil usaha, bila rugi salahkan takdir — kenapa orang yang betul-betul bertawakkal ikat unta dulu sampai lebam.",

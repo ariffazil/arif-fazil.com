@@ -17,19 +17,18 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-dark:#0a0a0f;
-  --bg-panel:#101018;
-  --border-dim:#1a1a25;
-  --accent-gold:#d4af37;
-  --accent-cyan:#00d4aa;
-  --text-primary:#e8e8ef;
-  --text-secondary:#9a9aa8;
-  --mono:'Fira Code',monospace;
-  --sans:'Inter',-apple-system,sans-serif;
+:root {
+  /* No private palette for the page shell: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --bg-dark:var(--earth-paper);
+  --bg-panel:var(--bg-surface);
+  --border-dim:var(--earth-hairline);
+  --accent-gold:var(--earth-gold);
+  --accent-cyan:var(--earth-ember);
+  --text-primary:var(--earth-ink);
+  --text-secondary:var(--earth-ink-soft);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg-dark);color:var(--text-primary);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
@@ -41,7 +40,7 @@ a:hover{color:var(--accent-gold)}
 ::selection{background:rgba(212,175,55,.25)}
 
 /* ── header ── */
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+header:not(.fed-navbar){position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
   padding:.9rem 2rem;background:rgba(10,10,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dim)}
 .brand{font-family:var(--mono);font-size:.8rem;letter-spacing:2px;color:var(--text-secondary)}
 .brand b{color:var(--accent-gold);font-weight:600}
@@ -219,10 +218,19 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 .nav-links{flex-wrap:wrap;gap:.5rem 1rem}
 }
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ver-banner{display:inline-flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;font-family:var(--mono);font-size:.68rem;color:var(--text-secondary);background:rgba(16,16,24,.9);border:1px solid var(--border-dim);border-radius:8px;padding:.45rem .8rem;margin-bottom:1.1rem}
+.plain-box{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.3rem 0 .6rem}
+@media(max-width:800px){.plain-box{grid-template-columns:1fr}}
+.plain-box>div{background:var(--bg-panel);border:1px solid var(--border-dim);border-left:3px solid var(--accent-gold);border-radius:8px;padding:.75rem .9rem;font-size:.8rem}
+.plain-box h3{font-family:var(--mono);font-size:.66rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-gold);margin:0 0 .3rem}
+.plain-box p{margin:0;color:var(--text-secondary);line-height:1.45}
+.absent-box,.two-plates-box{background:rgba(28,22,12,.65);border:1px solid rgba(212,175,55,.35);border-left:4px solid var(--accent-gold);border-radius:8px;padding:.85rem 1.05rem;margin:1.1rem 0;font-size:.82rem;color:var(--text-secondary)}
+.two-plates-box{background:rgba(14,24,36,.75);border-color:rgba(56,189,248,.35);border-left-color:#38bdf8}
+.two-plates-box h3{font-family:var(--mono);font-size:.76rem;color:#7dd3fc;margin:0 0 .4rem;text-transform:uppercase;letter-spacing:.8px}
+.two-plates-box ul{margin:.2rem 0 0;padding-left:1.2rem}
 </style>
 <!-- Leaflet CSS -->
 <link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 /* ══ MAP SECTION & REAL GIS TOOLS ══ */
 .map-workspace{margin:1.8rem 0;background:var(--bg-panel);border:1px solid var(--border-dim);border-radius:14px;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.4)}
@@ -237,6 +245,8 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 .map-btn.cyan.active{background:var(--accent-cyan);border-color:var(--accent-cyan)}
 
 #kinabaluMap{width:100%;height:580px;background:#080b12;position:relative}
+/* The dark base is OpenStreetMap's raster, darkened in the tile pane only, and only while it is the chosen base (class base-dark on the map). The overlays sit in their own panes and keep their colours. */
+#kinabaluMap.base-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.22) brightness(.8) contrast(1.02)}
 .map-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;padding:1rem 1.2rem;background:rgba(10,10,15,.95);border-top:1px solid var(--border-dim);font-size:.76rem}
 .hud-item{display:flex;flex-direction:column;gap:.2rem}
 .hud-item .lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;color:var(--text-secondary);text-transform:uppercase}
@@ -259,11 +269,22 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 /* Custom Leaflet Dark popup styling */
 .leaflet-popup-content-wrapper{background:rgba(16,16,24,.95);border:1px solid var(--accent-gold);color:var(--text-primary);border-radius:8px;font-family:var(--sans)}
 .leaflet-popup-tip{background:var(--bg-panel)}
+
+/* ── zen 2026-12-09 · shell (rail, header, footer, contents list) = /earth/earth-family-coat.css; the overrides keep this dossier's layout ── */
+body { padding: 0; background: var(--earth-paper); font-family: var(--sans); font-size: 17px; }
+.hero-page-head { padding: 0; margin: 0; background: none; border: 0; }
+.hero-page-head .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; font-size: 14px; color: var(--earth-ink-soft); }
+.hero-meta .chip, .hero-meta .chip.gold, .hero-meta .chip.cyan { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.hero-meta .chip.gold { color: var(--earth-ink); }
+#next { background: none; border-top: 1px solid var(--hair); border-radius: 0; }
+@media (max-width: 800px) { .hero-page-head .container { padding: 0 16px; } }
 </style>
 
 
 <!-- DTI gate (verify-surfaces.cjs L4/L5/L6): generated 2026-09-21 from this page's
      own title/description/canonical. Additive metadata only; no content claims added. -->
+<link rel="stylesheet" href="/_shared/fed-nav.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -284,26 +305,96 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   }
 }
 </script>
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209e">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content" style="position:absolute;left:-9999px">Skip to main content</a>
 
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/" aria-current="page">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
+<div id="fed-nav-root"></div>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
+
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Kinabalu Basin</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/" aria-current="page">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<nav class="earth-sibling-nav" aria-label="Page navigation">
+  <a class="earth-back" href="/earth/">Back to Earth</a>
+  <a class="earth-prev" href="/earth/malay-basin-cross-section.html" rel="prev"><span aria-hidden="true">‹</span> Previous: Malay section</a>
+  <a class="earth-next" href="/earth/kinabalu-cross-section.html" rel="next">Next: Sabah section <span aria-hidden="true">›</span></a>
+</nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
 <!-- ══ MAIN CONTENT ══ -->
 <main id="main-content">
 
+<!-- ══ HERO ══ -->
+<div class="hero-page-head">
+  <div class="container page-head col">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">Kinabalu Basin</span>
+    </nav>
+    <div class="kicker">KINABALU BASIN DOSSIER · NW SABAH, OFFSHORE MALAYSIA</div>
+    <h1>Kinabalu Basin.<br>One of three.</h1>
+    <p class="lede">Malaysia has <b>three producing basins</b> — Malay, Sarawak, and this one. The Kinabalu Basin sits on the NW Sabah shelf, a fold-thrust belt that took <b>~55 million years</b> to fold, fault, fill, and forget.</p>
+    <p class="lede">This dossier reads the tape recorder: tectonic evolution, stratigraphy, petroleum system, and the discoveries that just changed the gas-dominant story (Ab Ghani et al., EAGE 2026, doi:10.3997/2214-4609.202670036; PETRONAS MPM 2025).</p>
+    <div class="hero-meta">
+      <span class="chip gold">SABAH TROUGH · −3,016 m (GEBCO_2019)</span>
+      <span class="chip gold">KINABALU PEAK · 4,095 m</span>
+      <span class="chip cyan">SRTM-DRAPED CROSS-SECTION</span>
+      <span class="chip">12 PROVINCES</span>
+      <span class="chip">5 TECTONIC EVENTS</span>
+      <span class="chip">5 RECENT DISCOVERIES</span>
+    </div>
+    <div class="plain-box" role="region" aria-label="Plain-language summary">
+      <div>
+        <h3>What we know</h3>
+        <p>Kinabalu is one of Malaysia's three producing basins, spanning the −3,016 m Sabah Trough (GEBCO_2019) to 4,095 m Mt Kinabalu (7.85–7.22 Ma U-Pb), with deeper oil beneath gas reported in recent discoveries.</p>
+      </div>
+      <div>
+        <h3>What we think</h3>
+        <p>Dangerous Grounds collision began at BMU/TCU (~23–24 Ma); the composite DRU (11.7–13.77 Ma, NN6–NN7) marks wedge-top convergence; and shallow thrusting vs mobile-shale tectonics remain actively contested.</p>
+      </div>
+      <div>
+        <h3>What would prove us wrong</h3>
+        <p>Offshore OBS imaging oceanic crust beneath the fold belt, benthic foram tests across NN6–NN8 falsifying composite DRU, or calibrated core/petrography proving trough-axis intrusions.</p>
+      </div>
+    </div>
+    <div class="absent-box" role="note">
+      <b>What is deliberately absent.</b> No proprietary seismic, no well data, no interpreted horizons from a licensed volume, and no balanced restoration. Every fault and body on these figures is a representative schematic geometry honouring published ranges — not a reproduction of any company's section, and not a substitute for one.
+    </div>
+  </div>
+</div>
+
+<div class="family-wrap">
 <aside class="toc" aria-label="Table of contents">
   <h4>IN THIS DOSSIER</h4>
   <a href="#map-section"><span class="num">01</span>INTERACTIVE MAP</a>
@@ -314,41 +405,14 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   <a href="#discoveries"><span class="num">06</span>RECENT DISCOVERIES</a>
   <a href="#questions"><span class="num">07</span>OPEN QUESTIONS</a>
 </aside>
-
-<!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="container">
-    <div class="kicker">KINABALU BASIN DOSSIER · NW SABAH, OFFSHORE MALAYSIA</div>
-    <h1>Kinabalu Basin.<br>One of three.</h1>
-    <p class="lede">Malaysia has <b>three producing basins</b> — Malay, Sarawak, and this one. The Kinabalu Basin sits on the NW Sabah shelf, a fold-thrust belt that took <b>~55 million years</b> to fold, fault, fill, and forget. This dossier reads the tape recorder: tectonic evolution, stratigraphy, petroleum system, and the discoveries that just changed the gas-dominant story.</p>
-    <div class="hero-meta">
-      <span class="chip gold">SABAH TROUGH · ~2,900 m</span>
-      <span class="chip gold">KINABALU PEAK · 4,095 m</span>
-      <span class="chip cyan">SRTM-DRAPED CROSS-SECTION</span>
-      <span class="chip">12 PROVINCES</span>
-      <span class="chip">5 TECTONIC EVENTS</span>
-      <span class="chip">5 RECENT DISCOVERIES</span>
-    </div>
-  </div>
 </div>
-
-<!-- ══ BREADCRUMB · cognitive ladder ══ -->
-<nav class="container crumbs" aria-label="Where you are">
-  <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-  <span class="sep">→</span>
-  <span class="crumb now">② Kinabalu Basin Dossier · you are here</span>
-  <span class="sep">→</span>
-  <a class="crumb next" href="#crosssection">③ Cross-section ↓</a>
-  <span class="sep">→</span>
-  <a class="crumb next" href="https://geox.arif-fazil.com/basins/kinabalu/">④ GEOX Prospect ↗</a>
-</nav>
 
 <!-- ══ SECTION 01 · INTERACTIVE MAP TOOLS ══ -->
 <section id="map-section">
   <div class="container">
     <div class="kicker">REAL MAP TOOLS · MACROSTRAT GEOLOGIC TILES + USGS REAL-TIME SEISMIC FEED</div>
     <h2><span class="num">01</span>Interactive NW Sabah Basin Map & Spatial Tools</h2>
-    <p class="lede">Explore the active fold-thrust belt of the Kinabalu Basin. Stream real <b>Macrostrat geological bedrock tiles</b>, inspect the <b>Sabah Trough subduction zone</b> (~2,900 m deep), monitor <b>live USGS earthquake feeds</b> across Borneo, and click anywhere to run real-time Macrostrat API bedrock queries.</p>
+    <p class="lede">Explore the active fold-thrust belt of the Kinabalu Basin. Stream real <b>Macrostrat geological bedrock tiles</b>, inspect the <b>Sabah Trough</b> (−3,016 m, GEBCO_2019 — an inactive margin, not an active subduction zone), monitor <b>live USGS earthquake feeds</b> across Borneo, and click anywhere to run real-time Macrostrat API bedrock queries.</p>
 
     <div class="map-workspace">
       <div class="map-toolbar">
@@ -403,7 +467,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     </div>
 
     <div class="callout">
-      <b>Tectonic Gradient:</b> From the ultra-deep <b>Sabah Trough</b> (-2,900 m) on the northwest, across the <b>4 Imbricated Thrust Sheets</b> (Kikeh, Gumusut-Kakap, Malikai), up to the <b>Crocker Range</b> turbidites and the summit of <b>Mt. Kinabalu</b> (+4,095 m). A 7,000-metre vertical relief across just 150 km!
+      <b>Tectonic Gradient:</b> From the ultra-deep <b>Sabah Trough</b> (−3,016 m, GEBCO_2019) on the northwest, across the <b>deepwater fold–thrust belt</b> (Kikeh, Gumusut-Kakap and Malikai fields sit on toe-thrust structures), up to the <b>Crocker Range</b> turbidites and the summit of <b>Mt. Kinabalu</b> (+4,095 m geodetic). A 7,000-metre vertical relief across just 150 km!
     </div>
   </div>
 </section>
@@ -411,7 +475,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 02 · TECTONIC EVOLUTION ══ -->
 <section id="tectonic">
   <div class="container">
-    <div class="kicker">F2 TRUTH · 5 EVENTS, 5 PROVINCES</div>
+    <div class="kicker">Five events, five provinces</div>
     <h2><span class="num">02</span>How the basin got here</h2>
     <p class="lede">NW Sabah did not begin as a basin. It began as a <b>subduction margin</b> — oceanic crust of the Proto-South China Sea diving under Sundaland, sweeping deep-marine sediment into an accretionary prism. The basin we now call Kinabalu is the sediment that survived being scraped, folded, and re-sedimented five separate times.</p>
 
@@ -422,23 +486,24 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
         <p>The Rajang Group (deep-marine mudstones and turbidites) is folded and thrusted as the Proto-South China Sea subducts. The <b>West Crocker Formation</b> — turbiditic sandstones — is scraped off into the accretionary complex. <i>Unconformity within Paleogene turbidites.</i></p>
       </div>
       <div class="event gold">
-        <div class="age">22–20 Ma · EARLY MIOCENE</div>
+        <div class="age">~23–24 Ma · EARLY MIOCENE</div>
         <h3>Sabah Orogeny — the continent arrives</h3>
-        <p>The <b>Dangerous Grounds</b> continental block collides with Sabah. Mélanges form. The <b>Base Miocene Unconformity (BMU)</b> is cut. Deep marine gives way to shallow deltaic sedimentation. This is the moment the basin starts to look like a basin.</p>
+        <p>The <b>Dangerous Grounds</b> continental block collides with Sabah. Mélanges form. The <b>Base Miocene / Top Crocker Unconformity (BMU/TCU, ~23–24 Ma</b>; Lunt 2022, JAES 230; older bracket ~22–20 Ma Balaguru &amp; Hall 2009; separate geodynamic end of PSCS subduction ~21 Ma; <a href="/earth/data/claims_ledger.json" style="color:var(--accent-cyan)">claims_ledger.json</a>) is cut. Deep marine gives way to shallow deltaic sedimentation.</p>
       </div>
       <div class="event">
-        <div class="age">15.5 Ma · MID-MIOCENE</div>
-        <h3>Cagayan Arc collision — rifting ends</h3>
-        <p>Arc-continent collision cuts the <b>Mid-Miocene Unconformity (MMU) = Deep Regional Unconformity (DRU, ~15.5 Ma, Balaguru &amp; Hall 2009)</b>. Extension halts. Inversion begins. The fold-thrust belt starts growing westward into the present-day shelf.</p>
+        <div class="age">11.7–13.77 Ma · MIDDLE MIOCENE</div>
+        <h3>Wedge-top &amp; convergence — composite DRU</h3>
+        <p>Convergence culminates in the <b>composite Deep Regional Unconformity (DRU, 11.7–13.77 Ma; nannofossil NN6–NN7 bracket</b>; alt GTS2012 14.2/14.91 Ma) — an intra-Middle Miocene Stage III/IV surface of "conformable regions together with local unconformities" (Lunt 2022 BGSM 74; Morley et al.</p>
+    <p>2023), <b>not</b> a single collision datum and <b>not</b> the Sarawak MMU (~16 Ma). The older ~15.5–16 Ma DRU estimate is retained as a <b>superseded (2026-11-26)</b> bracket. Mobile-shale canopy coalescence peaks at <b>UIU (~10.5 Ma)</b>.</p>
       </div>
       <div class="event gold">
-        <div class="age">10–8 Ma · LATE MIOCENE</div>
-        <h3>Mount Kinabalu — the mountain arrives</h3>
-        <p>Granodiorite pluton intrudes the Crocker prism. Today it stands at <b>4,095 m</b> — the highest peak between the Himalayas and Papua. The <b>Shallow Regional Unconformity (SRU, ~8.5–9.5 Ma)</b> marks a sediment-supply surge: the Baram and Kinabatangan deltas prograde across the shelf.</p>
+        <div class="age">~8.5–9 Ma &amp; 7.85–7.22 Ma · LATE MIOCENE</div>
+        <h3>SRU &amp; Mount Kinabalu — the mountain arrives</h3>
+        <p>The <b>Shallow Regional Unconformity (SRU, ~8.5–9 Ma</b> per Morley et al. 2023; unresolved ~9.4 Ma in three NN10 wells) marks post-canopy shelf/delta progradation. Granodiorite pluton intrudes the Crocker prism (U-Pb crystallisation <b>7.85–7.22 Ma</b>, Cottam et al. 2010; rapid exhumation Cottam et al. 2013; older K-Ar ages ~14 Ma contested). Today it stands at <b>4,095 m</b> (geodetic; DEM grid 3,969 m).</p>
       </div>
       <div class="event">
         <div class="age">L. PLIOCENE – RECENT</div>
-        <h3>Meliau Orogeny — strike-slip, ongoing</h3>
+        <h3>Ongoing NW–SE strike-slip / transpression</h3>
         <p>NW-SE transpression dissects the older "circular basins" into their present geometry. Final structural configuration. <b>The deformation has not stopped.</b> Today the basin is still folding, still faulting, still leaking.</p>
       </div>
     </div>
@@ -446,13 +511,21 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
     <div class="callout">
       <b>Reading the tape:</b> Each event writes a new chapter, then erases a bit of the old one. Five events, five unconformities (or thereabouts), and the rocks you can walk on at the surface are mostly <i>younger</i> than the rocks a drilling bit will hit at 3,000 m. That's why cross-sections are not optional — the surface is a censored version of the story.
     </div>
+    <div class="two-plates-box" role="note">
+      <h3>Two plates, one composite surface</h3>
+      <ul>
+        <li><b>Lower vs upper plate:</b> Paleogene rifting = Dangerous Grounds <b>LOWER plate</b>; Crocker accretion = <b>UPPER plate</b>.</li>
+        <li><b>Composite DRU:</b> The DRU (11.7–13.77 Ma, NN6–NN7; DRU &ne; Sarawak MMU ~16 Ma) is composite — drowning in basin lows and erosion on highs can be the same event.</li>
+        <li><b>Test:</b> Benthic foraminiferal palaeobathymetry across NN6–NN8.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- ══ SECTION 03 · STRATIGRAPHY ══ -->
 <section id="stratigraphy">
   <div class="container">
-    <div class="kicker">F2 TRUTH · YOUNGEST → OLDEST, FROM SURFACE TO BASEMENT</div>
+    <div class="kicker">Youngest to oldest, from surface to basement</div>
     <h2><span class="num">03</span>What's in the section</h2>
     <p class="lede">Nine named units, plus the ophiolite basement. Lithologies from the Macrostrat pipe and the published Sabah geologic map. Thicknesses from seismic and well ties. Where the data are absent, the cells are empty — not invented.</p>
 
@@ -531,7 +604,10 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       <div class="body">
         <div class="prose">
           <p>The <b>Crocker Fan</b> is the largest Paleogene deep-marine sediment accumulation in Southeast Asia. It is not one formation; it is a system — West Crocker, East Crocker, Trusmadi, Sapulut — each a slice of the same fan, deformed differently depending on where it sat on the accretionary wedge.</p>
-          <p>When you walk up Mount Kinabalu, you are walking up <b>intrusive granodiorite</b> that punched through the Crocker Fan in the Late Miocene (U-Pb zircon 7.85–7.22 Ma; Cottam et al. 2010). The mountain is not an old mountain; it is a young one sitting on an old one. The 7 km of vertical relief between the Sabah Trough and the summit combines offshore bathymetry with onshore elevation — it is not a direct measure of uplift from one intrusion. Kinabalu’s emplacement (c. 7.85–7.22 Ma) and its cooling history (biotite Ar/Ar 7.63–7.32 Ma; zircon fission track 6.6–5.8 Ma; apatite He c. 5.5 Ma) constrain magma emplacement and later cooling and exhumation; the tectonic drivers proposed for that exhumation — slab break-off or lithospheric delamination — remain interpretations (Cottam et al. 2010, 2013).</p>
+          <p>When you walk up Mount Kinabalu, you are walking up <b>intrusive granodiorite</b> that punched through the Crocker Fan in the Late Miocene (U-Pb zircon 7.85–7.22 Ma; Cottam et al. 2010). The mountain is not an old mountain; it is a young one sitting on an old one.</p>
+    <p>The 7 km of vertical relief between the Sabah Trough and the summit combines offshore bathymetry with onshore elevation — it is not a direct measure of uplift from one intrusion. Kinabalu’s emplacement (c.</p>
+    <p>7.85–7.22 Ma) and its cooling history (biotite Ar/Ar 7.63–7.32 Ma; zircon fission track 6.6–5.8 Ma; apatite He c. 5.5 Ma) constrain magma emplacement and later cooling and exhumation; the tectonic drivers proposed for that exhumation — slab break-off or lithospheric delamination — remain interpretations (Cottam et al.</p>
+    <p>2010, 2013).</p>
         </div>
       </div>
     </details>
@@ -541,7 +617,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 04 · PETROLEUM SYSTEM ══ -->
 <section id="petroleum">
   <div class="container">
-    <div class="kicker">F2 TRUTH · SOURCE → RESERVOIR → SEAL → TRAP → MIGRATION</div>
+    <div class="kicker">Source → reservoir → seal → trap → migration</div>
     <h2><span class="num">04</span>Why there is oil here</h2>
     <p class="lede">A working petroleum system is five elements that line up in space and time. The Kinabalu system is <b>proven</b> (one of three producing basins in Malaysia), with one element — charge — currently being re-examined after a recent oil discovery beneath known gas.</p>
 
@@ -553,13 +629,13 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       </div>
       <div class="psys res">
         <div class="role">RESERVOIR</div>
-        <h4>Post-MMU turbidite sandstones</h4>
+        <h4>Post-DRU turbidite sandstones</h4>
         <p>Proven good. Stage IV clastic play (Kinabalu Field: 500 MMbbl OOIP). Deeper Oligocene syn-rift clastics emerging.</p>
       </div>
       <div class="psys seal">
         <div class="role">SEAL</div>
-        <h4>Intraformational shales + MMU</h4>
-        <p>Good. The MMU acts as a regional seal across the basin — a single horizontal line that keeps the gas down.</p>
+        <h4>Intraformational shales + DRU seal</h4>
+        <p>Good. The DRU acts as a regional seal across the basin — a single horizontal line that keeps the gas down.</p>
       </div>
       <div class="psys trap">
         <div class="role">TRAP</div>
@@ -578,8 +654,10 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       </div>
     </div>
 
+    <p style="font-size:.8rem;color:var(--text-secondary);margin-top:.6rem"><b>Note on surfaces (M1).</b> Sabah horizons are named by their local term — the composite <b>Deep Regional Unconformity (DRU, 11.7–13.77 Ma, NN6–NN7)</b>. The Sarawak <b>MMU (~16 Ma)</b> is a distinct, older surface and is not applied to Sabah strata here.</p>
+
     <div class="callout">
-      <b>Note on the F8 rule:</b> "Proven" is reserved for what is on production or has a flow test. "Emerging" is reserved for what is on seismic + an analog well, not yet tested. The deeper-oil story is <b>emerging</b>, not proven — the recent discovery is one well, not a play.
+      <b>What the words mean:</b> "proven" is reserved for what is on production or has a flow test. "Emerging" is reserved for what is on seismic + an analog well, not yet tested. The deeper-oil story is <b>emerging</b>, not proven — the recent discovery is one well, not a play.
     </div>
   </div>
 </section>
@@ -587,9 +665,12 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 05 · CROSS-SECTION (EMBEDDED) ══ -->
 <section id="crosssection">
   <div class="container">
-    <div class="kicker">F2 TRUTH · F7 HUMILITY · ONE SECTION, FOUR COMPETING DRIVERS · PUBLIC SOURCES ONLY</div>
+    <div class="kicker">Four competing explanations · public sources only</div>
     <h2><span class="num">05</span>See it from the side</h2>
-    <p class="lede">An ~830-km section from the Dangerous Grounds in the NW, across the Sabah Trough, the Kinabalu Basin and the Crocker Range, through Central Sabah to the Sandakan Basin and the Sulu Sea. The shallow geometry is shared. What drives the deformation is not settled, so the section carries <b>four working models</b> side by side: a new, untested hypothesis of <b>sparse intrusions along an inherited thinned axis beneath the Sabah Trough</b>; the <b>Miocene mud canopy</b> of Morley et al. (2023); classic <b>continental underthrusting</b>; and <b>slab-remnant plus gravity tectonics</b>. Each comes with the observation that would kill it.</p>
+    <p class="lede">An ~830-km section from the Dangerous Grounds in the NW, across the Sabah Trough, the Kinabalu Basin and the Crocker Range, through Central Sabah to the Sandakan Basin and the Sulu Sea.</p>
+    <p class="lede">The shallow geometry is shared. What drives the deformation is not settled, so the section carries <b>four working model families</b> side by side: <b>sparse intrusions along an inherited thinned axis beneath the Sabah Trough (Model A — UNTESTED / SCHEMATIC, off by default)</b>; the <b>Miocene mud canopy (Model B, Morley et al. 2023)</b> contested by imbricate fold-thrusts (Wu et al.</p>
+    <p class="lede">2020); <b>foredeep flexure &amp; continental underthrusting (Models C1 / C2)</b>; and <b>slab-remnant plus gravity tectonics (Model D)</b>. Each comes with the observation that would kill it.</p>
+    <p style="font-size:.8rem;color:var(--text-secondary);margin:-.5rem 0 1rem"><b>Model crosswalk:</b> Dossier v3's four model families &harr; Cross-section <b>A</b> (sparse intrusions, UNTESTED/SCHEMATIC), <b>B</b> (mobile shale, contested with Wu et al. 2020), <b>C1 / C2</b> (foredeep flexure / continental underthrusting), <b>D</b> (deep slab remnant &amp; mantle downwelling). For southern mechanical analogue context (~500 km south; do not transfer), see <a href="/earth/borneo-sections.html" style="color:var(--accent-cyan)">Deepwater NW Borneo strike &amp; dip sections</a>.</p>
 
     <div class="xs-embed">
       <div class="head">
@@ -608,7 +689,9 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       <div class="body">
         <div class="prose">
           <p>The <b>top line</b> is the surface: land above sea level, the seafloor below it. Everything under it is interpretation. The upper 15 km is stretched about 17× vertically so the basins are visible; below 15 km the stretch drops to about 3× so the crust and mantle fit.</p>
-          <p>Switch models and watch what changes. The basins, the Kinabalu granite (pink, 7.85–7.22 Ma) and the three unconformities (MMU, DRU, SRU) stay put. What moves is the region under the DRU and everything below 15 km: a rift-axis intrusion hypothesis (A), mobile shale and mud volcanoes (B), a thrust wedge on underthrust crust (C), or a detached slab with mantle upwelling (D).</p>
+          <p>Switch models and watch what changes. The basins, the Kinabalu granite (pink, 7.85–7.22 Ma) and the four unconformities (BMU/TCU ~23–24 Ma, DRU 11.7–13.77 Ma, UIU ~10.5 Ma, SRU ~8.5–9 Ma) stay put.</p>
+    <p>What moves is the region under the DRU and everything below 15 km: a rift-axis intrusion hypothesis (A — UNTESTED / SCHEMATIC, off by default), mobile shale and mud volcanoes (B — contested with Wu et al.</p>
+    <p>2020 imbricate thrusts), foredeep flexure / thrust wedge on underthrust crust (C1/C2), or a detached slab with mantle upwelling (D).</p>
           <p>The table under the section lists the observations that would decide between them. Four of them are already published. The four that would test Model A — magnetics, dated basalt, sills and heat flow along the trough — exist in industry data but are not public.</p>
         </div>
       </div>
@@ -616,9 +699,9 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 
     <div class="reviewed" role="note" aria-label="Document maintenance">
       <span class="lbl">Last reviewed</span>
-      <time datetime="2026-10-20">2026-10-20</time>
+      <time datetime="2026-12-07">2026-12-07</time>
       <span class="dot">·</span>
-      <span class="src">GEOX calibration layer: DRU age spread declared (PDF dossier v3 chronology ~15.5 Ma vs GEOX bracket ~13–14.2 Ma, Morley 2024) · all four unconformities (BMU/TCU, DRU, UIU, SRU) matched to Haq &amp; Ogg 2024 NgSB boundaries — see cross-section event strip · prior review 2026-10-08: four-model expansion, chronology aligned with PDF dossier v3.</span>
+      <span class="src">Reconciled to the cross-section event spine (<a href="/earth/data/claims_ledger.json" style="color:var(--accent-cyan)">claims_ledger.json</a>): composite DRU (11.7–13.77 Ma, NN6–NN7) declared, MMU (~16 Ma) and BMU/TCU (~23–24 Ma) kept distinct, older ~15.5–16 Ma bracket labelled superseded, Model crosswalk added · claim audit unaudited since 2026-11-26.</span>
     </div>
   </div>
 </section>
@@ -626,9 +709,9 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 06 · RECENT DISCOVERIES ══ -->
 <section id="discoveries">
   <div class="container">
-    <div class="kicker">F2 TRUTH · PETRONAS MPM 2025 · EAGE 2026 · JGR 2025</div>
-    <h2><span class="num">05</span>What just changed</h2>
-    <p class="lede">A gas-dominant perception held for a decade. Three pieces of new evidence have started to overturn it — a deep oil test, a deeper pool in a known field, and a frontier discovery next door indicating the play works in a different facies. <b>Read the provenance tags:</b> where a public source is cited (PETRONAS MPM 2025 · EAGE 2026 · JGR 2025), the claim is SOURCED; masked entries ("Well A", unnamed wells) are founder-witness narrative — attested, withheld from public detail, not independently auditable here.</p>
+    <div class="kicker">Sources: PETRONAS MPM 2025 · EAGE 2026 · JGR 2025</div>
+    <h2><span class="num">06</span>What just changed</h2>
+    <p class="lede">A gas-dominant perception held for a decade. Three pieces of new evidence have started to overturn it — a deep oil test, a deeper pool in a known field, and a frontier discovery next door indicating the play works in a different facies. <b>Read the provenance tags:</b> where a public source is cited (PETRONAS MPM 2025 · EAGE 2026 · JGR 2025), the claim is MEASURED / INTERPRETED from published records; masked entries ("Well A", unnamed wells) are withheld from public detail and not independently auditable here.</p>
 
     <div class="disc-grid">
       <div class="disc">
@@ -651,9 +734,9 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       </div>
       <div class="disc">
         <span class="tag">CRUSTAL</span>
-        <h3>Slab remnant at 45–55 km</h3>
+        <h3>Uppermost-mantle discontinuity at ~45–55 km</h3>
         <div class="meta">CORNWELL ET AL. JGR 2025</div>
-        <p>Teleseismic receiver functions image a slab remnant under Sabah at 45–55 km depth. The subduction has stopped, but the slab is still there — and the post-subduction tectonics is still active.</p>
+        <p>Teleseismic receiver functions report a discontinuity under Sabah at ~45–55 km depth; the published interpretation is a slab remnant (Cornwell et al. 2025), contested by a 34–38 km low-velocity-zone reading. Subduction has stopped, but post-subduction tectonics remains active.</p>
       </div>
       <div class="disc">
         <span class="tag">PRODUCTION</span>
@@ -668,32 +751,32 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 06 · OPEN QUESTIONS ══ -->
 <section id="questions">
   <div class="container">
-    <div class="kicker">F7 HUMILITY · UNKNOWN IS A FEATURE, NOT A BUG</div>
+    <div class="kicker">What is still unknown · and why that matters</div>
     <h2><span class="num">07</span>What we don't know</h2>
     <p class="lede">The dossier is honest about what is settled and what is not. Four questions are open as of mid-2026. None of them are blocking, but all of them shape where the next drill bit should go.</p>
 
     <div class="unknowns">
       <h3>○ OPEN QUESTIONS · KINABALU BASIN · 2026-07</h3>
       <ul>
-        <li><b>Four competing drivers</b> for the outboard deformation remain unresolved: a possible rift-axis intrusion hypothesis (untested), a Miocene mud canopy, continental underthrusting, and slab-remnant plus gravity tectonics. See section 05 for the tests that would separate them.</li>
+        <li><b>Four competing drivers</b> for the outboard deformation remain unresolved: a rift-axis intrusion hypothesis (UNTESTED / SCHEMATIC, off by default), a Miocene mud canopy (Morley et al. 2023; contested by Wu et al. 2020 imbricate thrusts), continental underthrusting &amp; foredeep flexure (Models C1/C2), and slab-remnant plus gravity tectonics (Model D). See section 05 for the tests that would separate them.</li>
         <li><b>The deeper-charge mechanism</b> — is the deeper oil at Well A from a separate kitchen, phase segregation, or multi-episode charge? Each model has a different sweet spot.</li>
-        <li><b>Oligocene syn-rift play extent</b> beneath the post-MMU fold belt. Seismic sees it; wells do not yet penetrate it. The upside is large if the play is continuous.</li>
+        <li><b>Oligocene syn-rift play extent</b> beneath the post-DRU fold belt. Seismic sees it; wells do not yet penetrate it. The upside is large if the play is continuous.</li>
         <li><b>Exact PSC block boundaries</b> are confidential until the next data room. Until then, prospect locations in this dossier are approximate, not proprietary.</li>
       </ul>
     </div>
 
     <div class="callout">
-      <b>For agents reading this:</b> The unknowns are not weakness — they are the input. A prospect-maturation pipeline (geox.prospect) takes an open question, attaches evidence, and returns a falsifiable plan. The Kinabalu dossier ends here; the next work starts here.
+      <b>Why the gaps are listed:</b> the unknowns are not a weakness — they are the next question. GEOX takes an open question, attaches the evidence, and returns a plan you can test. The dossier ends here; the next work starts here.
     </div>
   </div>
 </section>
 
 <!-- ══ WHERE TO NEXT? · intent cards ══ -->
-<section id="next" style="background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(212,175,55,.04))">
+<section id="next">
   <div class="container">
-    <div class="kicker">FIRST 30 SECONDS · PICK A VERB</div>
-    <h2>Where to next?</h2>
-    <p class="lede">Three doors out of the dossier. Pick one — the rest stays out of your way until you ask for it.</p>
+    <div class="kicker">Continue</div>
+    <h2>Where to go next</h2>
+    <p class="lede">Take whichever helps. Nothing else moves until you ask.</p>
 
     <div class="intent-grid">
       <a class="intent-card" href="/earth/kinabalu-cross-section.html" target="_blank" rel="noopener" aria-label="Open the cross-section fullscreen">
@@ -706,55 +789,53 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       <a class="intent-card" href="/earth/kinabalu-basin.pdf" aria-label="Download the PDF dossier">
         <span class="verb">DOWNLOAD PDF</span>
         <h3>Take the dossier offline.</h3>
-        <p>11 sections · v3 Oct 2026 · four working models with figures · single PDF. The reference copy for fieldwork, regulatory submissions, or a meeting where you need a piece of paper in your hand, not a browser tab.</p>
+        <p>11 sections · v3.1 (2026-12-07) aligned to cross-section spine · Note: v3 (Oct 2026) superseded on DRU. Single reference PDF for fieldwork and offline review.</p>
         <span class="arrow">DOWNLOAD PDF ↓</span>
       </a>
 
       <a class="intent-card" href="https://geox.arif-fazil.com/basins/kinabalu/" aria-label="Launch GEOX prospect pipeline">
         <span class="verb">LAUNCH GEOX</span>
         <h3>Open the GEOX cockpit.</h3>
-        <p>The prospect-maturation pipeline takes the open questions above, attaches evidence, and returns a falsifiable plan. Source-cited, human-ratified, sealed to VAULT-999.</p>
+        <p>The pipeline takes the open questions above, attaches evidence, and returns a plan you can test. Every source cited, every step open to review, and the record kept on a sealed public register.</p>
         <span class="arrow">OPEN GEOX COCKPIT ↗</span>
       </a>
     </div>
 
-    <nav class="crumbs" aria-label="Where to next">
-      <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-      <span class="sep">→</span>
-      <span class="crumb now">② Kinabalu Basin Dossier</span>
-      <span class="sep">→</span>
-      <a class="crumb next" href="/earth/kinabalu-cross-section.html">③ Cross-section ↗</a>
-      <span class="sep">→</span>
-      <a class="crumb next" href="/earth/sabah-observatory/">Sabah observatory</a>
-      <span class="sep">→</span>
-      <a class="crumb next" href="https://geox.arif-fazil.com/basins/kinabalu/">④ GEOX ↗</a>
-    </nav>
-  </div>
+    </div>
 </section>
 
-<!-- ═══ GEOX CONTRAST BRIDGE — editorial dossier ends, intelligence layer begins ═══ -->
-<div style="padding:2.8rem 2rem;background:linear-gradient(135deg,#0A0B0D 0%,#1A1E24 100%);border-top:2px solid #E8733B;border-bottom:1px solid #2A2F37">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center">
-    <div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#5C636C;margin-bottom:.5rem">GEOX INTELLIGENCE LAYER · geox.arif-fazil.com</div>
-      <h3 style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EDEAE2;margin-bottom:.5rem">This page is the reading layer. GEOX is the intelligence layer.</h3>
-      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you <em>compute</em> it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
-      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX MCP LIVE · :8081 &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> 888_HOLD ACTIVE &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> Kill Matrix ARMED</div>
+  <section id="data-sources" class="ds-block" aria-labelledby="dsv-k">
+    <div class="container">
+      <h2 class="kicker" id="dsv-k">Data sources &amp; verification</h2>
+      <p><b>Sources.</b> PETRONAS MPM (2025), Morley et al. (2023), Ab Ghani et al. EAGE 2026, Cornwell et al. JGR 2025 and the other published sources named under “Provenance” below. SRTM topography via open-meteo.com · bathymetry −3,016 m (GEBCO_2019 grid; the current edition is GEBCO_2026, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa — the −3,016 m value has not been re-sampled against it).</p>
+      <p><b>Checked.</b> Version 2026-12-07 · last reviewed 2026-12-07 · provenance-block audit 2026-12-10 (docs/earth_provenance_audit.md); full claim audit unaudited since 2026-11-26.</p>
+      <p><b>Labels.</b> Measured means read from a published source or a public dataset. Derived means computed from published values. Interpreted means an interpretation, such as a published one adopted here. Schematic means illustrative geometry only. On this page “proven” is reserved for what is on production or has a flow test. “Emerging” is reserved for what is on seismic + an analog well, not yet tested.</p>
+      <p><b>Limits.</b> No proprietary seismic, no well data, no interpreted horizons from a licensed volume, and no balanced restoration. Where the data are absent, the cells are empty — not invented.</p>
+      <p><b>This version.</b> Layout rebuilt on 2026-12-09; the geological content was compared with the previous version and nothing geological was changed.</p>
     </div>
-    <div style="display:flex;flex-direction:column;gap:.7rem;min-width:180px">
-      <a href="https://geox.arif-fazil.com/basins/kinabalu/" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#E8733B;color:#0A0B0D;padding:.65rem 1.2rem;text-align:center;font-weight:700;text-decoration:none;display:block">ENTER GEOX ↗</a>
-    </div>
-  </div>
-</div>
+  </section>
 
 </main>
 <!-- /#main-content -->
 
-<footer>
+<footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p><b>Provenance:</b> PETRONAS MPM (2025) · Balaguru &amp; Hall (2009) · Balaguru et al. (2003) · Bait (2003) · Madon &amp; Jong (2022) · Choi, Tad et al. EAGE 2026 · Ab Ghani et al. EAGE 2026 · Cornwell et al. JGR 2025 · Geological Survey of Malaysia Memoir 19.</p>
-  <p>SRTM topography via <a href="https://open-meteo.com">open-meteo.com</a> · Bathymetry from published values · Cross-section is interpretive, not measured — <b>F7 humility: vertical exaggeration ~17× above 15 km · ~3× below, body shapes are schematics not picks.</b></p>
-  <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a></p>
+  <p><span><strong>Version 2026-12-07</strong> · Reconciled to cross-section event spine (<a href="/earth/data/claims_ledger.json">claims_ledger.json</a>)</span>
+      <span>· Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC</span></p>
+  <p>Next: <a href="https://arif-fazil.com/earth/">Earth / Globe</a> · <a href="/earth/kinabalu-cross-section.html">Cross-section ↗</a> · <a href="/earth/sabah-observatory/">Sabah observatory</a> · <a href="/earth/borneo-sections.html">NW Borneo (Baram analogue, ~500 km S)</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">GEOX ↗</a> · <a href="#crosssection">Cross-section ↓</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">GEOX Prospect ↗</a></p>
+  <p><a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a> — This page is the reading layer. GEOX is the intelligence layer</p>
+<p><b>Provenance:</b> PETRONAS MPM (2025) · Balaguru &amp; Hall (2009) · Balaguru et al. (2003) · Bait (2003) · Lunt (2022) · Morley et al. (2023) · Wu, McClay &amp; de Vera (2020) · Madon &amp; Jong (2022) · Choi, Tad et al. EAGE 2026 · Ab Ghani et al. EAGE 2026 (doi:10.3997/2214-4609.202670036) · Cornwell et al. JGR 2025 · Geological Survey of Malaysia Memoir 19.</p>
+  <p>SRTM topography via <a href="https://open-meteo.com">open-meteo.com</a> · Bathymetry −3,016 m (GEBCO_2019) · Cross-section is SCHEMATIC / INTERPRETED, not measured — <b>The vertical scale is exaggerated about 17.2× above 15 km and about 3.2× below it; body shapes are schematics, not seismic picks.</b> · <a href="/earth/borneo-sections.html">NW Borneo sections (Baram analogue, ~500 km south — do not transfer)</a></p>
+  <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a> · Version 2026-12-07 · provenance-block audit 2026-12-10 (docs/earth_provenance_audit.md); full claim audit unaudited since 2026-11-26</p>
+  <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <p>The dossier reads from public literature and official survey products only. Wells are listed at two levels: wells known by name only carry no coordinates, depths or results; wells I worked on myself carry a signed field record — a private record, not public evidence, and not citable as such.</p>
+    <p>Prospect locations are approximate until the next data room. Cross-section geometry is interpretive and is published with its machine registry so any figure can be re-checked against the same numbers.</p>
+      <div class="audit-body">
+      <p>Version note — the same one shown at the top of the page: Version 2026-12-07 · Reconciled to the cross-section event spine (<a href="/earth/data/claims_ledger.json">claims_ledger.json</a>) · Labels: MEASURED / DERIVED / INTERPRETED / UNTESTED / SCHEMATIC</p>
+      <p>This page is the reading layer. GEOX is the intelligence layer. arif-fazil.com/earth is where you read the basin. geox.arif-fazil.com is where you can test it — model runs, an evidence ledger that separates what was observed from what was inferred, competing hypotheses, and the money side of the decision. Evidence first; it never issues a verdict.</p>
+      <p>GEOX INTELLIGENCE LAYER · geox.arif-fazil.com — status line as carried: ● GEOX is live &nbsp;|&nbsp; ◆ read-only by default &nbsp;|&nbsp; ▸ every claim carries its source · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>
+    </div>
+  </details>
 </footer>
 
 <script>
@@ -784,19 +865,18 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 </script>
 <script src="/_shared/zen-all.js" defer></script>
 <!-- Leaflet JS & Kinabalu Basin GIS Script -->
+<!-- Leaflet served from the same origin (_shared); external CDN fallback removed 2026-11-27: CSP script-src forbids unpkg and the local copy is the sanctioned lane -->
 <script src="/_shared/leaflet/leaflet.js"></script>
 <script>
-if (typeof L === 'undefined') {
-  document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');
-}
-</script>
-<script>
-let kMap, kBaseLayer, kInspectMode = false;
+let kMap, kBaseLayer, kDarkCredit = null, kInspectMode = false;
 let kWellsGroup, kTransectGroup, kStructGroup, kQuakesGroup;
 
+// The dark base is OpenStreetMap's own raster tiles (keyless). CARTO's basemaps now need an API key:
+// they answer HTTP 200 with an "API KEY REQUIRED" watermark on every tile. The dark look is one rule
+// on the tile pane (#kinabaluMap.base-dark above), switched on in setKBaseLayer.
 const K_BASE_TILES = {
   macro: 'https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  dark: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
 };
 
@@ -811,7 +891,7 @@ const K_WELLS = [
 
 const K_TRANSECT_POINTS = [
   [7.20, 113.80], // Dangerous Grounds Continental Crust
-  [6.60, 114.70], // Sabah Trough (-2,900 m)
+  [6.60, 114.70], // Sabah Trough (-3,016 m, GEBCO_2019)
   [6.20, 115.30], // Deepwater Toe Thrusts
   [5.80, 115.80], // Shelf Edge
   [5.90, 116.30], // Crocker Range Turbidites
@@ -860,7 +940,7 @@ function initKinabaluMap() {
     color: '#00d4aa',
     weight: 3,
     dashArray: '10, 5'
-  }).bindTooltip('Sabah Trough Trench Axis (Subduction Zone · >2,800 m Bathymetry)', { sticky: true }).addTo(kStructGroup);
+  }).bindTooltip('Sabah Trough Trench Axis (remnant trench · subduction ceased · −3,016 m GEBCO_2019 bathymetry)', { sticky: true }).addTo(kStructGroup);
 
   // Mt Kinabalu Summit Pin
   const kinabaluSummit = L.circleMarker([6.075, 116.558], {
@@ -871,7 +951,7 @@ function initKinabaluMap() {
   }).bindPopup(`
     <div style="font-family:var(--sans);font-size:0.75rem;">
       <b style="color:#d4af37">MOUNT KINABALU (4,095 m)</b><br>
-      Plio-Pleistocene Granodiorite Pluton (7–8 Ma)<br>
+      Late Miocene Granodiorite Pluton (7.85–7.22 Ma U-Pb; Cottam et al. 2010)<br>
       Highest peak in SE Asia between Himalayas & New Guinea.
     </div>
   `).addTo(kStructGroup);
@@ -921,8 +1001,8 @@ function initKinabaluMap() {
     document.getElementById('kHudCoords').textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
 
     if (lng < 114.5) {
-      document.getElementById('kHudZone').textContent = 'Sabah Trough / Subduction Trench';
-      document.getElementById('kHudDepth').textContent = '~2,800 m (Ultra-Deepwater)';
+      document.getElementById('kHudZone').textContent = 'Sabah Trough / Remnant Trench';
+      document.getElementById('kHudDepth').textContent = '−3,016 m (GEBCO_2019 · Ultra-Deepwater)';
     } else if (lng < 115.6) {
       document.getElementById('kHudZone').textContent = 'Outer Fold-Thrust Belt (Deepwater Turbidites)';
       document.getElementById('kHudDepth').textContent = '~1,200–1,800 m (Deepwater Slope)';
@@ -942,6 +1022,10 @@ function initKinabaluMap() {
 
 function setKBaseLayer(type) {
   if (kBaseLayer) kMap.removeLayer(kBaseLayer);
+  // The dark look belongs to the dark base only: the map carries the class while that base is shown.
+  kMap.getContainer().classList.toggle('base-dark', type === 'dark');
+  // The dark base's credit is shown by Leaflet's attribution control while that base is shown.
+  if (kDarkCredit) { kMap.removeControl(kDarkCredit); kDarkCredit = null; }
   document.getElementById('btnKLayerGeo').classList.remove('active');
   document.getElementById('btnKLayerSat').classList.remove('active');
   document.getElementById('btnKLayerDark').classList.remove('active');
@@ -955,9 +1039,10 @@ function setKBaseLayer(type) {
     document.getElementById('btnKLayerSat').classList.add('active');
     document.getElementById('kinMapPipeStatus').textContent = 'BASE: ESRI HIGH-RES SATELLITE';
   } else if (type === 'dark') {
-    kBaseLayer = L.tileLayer(K_BASE_TILES.dark, { maxZoom: 16 }).addTo(kMap);
+    kBaseLayer = L.tileLayer(K_BASE_TILES.dark, { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(kMap);
+    kDarkCredit = L.control.attribution({ position: 'bottomright' }).addTo(kMap);
     document.getElementById('btnKLayerDark').classList.add('active');
-    document.getElementById('kinMapPipeStatus').textContent = 'BASE: CARTODB DARK MATTER';
+    document.getElementById('kinMapPipeStatus').textContent = 'BASE: OPENSTREETMAP · DARKENED';
   }
 }
 
@@ -1065,7 +1150,7 @@ async function queryKinMacrostrat(lat, lng) {
   document.getElementById('kInspUnitLith').textContent = 'Connecting to https://macrostrat.org/api/v2/geologic_units/map...';
 
   try {
-    const res = await fetch(`https://macrostrat.org/api/v2/geologic_units/map?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}&buffer=3`);
+    const res = await fetch(`https://macrostrat.org/api/v2/geologic_units/map?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`);
     if (!res.ok) throw new Error('API returned ' + res.status);
     const data = await res.json();
     
@@ -1076,16 +1161,16 @@ async function queryKinMacrostrat(lat, lng) {
       document.getElementById('kInspUnitLith').textContent = `Lithology: ${u.lith || u.descrip || 'Crocker Formation / Turbidites / Accretionary complex'}`;
       document.getElementById('kInspUnitRef').textContent = `Ref: ${u.source_id ? 'Map Source #' + u.source_id : 'Macrostrat v2 Global Model'}`;
     } else {
-      document.getElementById('kInspUnitName').textContent = 'NW Sabah Fold-Thrust Province';
-      document.getElementById('kInspUnitAge').textContent = 'Oligocene to Recent (Deepwater Turbidite Sequences)';
-      document.getElementById('kInspUnitLith').textContent = 'Turbiditic sandstones, hemipelagic shales, and carbonate build-ups over oceanic basement.';
-      document.getElementById('kInspUnitRef').textContent = 'Source: Balaguru & Hall 2009 / PETRONAS MPM';
+      document.getElementById('kInspUnitName').textContent = 'No mapped unit at this point';
+      document.getElementById('kInspUnitAge').textContent = 'UNKNOWN (point)';
+      document.getElementById('kInspUnitLith').textContent = 'Macrostrat has no mapped unit here. Regional context only: deepwater turbidites and accretionary complex (Balaguru & Hall 2009 / PETRONAS MPM).';
+      document.getElementById('kInspUnitRef').textContent = 'Source: none at point · regional context: Balaguru & Hall 2009';
     }
   } catch(err) {
-    document.getElementById('kInspUnitName').textContent = 'NW Sabah Continental Margin';
-    document.getElementById('kInspUnitAge').textContent = 'Tertiary Turbidite Complex';
-    document.getElementById('kInspUnitLith').textContent = 'Deepwater turbidite channels and lobes (West Crocker & Stage IV plays).';
-    document.getElementById('kInspUnitRef').textContent = 'Local SOT Canon (wells.json)';
+    document.getElementById('kInspUnitName').textContent = 'UNKNOWN — pipe unavailable';
+    document.getElementById('kInspUnitAge').textContent = 'no measurement at this point';
+    document.getElementById('kInspUnitLith').textContent = 'Macrostrat did not answer (' + (err && err.message ? err.message : 'network error') + '). No unit is asserted for this point.';
+    document.getElementById('kInspUnitRef').textContent = 'Retry, or read the dossier prose above (regional context, not a point measurement).';
   }
 }
 

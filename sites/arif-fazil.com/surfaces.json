@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-19",
+  "version": "2026-11-28",
   "domain": "arif-fazil.com",
   "doctrine": {
     "title": "Single canonical surface catalog. All machine catalogs are generated views of this file.",
@@ -54,7 +54,7 @@
     },
     {
       "path": "/earth/",
-      "title": "EARTH — The Dynamic Planet (Macrostrat globe)",
+      "title": "EARTH — The Dynamic Planet | Arif Fazil",
       "mission": "investigate",
       "status": "live",
       "type": "page",
@@ -84,7 +84,7 @@
     },
     {
       "path": "/earth/kinabalu-basin/",
-      "title": "Kinabalu Basin — Deepwater Stratigraphy & Play Synthesis",
+      "title": "Kinabalu Basin — Geological Dossier | Arif Fazil",
       "mission": "investigate",
       "status": "live",
       "type": "page",
@@ -94,7 +94,7 @@
     },
     {
       "path": "/earth/malay-basin/",
-      "title": "Malay Basin — Structural Evolution & Petroleum Systems",
+      "title": "Malay Basin — Geological Dossier & Interactive GIS Map | Arif Fazil",
       "mission": "investigate",
       "status": "live",
       "type": "page",
@@ -104,7 +104,7 @@
     },
     {
       "path": "/earth/kinabalu-cross-section.html",
-      "title": "Kinabalu Basin Regional Cross Section",
+      "title": "Sabah Trough & Northwest Borneo Margin: Structural Cross-Section & Geodynamic Models",
       "mission": "investigate",
       "status": "live",
       "type": "document",
@@ -124,7 +124,7 @@
     },
     {
       "path": "/earth/malay-basin-cross-section.html",
-      "title": "Malay Basin Regional Cross Section",
+      "title": "Malay Basin — Regional Cross-Section | Arif Fazil",
       "mission": "investigate",
       "status": "live",
       "type": "document",
@@ -366,6 +366,7 @@
       "mission": "interpret",
       "status": "redirect",
       "type": "redirect",
+      "code": 200,
       "priority": 0.5,
       "changefreq": "monthly",
       "description": "Alias of /words/ (zen C 2026-11-23). Static shell carries rel=canonical to /words/; SPA Navigates there. No HTTP redirect — Caddy unchanged. One URL per page."
@@ -486,11 +487,11 @@
     },
     {
       "path": "/canon/",
-      "redirects_to": "/doctrine",
+      "redirects_to": "/words/doctrine/",
       "status": "redirect",
-      "code": 301,
+      "code": 308,
       "type": "redirect",
-      "description": "Legacy canon path — merged into doctrine"
+      "description": "Legacy canon path — Caddy 308 redirects to /words/doctrine/ (2026-12-07)"
     },
     {
       "path": "/constellation/",
@@ -644,11 +645,13 @@
       "path": "/vitals/",
       "title": "PETRONAS · VITALS — Financial capacity and resilience",
       "mission": "monitor",
-      "status": "live",
-      "type": "page",
+      "status": "redirect",
+      "type": "redirect",
       "priority": 0.9,
       "changefreq": "daily",
-      "description": "Public PETRONAS VITALS on apex. Canonical soft path /vitals/."
+      "description": "Legacy VITALS alias — serves 308 → /petronas/ (canonical PETRONAS dossier).",
+      "code": 308,
+      "redirects_to": "/petronas/"
     },
     {
       "path": "/malaysia/",
@@ -908,11 +911,13 @@
       "path": "/connect/",
       "title": "Connect — arifOS MCP Gateway",
       "mission": "build",
-      "status": "live",
-      "type": "page",
+      "status": "redirect",
+      "type": "redirect",
       "priority": 0.6,
       "changefreq": "monthly",
-      "description": "Connection instructions for agents reaching the arifOS MCP gateway."
+      "description": "Static meta-refresh redirect stub (HTTP 200) → https://mcp.arif-fazil.com/.",
+      "code": 200,
+      "redirects_to": "https://mcp.arif-fazil.com/"
     },
     {
       "path": "/discovery/",
@@ -948,11 +953,13 @@
       "path": "/mcp/",
       "title": "arifOS MCP — Constitutional AI Gateway",
       "mission": "build",
-      "status": "live",
-      "type": "page",
+      "status": "redirect",
+      "type": "redirect",
       "priority": 0.6,
       "changefreq": "monthly",
-      "description": "MCP gateway documentation surface on the main domain."
+      "description": "Main-domain alias for the arifOS MCP gateway — serves 301 → https://mcp.arif-fazil.com/.",
+      "code": 301,
+      "redirects_to": "https://mcp.arif-fazil.com/"
     },
     {
       "path": "/receipts/",
@@ -1190,7 +1197,7 @@
       "priority": 0.85,
       "changefreq": "weekly",
       "description": "Psikologi Bayang: Siri Penjaga Menara (2020–2026). 32 bayang kepimpinan + 1 teras jiwa merentasi Paksi Mandat, Dompet, dan Budaya.",
-      "code": 200,
+      "code": 301,
       "redirects_to": "/world/petronas/shadow/tengku-muhammad-taufik/"
     },
     {
@@ -1199,7 +1206,7 @@
       "mission": "interpret",
       "status": "redirect",
       "type": "redirect",
-      "code": 200,
+      "code": 301,
       "priority": "0.7",
       "changefreq": "weekly",
       "description": "Alias of the Tengku Taufik dossier canonical page.",
@@ -1214,6 +1221,150 @@
       "priority": 0.85,
       "changefreq": "weekly",
       "description": "33 Bayang kepimpinan Tan Sri Tengku Muhammad Taufik (CEO PETRONAS 2020–2026): Kepatuhan — Penjaga Lampu, Dompet dan Tangki Negara. Bersumberkan rekod awam diaudit dengan hujah balas dan pintu falsifikasi 2027."
+    },
+    {
+      "path": "/earth/sabah-observatory/",
+      "title": "NW Sabah — Multi-Model Crustal Observatory | Arif Fazil",
+      "mission": "investigate",
+      "status": "live",
+      "type": "page",
+      "priority": 0.85,
+      "changefreq": "monthly",
+      "description": "Multi-model crustal observatory comparing five competing geodynamic hypotheses across NW Sabah and Mount Kinabalu with receiver-function and gravity witnesses."
+    },
+    {
+      "path": "/earth/borneo-sections.html",
+      "title": "Deepwater NW Borneo — Strike & Dip Transects | Arif Fazil",
+      "mission": "investigate",
+      "status": "live",
+      "type": "document",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "description": "Interactive strike and dip deepwater transects across the NW Borneo fold-thrust belt and Sabah Trough."
+    },
+    {
+      "path": "/earth/macrostrat-ingestion/",
+      "title": "Geological & Fault Map of Malaysia — beside Macrostrat’s baseline | Arif Fazil",
+      "mission": "investigate",
+      "status": "live",
+      "type": "page",
+      "priority": 0.85,
+      "changefreq": "monthly",
+      "description": "Live dual-layer MapLibre GL JS split-screen swipe viewport comparing JMG MyGEMS 1:500k Malaysian bedrock polygons and 75 regional faults against Macrostrat 1:25M baseline tiles."
+    },
+    {
+      "path": "/earth/lifecycle/",
+      "title": "What GEOX covers — from exploration to abandonment | Arif Fazil",
+      "mission": "monitor",
+      "status": "live",
+      "type": "page",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "description": "Honest lifecycle coverage and live build-time telemetry of GEOX subsurface tools from Exploration through Abandonment / CCS-MRV."
+    },
+    {
+      "path": "/earth/carbonate-provinces/",
+      "title": "Two carbonate provinces, three endings | Arif Fazil",
+      "mission": "investigate",
+      "status": "live",
+      "type": "page",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "description": "Central Luconia, the Dangerous Grounds, and the Spratly reefs. Three published endings inside two provinces. Seismic shape is not the crust underneath."
+    },
+    {
+      "path": "/earth/jmg-reference.html",
+      "title": "JMG MyGEMS bedrock of Malaysia, 1:500,000 — reference map | Arif Fazil",
+      "mission": "investigate",
+      "status": "live",
+      "type": "document",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "description": "The JMG MyGEMS 1:500,000 bedrock map of Malaysia, shown live from JMG’s own server in a reference viewer. Nothing is copied or re-hosted."
+    },
+    {
+      "path": "/wealth/malaysia/",
+      "title": "Malaysia · Putrajaya — The Sovereign Ledger",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": 0.9,
+      "changefreq": "weekly",
+      "description": "Sovereign fiscal ledger of Malaysia (Putrajaya): federal revenue, subsidy couplings with PETRONAS dividends, and macro balance sheet."
+    },
+    {
+      "path": "/words/constitution/",
+      "title": "/constitution — The Rules I Write for My Agents",
+      "mission": "decide",
+      "status": "live",
+      "type": "page",
+      "priority": 0.85,
+      "changefreq": "monthly",
+      "description": "Canonical constitutional rules governing arifOS agents (/constitution/ redirects 308 here)."
+    },
+    {
+      "path": "/words/papers/",
+      "title": "Papers — Research & Position Papers | Arif Fazil",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "description": "Research papers and position papers on constitutional runtime architecture, reality engineering, and governed agent systems."
+    },
+    {
+      "path": "/words/papers/reality-engineering/",
+      "title": "Reality Engineering for Governed Agent Systems",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "description": "Position paper on reality engineering, thermodynamic constraints, and constitutional floors for governed multi-agent systems."
+    },
+    {
+      "path": "/work/missions/",
+      "title": "Missions — Six Verbs · Arif Fazil",
+      "mission": "decide",
+      "status": "live",
+      "type": "page",
+      "priority": 0.8,
+      "changefreq": "monthly",
+      "description": "Canonical six-verb mission taxonomy (Investigate, Interpret, Decide, Build, Monitor, Remember). /missions/ redirects 308 here."
+    },
+    {
+      "path": "/privacy/",
+      "title": "Privacy — What is Collected · Arif Fazil",
+      "mission": "remember",
+      "status": "live",
+      "type": "page",
+      "priority": 0.6,
+      "changefreq": "yearly",
+      "description": "Public privacy statement and data boundary policy for arif-fazil.com."
+    },
+    {
+      "path": "/arif/",
+      "title": "Arif (alias → /)",
+      "mission": "interpret",
+      "status": "redirect",
+      "type": "redirect",
+      "code": 200,
+      "priority": 0.5,
+      "changefreq": "monthly",
+      "redirects_to": "/",
+      "description": "SPA alias of root homepage / — carries rel=canonical to https://arif-fazil.com/."
+    },
+    {
+      "path": "/contact/",
+      "title": "Contact (redirect → /institution/)",
+      "mission": "decide",
+      "status": "redirect",
+      "type": "redirect",
+      "code": 301,
+      "priority": 0.5,
+      "changefreq": "monthly",
+      "redirects_to": "/institution/",
+      "description": "Legacy contact route — serves 301 → /institution/."
     }
   ],
   "federation_subdomains": [
@@ -1268,5 +1419,5 @@
     "did": "did:web:arif-fazil.com"
   },
   "as_of": "2026-10-18T14:13:47Z",
-  "last_updated": "2026-11-22"
+  "last_updated": "2026-11-28"
 }

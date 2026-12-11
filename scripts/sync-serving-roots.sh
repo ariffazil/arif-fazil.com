@@ -18,6 +18,7 @@ BK=""
 VERIFY_ONLY=0
 SKIP_BACKUP=0
 ALLOW_EMPTY_SPLIT=0
+ALLOW_DELETE=0
 POSITIONAL_DIST=""
 
 while (($#)); do
@@ -46,9 +47,13 @@ while (($#)); do
       ALLOW_EMPTY_SPLIT=1
       shift
       ;;
+    --allow-delete)
+      ALLOW_DELETE=1
+      shift
+      ;;
     -h|--help)
       cat >&2 <<'USAGE'
-Usage: scripts/sync-serving-roots.sh [DIST] [--html-root DIR] [--webroot DIR] [--backup-dir DIR] [--verify-only]
+Usage: scripts/sync-serving-roots.sh [DIST] [--html-root DIR] [--webroot DIR] [--backup-dir DIR] [--verify-only] [--allow-delete]
 USAGE
       exit 0
       ;;
@@ -98,11 +103,17 @@ echo "$LOG_PREFIX dist=$DIST top=$TOP verify_only=$VERIFY_ONLY"
 if ((VERIFY_ONLY == 0)); then
   [[ -d "$DIST" ]] || { echo "$LOG_PREFIX ERROR: DIST missing: $DIST" >&2; exit 1; }
 
+  RSYNC_MIRROR_OPTS=(-ac)
+  if ((ALLOW_DELETE == 1)); then
+    echo "$LOG_PREFIX WARN: --allow-delete active (confirm web_zen.py orphan first)" >&2
+    RSYNC_MIRROR_OPTS+=(-delete)
+  fi
+
   # 1. earth tree
   if [ -d "$DIST/earth" ]; then
     snapshot_existing_dir "earth"
     mkdir -p "$TOP/earth"
-    rsync -ac --delete "$DIST/earth/" "$TOP/earth/"
+    rsync "${RSYNC_MIRROR_OPTS[@]}" "$DIST/earth/" "$TOP/earth/"
     echo "$LOG_PREFIX synced earth/ ($(find "$TOP/earth" -type f | wc -l) files)"
     fail_if_injected "earth" || exit 1
   elif ((ALLOW_EMPTY_SPLIT == 0)); then
@@ -114,7 +125,7 @@ if ((VERIFY_ONLY == 0)); then
     if [ -d "$DIST/$d" ]; then
       snapshot_existing_dir "$d"
       mkdir -p "$TOP/$d"
-      rsync -ac --delete "$DIST/$d/" "$TOP/$d/"
+      rsync "${RSYNC_MIRROR_OPTS[@]}" "$DIST/$d/" "$TOP/$d/"
       echo "$LOG_PREFIX synced $d/ ($(find "$TOP/$d" -type f | wc -l) files)"
       fail_if_injected "$d" || exit 1
     elif ((ALLOW_EMPTY_SPLIT == 0)); then

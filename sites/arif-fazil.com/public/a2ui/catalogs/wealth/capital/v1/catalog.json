@@ -1,0 +1,218 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "$id": "https://arif-fazil.com/a2ui/catalogs/wealth/capital/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://arif-fazil.com/a2ui/catalogs/wealth/capital/v1/catalog.json",
+  "title": "WEALTH Capital Evidence Surfaces",
+  "description": "Read-only capital-evidence components for the arifOS federation A2UI renderer, bound to the WEALTH organ (:18082). Every surface built from this catalog is ADVISORY: scores, indicators and syntheses are compute outputs, never trade commands, never financial advice, and never constitutional verdicts (those live at arifOS 888 only). Freshness is structural: every data-backed card carries an ObservationClockBadge, and ARCHIVAL data renders with the same visual weight as LIVE. Every quantitative claim carries an evidence class; confidence is capped at 0.90 (F7 HUMILITY).",
+  "instructions": "Design rules for agents generating surfaces with this catalog: (1) AdvisoryScopeBadge is mandatory on every surface root; scope is COMPUTE_ONLY or ADVISORY_ONLY - there is no EXECUTE scope in this catalog, ever. (2) ObservationClockBadge is mandatory on any data-backed card; STALE, ARCHIVAL and UNKNOWN must render with the same visual weight as LIVE, with observed_at shown. (3) Every number rendered via formatMoney or formatBps must cite its instrument (one instrument per truth). (4) Never render a buy/sell/execute affordance; a surface that needs one is not a wealth.capital.v1 surface. (5) Simulation outputs (capital_backtest, capital_entry_plan) must be labeled as simulation - they are INT-class derived evidence, not OBS. (6) Do not combine evidence classes into one number.\n\nSurfaces MUST root in a basic-catalog Card/Column; domain components MUST be addressed via @catalogId.\nRequires the basic catalog: https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json (register both; do not copy its components).",
+  "components": {
+    "ObservationClockBadge": {
+      "type": "object",
+      "description": "Freshness witness for capital data cards. ARCHIVAL and UNKNOWN carry equal visual weight to LIVE.",
+      "properties": {
+        "component": {
+          "const": "ObservationClockBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "description": "UAX #31 identifier (no hyphens)."
+        },
+        "freshness": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "RECENT",
+            "STALE",
+            "ARCHIVAL",
+            "UNKNOWN"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$",
+          "description": "ISO-8601 UTC of the underlying observation."
+        },
+        "instrument": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "The probe or feed that produced the observation."
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "freshness"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    },
+    "AdvisoryScopeBadge": {
+      "type": "object",
+      "description": "Declares the surface's authority ceiling. Mandatory at surface root. EXECUTE scope does not exist in this catalog.",
+      "properties": {
+        "component": {
+          "const": "AdvisoryScopeBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "COMPUTE_ONLY",
+            "ADVISORY_ONLY"
+          ]
+        },
+        "disclaimer": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "e.g. BUKAN nasihat kewangan; tiada arahan dagang; verdict perlembagaan di arifOS 888 sahaja."
+        },
+        "verdict_channel": {
+          "type": "string",
+          "const": "arifos-888",
+          "description": "Constitutional verdicts never originate from this surface."
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface"
+      ]
+    },
+    "CapitalEvidenceTag": {
+      "type": "object",
+      "description": "Evidence-class badge for capital claims, with instrument provenance.",
+      "properties": {
+        "component": {
+          "const": "CapitalEvidenceTag"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "tag": {
+          "type": "string",
+          "enum": [
+            "OBS",
+            "DER",
+            "INT",
+            "SPEC",
+            "SIM"
+          ],
+          "description": "SIM = simulation output (backtests, entry plans)."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "F7 HUMILITY cap baked into schema."
+        },
+        "instrument": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "tag"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    }
+  },
+  "functions": {
+    "formatMoney": {
+      "type": "object",
+      "description": "Local renderer formatter: currency amount with mandatory instrument citation.",
+      "properties": {
+        "@call": {
+          "const": "formatMoney"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "instrument": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "@call",
+            "value",
+            "currency",
+            "instrument"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    },
+    "formatBps": {
+      "type": "object",
+      "description": "Local renderer formatter: basis-point spreads with instrument and as-of citation.",
+      "properties": {
+        "@call": {
+          "const": "formatBps"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "instrument": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "as_of": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$"
+            }
+          },
+          "required": [
+            "@call",
+            "value",
+            "instrument",
+            "as_of"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    }
+  }
+}

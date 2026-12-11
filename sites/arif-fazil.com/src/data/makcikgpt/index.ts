@@ -1,4 +1,9 @@
 import type { ArticleContent, MakcikArticleMeta } from './types';
+import adaApaDenganCinta from './ada-apa-dengan-cinta';
+import apaYangAdaHarga from './apa-yang-ada-harga';
+import apaYangDisaksikan from './apa-yang-disaksikan';
+import apaYangDiwarisi from './apa-yang-diwarisi';
+import ceritaSelepasFakta from './cerita-selepas-fakta';
 
 import takKenalMakaTakSayang from './tak-kenal-maka-tak-sayang';
 import ceritaMakcik from './cerita-makcik';
@@ -110,6 +115,11 @@ export const makcikArticleModules: ArticleContent[] = [
   iranHormuz,
   ceritaMakcik,
   siasatanHarakah,
+  adaApaDenganCinta,
+  apaYangAdaHarga,
+  apaYangDisaksikan,
+  apaYangDiwarisi,
+  ceritaSelepasFakta,
 ];
 
 import { makcikArticlesMeta } from './meta.generated';

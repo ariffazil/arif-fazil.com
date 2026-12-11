@@ -69,6 +69,8 @@ const EvidenceHub = lazy(() => import('@/pages/EvidenceHub').then(m => ({ defaul
 const ExplorationPortfolio = lazy(() => import('@/pages/work/ExplorationPortfolio').then(m => ({ default: m.ExplorationPortfolio })));
 const PortfolioEvidence = lazy(() => import('@/pages/work/PortfolioEvidence').then(m => ({ default: m.PortfolioEvidence })));
 const RealityOverview = lazy(() => import('@/pages/RealityOverview').then(m => ({ default: m.RealityOverview })));
+const Orchestration = lazy(() => import('@/pages/Orchestration').then(m => ({ default: m.Orchestration })));
+const Facts = lazy(() => import('@/pages/Facts').then(m => ({ default: m.Facts })));
 const NotFound = lazy(() => import('@/pages/NotFound').then(m => ({ default: m.NotFound })));
 const Privacy = lazy(() => import('@/pages/Legal').then(m => ({ default: m.Privacy })));
 const Terms = lazy(() => import('@/pages/Legal').then(m => ({ default: m.Terms })));
@@ -87,6 +89,12 @@ function FederationChrome() {
   const atlasOwned = ATLAS_CHROME_ROUTES.some((re) => re.test(pathname));
   return (
     <div className="flex min-h-screen flex-col bg-[#0A0B0D] text-[#EDEAE2]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-[#0A0B0D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#D4A853] focus:ring-2 focus:ring-[#D4A853]"
+      >
+        Skip to main content
+      </a>
       {!atlasOwned && <ArrowNavbar />}
       <main id="main-content" tabIndex={-1} className="flex-1">
           <Suspense fallback={<RouteLoading />}>
@@ -119,6 +127,10 @@ function FederationChrome() {
             <Route path="/evidence/" element={<EvidenceHub />} />
             <Route path="/reality" element={<RealityOverview />} />
             <Route path="/reality/" element={<RealityOverview />} />
+            <Route path="/orchestration" element={<Orchestration />} />
+            <Route path="/orchestration/" element={<Orchestration />} />
+            <Route path="/facts" element={<Facts />} />
+            <Route path="/facts/" element={<Facts />} />
 
             {/* 2. /earth */}
             <Route path="/earth" element={<EarthGlobeRedirect />} />
@@ -287,6 +299,8 @@ function FederationChrome() {
                 that is what the SPA_ROUTES entry in scripts/copy-static-html.js does. */}
             <Route path="/economics/briefing" element={<Wealth />} />
             <Route path="/economics/briefing/" element={<Wealth />} />
+            <Route path="/briefing" element={<Navigate to="/economics/briefing/" replace />} />
+            <Route path="/briefing/" element={<Navigate to="/economics/briefing/" replace />} />
             <Route path="/wealth-live" element={<Navigate to="/economics/briefing/" replace />} />
             <Route path="/wealth-live/" element={<Navigate to="/economics/briefing/" replace />} />
             <Route path="/wealth/article/:slug" element={<WealthArticle />} />
@@ -361,7 +375,7 @@ function FederationChrome() {
 
 function RouteLoading() {
   return (
-    <div className="mx-auto max-w-[40rem] px-6 py-24 font-mono text-sm text-[#9AA0A8]" role="status" aria-label="Loading">
+    <div className="mx-auto min-h-screen max-w-[40rem] px-6 py-24 font-mono text-sm text-[#9AA0A8]" role="status" aria-label="Loading">
       Memuat…
     </div>
   );

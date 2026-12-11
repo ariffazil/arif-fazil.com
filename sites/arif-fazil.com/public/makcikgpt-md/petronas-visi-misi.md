@@ -77,7 +77,9 @@ Visi masa tu bukan ayat cantik. Visi masa tu: jangan bagi orang asing ambil duit
 
 Dan ia berjaya. Modal RM10 juta. Aset sekarang RM775 bilion (anggaran penulis — PETRONAS tidak dedahkan total assets secara awam).
 
-Visi kedua (1988): Empat nilai
+---
+
+## Visi kedua (1988): Empat nilai
 
 Tahun 1988, PETRONAS keluarkan empat nilai:
 

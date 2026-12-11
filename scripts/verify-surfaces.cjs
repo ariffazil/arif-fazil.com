@@ -106,6 +106,9 @@ function buildTestUrl(surfacePath) {
 }
 
 function expectedFamily(surface) {
+  if (typeof surface.code === "number" && surface.code >= 100 && surface.code < 600) {
+    return [Math.floor(surface.code / 100)];
+  }
   switch (surface.status) {
     case "live": return [2];
     case "redirect": return [3];

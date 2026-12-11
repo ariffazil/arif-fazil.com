@@ -17,26 +17,24 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!-- Leaflet CSS -->
 <link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{
-  --bg-dark:#0a0a0f;
-  --bg-panel:#101018;
-  --bg-panel-2:#161624;
-  --border-dim:#1a1a25;
-  --border-bright:#2a2a3d;
-  --accent-gold:#d4af37;
-  --accent-cyan:#00d4aa;
-  --accent-rust:#f43f5e;
-  --text-primary:#e8e8ef;
-  --text-secondary:#9a9aa8;
-  --text-dim:#666675;
-  --mono:'JetBrains Mono','Fira Code',monospace;
-  --sans:'Inter',-apple-system,sans-serif;
+:root {
+  /* No private palette for the page shell: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --bg-dark:var(--earth-paper);
+  --bg-panel:var(--bg-surface);
+  --bg-panel-2:var(--bg-elevated);
+  --border-dim:var(--earth-hairline);
+  --border-bright:var(--border-default);
+  --accent-gold:var(--earth-gold);
+  --accent-cyan:var(--earth-ember);
+  --accent-rust:var(--earth-ember);
+  --text-primary:var(--earth-ink);
+  --text-secondary:var(--earth-ink-soft);
+  --text-dim:var(--earth-ink-soft);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg-dark);color:var(--text-primary);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
@@ -47,7 +45,7 @@ a:hover{color:var(--accent-gold)}
 .skip-link:focus{position:fixed;top:.5rem;left:.5rem;width:auto;height:auto;padding:.5rem 1rem;background:var(--accent-gold);color:var(--bg-dark);border-radius:4px;z-index:9999;font-family:var(--mono);font-size:.8rem;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+header:not(.fed-navbar){position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
   padding:.9rem 2rem;background:rgba(10,10,15,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dim)}
 .brand{font-family:var(--mono);font-size:.8rem;letter-spacing:2px;color:var(--text-secondary)}
 .brand b{color:var(--accent-gold);font-weight:600}
@@ -97,6 +95,8 @@ h2 .num{font-family:var(--mono);font-size:.6em;color:var(--accent-cyan);margin-r
 .map-btn.cyan.active{background:var(--accent-cyan);border-color:var(--accent-cyan)}
 
 #malayMap{width:100%;height:580px;background:#080b12;position:relative}
+/* The dark base is OpenStreetMap's raster, darkened in the tile pane only, and only while it is the chosen base (class base-dark on the map). The overlays sit in their own panes and keep their colours. */
+#malayMap.base-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.22) brightness(.8) contrast(1.02)}
 .map-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;padding:1rem 1.2rem;background:rgba(10,10,15,.95);border-top:1px solid var(--border-dim);font-size:.76rem}
 .hud-item{display:flex;flex-direction:column;gap:.2rem}
 .hud-item .lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;color:var(--text-dim);text-transform:uppercase}
@@ -223,16 +223,29 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 .nav-links{flex-wrap:wrap;gap:.5rem 1rem}
 }
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ── zen 2026-12-09 · shell (rail, header, footer) = /earth/earth-family-coat.css; overrides keep this dossier's layout ── */
+body { padding: 0; background: var(--earth-paper); font-family: var(--sans); font-size: 17px; }
+.hero-page-head { padding: 0; margin: 0; background: none; border: 0; }
+.hero-page-head .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 18px 0 0; font-size: 14px; color: var(--earth-ink-soft); }
+.hero-meta .chip, .hero-meta .chip.gold, .hero-meta .chip.cyan { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); font: 400 14px/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.hero-meta .chip.gold { color: var(--earth-ink); }
+#next { background: none; border-top: 1px solid var(--hair); border-radius: 0; }
+@media (max-width: 800px) { .hero-page-head .container { padding: 0 16px; } }
+.toc { border: 0; background: none; box-shadow: none; border-left: 1px solid var(--hair); border-radius: 0; padding-left: 14px; }
+.toc h4 { color: var(--earth-ink-soft); }
 </style>
 
 <!-- DTI gate (verify-surfaces.cjs L4/L5/L6): generated 2026-09-21 from this page's
      own title/description/canonical. Additive metadata only; no content claims added. -->
+<link rel="stylesheet" href="/_shared/fed-nav.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Malay Basin — Geological Dossier & Interactive GIS Map",
-  "description": "Malay Basin — the founder",
+  "description": "Malay Basin — the founder's home waters. 13+ years reading rocks offshore Peninsular Malaysia. Real map tools with Macrostrat geological tiles, live API unit query, structural fairways, Group A→M stratigraphy, 4 founder wells (BEKANTAN-1, PUTERI BASEMENT-1, LEBAH EMAS-1, BUNGA TASBIH-1), and NW-SE regional cross-section.",
   "url": "https://arif-fazil.com/earth/malay-basin/",
   "inLanguage": "en",
   "isPartOf": {
@@ -247,25 +260,76 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   }
 }
 </script>
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209e">
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/" aria-current="page">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
+<div id="fed-nav-root"></div>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
+
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Malay Basin</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/" aria-current="page">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
 </nav>
+<nav class="earth-sibling-nav" aria-label="Page navigation">
+  <a class="earth-back" href="/earth/">Back to Earth</a>
+  <a class="earth-next" href="/earth/malay-basin-cross-section.html" rel="next">Next: Malay section <span aria-hidden="true">›</span></a>
+</nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
 <main id="main-content">
 
+<!-- ══ HERO ══ -->
+<div class="hero-page-head">
+  <div class="container page-head col">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">Malay Basin</span>
+    </nav>
+    <div class="kicker">MALAY BASIN SPATIAL DOSSIER · OFFSHORE PENINSULAR MALAYSIA</div>
+    <h1>Malay Basin.<br>Home waters.</h1>
+    <p class="lede">A Cenozoic <b>failed rift / pull-apart basin</b> ~500 km long, ~200 km wide, NW–SE trend. The founder's home waters — <b>13+ years</b> reading rocks offshore Peninsular Malaysia. Mature gas province with significant oil in Groups H and I. Eight groups (A youngest → M oldest) tell the story of a basin that sagged, filled, inverted, and still leaks today.</p>
+    <div class="hero-meta">
+      <span class="chip gold">~500 km × ~200 km</span>
+      <span class="chip gold">80,000 km² AREA</span>
+      <span class="chip cyan">3 PRODUCING PLAY TYPES</span>
+      <span class="chip">4 FOUNDER WELLS</span>
+      <span class="chip">GROUP A → M</span>
+      <span class="chip">MATURING GAS PROVINCE</span>
+    </div>
+  </div>
+</div>
+
+<div class="family-wrap">
 <aside class="toc" aria-label="Table of contents">
   <h4>IN THIS DOSSIER</h4>
   <a href="#map-section"><span class="num">01</span>INTERACTIVE MAP</a>
@@ -276,35 +340,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   <a href="#discoveries"><span class="num">06</span>FOUNDER WELLS</a>
   <a href="#questions"><span class="num">07</span>OPEN QUESTIONS</a>
 </aside>
-
-<!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="container">
-    <div class="kicker">MALAY BASIN SPATIAL DOSSIER · OFFSHORE PENINSULAR MALAYSIA</div>
-    <h1>Malay Basin.<br>Home waters.</h1>
-    <p class="lede">A Cenozoic <b>failed rift / pull-apart basin</b> ~500 km long, ~200 km wide, NW–SE trend. The founder's home waters — <b>13+ years</b> reading rocks offshore Peninsular Malaysia. Mature gas province with significant oil in Groups H and I. Eight groups (A youngest → M oldest) tell the story of a basin that sagged, filled, inverted, and still leaks today.</p>
-    <div class="hero-meta">
-      <span class="chip gold">~500 km × ~200 km</span>
-      <span class="chip gold">80,000 km² AREA</span>
-      <span class="chip cyan">MACROSTRAT GEOLOGIC PIPE</span>
-      <span class="chip cyan">3 PRODUCING PLAY TYPES</span>
-      <span class="chip">4 FOUNDER WELLS</span>
-      <span class="chip">GROUP A → M</span>
-      <span class="chip">MATURING GAS PROVINCE</span>
-    </div>
-  </div>
 </div>
-
-<!-- ══ BREADCRUMB · cognitive ladder ══ -->
-<nav class="container crumbs" aria-label="Where you are">
-  <a class="crumb" href="https://arif-fazil.com/earth/">① Earth / Globe</a>
-  <span class="sep">→</span>
-  <span class="crumb now">② Malay Basin Dossier · you are here</span>
-  <span class="sep">→</span>
-  <a class="crumb next" href="#map-section">③ Real Map Tools ↓</a>
-  <span class="sep">→</span>
-  <a class="crumb next" href="/earth/kinabalu-basin/">④ Kinabalu Basin ↗</a>
-</nav>
 
 <!-- ══ SECTION 01 · INTERACTIVE MAP TOOLS ══ -->
 <section id="map-section">
@@ -373,9 +409,10 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 02 · TECTONIC EVOLUTION ══ -->
 <section id="tectonic">
   <div class="container">
-    <div class="kicker">F2 TRUTH · 4 ACTS · GROUP A → M</div>
+    <div class="kicker">Four acts · Group A → M</div>
     <h2><span class="num">02</span>How the basin got here</h2>
-    <p class="lede">The Malay Basin is elongate — NW–SE, parallel to the Peninsular Malaysia coastline. It began as a back-arc rift in the Late Eocene, sagged through the Oligocene–Early Miocene, then <b>inverted</b> in the Middle–Late Miocene when regional compression squeezed the older normal faults into anticlinal traps. The post-inversion Pliocene–Recent phase is a quiet regional subsidence — but the basin is still structurally alive.</p>
+    <p class="lede">The Malay Basin is elongate — NW–SE, parallel to the Peninsular Malaysia coastline. It began as a back-arc rift in the Late Eocene, sagged through the Oligocene–Early Miocene, then <b>inverted</b> in the Middle–Late Miocene when regional compression squeezed the older normal faults into anticlinal traps.</p>
+    <p class="lede">The post-inversion Pliocene–Recent phase is a quiet regional subsidence — but the basin is still structurally alive.</p>
 
     <div class="timeline">
       <div class="event">
@@ -409,7 +446,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 03 · STRATIGRAPHY ══ -->
 <section id="stratigraphy">
   <div class="container">
-    <div class="kicker">F2 TRUTH · GROUP A (YOUNGEST) → GROUP M (OLDEST)</div>
+    <div class="kicker">Group A (youngest) → Group M (oldest)</div>
     <h2><span class="num">03</span>What's in the section</h2>
     <p class="lede">Eight named groups, ~6–12 km of total section, hydrocarbon-bearing from top to bottom. The Malay Basin uses a <b>letter scheme</b> (Group A through M) rather than named formations — a PETRONAS convention that organises the section by major transgressive cycles.</p>
 
@@ -502,7 +539,7 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 04 · PETROLEUM SYSTEM ══ -->
 <section id="petroleum">
   <div class="container">
-    <div class="kicker">F2 TRUTH · GROUP L/M SOURCE → GROUPS D-J RESERVOIRS</div>
+    <div class="kicker">Source rocks in Group L/M → reservoirs in Groups D–J</div>
     <h2><span class="num">04</span>Why there is oil here</h2>
     <p class="lede">A working petroleum system needs five elements lined up in space and time. The Malay Basin has them all. The proven play is the <b>Middle Miocene Anticline Play</b> (Group E/F reservoirs in anticlinal closures formed by Miocene inversion). Two emerging plays are still being tested.</p>
 
@@ -535,7 +572,8 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
       <div class="psys src" style="border-top-color:#f43f5e">
         <div class="role" style="color:#f43f5e">KEY EMERGING PLAY</div>
         <h4>Western Hinge Fault zone (2024–2025)</h4>
-        <p>LEBAH EMAS-1 (2025) was the first well in the western hinge fault zone play. The hinge zone had been considered high-risk; <b>founder-witness record (not publicly auditable)</b> says it tested a working petroleum system there. One witness well is a play, not yet a fairway. PSC awards via MBR+ (Malaysia Bid Round Plus) Round I continue to focus here — and the adjacent MTJDA Block A-18-01 signed a fresh 35-year PSC effective 1 January 2026 (PC JDA Ltd + PTTEP JDX, 50/50) — the PSC facts are public; the well results are not.</p>
+        <p>LEBAH EMAS-1 (2025) was the first well in the western hinge fault zone play. The hinge zone had been considered high-risk; <b>founder-witness record (not publicly auditable)</b> says it tested a working petroleum system there.</p>
+    <p>One witness well is a play, not yet a fairway. PSC awards via MBR+ (Malaysia Bid Round Plus) Round I continue to focus here — and the adjacent MTJDA Block A-18-01 signed a fresh 35-year PSC effective 1 January 2026 (PC JDA Ltd + PTTEP JDX, 50/50) — the PSC facts are public; the well results are not.</p>
       </div>
     </div>
   </div>
@@ -544,9 +582,10 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 05 · CROSS-SECTION (EMBEDDED) ══ -->
 <section id="crosssection">
   <div class="container">
-    <div class="kicker">F2 TRUTH · SRTM TOPOGRAPHY + GROUP A→M STRATIGRAPHY · VERTICAL ~32×</div>
+    <div class="kicker">Topography plus Group A→M stratigraphy · vertical scale exaggerated ~32×</div>
     <h2><span class="num">05</span>See it from the side</h2>
-    <p class="lede">A NW–SE transect across the Malay Basin: from the Peninsular Malaysia onshore to the central basin depocentre. The surface is real SRTM; the bodies are real group assignments with reservoir/seal/source labels. The Western Hinge Fault is the structural divide; the basin axis runs through the centre; the founder wells BEKANTAN-1, PUTERI BASEMENT-1, LEBAH EMAS-1, and BUNGA TASBIH-1 are shown at <b>basin-approximate jittered positions — deliberately NOT their true locations</b> (ATTESTED tier: narrative only, no coordinates, depths or citable results).</p>
+    <p class="lede">A NW–SE transect across the Malay Basin: from the Peninsular Malaysia onshore to the central basin depocentre. The surface is real SRTM; the bodies are real group assignments with reservoir/seal/source labels.</p>
+    <p class="lede">The Western Hinge Fault is the structural divide; the basin axis runs through the centre; the founder wells BEKANTAN-1, PUTERI BASEMENT-1, LEBAH EMAS-1, and BUNGA TASBIH-1 are shown at <b>basin-approximate jittered positions — deliberately NOT their true locations</b> (ATTESTED tier: narrative only, no coordinates, depths or citable results).</p>
 
     <div class="xs-embed">
       <div class="head">
@@ -565,34 +604,34 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 06 · FOUNDER WELLS ══ -->
 <section id="discoveries">
   <div class="container">
-    <div class="kicker">F2 TRUTH · PETRONAS 2018–2025 · MBR+ ROUND I 2024</div>
-    <h2><span class="num">06</span>Founder wells (4) — plays the founder signed off</h2>
-    <p class="lede">Four PETRONAS Carigali wells the founder put his name on. <b>Disclosure tier — read first:</b> these are <span style="font-family:var(--mono);font-size:.72rem;letter-spacing:1px;color:#D4A853">PRIVATE WITNESS · NOT PUBLICLY AUDITABLE</span> records. The outcomes below are attested from signed-off operator knowledge, not from published sources; they must not be cited as public evidence. Where a fact is public (block awards, PSCs), it is stated separately.</p>
+    <div class="kicker">Sources: PETRONAS 2018–2025 · MBR+ Round I 2024</div>
+    <h2><span class="num">06</span>Four wells I signed off on</h2>
+    <p class="lede">Four PETRONAS Carigali wells I put my name on. These are field records — my own signed-off experience, kept as a private record, not published evidence, and not citable as such. Where a fact is public (block awards, PSCs), it is stated separately.</p>
 
     <div class="disc-grid">
       <div class="disc">
         <span class="tag">SHALLOW CLASTICS · 2018</span>
         <h3>BEKANTAN-1</h3>
         <div class="meta">MALAY BASIN (PM304) · PETRONAS · 2018</div>
-        <p>Appraisal and exploration well targeting Group E and H15 clastics near Cendor Graben. <b>Founder-witness record (attested, not public evidence):</b> shallowest flowing oil discovery in Malay Basin history, supporting the bypassed-shallow-clastic concept in mature basins.</p>
+        <p>Appraisal and exploration well targeting Group E and H15 clastics near Cendor Graben. <b>Field record (my own experience, not public evidence):</b> shallowest flowing oil discovery in Malay Basin history, supporting the bypassed-shallow-clastic concept in mature basins.</p>
       </div>
       <div class="disc">
         <span class="tag">FRACTURED BASEMENT TEST · 2020</span>
         <h3>PUTERI BASEMENT-1</h3>
         <div class="meta">MALAY BASIN · PETRONAS · 2020</div>
-        <p>Fractured basement play test beneath basin fill. <b>Founder-witness record (attested, not public evidence):</b> crystalline basement tested water-bearing (bounding charge/seal risk); overlying K-5 sands attested hydrocarbon-bearing, informing adjacent structural-trend and PM318 asset evaluation. No test results are published here as evidence.</p>
+        <p>Fractured basement play test beneath basin fill. <b>Field record (my own experience, not public evidence):</b> crystalline basement tested water-bearing (bounding charge/seal risk); overlying K-5 sands attested hydrocarbon-bearing, informing adjacent structural-trend and PM318 asset evaluation. No test results are published here as evidence.</p>
       </div>
       <div class="disc">
         <span class="tag">WESTERN HINGE WILDCAT · 2025</span>
         <h3>LEBAH EMAS-1</h3>
         <div class="meta">MALAY BASIN (PM6/12) · PETRONAS · 2025</div>
-        <p>Frontier wildcat — first well in the western hinge fault zone play. <b>Founder-witness record (attested, not public evidence):</b> multiple hydrocarbon-bearing intervals reported across Groups H, I and J, supporting an active petroleum system at the margin. One witness well is a play, not yet a fairway — the fairway question stays open below.</p>
+        <p>Frontier wildcat — first well in the western hinge fault zone play. <b>Field record (my own experience, not public evidence):</b> multiple hydrocarbon-bearing intervals reported across Groups H, I and J, supporting an active petroleum system at the margin. One witness well is a play, not yet a fairway — the fairway question stays open below.</p>
       </div>
       <div class="disc">
         <span class="tag">SYN-RIFT TEST · POST-RIFT PAY · 2020</span>
         <h3>BUNGA TASBIH-1</h3>
         <div class="meta">MALAY BASIN (PM328) · PETRONAS · 2020 · MBR+ AWARD 2024</div>
-        <p>Tested syn-rift and post-rift targets on the eastern margin. <b>Founder-witness record (attested, not public evidence):</b> syn-rift objective attested water-bearing; post-rift Group I/J sands attested hydrocarbon-bearing, recalibrating regional syn-rift risk. The MBR+ Round I award supporting a post-rift small-field test is public record (2024); the well results are not published here as evidence.</p>
+        <p>Tested syn-rift and post-rift targets on the eastern margin. <b>Field record (my own experience, not public evidence):</b> syn-rift objective attested water-bearing; post-rift Group I/J sands attested hydrocarbon-bearing, recalibrating regional syn-rift risk. The MBR+ Round I award supporting a post-rift small-field test is public record (2024); the well results are not published here as evidence.</p>
       </div>
     </div>
   </div>
@@ -601,16 +640,16 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 <!-- ══ SECTION 07 · OPEN QUESTIONS ══ -->
 <section id="questions">
   <div class="container">
-    <div class="kicker">F7 HUMILITY · UNKNOWN IS A FEATURE, NOT A BUG</div>
+    <div class="kicker">What is still unknown · and why that matters</div>
     <h2><span class="num">07</span>What we don't know</h2>
     <p class="lede">The Malay Basin is mature, but not closed. Four questions are open as of mid-2026. None are blocking, but all of them shape where the next wildcat goes.</p>
 
     <div class="unknowns">
-      <h3>○ OPEN QUESTIONS · MALAY BASIN · 2026-10</h3>
+      <h3>○ Open questions · Malay Basin · 2026</h3>
       <ul>
         <li><b>Fault seal risk (SGR)</b> is highly sensitive to clay-content estimates in shale gouges. The fault-bounded anticline trap depends on fault-sealing capacity; one bad gouge estimate and the closure leaks. Mitigation: high-resolution GR logs + petrophysical uncertainty ensembles.</li>
         <li><b>Deep reservoir quality</b> degrades with depth — compaction and diagenesis reduce permeability in Group K/L below 3,000 m. The deep syn-rift play is real but the reservoir quality is the limiting factor. Mitigation: Faust/Gardner parameter checks calibrated vs core.</li>
-        <li><b>Western Hinge Fault zone</b> was first tested by LEBAH EMAS-1 in 2025 (founder-witness tier — outcome not public evidence) — one witness well, one play. The fairway concept remains unproven; PSC blocks are being awarded in real time (MTJDA Block A-18-01 PSC effective 1 January 2026, PC JDA + PTTEP JDX 50/50). The next 12–18 months will determine if this becomes the basin's third major play or stays a one-off.</li>
+        <li><b>Western Hinge Fault zone</b> was first tested by LEBAH EMAS-1 in 2025 (my field record — outcome not public evidence) — one witness well, one play. The fairway concept remains unproven; PSC blocks are being awarded in real time (MTJDA Block A-18-01 PSC effective 1 January 2026, PC JDA + PTTEP JDX 50/50). The next 12–18 months will determine if this becomes the basin's third major play or stays a one-off.</li>
         <li><b>Source rock distribution</b> at the deep basin axis is poorly imaged. The Group L/M lacustrine shales are the master source, but their lateral continuity and total organic carbon at depths >5 km is uncertain. Seismic + deep wells are the only path to resolution.</li>
       </ul>
     </div>
@@ -618,11 +657,11 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
 </section>
 
 <!-- ══ WHERE TO NEXT? ══ -->
-<section id="next" style="background:linear-gradient(135deg,rgba(0,212,170,.04),rgba(212,175,55,.04))">
+<section id="next">
   <div class="container">
-    <div class="kicker">FIRST 30 SECONDS · PICK A VERB</div>
-    <h2>Where to next?</h2>
-    <p class="lede">Three doors out of the dossier. Pick one — the rest stays out of your way until you ask for it.</p>
+    <div class="kicker">Continue</div>
+    <h2>Where to go next</h2>
+    <p class="lede">Take whichever helps. Nothing else moves until you ask.</p>
 
     <div class="intent-grid">
       <a class="intent-card" href="/earth/malay-basin-cross-section.html" target="_blank" rel="noopener">
@@ -649,56 +688,130 @@ header{flex-wrap:wrap;gap:.5rem;padding:.6rem 1rem;left:0;right:0;width:auto;max
   </div>
 </section>
 
-<!-- ═══ GEOX CONTRAST BRIDGE — editorial dossier ends, intelligence layer begins ═══ -->
-<div style="padding:2.8rem 2rem;background:linear-gradient(135deg,#0A0B0D 0%,#1A1E24 100%);border-top:2px solid #E8733B;border-bottom:1px solid #2A2F37">
-  <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center">
-    <div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#5C636C;margin-bottom:.5rem">GEOX INTELLIGENCE LAYER · geox.arif-fazil.com</div>
-      <h3 style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:#EDEAE2;margin-bottom:.5rem">This page is the reading layer. GEOX is the intelligence layer.</h3>
-      <p style="font-size:.87rem;color:#9AA0A8;line-height:1.65;max-width:640px">arif-fazil.com/earth is where you <em>read</em> the basin. <strong style="color:#EDEAE2">geox.arif-fazil.com</strong> is where you <em>compute</em> it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
-      <div style="margin-top:.9rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#5C636C;letter-spacing:1px"><span style="color:#5FD68A">●</span> GEOX MCP LIVE · :8081 &nbsp;|&nbsp; <span style="color:#D9A441">◆</span> 888_HOLD ACTIVE &nbsp;|&nbsp; <span style="color:#E8733B">▸</span> Kill Matrix ARMED</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.7rem;min-width:180px">
-      <a href="https://geox.arif-fazil.com/basins/kinabalu/" style="font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;background:#E8733B;color:#0A0B0D;padding:.65rem 1.2rem;text-align:center;font-weight:700;text-decoration:none;display:block">ENTER GEOX ↗</a>
+<style>
+#psec table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.6rem}
+#psec th,#psec td{border:1px solid rgba(255,255,255,.12);padding:.45rem .55rem;text-align:left;vertical-align:top;color:#E8E8E8}
+#psec th{color:#D4A853;font-family:var(--mono,monospace);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase}
+#psec .psec-title{display:block;color:#D4A853;font-family:var(--mono,monospace);font-size:.68rem;letter-spacing:.08em;margin-bottom:.2rem}
+</style>
+<section id="psec" aria-label="Petroleum system event chart">
+  <div class="container">
+    <h2 style="font-size:1.35rem;margin-top:2rem">◈ Petroleum system event chart (PSEC) · Group A→M</h2>
+<!-- PETROLEUM SYSTEM EVENT CHART (PSEC) -->
+    <div class="psec-container">
+      <div class="psec-header">
+        <span class="psec-title">MALAY BASIN PETROLEUM SYSTEM EVENT CHART (PSEC) · GROUP A→M</span>
+        <span style="font-family:var(--mono); font-size:0.68rem; color:var(--text-dim);">TIMING &amp; CRITICAL MOMENT (~10 Ma)</span>
+      </div>
+      <table class="psec-table">
+        <thead>
+          <tr>
+            <th style="width:25%;">Petroleum Element</th>
+            <th style="width:30%;">Stratigraphic Unit</th>
+            <th>Cenozoic Temporal Window (30 Ma → Present)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SOURCE ROCK</strong></td>
+            <td>Group L &amp; M Deep Lacustrine Shales</td>
+            <td class="psec-bar-cell">
+              <div class="psec-bar" style="left:5%; width:35%; background:rgba(224,48,30,0.85); color:#ffffff;">SYN-RIFT (~40–28 Ma)</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>RESERVOIR ROCK</strong></td>
+            <td>Group E, H, I Fluviodeltaic Sandstones</td>
+            <td class="psec-bar-cell">
+              <div class="psec-bar" style="left:25%; width:45%; background:rgba(251,191,36,0.85); color:#070709;">POST-RIFT (22–12 Ma)</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>REGIONAL SEAL</strong></td>
+            <td>Group F Marine Shale (50–150 m)</td>
+            <td class="psec-bar-cell">
+              <div class="psec-bar" style="left:48%; width:25%; background:rgba(56,189,248,0.85); color:#070709;">REGIONAL SEAL (15–12 Ma)</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>TRAP FORMATION</strong></td>
+            <td>Middle Miocene Inversion Anticlines</td>
+            <td class="psec-bar-cell">
+              <div class="psec-bar" style="left:45%; width:20%; background:rgba(168,85,247,0.85); color:#ffffff;">INVERSION (15–10 Ma)</div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>GENERATION &amp; MIGRATION</strong></td>
+            <td>Peak Hydrocarbon Expulsion Window</td>
+            <td class="psec-bar-cell">
+              <div class="psec-bar" style="left:55%; width:45%; background:rgba(74,222,128,0.85); color:#070709;">PEAK CHARGE (10–0 Ma)</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-family:var(--mono); font-size:0.68rem; color:var(--text-dim); margin-top:0.8rem;">
+        ★ <strong>Critical Moment (~10 Ma):</strong> The interpreted sequence places major trap development before or during peak charge in the Dulang, Angsi and Bekok fields, which may favour preservation — subject to seal integrity, fault reactivation, spill geometry and local burial history. Continuous Group F marine shale provides regional top seal across basin-centre overpressure compartments (Group L on basin flanks). No preservation percentage is claimed: none is measurable.
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+  <section id="data-sources" class="ds-block" aria-labelledby="dsv-k">
+    <div class="container">
+      <h2 class="kicker" id="dsv-k">Data sources &amp; verification</h2>
+      <p><b>Sources.</b> PETRONAS Group A–M stratigraphy (Madon 2013, Ishlah 2015) · tectonic history (Tjia 1989, Madon 2013) · play fairways (Scherer 2018) · well records from a private register · 13+ years of my own field reading.</p>
+      <p><b>Checked.</b> Labels reviewed 2026-11-30 · labels MEASURED / INTERPRETED / UNTESTED.</p>
+      <p><b>Labels.</b> Measured means read from a published source or a public dataset. Derived means computed from published values. Interpreted means an interpretation, such as a published one adopted here. Schematic means illustrative geometry only. On this page a field record is my own experience, not public evidence, and the ATTESTED tier is narrative only, no coordinates, depths or citable results.</p>
+      <p><b>Limits.</b> Well records are my own signed field notes, held on a private register: names only, with basin-approximate markers — no coordinates, depths or results. Those outcomes are a private record, not public evidence, and must not be cited as such.</p>
+      <p><b>This version.</b> Layout rebuilt on 2026-12-09; the geological content was compared with the previous version and nothing geological was changed.</p>
+    </div>
+  </section>
 
 </main>
 
-<footer>
+<footer class="earth-footer">
   <div class="doctrine">DITEMPA BUKAN DIBERI</div>
-  <p><b>Provenance:</b> PETRONAS Group A–M stratigraphy (Madon 2013, Ishlah 2015) · Tectonic history (Tjia 1989, Madon 2013) · Play fairways (Scherer 2018) · Founder wells from /earth/data/wells.json (sovereign canon, F10) · <b>13+ years of the founder's own field reading</b>.</p>
-  <p>Real Map GIS engine powered by Leaflet &amp; Macrostrat API (CC-BY 4.0) · CartoDB Dark Matter &amp; Esri World Imagery.</p>
+  <p role="note">Labels reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED</p>
+  <p>Next: <a href="#map-section">Real map tools</a> · <a href="/earth/kinabalu-basin/">Kinabalu Basin ↗</a> · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>
+  <p>This page is the reading layer. GEOX is the intelligence layer.</p>
+  <p><b>Sources:</b> PETRONAS Group A–M stratigraphy (Madon 2013, Ishlah 2015) · tectonic history (Tjia 1989, Madon 2013) · play fairways (Scherer 2018) · well records from a private register · <b>13+ years of my own field reading</b>.</p>
+  <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <p>Basin geology is drawn from published literature. Well records are my own signed field notes, held on a private register at <span data-machine-file="wells.json">the well register</span>: names only, with basin-approximate markers — no coordinates, depths or results.</p>
+    <p>Those outcomes are a private record, not public evidence, and must not be cited as such. Public facts (block awards, PSCs) are stated separately and can be checked against the sources named above.</p>
+      <div class="audit-body">
+      <p>Map layers on this page: MACROSTRAT GEOLOGIC PIPE.</p>
+      <p>This page is the reading layer. GEOX is the intelligence layer. arif-fazil.com/earth is where you read the basin. geox.arif-fazil.com is where you compute it — Kill Matrix K001–K007, evidence ledger (OBS/DER/INT/SPEC), abductive hypothesis, capital bridge. Evidence-first, never adjudicates.</p>
+      <p>GEOX INTELLIGENCE LAYER · geox.arif-fazil.com — status line as carried: ● GEOX MCP LIVE · :8081 &nbsp;|&nbsp; ◆ 888_HOLD ACTIVE &nbsp;|&nbsp; ▸ Kill Matrix ARMED · <a href="https://geox.arif-fazil.com/basins/kinabalu/">ENTER GEOX ↗</a></p>    </div>
+  </details>
+  <p>Real Map GIS engine powered by Leaflet &amp; Macrostrat API (CC-BY 4.0) · &copy; OpenStreetMap contributors (dark base) &amp; Esri World Imagery.</p>
   <p>Earth geology · <a href="https://arif-fazil.com">arif-fazil.com</a></p>
 </footer>
 
 <!-- Leaflet JS -->
+<!-- Leaflet served from the same origin (_shared); external CDN fallback removed 2026-11-27: CSP script-src forbids unpkg and the local copy is the sanctioned lane -->
 <script src="/_shared/leaflet/leaflet.js"></script>
-<script>
-if (typeof L === 'undefined') {
-  document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');
-}
-</script>
 
 <script>
 // ═══ MALAY BASIN REAL MAP GIS SCRIPT ═══
-let map, currentBaseLayer, inspectMode = false;
+let map, currentBaseLayer, darkCredit = null, inspectMode = false;
 let wellLayerGroup, transectLayerGroup, structuralLayerGroup;
 
+// The dark base is OpenStreetMap's own raster tiles (keyless). CARTO's basemaps now need an API key:
+// they answer HTTP 200 with an "API KEY REQUIRED" watermark on every tile. The dark look is one rule
+// on the tile pane (#malayMap.base-dark above), switched on in setBaseLayer.
 const BASE_TILES = {
   macro: 'https://tiles.macrostrat.org/carto/{z}/{x}/{y}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  dark: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   sat: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
 };
 
 // ATTESTED TIER · 2026-10-26 policy alignment: coordinates below are DELIBERATELY basin-approximate (jittered), NOT well locations.
-// Notes are founder-signed narrative — PRIVATE WITNESS, not publicly auditable, not citable public evidence.
+// Notes are my own signed field narrative — a private record (tier: PRIVATE_WITNESS), not citable public evidence.
 const FOUNDER_WELLS = [
-  { name: 'BEKANTAN-1', year: 2018, lat: 5.02, lng: 104.41, play: 'Shallow Clastics (Group E / H15)', status: 'Attested narrative', note: '[PRIVATE WITNESS · NOT AUDITABLE] Shallow-clastic play test near the Cendor Graben flank — founder-attested record; results not published here as evidence.' },
-  { name: 'PUTERI BASEMENT-1', year: 2020, lat: 4.79, lng: 104.28, play: 'Fractured Basement / K-5 Sand', status: 'Attested narrative', note: '[PRIVATE WITNESS · NOT AUDITABLE] Basement play test beneath basin fill — founder-attested record; charge/seal risk calibration is internal knowledge, not public data.' },
-  { name: 'LEBAH EMAS-1', year: 2025, lat: 5.37, lng: 103.95, play: 'Western Hinge Margin Play', status: 'Attested narrative', note: '[PRIVATE WITNESS · NOT AUDITABLE] Hinge-zone wildcat — founder-attested record; the public facts are the MBR+ Round I and MTJDA PSC activity, not the well results.' },
-  { name: 'BUNGA TASBIH-1', year: 2020, lat: 5.66, lng: 104.97, play: 'Post-rift Group I/J Clastics', status: 'Attested narrative', note: '[PRIVATE WITNESS · NOT AUDITABLE] Syn-rift/post-rift test on the eastern margin — founder-attested record; MBR+ Round I award (2024) is public; the results are not.' }
+  { name: 'BEKANTAN-1', year: 2018, lat: 5.02, lng: 104.41, play: 'Shallow Clastics (Group E / H15)', status: 'Attested narrative', tier: 'PRIVATE_WITNESS', note: '[Field record — not public evidence] Shallow-clastic play test near the Cendor Graben flank — founder-attested record; results not published here as evidence.' },
+  { name: 'PUTERI BASEMENT-1', year: 2020, lat: 4.79, lng: 104.28, play: 'Fractured Basement / K-5 Sand', status: 'Attested narrative', tier: 'PRIVATE_WITNESS', note: '[Field record — not public evidence] Basement play test beneath basin fill — founder-attested record; charge/seal risk calibration is internal knowledge, not public data.' },
+  { name: 'LEBAH EMAS-1', year: 2025, lat: 5.37, lng: 103.95, play: 'Western Hinge Margin Play', status: 'Attested narrative', tier: 'PRIVATE_WITNESS', note: '[Field record — not public evidence] Hinge-zone wildcat — founder-attested record; the public facts are the MBR+ Round I and MTJDA PSC activity, not the well results.' },
+  { name: 'BUNGA TASBIH-1', year: 2020, lat: 5.66, lng: 104.97, play: 'Post-rift Group I/J Clastics', status: 'Attested narrative', tier: 'PRIVATE_WITNESS', note: '[Field record — not public evidence] Syn-rift/post-rift test on the eastern margin — founder-attested record; MBR+ Round I award (2024) is public; the results are not.' }
 ];
 
 const TRANSECT_POINTS = [
@@ -825,6 +938,10 @@ function initMap() {
 
 function setBaseLayer(type) {
   if (currentBaseLayer) map.removeLayer(currentBaseLayer);
+  // The dark look belongs to the dark base only: the map carries the class while that base is shown.
+  map.getContainer().classList.toggle('base-dark', type === 'dark');
+  // The dark base's credit is shown by Leaflet's attribution control while that base is shown.
+  if (darkCredit) { map.removeControl(darkCredit); darkCredit = null; }
   document.getElementById('btnLayerGeo').classList.remove('active');
   document.getElementById('btnLayerSat').classList.remove('active');
   document.getElementById('btnLayerDark').classList.remove('active');
@@ -838,9 +955,10 @@ function setBaseLayer(type) {
     document.getElementById('btnLayerSat').classList.add('active');
     document.getElementById('mapPipeStatus').textContent = 'BASE: ESRI HIGH-RES SATELLITE';
   } else if (type === 'dark') {
-    currentBaseLayer = L.tileLayer(BASE_TILES.dark, { maxZoom: 16 }).addTo(map);
+    currentBaseLayer = L.tileLayer(BASE_TILES.dark, { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    darkCredit = L.control.attribution({ position: 'bottomright' }).addTo(map);
     document.getElementById('btnLayerDark').classList.add('active');
-    document.getElementById('mapPipeStatus').textContent = 'BASE: CARTODB DARK MATTER';
+    document.getElementById('mapPipeStatus').textContent = 'BASE: OPENSTREETMAP · DARKENED';
   }
 }
 
@@ -899,7 +1017,7 @@ async function queryMacrostrat(lat, lng) {
   document.getElementById('inspUnitLith').textContent = 'Connecting to https://macrostrat.org/api/v2/geologic_units/map...';
 
   try {
-    const res = await fetch(`https://macrostrat.org/api/v2/geologic_units/map?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}&buffer=3`);
+    const res = await fetch(`https://macrostrat.org/api/v2/geologic_units/map?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`);
     if (!res.ok) throw new Error('API returned ' + res.status);
     const data = await res.json();
     
@@ -910,16 +1028,16 @@ async function queryMacrostrat(lat, lng) {
       document.getElementById('inspUnitLith').textContent = `Lithology: ${u.lith || u.descrip || 'Sedimentary basin fill / Clastics'}`;
       document.getElementById('inspUnitRef').textContent = `Ref: ${u.source_id ? 'Map Source #' + u.source_id : 'Macrostrat v2 Global Model'}`;
     } else {
-      document.getElementById('inspUnitName').textContent = 'Offshore Malay Basin Fill';
-      document.getElementById('inspUnitAge').textContent = 'Late Eocene to Recent (Group A through M)';
-      document.getElementById('inspUnitLith').textContent = 'Marine to deltaic clastic succession (~6–12 km thick) overlying Pre-Tertiary basement.';
-      document.getElementById('inspUnitRef').textContent = 'Source: PETRONAS Carigali / Madon 2013 Regional Synthesis';
+      document.getElementById('inspUnitName').textContent = 'No mapped unit at this point';
+      document.getElementById('inspUnitAge').textContent = 'UNKNOWN (point)';
+      document.getElementById('inspUnitLith').textContent = 'Macrostrat has no mapped unit here. Regional context only: Late Eocene–Recent Group A–M clastic fill over Pre-Tertiary basement (Madon 2021).';
+      document.getElementById('inspUnitRef').textContent = 'Source: none at point · regional context: Madon 2021';
     }
   } catch (err) {
-    document.getElementById('inspUnitName').textContent = 'Offshore Continental Shelf';
-    document.getElementById('inspUnitAge').textContent = 'Cenozoic Inversion Basin';
-    document.getElementById('inspUnitLith').textContent = 'Group A→M clastic sequences (Fluvial, deltaic, and lacustrine facies).';
-    document.getElementById('inspUnitRef').textContent = 'Local SOT Canon (wells.json)';
+    document.getElementById('inspUnitName').textContent = 'UNKNOWN — pipe unavailable';
+    document.getElementById('inspUnitAge').textContent = 'no measurement at this point';
+    document.getElementById('inspUnitLith').textContent = 'Macrostrat did not answer (' + (err && err.message ? err.message : 'network error') + '). No unit is asserted for this point.';
+    document.getElementById('inspUnitRef').textContent = 'Retry, or read the basin profile above (regional context, not a point measurement).';
   }
 }
 

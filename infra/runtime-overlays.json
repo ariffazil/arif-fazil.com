@@ -3,7 +3,7 @@
   "schema_version": 2,
   "registry": "arif-fazil.com.runtime-overlays.v2",
   "canonical_repo_root": "/root/arif-sites",
-  "doctrine": "One domain. One web surface. Many organs, tetap bersempadan. Subdomain lama jangan dibuang \u2014 jadikan saksi dan redirect.",
+  "doctrine": "One domain. One web surface. Many organs, tetap bersempadan. Subdomain lama jangan dibuang — jadikan saksi dan redirect.",
   "defaults": {
     "probe_attempts": 3,
     "caddy_attempts": 3,
@@ -89,7 +89,7 @@
           "path": "world/makcikgpt/makcikgpt-md",
           "owner": "makcikgpt-bot-mirror",
           "strategy": "preserve-live",
-          "note": "Bot-lane md/html mirror (vhost @mk_article_bot root). NOT in dist layout \u2014 created by 2026-10-27/28 split-root migration. Wiped by rsync --delete 2026-11-02 deploy (restored same day). Must survive deploys."
+          "note": "Bot-lane md/html mirror (vhost @mk_article_bot root). NOT in dist layout — created by 2026-10-27/28 split-root migration. Wiped by rsync --delete 2026-11-02 deploy (restored same day). Must survive deploys."
         },
         {
           "path": "aaa/claims.json",
@@ -102,6 +102,18 @@
           "strategy": "preserve-live"
         },
         {
+          "path": "a2ui",
+          "owner": "a2ui-catalog-compiler",
+          "strategy": "preserve-live",
+          "note": "2026-11-28: 4 A2UI organ catalogs (arifos, geox, wealth, well) served live under /a2ui/catalogs/*/v1/catalog.json"
+        },
+        {
+          "path": "klci/api",
+          "owner": "wealth-klci-api",
+          "strategy": "preserve-live",
+          "note": "2026-11-28: KLCI API server.js, fetch_klci.py, and static mirror snapshots (apex, history, snapshot)"
+        },
+        {
           "path": "vibing",
           "owner": "event-deriv-gdg-kl",
           "strategy": "preserve-live",
@@ -112,6 +124,126 @@
           "owner": "event-deriv-gdg-kl",
           "strategy": "preserve-live",
           "note": "2026-11-14 audit: duplicate live route of /vibing/ (same build); preserve pending canonical-redirect decision"
+        },
+        {
+          "path": "words/doctrine/ZEN-LINKAGE.md",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/atlas.yaml",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/components.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/design-primer.md",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/design-rules.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/design-tokens.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/federation.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/file-authority.yaml",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/geometry.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/navigation.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/ownership.yaml",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/page-instruments.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/public-state.schema.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/redirects.yaml",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/releases.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/shell-mandate.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/sites.yaml",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/templates.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/tool-surfaces.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
+        },
+        {
+          "path": "words/doctrine/typography.json",
+          "owner": "web-canon/canon-sync",
+          "strategy": "preserve-live",
+          "note": "2026-12-07: synced from /root/web-canon/canon/ by canon-sync.sh; preserve-live without touching git-owned words/doctrine/index.html"
         }
       ],
       "aliases": [

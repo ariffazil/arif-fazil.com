@@ -10,10 +10,30 @@ Exit 0 = all pages fit (overflow <= 8px) and return 200. Exit 1 = any bad page.
 Writes JSON report to stdout (last line) and /tmp/mobile-check-last.json.
 Evidence tool for the site-completion plan (2026-11-04); wired into weekly-site-check.sh.
 """
-import argparse, json, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 
-CHROME = "/root/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome"
+PINNED_CHROME = "/root/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome"
+
+
+def resolve_chrome():
+    """First existing browser: the pinned Playwright build, else a system chromium/chrome.
+
+    The pinned path can be absent (Playwright cache pruned or never installed). When it
+    is, the sweep must still run against a real browser instead of emitting a permanent
+    FAIL that says nothing about the site — that false signal is a defect, not a finding.
+    """
+    for candidate in (
+        PINNED_CHROME,
+        "/root/.cache/ms-playwright/chromium/chrome-linux/chrome",
+        "/usr/bin/google-chrome-stable",
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium-browser",
+        "/usr/bin/chromium",
+    ):
+        if os.path.exists(candidate):
+            return candidate
+    return PINNED_CHROME
 IPHONE = dict(
     viewport={"width": 390, "height": 844}, device_scale_factor=3, is_mobile=True, has_touch=True,
     user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
@@ -48,7 +68,7 @@ def main():
 
     report = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        browser = p.chromium.launch(executable_path=resolve_chrome(), args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_context(**IPHONE).new_page()
         for path in paths:
             e = {"path": path}

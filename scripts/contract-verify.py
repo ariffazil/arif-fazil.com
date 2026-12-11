@@ -187,7 +187,8 @@ def run_contract_tests():
     commodities_to_test = [
         ('/gold/api/snapshot', 'gold'),
         ('/oil/api/snapshot', 'oil'),
-        ('/gas/api/snapshot', 'gas')
+        ('/gas/api/snapshot', 'gas'),
+        ('/klci/api/snapshot', 'klci'),
     ]
     for path, asset in commodities_to_test:
         url = BASE + path

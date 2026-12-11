@@ -525,7 +525,7 @@ a:hover { color: var(--yellow); }
           <span style="color:var(--blue)">[OBS]</span>
         </div>
         <div class="hud-val">L0 – L4</div>
-        <div class="hud-sub">126 Surfaces Berdaftar (Max ≤ 5)</div>
+        <div class="hud-sub" id="hud-surfaces-sub">133 Surfaces Berdaftar (Max ≤ 5)</div>
       </div>
 
       <div class="hud-panel" style="--accent: var(--yellow)">
@@ -717,6 +717,22 @@ a:hover { color: var(--yellow); }
           <div class="strata-item">
             <a href="/world/makcikgpt/">/world/makcikgpt/</a>
             <span>MakcikGPT Civic Column</span>
+          </div>
+          <div class="strata-item">
+            <a href="/earth/sabah-observatory/">/earth/sabah-observatory/</a>
+            <span>NW Sabah Multi-Model Observatory</span>
+          </div>
+          <div class="strata-item">
+            <a href="/earth/macrostrat-ingestion/">/earth/macrostrat-ingestion/</a>
+            <span>JMG 1:500k ⇄ Macrostrat MapLibre</span>
+          </div>
+          <div class="strata-item">
+            <a href="/words/doctrine/">/words/doctrine/</a>
+            <span>F1–F13 Constitutional Floors</span>
+          </div>
+          <div class="strata-item">
+            <a href="/work/exploration-2013-2026/">/work/exploration-2013-2026/</a>
+            <span>13-Year Exploration Career Artifact</span>
           </div>
         </div>
       </div>
@@ -951,7 +967,9 @@ async function boot(){
   if(grid) grid.innerHTML = subdomains.map(renderSubdomain).join('');
 
   const gd = document.getElementById('gen-date');
-  if(gd) gd.textContent = `Catalog v${version} · 2026-11-22`;
+  if(gd) gd.textContent = `Catalog v${version} · 2026-11-28`;
+  const hsub = document.getElementById('hud-surfaces-sub');
+  if(hsub) hsub.textContent = `${surfaces.length} Surfaces (${live.length} Live · ${redirects.length} Redirect · ${machines.length} Machine)`;
 }
 
 // Live Clock in MYT

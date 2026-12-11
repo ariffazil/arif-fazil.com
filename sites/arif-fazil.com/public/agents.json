@@ -82,6 +82,20 @@
       "url": "https://arif-fazil.com/policy.json",
       "httpMethod": "GET",
       "contentType": "application/json"
+    },
+    {
+      "name": "get_organs",
+      "description": "Seven-organ manifest — what each organ may and may not do",
+      "url": "https://arif-fazil.com/agents.json",
+      "httpMethod": "GET",
+      "contentType": "application/json"
+    },
+    {
+      "name": "get_orchestration",
+      "description": "How a request becomes an audited action: routing, judgment, sealing",
+      "url": "https://arif-fazil.com/orchestration",
+      "httpMethod": "GET",
+      "contentType": "text/html"
     }
   ],
   "capabilities": {
@@ -99,5 +113,66 @@
   "feeds": {
     "rss": "https://arif-fazil.com/feed.xml",
     "sitemap": "https://arif-fazil.com/sitemap.xml"
+  },
+  "organs": {
+    "principle": "Seven organs, one judge, one receipt. Each organ declares what it may do and what it may not.",
+    "items": [
+      {
+        "name": "arifOS",
+        "role": "judgment",
+        "may": "Render a constitutional verdict (SEAL/HOLD/SABAR/VOID) over a proposed action.",
+        "may_not": "Execute, mutate external state, or widen its own authority.",
+        "url": "https://arifos.arif-fazil.com/",
+        "machine": "https://mcp.arif-fazil.com/mcp"
+      },
+      {
+        "name": "AAA",
+        "role": "attention",
+        "may": "Route a request to the owning organ and present state to a human.",
+        "may_not": "Judge, execute, or write VAULT999.",
+        "url": "https://aaa.arif-fazil.com/",
+        "machine": "https://aaa.arif-fazil.com/a2a"
+      },
+      {
+        "name": "A-FORGE",
+        "role": "execution",
+        "may": "Change external state after a seal verdict and matching action hash.",
+        "may_not": "Run anything without seal_verdict_id and approved_action_hash.",
+        "url": "https://a-forge.arif-fazil.com/",
+        "machine": "https://mcp.arif-fazil.com/mcp"
+      },
+      {
+        "name": "GEOX",
+        "role": "earth",
+        "may": "Compute geological evidence: basins, wells, seismic, petrophysics.",
+        "may_not": "Adjudicate authority or issue sovereign verdicts.",
+        "url": "https://geox.arif-fazil.com",
+        "machine": "https://geox.arif-fazil.com/mcp"
+      },
+      {
+        "name": "WEALTH",
+        "role": "capital",
+        "may": "Compute capital, risk, NPV and market intelligence.",
+        "may_not": "Authorize execution or move money.",
+        "url": "https://wealth.arif-fazil.com",
+        "machine": "https://wealth.arif-fazil.com/mcp"
+      },
+      {
+        "name": "WELL",
+        "role": "vitality",
+        "may": "Reflect human and machine readiness from measured substrate.",
+        "may_not": "Diagnose a person, decide worth, or veto the sovereign.",
+        "url": "https://well.arif-fazil.com",
+        "machine": "https://well.arif-fazil.com/mcp"
+      },
+      {
+        "name": "arifFlow",
+        "role": "metabolism",
+        "may": "Metabolize receipts and compute the verify/execute pulse (FQ).",
+        "may_not": "Emit SEAL/HOLD/SABAR/VOID, release holds, or judge.",
+        "url": "https://arif-fazil.com/arifos/",
+        "machine": "https://arifflow.arif-fazil.com/health"
+      }
+    ]
   }
 }

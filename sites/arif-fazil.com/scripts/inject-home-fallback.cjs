@@ -7,6 +7,21 @@ const file = path.join(__dirname, '..', 'dist', 'index.html')
 const identity = JSON.parse(
   fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'public-identity.json'), 'utf8')
 )
+const nowPath = path.join(__dirname, '..', 'public', 'data', 'now.json')
+const nowSnap = fs.existsSync(nowPath) ? JSON.parse(fs.readFileSync(nowPath, 'utf8')) : null
+const verifyLine = nowSnap
+  ? `Live verification record (observed ${nowSnap.generated_at ? nowSnap.generated_at.slice(0, 10) : 'build-time'}): ${
+      nowSnap.receipts?.ledger_entries != null ? `${nowSnap.receipts.ledger_entries} ledger entries, ` : ''
+    }chain ${nowSnap.receipts?.seal_verified ? 'verified' : 'unverified'}, last seal ${
+      nowSnap.receipts?.last_seal ? nowSnap.receipts.last_seal.slice(0, 10) : 'unknown'
+    }${
+      nowSnap.receipts?.chain_staleness_hours != null
+        ? ` (${Number(nowSnap.receipts.chain_staleness_hours).toFixed(1)}h stale, labelled honestly)`
+        : ''
+    }; ${nowSnap.kernel?.floors_measured ?? '?'}/${nowSnap.kernel?.floors_total ?? '?'} governance rules instrumented (${
+      nowSnap.kernel?.floors_unmeasured ?? '?'
+    } unmeasured, kernel=${nowSnap.kernel?.status ?? 'unknown'}).`
+  : 'Live verification record: see /999/verify and /data/now.json.'
 let html = fs.readFileSync(file, 'utf8')
 const esc = (s) =>
   String(s)
@@ -33,6 +48,7 @@ ${(identity.engagement_lanes || [])
 <p>BEKANTAN-1 (2024, Central Malay Basin) — shallowest flowing oil discovery recorded in the Malay Basin. PUTERI BASEMENT-1 (2017, Malay Basin) — fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands, charge/seal risk calibrated (<a href="/earth/malay-basin/">Malay Basin map</a>). LEBAH EMAS-1 (2025) — 11 hydrocarbon-bearing intervals, new hinge play fairway. BUNGA TASBIH-1 (2020) — commercial oil in post-rift sands, syn-rift risk recalibrated across the margin. Decision, role, uncertainty, evidence and withheld boundaries: <a href="/work">/work</a>. Personal professional contribution, not on behalf of PETRONAS.</p>
 <h2>How a decision moves</h2>
 <p>Question → ground the evidence → independent policy check approves or stops the action → execution confined to the granted scope → tamper-evident audit receipt. Mechanism and authority boundaries: <a href="/orchestration">/orchestration</a>. Verification: <a href="/999/">/999/</a>.</p>
+<p>${esc(verifyLine)}</p>
 <h2>Doors</h2>
 <p><a href="/about">About</a> · <a href="/earth/">Earth</a> · <a href="/work/">Work</a> · <a href="/orchestration">Orchestration</a> · <a href="/engage/">Engage</a> · <a href="/pilot/">Pilot</a> · <a href="/institution/">Briefing</a> · <a href="/words/">Words</a> · <a href="/world/">World</a> · <a href="/facts">Facts</a></p>
 <h2>Connect</h2>

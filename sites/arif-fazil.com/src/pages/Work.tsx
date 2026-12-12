@@ -411,10 +411,10 @@ export function Work() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             {[
-              ['96', 'Calibrated Predictions', '60.3% accuracy · 0.227 Brier (skill vs chance 0.092 — near baseline, published openly)'],
-              ['431 / 41', 'Cycles / Recorded Holds', 'arifFlow invariant cycles & recorded stops; live verify-to-execute quotient 1.14'],
-              ['10 Organs', 'Independent Drift Witness', 'FRAME continuous baseline & probe monitoring since 2026-08-06'],
-              ['AGPL-3.0', 'Open Policy Runtime', 'arifOS on GitHub, PyPI (1!2026.12.8) & Streamable HTTP MCP endpoint'],
+              ['96', 'Calibrated Predictions · CHRON', 'OBS 2026-12-13 (chron_calibration_state): 60.3% accuracy · 0.227 Brier (skill vs chance 0.092 — near baseline, published openly)'],
+              ['431 / 41', 'Cycles / Holds · arifFlow', 'OBS 2026-12-13 (flow_health): 431 invariant cycles & 41 recorded stops; live verify-to-execute quotient 1.14'],
+              ['10 Organs', 'Drift Witness · FRAME', 'OBS 2026-12-13 (frame_health): continuous baseline & probe monitoring established 2026-08-06'],
+              ['AGPL-3.0', 'Open Policy Runtime · arifOS', 'OBS 2026-12-13 (GitHub/PyPI): ariffazil/arifOS (54 stars, 10 forks), PyPI 1!2026.12.8 & live Streamable HTTP MCP'],
             ].map(([metric, title, detail]) => (
               <div key={title} className="rounded-lg border border-[#1F2733] bg-[#0F131D] p-5">
                 <div className="font-mono text-2xl font-bold text-[#EDEAE2] tabular-nums mb-1">{metric}</div>

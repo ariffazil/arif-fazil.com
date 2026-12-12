@@ -187,7 +187,7 @@ Primary hubs:
 - [Earth / GEOX](https://arif-fazil.com/earth/): Source-linked Earth model (Macrostrat, PB2002, USGS). Computes. Does not adjudicate.
 - [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — organs, constitutional floors, sealed receipt.
 - [Briefing](https://arif-fazil.com/institution/): Human / institutional engagement path.
-- [Engage (Staging)](https://arif-fazil.com/engage/): Three capability lanes (Earth, Intelligence, Governance) and structured enquiry guidance.
+- [Engage](https://arif-fazil.com/engage/): Three capability lanes (Earth, Intelligence, Governance) and structured enquiry guidance.
 - [Design Partner Pilot](https://arif-fazil.com/pilot/): 4-week supervised AI action control around your agent workflow — eight measurable criteria, receipt chain.
 - [Facts](https://arif-fazil.com/facts): Dated, sourced statements with a number and an evidence link each.
 - [Agent Contract](https://arif-fazil.com/human/): What machines may retrieve, sandbox boundaries, and what requires human approval.
@@ -302,7 +302,7 @@ ${lanes}
 - [Earth / GEOX](${SITE_BASE}/earth/) — source-linked Earth computation
 - [Orchestration](${SITE_BASE}/orchestration) — how a request becomes an audited action
 - [Briefing](${SITE_BASE}/institution/) — live institutional engagement path
-- [Engage (Staging)](${SITE_BASE}/engage/) — capability lanes and structured enquiry builder
+- [Engage](${SITE_BASE}/engage/) — capability lanes and structured enquiry builder
 - [Design Partner Pilot](${SITE_BASE}/pilot/) — 4-week supervised AI action control pilot
 - [Agent Contract](${SITE_BASE}/human/) — machine retrieval & safety boundaries
 

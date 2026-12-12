@@ -99,7 +99,7 @@ export function Engage() {
       <section className="border-b border-[#EDEAE2]/10 py-14 md:py-20">
         <div className="mx-auto max-w-[1100px] px-6">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A853] mb-4">
-            Engage · Staging Preview
+            Engage · Public Door
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-[#EDEAE2] max-w-4xl leading-[1.1]">
             Subsurface risk discipline applied to Exploration and Governed AI.

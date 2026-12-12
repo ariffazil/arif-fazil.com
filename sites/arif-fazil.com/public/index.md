@@ -36,7 +36,7 @@ Thirteen years reading incomplete Earth data. Four Malay Basin exploration disco
 - [Earth / GEOX](https://arif-fazil.com/earth/) — source-linked Earth computation
 - [Orchestration](https://arif-fazil.com/orchestration) — how a request becomes an audited action
 - [Briefing](https://arif-fazil.com/institution/) — live institutional engagement path
-- [Engage (Staging)](https://arif-fazil.com/engage/) — capability lanes and structured enquiry builder
+- [Engage](https://arif-fazil.com/engage/) — capability lanes and structured enquiry builder
 - [Design Partner Pilot](https://arif-fazil.com/pilot/) — 4-week supervised AI action control pilot
 - [Agent Contract](https://arif-fazil.com/human/) — machine retrieval & safety boundaries
 

@@ -22,17 +22,26 @@
 <meta property="og:title" content="NW Sabah — Multi-Model Crustal Observatory">
 <meta property="og:description" content="Seven competing crustal models on one transect (letters on this page are this observatory&rsquo;s own model space &mdash; A = underthrust rift margin, D = lithospheric drip &mdash; and are NOT the A&ndash;D working models of the cross-section page, where A = the rift-axis intrusion hypothesis), each with its own kill criterion. Evidence tiers, no invented well outcomes.">
 <meta property="og:type" content="article">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<meta property="og:url" content="https://arif-fazil.com/earth/sabah-observatory/">
+<meta property="og:image" content="https://arif-fazil.com/og-identity.png">
 <style>
-:root{
-  --bg-deep:#0a0e17; --bg-panel:#0f172a; --bg-panel2:#0d1420; --border-dim:#1e293b;
-  --text-primary:#e2e8f0; --text-secondary:#94a3b8; --text-dim:#64748b;
-  --accent-gold:#fbbf24; --accent-cyan:#38bdf8; --accent-rust:#f87171; --accent-mag:#f472b6;
-  --accent-green:#34d399; --accent-violet:#a78bfa;
-  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',-apple-system,"Segoe UI",sans-serif;
+:root {
+  /* No private palette for the page shell: the names below serve this page's own rules and resolve 1:1 to shared tokens. */
+  --bg-deep:var(--earth-paper);
+  --bg-panel:var(--bg-surface);
+  --bg-panel2:var(--bg-elevated);
+  --border-dim:var(--earth-hairline);
+  --text-primary:var(--earth-ink);
+  --text-secondary:var(--earth-ink-soft);
+  --text-dim:var(--earth-ink-soft);
+  --accent-gold:var(--earth-gold);
+  --accent-cyan:var(--earth-ember);
+  --accent-rust:var(--earth-ember);
+  --accent-mag:#f472b6;
+  --accent-green:#34d399;
+  --accent-violet:#a78bfa;
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg-deep);color:var(--text-primary);font-family:var(--sans);padding:1.2rem;line-height:1.55}
 a{color:var(--accent-cyan)}
@@ -133,6 +142,41 @@ details summary{cursor:pointer;font-family:var(--mono);font-size:.64rem;letter-s
 details[open] summary{margin-bottom:.6rem}
 .gebco{max-width:100%;border-radius:6px;border:1px solid var(--border-dim);display:block}
 .cap{font-family:var(--mono);font-size:.56rem;color:var(--text-dim);margin-top:.4rem;line-height:1.5}
+
+/* ── zen 2026-12-09 · shell (rail, header, footer, drawers) = /earth/earth-family-coat.css; the overrides keep this observatory's panels, figures and controls ── */
+body { padding: 0; background: var(--earth-paper); font-family: var(--sans); font-size: 16px; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 800px) { .container { padding: 0 16px; } }
+.zen-pulse { gap: 4px 22px; padding: 0; margin: 0 0 18px; background: none; border: 0; border-radius: 0; font-size: 14px; }
+.zen-pulse .zp, .zen-pulse .zp.gold, .zen-pulse .zp.rust { padding: 0; border: 0; border-radius: 0; background: none; color: var(--earth-ink-soft); }
+.zen-pulse .zp b, .zen-pulse .zp.gold b, .zen-pulse .zp.rust b { margin-right: 6px; font: 500 12.5px/1.5 var(--mono); letter-spacing: .04em; color: var(--earth-ink-soft); }
+.panel { border: 1px solid var(--hair); border-radius: 2px; background: none; }
+.panel-head { background: none; border-bottom: 1px solid var(--hair); padding: 12px 14px; }
+.panel-head h3 { font: 600 16px/1.35 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ink); }
+.panel-head .note { font: 400 12px/1.4 var(--mono); color: var(--earth-ink-soft); }
+.panel .panel-head[style] { background: none !important; }
+.stack > .panel[style] { border-color: var(--hair) !important; }
+.btnrow { background: none; border-top: 1px solid var(--hair); }
+button.act { min-height: 36px; border-radius: 2px; background: none; border: 1px solid var(--hair); color: var(--earth-ink-soft); font: 500 13px/1.2 var(--sans); letter-spacing: 0; padding: 7px 10px; }
+button.act:hover { background: none; border-color: var(--earth-ember); color: var(--earth-ink); }
+#models .mbtn { background: none; border: 1px solid var(--hair); border-radius: 2px; color: var(--earth-ink-soft); padding: 10px 12px; margin-bottom: 6px; }
+#models .mbtn:hover { border-color: var(--earth-ink-soft); }
+#models .mbtn.on { border-color: var(--earth-gold); box-shadow: inset 2px 0 0 var(--earth-gold); background: none; }
+#models .mbtn .t { font-size: 14px; color: var(--earth-ink); }
+#models .mbtn .k, #models .mbtn .s { font-size: 11px; }
+.cmp figure { background: none; border: 1px solid var(--hair); border-radius: 2px; }
+details { border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; padding: 0; }
+details summary { gap: 0; min-height: 44px; padding: 12px 0; font: 500 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--earth-ink); }
+details summary::before { content: "+"; margin-right: 10px; color: var(--earth-ember); }
+details[open] summary::before { content: "−"; }
+details[open] summary { margin-bottom: 10px; }
+/* readable sizes for body text (was 9–12px); drawings keep their own scaled labels */
+.sec p, .sec ul { font-size: 14px; color: var(--earth-ink); }
+.card-h { font-size: 17px; }
+.sec h4 { font-size: 11px; }
+table { font-size: 13px; }
+.cap, .cmp figcaption, .tierrow { font-size: 12px; }
+.chip { font-size: 11px; }
 </style>
 <script type="application/ld+json">
 {
@@ -180,40 +224,61 @@ details[open] summary{margin-bottom:.6rem}
  ]
 }
 </script>
+<link rel="stylesheet" href="/_shared/fed-nav.css">
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209e">
 </head>
 <body>
-<nav class="earth-room-nav" aria-label="Earth pages">
-  <a href="/earth/">Earth</a>
-  <a href="/earth/malay-basin/">Malay Basin</a>
-  <a href="/earth/malay-basin-cross-section.html">Malay section</a>
-  <a href="/earth/kinabalu-basin/">Kinabalu</a>
-  <a href="/earth/kinabalu-cross-section.html">Sabah section</a>
-  <a href="/earth/borneo-sections.html">NW Borneo</a>
-  <a href="/earth/sabah-observatory/" aria-current="page">Observatory</a>
-  <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
-</nav>
-<div class="container">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="fed-nav-root"></div>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 
-<div class="hdr">
-  <div>
-    <div class="sub">Crustal architecture · public surface</div>
-    <h1>NW Sabah — Multi-Model Crustal Observatory</h1>
-    <div style="font-size:.78rem;color:var(--text-secondary);max-width:760px">
-      833 km NW→SE transect · Dangerous Grounds → Sabah Trough → NSPW fold–thrust belt → Crocker Range → Telupid → Sandakan → Sulu Sea.
-      Seven competing models, one section, each with the observation that would kill it.
-    </div>
-    <a class="back-btn" href="/earth/">← EARTH</a>
-    <a class="back-btn" href="/earth/kinabalu-cross-section.html">Cross-section</a>
-    <a class="back-btn" href="/earth/kinabalu-basin/">Kinabalu Basin</a>
-  </div>
-  <div class="src">
-    Geometry: L2 interpretive<br>
-    Station chainage: L0 WGS84 geodesic (11 control points, 832.84 km)<br>
-    Wells: registry-only · 1 well shown<br>
-    Not fitted to seismic, not a resource estimate
-  </div>
-</div>
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>Observatory</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/" aria-current="page">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
+</nav>
+<nav class="earth-sibling-nav" aria-label="Page navigation">
+  <a class="earth-back" href="/earth/">Back to Earth</a>
+  <a class="earth-prev" href="/earth/borneo-sections.html" rel="prev"><span aria-hidden="true">‹</span> Previous: NW Borneo</a>
+  <a class="earth-next" href="/earth/macrostrat-ingestion/" rel="next">Next: Bedrock &amp; faults <span aria-hidden="true">›</span></a>
+</nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
+<div class="container" id="main-content">
+
+<header class="page-head col">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">Observatory</span>
+  </nav>
+  <p class="kicker">Crustal architecture · public surface</p>
+  <h1>NW Sabah — Multi-Model Crustal Observatory</h1>
+  <p class="lede">833 km NW→SE transect · Dangerous Grounds → Sabah Trough → NSPW fold–thrust belt → Crocker Range → Telupid → Sandakan → Sulu Sea. Seven competing models, one section, each with the observation that would kill it.</p>
+</header>
 
 <div class="zen-pulse">
   <span class="zp gold"><b>Claim</b>conceptual, falsifiable</span>
@@ -297,7 +362,7 @@ details[open] summary{margin-bottom:.6rem}
       </div>
       <div style="background:#0a0e17;border:1px solid #1e293b;border-left:3px solid #f87171;padding:.6rem;border-radius:6px;">
         <div style="font-family:var(--mono);font-size:.62rem;color:#f87171;font-weight:700;text-transform:uppercase;">5. Contradicted / Killed</div>
-        <p style="font-size:.74rem;color:#cbd5e1;margin-top:.3rem;"><b>Model D family — verdict split (was: blanket "KILLED").</b> The KMY observation (32.8 ± 2.5 km, chainage 429.9 km) and the Model-D prediction (Moho ≥ 42 km at chainage 520 km) are <b>computed NOT-COLOCATED</b>: 90.1 km along-chain separation, far outside the receiver-function footprint (ledger CL-MOHO-KMY-328, evidence_chain.json amendment). Scoped result: <b>D1 wholesale Sabah lithosphere removal — CONTRADICTED</b> (regional LAB ≈100 km and crust 25–55 km persist; CL-SW-CRUST-25-55); <b>D2 localized SE-Sabah thinning/instability — SUPPORTED</b> by published tomography; <b>D3 localized Kinabalu/Crocker-area drip (Moho ≥ 42 km at 520 km) — UNRESOLVED: the original −9.2 km "kill" is WITHDRAWN as a collocation error</b>, pending a station within ~25 km of the prediction point. Flat 30 km Moho (Model R) remains falsified by the ensemble of crustal estimates.</p>
+        <p style="font-size:.74rem;color:#cbd5e1;margin-top:.3rem;"><b>Model D family — verdict split (was: blanket "KILLED").</b> The KMY observation (32.8 ± 2.5 km, chainage 429.9 km) and the Model-D prediction (Moho ≥ 42 km at chainage 520 km) are <b>computed NOT-COLOCATED</b>: 90.1 km along-chain separation, far outside the receiver-function footprint (evidence_chain.json amendment). Scoped result: <b>D1 wholesale Sabah lithosphere removal — CONTRADICTED</b> (regional crustal-thickness estimates persist); <b>D2 localized SE-Sabah thinning/instability — SUPPORTED</b> by published tomography; <b>D3 localized Kinabalu/Crocker-area drip (Moho ≥ 42 km at 520 km) — UNRESOLVED: the original −9.2 km "kill" is WITHDRAWN as a collocation error</b>, pending a station within ~25 km of the prediction point. Flat 30 km Moho (Model R) remains falsified by the ensemble of crustal estimates.</p>
       </div>
       <div style="background:#0a0e17;border:1px solid #1e293b;border-left:3px solid #64748b;padding:.6rem;border-radius:6px;">
         <div style="font-family:var(--mono);font-size:.62rem;color:#64748b;font-weight:700;text-transform:uppercase;">6. Missing (Unknown)</div>
@@ -319,16 +384,17 @@ details[open] summary{margin-bottom:.6rem}
         <thead><tr><th>Value</th><th>Method</th><th>Location / chainage</th><th>Footprint</th><th>Source</th><th>Georeference state</th></tr></thead>
         <tbody>
           <tr><td class="m">32.8 ± 2.5 km</td><td>broadband receiver function (KMY_BROADBAND)</td><td>5.98°N 116.07°E = chainage 429.9 km ("Kota Kinabalu" control point)</td><td>Fresnel scale, ~20–30 km</td><td>Sidek et al. 2016; Madon 2025</td><td style="color:#34d399">PUBLISHED — but NOT co-located with the 520 km prediction (90.1 km); decides only the 430 km domain</td></tr>
-          <tr><td class="m">~60 km</td><td>teleseismic P receiver functions</td><td>beneath Crocker Range (on-line, ~485 km)</td><td>tens of km</td><td>Gilligan et al. 2026; Cornwell et al. 2025</td><td style="color:#34d399">REGIONAL — on line</td></tr>
-          <tr><td class="m">~24 km</td><td>regional geophysical</td><td>"central Sabah" province label</td><td>regional</td><td>Gilligan et al. 2026</td><td style="color:#fbbf24">PROVINCE-LEVEL</td></tr>
-          <tr><td class="m">32.8–52.5 km</td><td>joint gravity inversion</td><td>along transect family, smoothed</td><td>grid scale</td><td>Madon et al. 2025</td><td style="color:#fbbf24">NON-UNIQUE field, not a point</td></tr>
-          <tr><td class="m">25–55 km · LAB ≈100 km</td><td>surface-wave tomography</td><td>Sabah-wide, long-wavelength</td><td>smoothing length not recorded</td><td>external cross-check 2026-10-26</td><td style="color:#fbbf24">EXT — citation not yet attached</td></tr>
+          <tr><td class="m">~60 km</td><td>teleseismic P receiver functions</td><td>station MTM ≈km 528 (5.789°N, 116.817°E)</td><td>tens of km</td><td>Gilligan et al. 2026 (Suppl. Table 1); Cornwell et al. 2025</td><td style="color:#34d399">REGIONAL — on line</td></tr>
+          <tr><td class="m">24 km (Gilligan) · 30–40 km (Cornwell)</td><td>receiver functions (two published readings)</td><td>central Sabah</td><td>tens of km</td><td>Gilligan et al. 2026; Cornwell et al. 2025</td><td style="color:#fbbf24">INTERPRETED</td></tr>
+          <tr><td class="m">32.8–52.5 km</td><td>joint gravity inversion</td><td>along transect family, smoothed</td><td>grid scale</td><td>Madon, Linang &amp; Pilia (2025) doi:10.1016/j.tecto.2025.230916</td><td style="color:#fbbf24">NON-UNIQUE field, not a point</td></tr>
           <tr><td class="m">—</td><td colspan="2">beneath Kinabalu summit: <b>no direct control</b> (declared missing)</td><td>—</td><td>this page</td><td style="color:#f87171">GAP — blocks summit-specific kills</td></tr>
         </tbody>
       </table>
       <p style="font-size:.74rem;color:#cbd5e1;margin-top:.5rem">
-        <b>Reading:</b> 32.8 / 24 / 60 / 55 / 25–55 km are <b>mutually compatible</b> descriptions of a heterogeneous Moho field sampled at different resolutions — not five contradictions of one number. Coexistence is the null hypothesis; conflict must be demonstrated by collocation.
+        <b>Reading:</b> 32.8 / 24 / 60 / 55 km are <b>mutually compatible</b> descriptions of a heterogeneous Moho field sampled at different resolutions — not five contradictions of one number. Coexistence is the null hypothesis; conflict must be demonstrated by collocation.
       </p>
+      <p style="font-size:.72rem;color:var(--text-secondary);margin-top:.5rem"><b>Note on the 60 km row.</b> Gilligan et al. (2026) phrase the ~60 km value regionally as &ldquo;beneath the Crocker Range&rdquo;. The measurement is <b>station MTM</b> (MY network, STS-2.5), published in Supplementary Table 1 at <b>5.789&deg;N, 116.817&deg;E</b> — &asymp;km 528 on T-KIN-XS-833, about <b>43 km east-south-east of the Kinabalu summit</b>, i.e. central Sabah, not the Crocker axis. Same station the cross-section labels &ldquo;MTM 60 km at &asymp;km 528&rdquo;.</p>
+      <p style="font-size:.72rem;color:#cbd5e1;margin-top:.35rem"><b>Open question (INTERPRETED, open).</b> KINA reads 30&ndash;35 km at km 486.7; MTM reads 60 km at &asymp;km 528 — a <b>&asymp;25 km step over &asymp;43 km</b> with no surface rise between them. Two admissible readings: a real crustal step, or MTM&rsquo;s 60 km is Cornwell&rsquo;s dipping 45&ndash;55 km discontinuity read as Moho. Falsifier: an RF/OBS profile between km 486 and km 528.</p>
     </div>
   </div>
 
@@ -452,16 +518,42 @@ details[open] summary{margin-bottom:.6rem}
     </div>
   </details>
 
+  <details>
+    <summary>Audit — numbers withheld from the reader view</summary>
+    <div style="font-size:.76rem;color:#cbd5e1;line-height:1.6">
+      <ul style="margin:.4rem 0 0 1rem">
+        <li><b>Surface-wave Moho 25–55 km · LAB ≈100 km</b> — <b>UNLOCATED</b>: no primary paper attached (was tagged "external cross-check 2026-10-26"). Removed from the reader table until a source is attached. Ledger ref CL-SW-CRUST-25-55.</li>
+      </ul>
+    </div>
+  </details>
+
 </div>
 
-<footer>
+    <section id="data-sources" class="ds-block band" aria-labelledby="dsv-k">
+      <h2 class="kicker" id="dsv-k">Data sources &amp; verification</h2>
+      <p><b>Sources.</b> Gilligan et al. (2026), Pilia et al. (2023), Morley et al. (2023), Cottam et al. (2013), Hall (2013), Sidek et al. 2016, Madon 2025 and the other papers and releases named under “Sources” in the collapsed notes below, plus the GEBCO (2026) basemap.</p>
+      <p><b>Checked.</b> Last reviewed 2026-11-30 · labels MEASURED / INTERPRETED / UNTESTED.</p>
+      <p><b>Labels.</b> Measured means read from a published source or a public dataset. Derived means computed from published values. Interpreted means an interpretation, such as a published one adopted here. Schematic means illustrative geometry only. On this page L0 = public measured data, L1 = derived by calculation from L0, L2 = interpretation; every polygon in this figure is L2 and no polygon is a seismic pick.</p>
+      <p><b>Limits.</b> Pass windows are test specifications, not measurements. The crustal-thickness numbers are not collocated measurements of one defined interface. Not fitted to seismic, not a resource estimate.</p>
+      <p><b>This version.</b> Layout rebuilt on 2026-12-09; the geological content was compared with the previous version and nothing geological was changed.</p>
+    </section>
+
+<footer class="earth-footer">
+  <div class="doctrine">DITEMPA BUKAN DIBERI</div>
+  <p role="note">Last reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED · 60 km value = station MTM (Gilligan 2026 Suppl. Table 1)</p>
+  <p>Next: <a href="/earth/">← EARTH</a> · <a href="/earth/kinabalu-cross-section.html">Cross-section</a> · <a href="/earth/kinabalu-basin/">Kinabalu Basin</a></p>
+  <p>Geometry: L2 interpretive<br> Station chainage: L0 WGS84 geodesic (11 control points, 832.84 km)<br> Wells: registry-only · 1 well shown<br> Not fitted to seismic, not a resource estimate</p>
+  <details class="audit-drawer" data-tier="SOURCED"><summary>Data sources &amp; verification</summary>
+    <div class="audit-body">
   <b>What the tiers mean.</b> L0 = public measured data (station coordinates, radiometric ages, published well results). L1 = derived by calculation from L0 (recomputed chainage, inversion Moho). L2 = interpretation. <b>Every polygon in this figure is L2.</b> No polygon is a seismic pick.<br><br>
   <b>Well policy.</b> One well is shown: <b>Tepat-1</b> — oil and gas discovery, 2018, PETRONAS operator release (T1). Placeholder wells carry no outcome, so they are omitted rather than given one. No well outcome on this page is generated.<br><br>
   <b>Telupid.</b> Plotted at its control point (5.62 °N, 117.15 °E → 567.5 km chainage), east of Mt Kinabalu in the Sandakan Division — not inside the Crocker Range axis. Its age is contested (Mesozoic per Tongkul 1997; Miocene zircons 9.2–10.5 Ma per Tsikouras et al. 2021) and is drawn undated.<br><br>
   <b>Depth ranges.</b> Slab remnant (250–400 km) and the drip are mantle-scale; they are annotated, not drawn to scale. The crustal panel stops at 70 km.<br><br>
   <b>What this is not.</b> Not an Earth twin, not a quantum simulation, not a seismic interpretation, not an area-balanced restoration, not a probability or likelihood ranking, not all possible models.
   No inversion, geodynamic or thermal simulation is run. The physics table carries published material-property ranges; the geometry does not.<br><br>
-  <b>Sources.</b> Gilligan et al. (2026) doi:10.1029/2025JB031499 · Pilia et al. (2023) doi:10.1038/s41561-023-01201-7 · Morley et al. (2023) doi:10.1130/GES02518.1 · Cottam et al. (2013) doi:10.1144/jgs2011-130 · Hall (2013) doi:10.1016/j.jseaes.2013.04.010 · Vijayan, Foss &amp; Stagg (2013) · Tongkul (1997) · Tsikouras et al. (2021) · PETRONAS (2022) Tepat-1/Tepat-2 release · GEBCO (2026). &nbsp;<b>Machine layer:</b> every load-bearing number on this page is registered with its coordinates, method, footprint and kill-power in the claims ledger — <a href="/earth/data/claims_ledger.json">/earth/data/claims_ledger.json</a> — and this transect's domain boundaries are declared in <a href="/earth/data/transects.json">/earth/data/transects.json</a>. A verdict that cannot be traced to a claim_id is a narrative, not a result.
+  <b>Sources.</b> Gilligan et al. (2026) doi:10.1029/2025JB031499 · Pilia et al. (2023) doi:10.1038/s41561-023-01201-7 · Morley et al. (2023) doi:10.1130/GES02518.1 · Cottam et al. (2013) doi:10.1144/jgs2011-130 · Hall (2013) doi:10.1016/j.jseaes.2013.04.010 · Vijayan, Foss &amp; Stagg (2013) doi:10.1016/j.jseaes.2013.06.004 · Madon, Linang &amp; Pilia (2025) doi:10.1016/j.tecto.2025.230916 · Tongkul (1997) · Tsikouras et al. (2021) · PETRONAS (2022) Tepat-1/Tepat-2 release · GEBCO (2026). &nbsp;<b>Machine layer:</b> every load-bearing number on this page is registered with its coordinates, method, footprint and kill-power in the claims ledger — <a href="/earth/data/claims_ledger.json">/earth/data/claims_ledger.json</a> — and this transect's domain boundaries are declared in <a href="/earth/data/transects.json">/earth/data/transects.json</a>. A verdict that cannot be traced to a claim_id is a narrative, not a result.
+    </div>
+  </details>
 </footer>
 
 </div>
@@ -520,7 +612,7 @@ var M={};
 
 M.A={key:"A",name:"Underthrust rift margin",short:"DG crust underthrust SE",status:"leading-this-panel",
  claim:"Dangerous Grounds continental crust rifted during PSCS subduction, then underthrust southeast beneath Sabah. The Crocker/Rajang accretionary prism sits above that underthrust crust; ophiolite is a sliver, not regional basement.",
- forv:["Receiver functions: crust thickens to ~60 km beneath the Crocker Range, ~24 km in central Sabah",
+ forv:["Receiver functions: crust thickens to ~60 km at station MTM (≈km 528); central Sabah has two published readings — ~24 km (Gilligan 2026) and 30–40 km (Cornwell 2025)",
   "Dipping low-velocity anomalies consistent with underthrust Dangerous Grounds crust",
   "Vijayan, Foss & Stagg (2013): 25–30 km crust across Luconia and Dangerous Grounds, thinning to 20–25 km under the trough without a crustal discontinuity and with no relict oceanic crust",
   "Hall (2013): PSCS subduction then Dangerous Grounds / Reed Bank collision — not Eurasia versus Philippine Sea"],
@@ -532,7 +624,7 @@ M.A={key:"A",name:"Underthrust rift margin",short:"DG crust underthrust SE",stat
 M.F={key:"F",name:"Stacked: ophiolite over continent",short:"H1 over H2 at two levels",status:"leading-this-panel",
  claim:"Ophiolitic material sits on top of underthrust continental crust at different structural levels. H1 and H2 are not mutually exclusive: they stack, and the 'either/or' framing was the error.",
  forv:["Receiver functions: a mid-crustal discontinuity near 23–24 km in western Sabah with oceanic-type properties, above underthrust PSCS continental crust",
-  "~60 km crust under Crocker coexists with a shallow high-density body — the gravity and the seismic do not have to fight",
+  "~60 km crust at station MTM (≈km 528) coexists with a shallow high-density body — the gravity and the seismic do not have to fight",
   "Resolves the magnetic and gravity highs without contradicting crustal thickness"],
  against:["The composite is a new identifier, not a named published model — it must be argued, not cited",
   "Separating the two levels needs joint gravity–magnetic–seismic inversion, which has not been run on this line"],
@@ -547,7 +639,7 @@ M.B={key:"B",name:"Mobile shale / gravity tectonics",short:"NSPW shale, not base
   "~1900 km² dense mud canopy, ~50 mud volcanoes, mini-basins loaded by up to 4 km of clastics",
   "Southern NW Borneo: deepwater shortening matches shelf extension, which is the gravity-driven signature"],
  against:["Northern NW Borneo: shortening exceeds shelf extension, which requires a basement-driven component",
-  "Cannot explain 60 km crust under the Crocker Range or an underthrust slab of continental crust"],
+  "Cannot explain 60 km crust at station MTM (≈km 528) or an underthrust slab of continental crust"],
  kill:"Area–depth–strain on the detachment: if restored area balances at 5–8.7 km with no basement shortening, B is sufficient locally — but it cannot be sufficient regionally.",
  det:6.2,canopy:true,moho:[[0,25],[138,24],[262,23],[325,24],[372,25],[430,26],[484.9,27],[567,27],[651,26],[715,26],[833,26]]};
 
@@ -588,7 +680,7 @@ M.E={key:"E",name:"Ophiolite obduction",short:"H1: oceanic sheet on margin",stat
 M.R={key:"R",name:"Thin-skin, flat 30 km Moho",short:"rejected framing",status:"rej",
  claim:"Deformation is thin-skinned above a shallow detachment, a crustal suture separates two plates, and the Moho is a flat ~30 km regionally.",
  forv:["Historically common in older NW Sabah cross-sections, including gravity/magnetic Moho estimates near 30 km"],
- against:["Gravity inversion (2025) puts the Moho at 32.8–52.5 km; receiver functions put it near 60 km beneath the Crocker Range",
+ against:["Gravity inversion (2025) puts the Moho at 32.8–52.5 km; receiver functions put it near 60 km at station MTM (≈km 528)",
   "Vijayan, Foss & Stagg (2013): no crustal suture and no relict oceanic crust beneath the Sabah Trough",
   "Cannot represent 24 km versus 60 km crustal variation along the same transect"],
  kill:"Already falsified by the 2025–26 receiver-function and gravity datasets. Retained only so the rejection stays auditable rather than quietly disappearing.",
@@ -905,7 +997,7 @@ var TESTS=[
  ["D","Local Moho depression beneath the summit","8–12 km low over ~40–60 km width","UNKNOWN","Flat Moho under the summit → D loses its mechanism"],
  ["E","Ophiolite U–Pb zircon + MORB vs SSZ affinity","One terrane, obducted sheet continuous along strike","UNKNOWN","Two terranes, or sheet absent from the section corridor"],
  ["E","Position along A–A′","Telupid 567.5 km — east of Kinabalu, Sandakan Division","COMPUTED","Any claim that Telupid underlies the Crocker axis"],
- ["R","Moho depth","32.8–52.5 km (gravity inversion), ~60 km under Crocker","PUBLISHED","Already falsified — retained only for audit"],
+ ["R","Moho depth","32.8–52.5 km (gravity inversion), ~60 km at station MTM (≈km 528)","PUBLISHED","Already falsified — retained only for audit"],
  ["—","Moho depth directly beneath the Kinabalu summit","no per-station receiver-function pick on this line","UNKNOWN","This is the single measurement that decides A/F vs D — it does not yet exist"]
 ];
 

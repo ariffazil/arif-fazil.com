@@ -1,0 +1,213 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "$id": "https://arif-fazil.com/a2ui/catalogs/well/vitality/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://arif-fazil.com/a2ui/catalogs/well/vitality/v1/catalog.json",
+  "title": "WELL Vitality Mirror Surfaces",
+  "description": "Read-only vitality-reflection components for the arifOS federation A2UI renderer, bound to the WELL organ (:18083). WELL is REFLECT_ONLY: it holds a mirror, never a verdict, never a diagnosis, never a prescription. Surfaces built from this catalog reflect machine-measured state (H-WELL vitality, M-WELL reliability, G-WELL governance health) with freshness-honesty structural: readiness is displayed WITH its freshness cap, and degraded states carry equal visual weight to healthy ones. This catalog cannot express commands, recommendations, or clinical judgments.",
+  "instructions": "Design rules for agents generating surfaces with this catalog: (1) ReflectScopeBadge is mandatory at surface root; there is no DIAGNOSE, PRESCRIBE or COMMAND scope in this catalog. (2) Every readiness display must pair with its freshness evidence: render the capped relationship (readiness capped_by freshness band), never readiness alone. (3) SubstrateStateBadge uses the federation 5-state substrate taxonomy (OUTAGE, DEGRADED, IDLE_RESTING, FAIL_CLOSED, ACTIVE_SEALED); never invent a sixth state. (4) Degraded and outage states must render with equal visual weight to healthy states - a calm rendering of a degraded substrate is epistemically harmful. (5) No component in this catalog expresses an action for a human to take; if a surface seems to need one, it is not a well.vitality.v1 surface. (6) Human-state reflections carry the dignity guard: state is observed, not judged.\n\nSurfaces MUST root in a basic-catalog Card/Column; domain components MUST be addressed via @catalogId.\nRequires the basic catalog: https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json (register both; do not copy its components).",
+  "components": {
+    "ReflectScopeBadge": {
+      "type": "object",
+      "description": "Declares the surface's authority ceiling. Mandatory at surface root. WELL issues no verdicts.",
+      "properties": {
+        "component": {
+          "const": "ReflectScopeBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "description": "UAX #31 identifier (no hyphens)."
+        },
+        "scope": {
+          "type": "string",
+          "const": "REFLECT_ONLY",
+          "description": "Single-value const by design: the only scope a vitality mirror may have."
+        },
+        "boundary_note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "e.g. Cermin vitaliti, bukan diagnosis, bukan preskripsi, bukan verdict."
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface"
+      ]
+    },
+    "SubstrateStateBadge": {
+      "type": "object",
+      "description": "Federation 5-state substrate taxonomy badge for any WELL lane (H/M/G/C/U).",
+      "properties": {
+        "component": {
+          "const": "SubstrateStateBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "lane": {
+          "type": "string",
+          "enum": [
+            "H_WELL",
+            "M_WELL",
+            "G_WELL",
+            "C_WELL",
+            "U_WELL"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "OUTAGE",
+            "DEGRADED",
+            "IDLE_RESTING",
+            "FAIL_CLOSED",
+            "ACTIVE_SEALED"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$"
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "lane",
+        "state"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    },
+    "FreshnessCappedReadiness": {
+      "type": "object",
+      "description": "Readiness display WITH its freshness cap made structural - WELL's core honesty mechanic as a component.",
+      "properties": {
+        "component": {
+          "const": "FreshnessCappedReadiness"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "readiness_text": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "WELL's readiness rendering, passed through unmodified."
+        },
+        "freshness_band": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "RECENT",
+            "STALE",
+            "UNKNOWN"
+          ]
+        },
+        "capped_by_freshness": {
+          "type": "boolean",
+          "description": "True when WELL's freshness cap lowered the readiness band."
+        },
+        "hours_since_observation": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "readiness_text",
+        "freshness_band",
+        "capped_by_freshness"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card"
+      ]
+    }
+  },
+  "functions": {
+    "formatHoursSince": {
+      "type": "object",
+      "description": "Local renderer formatter: hours-since with honest UNKNOWN passthrough.",
+      "properties": {
+        "@call": {
+          "const": "formatHoursSince"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "hours": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "null renders as UNKNOWN, never as zero."
+            },
+            "domain": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "@call",
+            "hours",
+            "domain"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    },
+    "formatLaneLabel": {
+      "type": "object",
+      "description": "Local renderer formatter: WELL lane label (H/M/G/C/U) with human-readable expansion.",
+      "properties": {
+        "@call": {
+          "const": "formatLaneLabel"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "lane": {
+              "type": "string",
+              "enum": [
+                "H_WELL",
+                "M_WELL",
+                "G_WELL",
+                "C_WELL",
+                "U_WELL"
+              ]
+            }
+          },
+          "required": [
+            "@call",
+            "lane"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    }
+  }
+}

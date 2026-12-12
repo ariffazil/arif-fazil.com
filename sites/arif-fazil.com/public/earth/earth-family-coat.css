@@ -1,0 +1,219 @@
+/* earth-family-coat.css 2026-12-09 — the Earth family shell (site-zen, SITE_CONSTITUTION RULE 1, 3, 5)
+   One rail, one header pattern, one footer, one drawer style for every /earth page.
+   Load AFTER /_shared/design-system/tokens.css, /earth/_shared/earth-shell.css, /_shared/fed-nav.css
+   and /earth/_shared/earth-coat.css. Colours resolve only to shared tokens:
+   --earth-paper #0A0B0D · --earth-ink #EDEAE2 · --earth-ink-soft #9AA0A8 · --earth-gold #C9A227 · --earth-ember #E4572E.
+   Display type is IBM Plex Serif 400; body is IBM Plex Sans (owned by earth-coat.css). */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap");
+
+:root {
+  color-scheme: dark;
+  --sans: "IBM Plex Sans", "Liberation Sans", system-ui, sans-serif;
+  --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --col: 46rem;
+  --hair: var(--earth-hairline);
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip-link:focus {
+  position: fixed; top: 8px; left: 8px; width: auto; height: auto; z-index: 9999;
+  padding: 8px 14px; background: var(--earth-ink); color: var(--earth-paper); font: 600 14px/1.3 var(--sans);
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--earth-ember); outline-offset: 2px;
+}
+.family-wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 800px) { .family-wrap { padding: 0 16px; } }
+
+/* ── Earth family rail: one list, same items and order on every Earth page ─────────────── */
+.earth-room-nav {
+  position: sticky; top: 56px; z-index: 80; display: flex; align-items: stretch;
+  margin: 0; padding: 0 8px; background: var(--earth-canvas); border-bottom: 1px solid var(--hair);
+}
+.earth-nav-toggle { display: none; }
+.earth-nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 2px; }
+.earth-nav-list a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 0;
+  color: var(--earth-ink-soft); font: 500 15px/1.2 var(--sans); letter-spacing: 0; text-transform: none;
+  text-decoration: none; white-space: nowrap;
+}
+.earth-nav-list a:hover { color: var(--earth-ink); }
+.earth-nav-list a[aria-current="page"] { color: var(--earth-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--earth-ember); }
+@media (max-width: 860px) {
+  .earth-room-nav { padding: 0; }
+  .earth-nav-toggle {
+    display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 16px;
+    background: none; border: 0; color: var(--earth-ink-soft); font: 500 15px/1.2 var(--sans); cursor: pointer; text-align: left;
+  }
+  .earth-nav-toggle b { color: var(--earth-ink); font-weight: 600; }
+  .earth-nav-toggle::after { content: "▾"; margin-left: auto; color: var(--earth-ember); }
+  .earth-room-nav.is-open .earth-nav-toggle::after { content: "▴"; }
+  .earth-room-nav.js .earth-nav-list {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
+    background: var(--earth-canvas); border-bottom: 1px solid var(--hair); box-shadow: 0 18px 36px rgba(0, 0, 0, .6);
+  }
+  .earth-room-nav.js.is-open .earth-nav-list { display: flex; }
+  .earth-nav-list a { min-height: 48px; padding: 0 16px; border-top: 1px solid var(--hair); }
+  .earth-nav-list a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--earth-ember); }
+}
+
+/* ── Header: breadcrumb · kicker · h1 · lede. Nothing else. ────────────────────────────── */
+.page-head { padding: 28px 0 26px; }
+.page-head.col { max-width: 56rem; }
+/* .page-head in the selector: the dossiers' own ladder rule boxes .crumbs in a dashed card. */
+.page-head .crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0 0 22px; padding: 0; background: none; border: 0; border-radius: 0; font-size: 14px; line-height: 1.4; color: var(--earth-ink-soft); }
+.page-head .crumbs a { color: inherit; text-decoration: none; }
+.page-head .crumbs a:hover { color: var(--earth-ink); text-decoration: underline; }
+.page-head .kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+.page-head h1 {
+  margin: 0 0 18px; max-width: 56rem; color: var(--earth-ink);
+  font: 400 clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem)/1.05 var(--serif); letter-spacing: -.02em;
+}
+.page-head .lede { margin: 0; max-width: 42rem; font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: var(--earth-ink-soft); }
+
+/* ── Reading path: short sections separated by hairlines ───────────────────────────────── */
+.reading section { padding: 34px 0 36px; border-bottom: 1px solid var(--hair); scroll-margin-top: 112px; }
+.reading h2 { margin: 0 0 14px; font: 600 20px/1.25 var(--sans); letter-spacing: -.005em; color: var(--earth-ink); }
+.reading p { margin: 0 0 14px; }
+.reading p:last-child { margin-bottom: 0; }
+.pull { margin: 22px 0 0; padding: 2px 0 2px 20px; border-left: 1px solid var(--earth-gold); }
+.pull p { margin: 0 0 10px; font: italic 400 22px/1.4 var(--serif); color: var(--earth-ink); }
+@media (max-width: 560px) { .pull p { font-size: 19px; } }
+.pull cite { font: 400 14px/1.4 var(--sans); font-style: normal; color: var(--earth-ink-soft); }
+
+/* ── Disclosures: quiet rows that open on demand ───────────────────────────────────────── */
+.drawers { margin: 6px 0 40px; border-bottom: 1px solid var(--hair); }
+.zen-drawer { border-top: 1px solid var(--hair); }
+.zen-drawer > summary {
+  display: grid; grid-template-columns: 1.1em minmax(0, 1fr); align-items: baseline; gap: 2px 14px;
+  padding: 16px 0; cursor: pointer; list-style: none; font: 500 17px/1.35 var(--sans); color: var(--earth-ink);
+}
+.zen-drawer > summary::-webkit-details-marker { display: none; }
+.zen-drawer > summary::before { content: "+"; font-weight: 400; color: var(--earth-ember); }
+.zen-drawer[open] > summary::before { content: "−"; }
+.zen-drawer > summary:hover .d-title { color: var(--earth-ember); }
+.d-note { grid-column: 2; font: 400 14px/1.4 var(--sans); color: var(--earth-ink-soft); }
+.drawer-body { padding: 4px 0 36px; font-size: 16px; line-height: 1.6; color: var(--earth-ink); }
+.drawer-lede { margin: 0 0 18px; max-width: 60rem; color: var(--earth-ink-soft); }
+.drawer-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 26px 0 12px; font: 600 16px/1.35 var(--sans); color: var(--earth-ink); }
+.drawer-sub span { font: 400 14px/1.4 var(--sans); color: var(--earth-ink-soft); }
+.drawer-note { margin: 14px 0 0; max-width: 60rem; font-size: 15px; line-height: 1.6; color: var(--earth-ink-soft); }
+
+/* ── Footer: provenance, the motto, one audit drawer ───────────────────────────────────── */
+footer.earth-footer { margin-top: 16px; padding: 36px max(24px, calc((100% - 1240px) / 2 + 24px)) 60px; border-top: 1px solid var(--hair); border-radius: 0; text-align: left; font-family: var(--sans); background: transparent; }
+@media (max-width: 800px) { footer.earth-footer { padding-left: 16px; padding-right: 16px; } }
+footer.earth-footer > * { max-width: var(--col); margin-left: 0; margin-right: 0; }
+footer.earth-footer p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+footer.earth-footer a { color: var(--earth-ink-soft); text-decoration-color: var(--earth-ember); text-underline-offset: 3px; }
+footer.earth-footer a:hover { color: var(--earth-ink); }
+details.audit-drawer { margin-top: 18px; border-top: 1px solid var(--hair); }
+details.audit-drawer > summary { padding: 14px 0; cursor: pointer; list-style: none; font: 500 15px/1.4 var(--sans); color: var(--earth-ink-soft); }
+details.audit-drawer > summary::-webkit-details-marker { display: none; }
+details.audit-drawer > summary::before { content: "+"; margin-right: 10px; color: var(--earth-ember); }
+details.audit-drawer[open] > summary::before { content: "−"; }
+details.audit-drawer > summary:hover { color: var(--earth-ink); }
+.audit-body { padding: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--earth-ink-soft); }
+.audit-body p { margin: 0 0 10px; }
+.audit-body strong { color: var(--earth-ink); }
+
+/* ── Data sources & verification: the last section of the reading path (site-zen 2026-12-09) ─
+   One block on every Earth page: <section id="data-sources" class="ds-block"> with the family
+   kicker inside, then short labelled paragraphs at the lede's measure. A page whose own
+   sections already carry a hairline and padding (the hub, the two dossiers, NW Borneo, the
+   Bedrock & faults reading column) lends the block that rhythm; .band adds the hairline and
+   the vertical padding where the page has no section rule of its own. Shared tokens only. */
+.ds-block.band { border-top: 1px solid var(--hair); margin-top: 34px; padding-top: 34px; padding-bottom: 36px; scroll-margin-top: 112px; }
+section.ds-block h2.kicker { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ember); }
+/* The shared coat forces every "main h2" to ink with !important (earth-coat.css, @media
+   screen). The kicker is an h2 so the section stays in the heading outline, and it must read
+   in the family's kicker colour, so those two declarations are answered in kind, scoped to
+   this one element. Measured before this rule: computed colour rgb(237, 234, 226). */
+section.ds-block h2.kicker { -webkit-text-fill-color: var(--earth-ember) !important; color: var(--earth-ember) !important; }
+section.ds-block p { margin: 0 0 12px; max-width: 42rem; font-size: 16px; line-height: 1.6; color: var(--earth-ink-soft); }
+section.ds-block p:last-child { margin-bottom: 0; }
+section.ds-block p b { color: var(--earth-ink); font-weight: 600; }
+
+/* ── Dossier table of contents (Malay Basin, Kinabalu Basin) ────────────────────────────
+   The dossiers' own CSS fix it at the right edge from 1200px up and give it no rule at all
+   below that, where it rendered as run-together text. One quiet list on every width, and a top
+   that clears the federation bar (56px) plus the family rail (45px). */
+.toc { border: 0; border-left: 1px solid var(--hair); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; padding: 2px 0 2px 14px; }
+.toc h4 { margin: 0 0 8px; font: 500 14px/1.4 var(--sans); letter-spacing: .01em; text-transform: none; color: var(--earth-ink-soft); }
+.toc a { display: block; padding: 4px 0; font: 400 15px/1.5 var(--sans); letter-spacing: 0; color: var(--earth-ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--earth-ink); }
+.toc a .num { display: inline-block; min-width: 1.7em; margin-right: 4px; font: 500 12.5px/1.5 var(--mono); color: var(--earth-ember); }
+/* Fixed from 1200px up: a 220px column, one line per label. */
+@media (min-width: 1200px) {
+  .toc { top: 7.5625rem; width: 220px; }
+  .toc a { white-space: nowrap; }
+}
+/* Room for the column. The dossiers centre their content in a 1152px column, whose right edge
+   (viewport + 1152) / 2 runs under the fixed list until the viewport is 1688px wide. From 1200px
+   to 1687px the page's <main> (the head, the map, every section) keeps a 24px gap to the list's
+   hairline and takes the rest of its margin on the left (max(24px, viewport - 1420px)); below
+   1444px it also narrows to fit. The column costs 268px: 24px edge + 220px list + 24px gap. From
+   1688px the natural margin is wide enough and nothing is added. The family rail and the footer
+   are outside <main> and keep the full width. Only the two dossiers carry this list. */
+@media (min-width: 1200px) and (max-width: 1687.98px) {
+  body:has(aside.toc) > main { padding-left: max(24px, calc(100% - 1420px)); padding-right: 268px; }
+}
+/* Below 1200px the list sits after the page head (it is fixed at the right from 1200px up). */
+@media (max-width: 1199px) {
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); column-gap: 18px; margin: 0 0 6px; }
+  .toc h4 { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .toc { grid-template-columns: 1fr 1fr; } }
+
+/* ── Shared scripts the dossiers load (never edited in this lane) ───────────────────────
+   zen-all.js appends a "← HOME" chip (inline display:inline-block; margin-left:1rem) to the
+   first <header>. From 769px up it fits at the end of the federation bar. At phone widths the
+   56px bar cannot hold it, so it wrapped out of the bar and landed on the Earth rail toggle.
+   The chip keeps its place and gets a row of its own inside the bar; the rail then starts under
+   the taller bar. Only pages that actually carry the chip are affected (:has), so pages without
+   it keep the 56px bar and the rail at 56px. trinity-nav.js's disclosure is already hidden by
+   earth-coat.css. */
+@media (max-width: 768px) {
+  body:has(header.fed-navbar .zs-back-home) header.fed-navbar {
+    height: auto; min-height: 56px; flex-wrap: wrap; row-gap: 6px; padding-top: 10px; padding-bottom: 10px;
+  }
+  /* the brand takes all of row one but the menu cluster (146px), so the chip always wraps to row two:
+     10 + 44 + 6 + 30 + 10 + 1 = 101px */
+  body:has(header.fed-navbar .zs-back-home) header.fed-navbar .nav-brand { flex: 1 1 calc(100% - 10rem); }
+  header.fed-navbar .zs-back-home {
+    display: inline-flex !important; align-items: center; height: 30px; box-sizing: border-box;
+    margin: 0 0 0 auto !important;
+  }
+  body:has(header.fed-navbar .zs-back-home) nav.earth-room-nav { top: 101px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Sibling navigation — Back to Earth + previous/next within the family rail.
+   Static HTML: works with JS off. Tap targets are 44px minimum. */
+.earth-sibling-nav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem;
+  padding: .35rem 1rem; margin: 0;
+  font: 600 13px/1.4 var(--sans);
+  border-top: 1px solid var(--earth-rule, rgba(0,0,0,.12));
+}
+.earth-sibling-nav a {
+  display: inline-flex; align-items: center; gap: .3rem;
+  min-height: 44px; padding: 0 .35rem;
+  color: var(--earth-ink); text-decoration: none;
+}
+.earth-sibling-nav a:hover { text-decoration: underline; }
+.earth-sibling-nav a:focus-visible {
+  outline: 2px solid var(--earth-ember); outline-offset: 2px;
+}
+.earth-sibling-nav .earth-back { margin-right: auto; }
+.earth-sibling-nav .earth-next { margin-left: auto; }

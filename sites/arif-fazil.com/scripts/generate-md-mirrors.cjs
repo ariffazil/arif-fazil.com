@@ -264,7 +264,7 @@ canonical_url: https://arif-fazil.com${p.dest.path}
 seal: ${p.seal || "null"}
 provenance_status: ${p.provenance_status || "legacy"}
 version: ${p.version_lineage ? p.version_lineage.version : "1.0"}
-merkle_leaf: ${payloadHash}
+merkle_leaf: ${p.seal === "999" ? payloadHash : "null"}
 epistemic_summary:
   obs_count: ${obsCount}
   der_count: ${derCount}
@@ -335,7 +335,7 @@ for (const p of pieces) {
   const shell = `<!DOCTYPE html>
 <html lang="ms">
 <head><meta charset="UTF-8"><title>MakcikGPT — ${escapeHtmlAttr(p.title || slug)}</title>
-<meta name="description" content="${escapeHtmlAttr(p.excerpt || p.title || slug)} — 999 Meterai seal">
+<meta name="description" content="${escapeHtmlAttr(p.excerpt || p.title || slug)}${p.seal === "999" ? " — 999 Meterai seal" : " — belum diseal"}">
 <script type="application/ld+json">
 ${jsonLd}
 </script>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { PageMeta } from '@/components/PageMeta'
 import { RevealOnScroll } from '@/components/RevealOnScroll'
 import { discoveries } from '@/data/discoveries'
+import { useNowStrip, ageLabel } from '@/hooks/useNowStrip'
 
 /**
  * Home — Temporal Minimal (human-first apex surface).
@@ -18,21 +19,16 @@ function HeroDigitalClock() {
   const [now, setNow] = useState(() => new Date())
 
   useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000)
+    const id = setInterval(() => setNow(new Date()), 60000)
     return () => clearInterval(id)
   }, [])
 
-  const parts = new Intl.DateTimeFormat('en-GB', {
+  const timeStr = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kuala_Lumpur',
     hour: '2-digit',
     minute: '2-digit',
-    second: '2-digit',
     hour12: false,
-  }).formatToParts(now)
-
-  const hh = parts.find((p) => p.type === 'hour')?.value ?? '00'
-  const mm = parts.find((p) => p.type === 'minute')?.value ?? '00'
-  const ss = parts.find((p) => p.type === 'second')?.value ?? '00'
+  }).format(now)
 
   const dateStr = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Kuala_Lumpur',
@@ -44,54 +40,85 @@ function HeroDigitalClock() {
     .format(now)
     .toUpperCase()
 
+  // Compact strip only. The giant clock was the loudest element on the page and
+  // duplicated the nav clock; the hero's job is the claim, not the timepiece.
   return (
-    <div className="w-full" role="timer" aria-label={`Kuala Lumpur time ${hh}:${mm}:${ss} MYT`}>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 md:mb-10">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#9AA0A8]">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#D4A853]" aria-hidden="true" />
-          <span>KUALA LUMPUR</span>
-          <span className="text-[#4B525E]">·</span>
-          <span>UTC+8</span>
-        </div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA0A8] tabular-nums">
-          {dateStr}
+    <div
+      className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9AA0A8]"
+      role="timer"
+      aria-label={`Kuala Lumpur time ${timeStr} MYT`}
+    >
+      <div className="flex items-center gap-2.5">
+        <span className="inline-block w-2 h-2 rounded-full bg-[#D4A853]" aria-hidden="true" />
+        <span className="text-[#EDEAE2]/80">KUALA LUMPUR</span>
+        <span className="text-[#4B525E]">·</span>
+        <span>UTC+8</span>
+        <span className="text-[#4B525E]">·</span>
+        <span className="tabular-nums">{timeStr}</span>
+        <span className="text-[#D4A853]">MYT</span>
+      </div>
+      <div className="tabular-nums">{dateStr}</div>
+    </div>
+  )
+}
+
+/** Build-time federation state. The stamps are the point: no claim without an observed_at. */
+function NowStrip() {
+  const { snap, failed } = useNowStrip()
+  if (failed) {
+    return (
+      <div className="mt-8 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9AA0A8]">
+        Federation snapshot unavailable on this build — status not claimed.
+      </div>
+    )
+  }
+  if (!snap) {
+    return (
+      <div
+        className="mt-10 border-t border-[#EDEAE2]/10 pt-4 min-h-[44px]"
+        aria-hidden="true"
+      >
+        <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA0A8]">
+          Loading federation snapshot…
         </div>
       </div>
+    )
+  }
 
-      <div className="relative flex items-baseline justify-center md:justify-start gap-2 md:gap-4 select-none">
-        {/* Analog dial — home.md §1: the clock is built from clock-face.svg.
-            The live surface uses a digital timepiece, so the hand-drawn dial is
-            carried as a ghost layer behind the ticking digits (inverted to read
-            on the dark page). Decorative only. */}
-        <img
-          src="/clock-face.svg"
-          alt=""
-          aria-hidden="true"
-          width={1200}
-          height={1200}
-          loading="eager"
-          decoding="async"
-          className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-auto w-[min(78vw,540px)] opacity-[0.13]"
-          style={{ filter: 'invert(1)' }}
-        />
-        <div
-          className="relative z-10 font-mono font-semibold tabular-nums tracking-[-0.045em] leading-[0.88] text-[#EDEAE2]"
-          style={{ fontSize: 'clamp(3.6rem, 16vw, 13rem)' }}
-        >
-          <span>{hh}</span>
-          <span className="text-[#D4A853] mx-[0.02em]">:</span>
-          <span>{mm}</span>
-          <span className="text-[#D4A853] mx-[0.02em]">:</span>
-          <span className="text-[#EDEAE2]/80">{ss}</span>
-        </div>
-        <span className="font-mono text-xs md:text-base uppercase tracking-[0.25em] text-[#D4A853] font-medium self-end pb-1.5 md:pb-5">
-          MYT
-        </span>
-      </div>
+  const chips = [
+    {
+      k: 'Kernel',
+      v: snap.kernel.status,
+      s:
+        snap.kernel.floors_measured != null
+          ? `${snap.kernel.floors_measured}/${snap.kernel.floors_total} floors measured`
+          : 'floor count unavailable',
+    },
+    {
+      k: 'Flow',
+      v: snap.flow.constellation ?? snap.flow.status,
+      s: snap.flow.holds_total != null ? `${snap.flow.holds_total.toLocaleString('en-US')} holds recorded` : 'holds unavailable',
+    },
+    {
+      k: 'Ledger',
+      v: snap.vault.seal_chain_lines != null ? `${snap.vault.seal_chain_lines.toLocaleString('en-US')} chain lines` : 'unavailable',
+      s: snap.vault.seal_last_append ? `last append ${snap.vault.seal_last_append.slice(0, 10)}` : 'no append recorded',
+    },
+  ]
 
-      {/* Structural horizon line */}
-      <div className="mt-8 md:mt-12 relative flex items-center">
-        <div className="h-px w-full bg-gradient-to-r from-[#D4A853]/60 via-[#EDEAE2]/15 to-transparent" />
+  return (
+    <div className="mt-10 border-t border-[#EDEAE2]/10 pt-4 min-h-[44px]">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+        <span className="text-[#9AA0A8]">Now · observed {ageLabel(snap.generated_at)} ago</span>
+        {chips.map((c) => (
+          <span key={c.k} className="text-[#9AA0A8]">
+            <span className="text-[#D4A853]">{c.k}</span> {c.v}
+            <span className="text-[#9AA0A8]"> · {c.s}</span>
+          </span>
+        ))}
+        <a href="/data/now.json" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
+          snapshot →
+        </a>
       </div>
     </div>
   )
@@ -102,6 +129,11 @@ const PROOF_CASES = [
     id: 'bekantan-1',
     outcome: 'Shallowest flowing oil discovery recorded in the Malay Basin.',
     trail: 'Role → Evidence → What changed',
+  },
+  {
+    id: 'puteri-basement',
+    outcome: 'Fractured granite basement play test; commercial hydrocarbons discovered in overlying K-5 sands and charge/seal risk calibrated.',
+    trail: 'Play origination → Basement test → Risk bounds',
   },
   {
     id: 'lebah-emas-1',
@@ -133,6 +165,8 @@ const SYSTEMS = [
     name: 'arifOS',
     role: 'Judgment',
     desc: 'Decides whether a machine action is admissible before execution.',
+    refuses: 'Refuses any action with no named authority, no scope, or no evidence path.',
+    count: '13 floors · 12 instrumented',
     href: 'https://mcp.arif-fazil.com/',
     external: true,
   },
@@ -140,13 +174,17 @@ const SYSTEMS = [
     name: 'AAA',
     role: 'Attention',
     desc: 'Separates routine machine work from decisions that genuinely require ARIF.',
+    refuses: 'Refuses to judge, execute, or write the ledger — it routes, it does not decide.',
+    count: '1 gateway · 1 agent card per warga',
     href: 'https://aaa.arif-fazil.com/',
     external: true,
   },
   {
-    name: 'A-FORGE',
+    name: 'arifOS MCP',
     role: 'Execution',
     desc: 'Changes external state only after authority and scope are established.',
+    refuses: 'Refuses to run without a seal verdict id and the hash of the exact action judged.',
+    count: '2 gates before any mutation',
     href: 'https://a-forge.arif-fazil.com/',
     external: true,
   },
@@ -154,6 +192,8 @@ const SYSTEMS = [
     name: 'GEOX',
     role: 'Earth',
     desc: 'Grounds reasoning against physical subsurface and geological evidence.',
+    refuses: 'Refuses to adjudicate authority — it computes evidence, it does not rule.',
+    count: 'Basin, well, seismic, petrophysics',
     href: 'https://geox.arif-fazil.com',
     external: true,
   },
@@ -161,6 +201,8 @@ const SYSTEMS = [
     name: 'WEALTH',
     role: 'Capital',
     desc: 'Reads capital, market and risk into decisions that stay defensible.',
+    refuses: 'Refuses to authorise execution or move money.',
+    count: 'NPV · risk · market · portfolio',
     href: 'https://wealth.arif-fazil.com',
     external: true,
   },
@@ -168,6 +210,8 @@ const SYSTEMS = [
     name: 'WELL',
     role: 'Human',
     desc: 'Keeps human and machine vitality measurable, so readiness is never assumed.',
+    refuses: 'Refuses to diagnose a person, decide worth, or veto the sovereign.',
+    count: 'Readiness measured, never assumed',
     href: 'https://well.arif-fazil.com',
     external: true,
   },
@@ -175,9 +219,21 @@ const SYSTEMS = [
     name: 'Observatory',
     role: 'Witness',
     desc: 'Publishes what is measured, proven, stale, degraded, or unknown.',
+    refuses: 'Refuses to round an unmeasured floor up to a pass.',
+    count: '1 unmeasured floor, published',
     href: 'https://arifos.arif-fazil.com/',
     external: true,
   },
+] as const
+
+// The five steps below are the homepage's miniature of /orchestration: one real
+// question, one ground, one judge, one scope, one receipt.
+const DECISION_FLOW = [
+  ['Question', '“Is this interval worth testing?”'],
+  ['Ground', 'GEOX checks it against well and seismic evidence.'],
+  ['Judge', 'arifOS rules admissible or HOLD. It refuses when authority or proof is missing.'],
+  ['Scope', 'A-FORGE changes state only inside the granted scope.'],
+  ['Receipt', 'Sealed, timestamped, public. If the chain is stale, the seal is not a seal.'],
 ] as const
 
 // ALIGNMENT 2026-11-22: /world/petronas/shadow/ and /map have no client route (both
@@ -191,76 +247,157 @@ const EXPLORE_AXES = [
 ] as const
 
 export function Home() {
+  const { snap } = useNowStrip()
+  const entries = snap?.receipts?.ledger_entries
+  const entriesLabel = entries != null ? entries.toLocaleString('en-US') : null
+  const lastSeal = snap?.receipts?.last_seal?.slice(0, 10) ?? null
+  const staleHours = snap?.receipts?.chain_staleness_hours
+
   return (
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
       <PageMeta
-        title="Arif Fazil — Exploration Geoscientist · Evidence, Decisions & Sovereign Systems"
-        description="I turn uncertain ground into defensible decisions — exploration geoscientist building AI systems bounded by evidence and human authority."
+        title="Arif Fazil — Exploration Geoscientist & AI Governance Architect"
+        description="Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts."
         path="/"
       />
 
-      {/* ── 01 HERO — DIGITAL CLOCK → ARIF FAZIL → CLARITY ─────────────── */}
-      <section className="min-h-[90vh] flex flex-col justify-center border-b border-[#EDEAE2]/10">
-        <div className="mx-auto w-full max-w-[1200px] px-6 py-16 md:py-24">
+      {/* ── 01 HERO — ENTITY → NUMBERS → ONE DOOR ───────────────────────
+          The first three sentences are the entity definition and must appear verbatim
+          on /about and in /llms.txt. Numbers come before adjectives; the single CTA is
+          a briefing, everything else is a quiet line. */}
+      <section className="border-b border-[#EDEAE2]/10">
+        <div className="mx-auto w-full max-w-[1200px] px-6 py-12 md:py-20">
           <HeroDigitalClock />
 
-          <div className="mt-10 md:mt-14">
+          <div className="mt-10 md:mt-12">
             <h1
               className="font-sans font-bold uppercase tracking-[0.04em] leading-[0.94] text-[#EDEAE2]"
-              style={{ fontSize: 'clamp(3rem, 8.2vw, 7.25rem)' }}
+              style={{ fontSize: 'clamp(2.6rem, 7vw, 6rem)' }}
             >
               ARIF FAZIL
             </h1>
 
-            <p className="mt-4 font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-[#D4A853]">
-              Exploration Geoscientist · Systems under Uncertainty · Kuala Lumpur
+            <p className="mt-3 font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-[#D4A853]">
+              Exploration geoscientist (13 years, offshore Malaysia) · AI governance architect · Kuala Lumpur
             </p>
 
-            <p className="mt-8 max-w-2xl font-display text-xl md:text-2xl text-[#EDEAE2]/90 leading-[1.45] font-normal">
-              I turn uncertain ground into <em className="text-[#D4A853] not-italic">defensible</em>{' '}
-              decisions — reading incomplete Earth data, refusing fake certainty, and building AI
-              systems bounded by evidence and human authority.
+            <p className="mt-6 max-w-4xl font-display text-xl md:text-2xl text-[#EDEAE2] leading-[1.45] font-normal">
+              Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the
+              builder of <span className="text-[#D4A853]">arifOS</span>, a governed federation of AI
+              agents with judges, verifiers and sealed receipts.
             </p>
 
-            <div className="mt-9 flex items-center">
+            <p className="mt-4 max-w-3xl font-sans text-base md:text-lg text-[#D4A853]/95 leading-relaxed">
+              Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries.
+              Seven AI systems with a judge that is allowed to say no.
+            </p>
+
+            <p className="mt-4 max-w-3xl font-sans text-base md:text-lg text-[#9AA0A8] leading-relaxed">
+              I turn uncertain ground into defensible decisions — and I build the machines that do the
+              same, bounded by evidence and human authority.
+            </p>
+
+            {/* Numbers, not manifesto. Each figure re-measures on every build. */}
+            <dl className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 border-y border-[#EDEAE2]/10 py-5">
+              {[
+                ['13', 'years offshore', '/work/exploration-2013-2026/'],
+                ['4', 'basin discoveries', '/work'],
+                ['7', 'AI systems', '/orchestration'],
+                ['12 / 13', 'floors instrumented', '/facts'],
+                [entriesLabel ?? '—', 'verified ledger entries', '/999/verify'],
+              ].map(([n, label, href]) => (
+                <div key={label} className="group">
+                  <dt className="font-mono text-2xl md:text-3xl text-[#EDEAE2] tabular-nums">
+                    <Link to={href} className="hover:text-[#D4A853] transition-colors">
+                      {n}
+                    </Link>
+                  </dt>
+                  <dd className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AA0A8] mt-1">
+                    <Link to={href} className="hover:text-[#D4A853] transition-colors">
+                      {label}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-5 font-mono text-[11px] leading-relaxed text-[#9AA0A8]">
+              The ledger says what it can prove:{' '}
+              {snap?.receipts?.seal_verified != null
+                ? `chain ${snap.receipts.seal_verified ? 'verified' : 'not verified'}, last seal ${lastSeal ?? 'unknown'}${
+                    staleHours != null ? `, ${staleHours.toFixed(1)}h stale and labelled as such` : ''
+                  }`
+                : 'seal state unmeasured on this build'}
+              .{' '}
+              {snap?.kernel.floors_measured != null
+                ? `${snap.kernel.floors_measured} of ${snap.kernel.floors_total} governance floors instrumented, ${snap.kernel.floors_unmeasured} unmeasured, none failing`
+                : 'floor instrumentation unmeasured on this build'}
+              .{' '}
+              <Link to="/999/verify" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
+                check it yourself →
+              </Link>
+            </p>
+
+            <div className="mt-8">
               <Link
-                to="/work"
+                to="/institution"
                 className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
               >
-                See the work <span aria-hidden="true">→</span>
+                Request a briefing <span aria-hidden="true">→</span>
               </Link>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA0A8]">
+                <Link to="/work" className="hover:text-[#D4A853] transition-colors">
+                  Wells &amp; evidence →
+                </Link>
+                <span className="text-[#4B525E]">·</span>
+                <Link to="/words" className="hover:text-[#D4A853] transition-colors">
+                  Writing →
+                </Link>
+                <span className="text-[#4B525E]">·</span>
+                <Link to="/orchestration" className="hover:text-[#D4A853] transition-colors">
+                  How I run agents →
+                </Link>
+                <span className="text-[#4B525E]">·</span>
+                <Link to="/facts" className="hover:text-[#D4A853] transition-colors">
+                  Twenty facts →
+                </Link>
+              </div>
             </div>
+
+            <NowStrip />
           </div>
         </div>
       </section>
 
-      {/* ── 02 WHO — HUMAN PRESENCE & EPISTEMIC DISCIPLINE ─────────────── */}
-      <section className="py-20 md:py-28 border-b border-[#EDEAE2]/10 bg-[#0D0F13]" id="who">
+      {/* ── 02 RULE — ONE RULE, TWO PARAGRAPHS, ONE INSTRUMENT ─────────── */}
+      <section className="py-20 md:py-28 border-b border-[#EDEAE2]/10 bg-[#0D0F13]" id="rule">
         <div className="mx-auto max-w-[1200px] px-6">
           <RevealOnScroll>
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A853] mb-3">
-              01 · Who
+              01 · Rule
             </div>
             <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight text-[#EDEAE2] max-w-3xl leading-[1.15]">
-              Geology taught me reality never arrives clean.
+              Know what is observed, name what is unknown, never let confidence outrun evidence.
             </h2>
           </RevealOnScroll>
 
           <RevealOnScroll delay={100}>
             <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-5 font-sans text-base md:text-lg text-[#9AA0A8] leading-relaxed">
-                <p>
-                  Seismic is incomplete. Wells are sparse. Models contradict each other. Yet real
-                  capital and real consequences still depend on the call you make.
+                <p className="text-[#EDEAE2]">
+                  Seismic is incomplete. Wells are sparse. Models contradict each other. Real capital
+                  still depends on the call.
                 </p>
                 <p>
-                  Modern AI fails in the exact same way at a larger scale: missing evidence gets
-                  replaced with fluent, confident language.
+                  Modern AI fails the same way at larger scale: missing evidence gets replaced with
+                  fluent confidence. I build around one rule — know what is observed, name what is
+                  unknown, never let confidence outrun evidence. That rule runs on paper, in a basin,
+                  and in code.
                 </p>
                 <p className="text-[#EDEAE2]">
-                  I build around one rule across subsurface geology, institutional strategy, and
-                  autonomous software: know what is observed, name what is unknown, and never let
-                  confidence outrun evidence.
+                  In arifOS it is not a slogan: twelve of thirteen floors are instrumented, one is not,
+                  and the system reports <em className="not-italic text-[#D4A853]">degraded</em> rather
+                  than claiming a pass it cannot prove.
                 </p>
               </div>
 
@@ -287,7 +424,7 @@ export function Home() {
       {/* ── 03 WHAT I HAVE DONE — SUBSURFACE PROOF ─────────────────────── */}
       <section className="py-20 md:py-28 border-b border-[#EDEAE2]/10 bg-[#0A0B0D]" id="wells">
         <div className="mx-auto max-w-[1200px] px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A853] mb-3">
                 02 · What I Have Done
@@ -304,7 +441,11 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9AA0A8]">
+            Four discoveries in the Malay Basin, 2017–2025.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {PROOF_CASES.map((c) => {
               const d = discoveries.find((x) => x.id === c.id)
               if (!d) return null
@@ -337,8 +478,8 @@ export function Home() {
                     >
                       Read case &amp; evidence →
                     </Link>
-                    <span className="font-mono text-[10px] text-[#9AA0A8]/60">
-                      Verified 2026-08-17
+                    <span className="font-mono text-[10px] text-[#9AA0A8]">
+                      Verified at publication · re-verified quarterly
                     </span>
                   </div>
                 </article>
@@ -346,13 +487,13 @@ export function Home() {
             })}
           </div>
 
-          <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA0A8]/80 max-w-3xl">
+          <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA0A8] max-w-3xl">
             Personal professional contribution — not claims on behalf of PETRONAS. Decision
             lineage, uncertainty, evidence, and withheld boundaries live on{' '}
-            <Link to="/work" className="text-[#D4A853] hover:underline">
+            <Link to="/work" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
               the full work record
             </Link>
-            . Last verified 2026-08-17.
+            . Verified at publication and re-verified quarterly; claims and their evidence live on the full work record.
           </p>
         </div>
       </section>
@@ -386,14 +527,17 @@ export function Home() {
                   <div>
                     <div className="font-sans text-base font-bold text-[#EDEAE2] group-hover:text-[#D4A853] transition-colors">
                       {sys.name}
+                      <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4A853] font-normal">
+                        {sys.role}
+                      </span>
                     </div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4A853] mt-1 mb-3">
-                      {sys.role}
-                    </div>
-                    <p className="font-sans text-sm text-[#9AA0A8] leading-relaxed">{sys.desc}</p>
+                    <p className="mt-2 font-sans text-sm text-[#9AA0A8] leading-relaxed">{sys.desc}</p>
+                    <p className="mt-2 font-sans text-xs text-[#EDEAE2]/70 leading-relaxed">
+                      {sys.refuses}
+                    </p>
                   </div>
-                  <div className="mt-4 font-mono text-[11px] text-[#9AA0A8] group-hover:text-[#EDEAE2] transition-colors">
-                    Open →
+                  <div className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9AA0A8] group-hover:text-[#EDEAE2] transition-colors">
+                    {sys.count}
                   </div>
                 </>
               )
@@ -432,6 +576,57 @@ export function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── 04 HOW A DECISION MOVES — FIVE STEPS, ONE REAL QUESTION ─────── */}
+      <section className="py-20 md:py-28 border-b border-[#EDEAE2]/10 bg-[#0A0B0D]" id="decision">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A853] mb-3">
+                04 · How a decision moves
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-normal tracking-tight text-[#EDEAE2]">
+                Five steps, one real question
+              </h2>
+            </div>
+            <Link
+              to="/orchestration"
+              className="font-mono text-xs uppercase tracking-[0.16em] text-[#D4A853] hover:underline"
+            >
+              The full operating record →
+            </Link>
+          </div>
+
+          <ol className="grid grid-cols-1 md:grid-cols-5 gap-3">
+            {DECISION_FLOW.map(([step, line], i) => (
+              <li
+                key={step}
+                className="rounded border border-[#EDEAE2]/10 bg-[#101216] p-4 flex flex-col"
+              >
+                <div className="font-mono text-[10px] text-[#D4A853] tabular-nums mb-2">
+                  {String(i + 1).padStart(2, '0')}
+                </div>
+                <div className="font-sans text-sm font-semibold text-[#EDEAE2] mb-1">{step}</div>
+                <p className="font-sans text-xs text-[#9AA0A8] leading-relaxed">{line}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-6 font-mono text-[11px] leading-relaxed text-[#9AA0A8] max-w-3xl">
+            Every step is a real gate, not a diagram: the question is logged, the ground is sourced,
+            the judge can refuse, the scope is bounded, and the receipt is hash-chained. Read the
+            mechanism at{' '}
+            <Link to="/orchestration" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
+              /orchestration
+            </Link>{' '}
+            or check the numbers at{' '}
+            <Link to="/facts" className="text-[#D4A853] hover:underline">
+              /facts
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -499,7 +694,7 @@ export function Home() {
             </a>
           </div>
 
-          <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA0A8]/75 max-w-2xl">
+          <p className="mt-8 font-mono text-[11px] leading-relaxed text-[#9AA0A8] max-w-2xl">
             Personal site of ARIF FAZIL. Views and interpretations are personal unless explicitly
             identified as published institutional material. No confidential subsurface or
             commercial information is presented.

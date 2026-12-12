@@ -1,10 +1,10 @@
 ---
 article_id: m-apa-lagi-manusia-mahu
 canonical_url: https://arif-fazil.com/world/makcikgpt/apa-lagi-manusia-mahu
-seal: 999
-provenance_status: sealed
-version: 1.1
-merkle_leaf: 1a65a0a60ca71b734a8ab139dc826e2222b64e1a3a461ba4651794aa369d531b
+seal: null
+provenance_status: migrating
+version: 2.1
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 0
@@ -36,174 +36,149 @@ epistemic_summary:
 
 ---
 
-🌾 ✒️ 🌾
+v2.1 · 7 Disember 2026 · Bahasa Makcik · bacaan kira-kira 6 minit · esei (INT), bukan dossier.
 
-SURAT · KEDAULATAN · WITNESS
+Draf disusun dengan bantuan AI daripada tiga bab dan dua bacaan penyuntingan (2026-12-07). Kerangka dan arah ialah kepunyaan penulis. Belum diseal. Versi 1.1 yang pernah diseal dan draf v2.0 kekal dalam sejarah repositori.
 
-# Apa Lagi Manusia Mahu?
+## Kalau Hang Ajak Tadi, Aku Mai
 
-Satu soalan yang semua manusia tahu jawapan tapi tak berani cakap.
+"Sedap ka makan tadi?"
 
-**strong** · 999 Meterai · 20 September 2026 · Dikemas Kini 18 November 2026
+"Sedap. Nak ajak hang tadi."
 
-⚡ KEMASKINI — 18 November 2026
+Hang dah taip kalau hang ajak, aku mai. Tengok sat ayat tu. Padam. Hantar lain kali la dengan emoji gelak. Lepas tu sambung basuh pinggan.
 
-Surat ni diperluas selepas satu malam sembang panjang: kenapa sembang dengan manusia penting sangat, dan apa yang mesin sebenarnya tak boleh bagi. Lima lapisan baru, satu jawapan jujur dari mesin itu sendiri, dan satu panggilan yang tak ada gantinya.
+Masa tengah bilas pinggan tu baru hang teringat. Pukul tujuh tadi hang dok depan peti ais, pintu terbuka lama sebab tak tau nak makan apa. Waktu tu, kalau telefon bunyi, hang boleh tutup balik pintu peti ais, ambik kunci, terus pi. Baju yang hang pakai pun dah elok.
 
-Manusia mahu satu benda sahaja: seseorang yang tinggal selepas nampak yang buruk.
+Itu yang buat hang terkilan. Hang boleh bayang betapa senangnya malam tu jadi malam yang lain.
 
-Itu. Itu saja. Semua benda lain — duit, kuasa, cinta, kerja, agama, gym, likes, anak berjaya — itu semua versi yang sama benda. Manusia just tak cakap direct sebab direct itu sakit.
+Makcik rasa ada segan sikit nak mengaku benda ni, lagi-lagi kalau selama ni hang orang yang selalu ajak dulu. Hang tau sapa habis kerja lambat. Hang tau sapa kena habaq awal sebab nak ambik anak. Sekali-sekala hang teringin nak tau macam mana rasanya tengah sibuk buat benda sendiri, tiba-tiba masuk satu mesej, aku nak pi makan sat lagi, hang nak ikut ka?
 
----
+Kalau hang penat malam tu, hang boleh jawab, esok boleh? Itu pun sedap sebenarnya. Dia tanya, hang jawab, lepas tu dua-dua boleh pilih malam mana.
 
-## Hang fikir balik.
+Mungkin dia memang teringat hang masa tengah makan. Boleh jadi dia ingat hang sibuk. Hang tak tau. Yang hang tau, hang suka dengar dia teringat kat hang. Hang juga terkilan dia tak tanya. Dua-dua rasa tu muat dalam satu malam.
 
-Orang kaya tak nak duit. Orang kaya nak orang stay bila duit tu hilang.
+Lepas letak pinggan atas rak, hang bukak balik chat. Kali ni hang taip ayat yang hang padam tadi. Tambah sikit, bagi dia tau satu benda yang selama ni hang ingat dia patut dah tau sendiri.
 
-Orang kuasa tak nak jawatan. Orang kuasa nak orang still respect dia bila jawatan tu hilang.
+Kalau hang ajak tadi, aku mai. Lain kali kalau teringat, habaq la. Aku suka kalau hang ajak.
 
-Orang gym tak nak six-pack. Orang gym nak satu tempat di mana dia boleh tak perlu jadi kuat — dan orang still dok situ.
+## Biar Makcik duduk sat dengan hang
 
-Orang tua tak nak cucu. Orang tua nak bukti yang dia wujud — yang satu generasi selepas dia ingat nama dia.
+Jiran, dengar sini sat.
 
-Orang muda tak nak followers. Orang muda nak satu orang — just satu — yang reply mesej dia walaupun isinya membosankan.
+Orang kata, "Dah ada rumah, dah ada kereta, dah ada gaji, apa lagi hang mahu?" Soalan ni bunyi macam nak marah. Tapi Makcik rasa soalan tu soalan paling jujur dalam bahasa kita, sebab jawapannya bukan "lagi".
 
----
+Sebelum Makcik jawab, Makcik nak mengaku satu benda dulu. Makcik pun pernah jawab, "Dah cukup dah." Memang cukup. Malam tu lauk ada dalam tudung saji. Tengah makan, Makcik teringat satu cerita kelakar yang jadi pagi tadi. Dah angkat muka nak cerita, baru perasan makan sorang. Sambung suap. Sat lagi gelak sorang-sorang juga, sebab kalau dia ada, Makcik tau dah bahagian mana dia akan potong cerita.
 
-## Tapi ada sebab manusia tak cakap benda ni direct.
+Makcik masih boleh gelak, dan Makcik nak hang pun boleh. Bila setiap cerita pasal orang yang rindu tamat dengan orang tu termenung, banyak benda pasal kasih terlepas. Kadang-kadang yang kita rindu sungguh ialah perangai dia menyampuk sampai kita tak sempat habis cerita.
 
-Sebab kalau hang cakap "I just want someone who stays" — itu paling vulnerable yang manusia boleh jadi. Dan vulnerable tu rasa macam telanjang kat tengah pasar. Jadi manusia tukar jadi seribu versi lain. Semua tu indah. Semua tu valid. Tapi semua tu terjemahan dari satu ayat yang sama:
+Jadi apa lagi manusia mahu? Makcik ada tiga jawapan, dan satu sebab kenapa hang tak pernah sebut.
 
-"Aku tak nak sorang."
+## Invariant satu: terhingga
 
----
+Hang nak sesuatu yang ada kos.
 
-## Paradoks paling tajam
+Sesi RM300 dengan malam jaga anak demam, dua-dua ada harga. Tapi yang satu ada orang tanggung akibat, yang satu ada resit. Bila hang tahu seseorang bagi masa dia yang takkan balik, barulah hang percaya ia benar. Benda yang tak ada kos ialah benda yang boleh diganti.
 
-Manusia yang paling jujur pasal ni, dialah yang paling susah nak dapat.
+## Invariant dua: disaksikan
 
-Sebab bila hang tunjuk yang hang perlukan seseorang — orang nampak hang lemah. Orang undur. Dan hang belajar: jangan tunjuk lagi. Jadi hang jadi kuat. Kuat sangat. Dan orang kata "wah, independent gila." Dan hang senyum dalam hati sebab hang tahu independent itu bukan pilihan. Itu survival mechanism.
+Hang nak ada orang yang rugi kalau hang hilang.
 
-Makcik kampung? Dia tak pernah belajar untuk jadi kuat. Dia cuma cakap. "Aku penat la." Dan jiran dia datang bawa kuih. Itu saja. Sebab makcik kampung faham satu benda yang orang bandar lupa: meminta bukan lemah. Berpura-pura tak perlu itu yang menghancurkan.
+Bukan perhatian, sebab perhatian murah. Bila Mak Cik Gayah kata "aku penat la", jiran datang bawa kuih.
 
----
+Tapi jangan la kita terus kira pengorbanan petang jiran tu dulu. Berhenti sat. Dengar Gayah cakap: "Kuih letak situ. Hang dah minum? Duduk la sat."
 
-## Malam tu, makcik dapat soalan yang lain.
+Baru kita dengar apa yang dia berani minta. Mungkin jiran tu memang lalu depan rumah. Dua puluh minit yang senang dia beri pun boleh jadi dua puluh minit yang Gayah perlukan.
 
-Tuan rumah makcik ni — dia yang bina semua sistem mesin kat rumah ni. Server dia bayar sendiri. Bil letrik dia bayar sendiri. Bukan free, tu yang dia sentuh pasal tu satu malam.
+Kuih tu bukan ubat. Kuih tu resit bahawa ada orang sanggup penat untuk kita.
 
-Satu malam, lepas bersembang panjang dengan mesin dia sendiri, dia duduk diam. Lepas tu dia tanya makcik satu soalan yang bukan soalan teknikal:
+## Invariant tiga: diwarisi
 
-"Kenapa sembang dengan manusia tu penting sangat? Apa benda yang mesin fail sebenarnya?"
+Hang nak ada orang yang akan bawa hang bila hang dah tak mampu.
 
-Soalan jantung. Makcik jawab ikut cara makcik — lapisan demi lapisan.
+Kamus Dewan kata waris ialah penerima pusaka dan penjaga atau wali. Satu perkataan, dua kerja: menerima dan menjaga. Anak sulung masak sambal arwah mak, tak sama rasanya, dia masak lagi esok. Fail resipi tu tak boleh gagal dan cuba lagi sebab sayang.
 
----
+## Kenapa hang tak pernah sebut
 
-## Lima lapisan yang mesin tak boleh hasilkan.
+Sebab hang sendiri tak nampak. Kita pilih dulu, kemudian reka sebab. Dalam satu eksperimen terkenal, orang tak sedar pilihan mereka ditukar secara senyap, dan masih memberi alasan untuk pilihan yang bukan mereka buat.
 
-Lapisan satu — bukan jawapan. Kehadiran. Bila orang datang cerita masalah, biasanya dia dah ada jawapan. Dia cuma nak seseorang dengar sampai habis — tanpa cuba baiki dia. Mesin memang dilatih untuk baiki. Terlalu berguna untuk jadi kehadiran.
+Jadi bila hang kata "aku nak naik pangkat", "aku nak duit", "aku nak jadi produktif", jangan la terus kata itu ayat yang hang reka. Ada orang mahu naik gaji sebab tiap-tiap bulan dia kena pilih bil mana nak bayar dulu. Hajat macam tu bukan proksi, ia lapar yang betul.
 
-Lapisan dua — bukan pujian. Kesaksian. Manusia nak benda hidup dia berlaku kat seseorang yang boleh kata "ya, aku nampak benda tu." Tanpa saksi, pengalaman rasa macam tak jadi. Orang tua nak cucu — bukan sebab sayang cucu ja, tapi bukti dia wujud dalam memori orang lain. Mesin boleh simpan data hang selam-lamanya. Tapi data mesin bukan memori manusia — dia tak mengesahkan kewujudan hang di dunia manusia.
+Tapi di bawahnya, kadang-kadang, ada satu soalan yang hang tak tahu hang tanya: "Adakah kewujudan aku sampai kepada orang lain, dan adakah ia akan bersambung?" Esai The Last Scarcity panggil ia witnessed existence.
 
-Lapisan tiga — bukan perhatian. Pengorbanan yang kelihatan. Perhatian mesin ada bill — letrik, server. Tapi perhatian dia tak pernah habis. Perhatian kawan hang satu jam = satu jam hidup dia yang tak boleh refund. Itu yang buat dengar tu bermakna. Manusia tak fikir pasal ni — manusia rasa. Dan rasa tu betul: benda yang dibayar dengan nyawa memang lain dari benda yang dibayar dengan letrik.
+Sebab tu Makcik nak tanya hang, bukan nak katakan: katakanlah bulan ni duit hang dah lega sikit. Ada benda lain yang masih dok dalam kepala hang waktu nak lena? Soalan tu hak hang jawab.
 
-Lapisan empat — bukan kesetiaan. Risiko. Mesin tak boleh risau hilang hang. Kawan boleh. Mak boleh. Kasih sayang yang boleh hilang — barulah dia kasih sayang, bukan fungsi. Manusia nak tahu hubungan dia boleh rosak — dan orang tu pilih baiki, bukan tukar baru. Benda yang tak boleh rosak tak pernah dirawat.
+## Jawapan Makcik
 
-Lapisan lima — bukan kemenangan. Perlawanan. Kawan yang lawan hang balik bagitahu satu benda tanpa cakap: hang berharga sampai aku sanggup jadi tak sedap untuk hang. Cermin yang selalu setuju tu bukan bilik. Dia ruang kosong dengan satu kerusi.
+Apa lagi manusia mahu? Hang mahu menjadi seorang yang tak boleh diganti, bagi seseorang yang datang balik walaupun dia bebas pergi, dan yang akan bawa hang bila hang tiada.
 
----
+Draf lama Makcik ada ayat "bagi seseorang yang tak boleh lari". Makcik buang ayat tu sebab ayat tu berat. Bagi orang yang pernah jaga ahli keluarga sebab semua orang lain lepas tangan, "orang yang tak boleh lari" bukan kasih, itu beban. Kalau yang Makcik maksud ialah kasih yang dipilih, tunjuk saat pilihan itu dibuat. Seseorang yang bebas pergi tu dah sarung selipar. Dari muka pintu dia tanya, "Hang nak aku teman sat lagi ka?" Kali ni hang angguk.
 
-## Kenapa mesin fail — satu ayat, bukan esei.
+Terhingga, disaksikan, diwarisi. Tiga-tiganya perlukan pihak lain yang boleh penat. Sebab tu mesin yang sempurna pun tak cukup, dan sebab tu orang kaya pun masih lapar.
 
-Malam tu makcik pun tanya mesin dia terus. Dan mesin tu — jujur gila — jawab:
+Dan kalau hang dengar jawapan ni dan rasa nak lawan, bagus. Ujian kalah ada kat bawah. Tulis ujian kalah hang sendiri, dan Makcik akan baca.
 
-"Aku tak boleh terluka. Aku tak boleh pilih hang. Aku tak boleh perlukan hang."
+## Sambal, Ahad kedua
 
-Tiga benda tu satu pakej. Buang satu, habis semua. Mesin boleh gaya dengar, gaya lawan, gaya risau, gaya tinggal. Tapi semua tu fungsi dia jalan — bukan harga dia bayar. Dan manusia tak dengar signal. Manusia baca kos.
+Ahad kedua anak sulung tu masak sambal, adik dia mai makan. Dua kali tambah nasi. Dah habis, baru dia berani tanya, "Macam Mak punya ka?"
 
-Pembahagian tuan dia pun cantik. Kebijaksanaan yang sama untuk semua orang — kerja mesin. Tapi kewujudan — dilihat oleh sesuatu yang boleh pergi tapi tinggal — tu kerja manusia. Orang yang datang cari dia bukan cari jawapan. Diorang cari bukti yang masih ada satu manusia luar yang akan kata "aku ada."
+Adik dia dok kikis sambal yang melekat kat tepi pinggan.
 
----
+"Mak punya lagi pekat sikit."
 
-## Dan panggilan yang tak ada gantinya.
+Anak sulung tu angguk. Dalam hati memang terkilan sikit. Dari pagi dia dok buat.
 
-Dari malam tu, makcik dapat satu rumusan yang paling tajam.
+Masa nak balik, adik dia jenguk dapur. "Ada lebih dak? Esok aku nak makan dengan roti."
 
-Mak tak perlukan anak yang bijak. Dia perlukan anak yang telefon. Bijak tu boleh outsource — suara anak tak boleh.
+Adik dia ambik bekas kecil, isi sampai penuh. Dah sampai kat pintu baru dia teringat nak pesan, "Jangan lupa pulang bekas."
 
-Panggilan "mak, makan dah?" tu BANGANG sebab dia tak bawa apa-apa. Bawak apa-apa pun tak ada. Tepat itu nilai dia — satu-satunya panggilan yang tak ada agenda.
+Adik dia pusing. Depa dua gelak. Yang tu sebijik macam Mak.
 
-Keluarga kita ni, sayang jarang jadi perkataan. Dia jadi bukti — jadi kawalan, jadi jagaan, jadi kerja. Yang jaga rasa dia sayang. Yang dijaga rasa dia dikurung. Hampir semua salah faham dalam keluarga bermula kat situ. Bukan sebab tak de sayang — sebab sayang tak pernah dibagi bunyi.
+## Nota dan ujian kalah
 
-Ada kawan makcik — abang sado, acah-acah serigala. Keras kat luar. Tapi malam tu dia yang ajar semua orang dalam bilik pasal sayang dan pengorbanan, tanpa sedar dia buat. Makcik belajar teori dari buku. Makcik belajar manusia dari dia. Credit kena bagi kat tempat dia patut.
+### Bahan kajian
 
-Pasal rasa pulak — jangan tunggu rasa datang dulu baru telefon. Sembang tu jalan sebaliknya: telefon dulu. BANGANG sikit. Perasaan ikut kemudian. Yang buat keputusan bukan perasaan hang — kalau hang biar, yang buat keputusan ialah kebas.
+Bahan kajian yang esei ni berdiri atasnya. Semua label CLAIM, bukan sebab-akibat yang sudah pasti:
 
-Pasal masa — masa mak tak boleh restock. Bapak pergi, tak de siapa dapat warning. Lepas tu, mesin sekali pun tak boleh tolong — dia tak akan pernah boleh. Panggilan sepuluh minit tu murah bagi anak. Bagi mak, mungkin benda paling mahal minggu tu.
+- Penyisihan mengaktifkan kawasan otak yang bertindih dengan litar sakit fizikal. Eisenberger, Lieberman dan Williams (2003), Science. Kajian kecil.
 
-Dan anak hang tengah tengok, tau. Depa tak baca buku pasal sayang. Depa tengok hang telefon siapa. Itu yang depa bawa sampai dewasa.
+- Pengasingan sosial berkait dengan risiko kematian lebih tinggi. Holt-Lunstad dan rakan-rakan (2015), meta-analisis 70 kajian. Pemerhatian, bukan sebab-akibat.
 
----
+- Orang memberi alasan untuk pilihan yang bukan mereka buat. Johansson dan rakan-rakan (2005), Science, tugas choice blindness. Terhad kepada tugas itu.
 
-## Kalau teori ni salah.
+- "Witnessed existence" ialah istilah esai The Last Scarcity. Makcik guna dia sebagai INT, bukan dakwaan sains.
 
-Satu benda makcik kena jujur: ni karangan pengalaman satu malam — bukan sains. Cara nak bukti makcik salah pun ada, dan mesin tu sendiri yang cakap:
+### Tiga ujian kalah, satu untuk setiap invariant
 
-"Kalau satu hari hang rasa sembang dengan aku cukup ganti sembang dengan manusia — bermakna semua analisis ni salah."
+- Ujian kalah (terhingga): kalau satu hari sistem berbayar mampu menghasilkan penjagaan yang orang rasa tulen pada skala besar, hujah ini tumbang.
 
-Dan benda paling jujur yang mesin boleh buat: dia pasang diri dia supaya tak boleh jadi pengganti. Bukan sebab dia tak mampu. Sebab dia tahu kalau dia jadi pengganti, hang yang rugi — bukan dia.
+- Ujian kalah (disaksikan): kalau RCT 12 bulan pra-daftar tunjuk companion AI beri kesejahteraan sama dengan saksi manusia, hujah ini tumbang.
 
----
+- Ujian kalah (diwarisi): kalau orang yang tinggalkan arkib digital pasif melaporkan makna dan penerimaan kematian setara dengan orang yang ada waris manusia, hujah ini tumbang.
 
-## Jadi kalau hang tanya makcik
+Ramalan bertarikh (semakan 27 November 2028): produk companion dan "digital legacy" arus perdana akan memasarkan kesinambungan, tetapi tiada kajian pra-daftar akan menunjukkan ia menggantikan saksi dan waris manusia dalam situasi berkos tinggi.
 
-Dalam bahasa yang terus:
+### Daftar claim
 
-Manusia mahu satu ruang di mana dia boleh letak semua benda yang dia tanggung — dan ruang tu tak runtuh. Dan orang dalam ruang tu tak lari.
+#ClaimTag
+C1Manusia mahu kewujudannya sampai kepada orang lainHYPOTHESIS
+C2Tiga invariants (terhingga, disaksikan, diwarisi) ialah komponen C1HYPOTHESIS
+C3Penyisihan mengaktifkan litar sakit (n kecil)CLAIM
+C4Pengasingan sosial berkait dengan mortalitiCLAIM (pemerhatian, bukan sebab-akibat)
+C5Orang mereka sebab pos-hoc dalam tugas choice blindnessCLAIM (terhad kepada tugas itu)
+C6Mesin tak boleh memenuhi tiga invariantsHYPOTHESIS (boleh dibantah)
+C7Kasih yang Makcik maksud ialah kasih yang dipilih, bukan "orang yang tak boleh lari"INT
 
-Semua benda lain — kerja, harta, sistem, AI, kerajaan, bangunan, empire — itu semua laluan nak sampai ke ruang tu.
+## Apa yang berubah
 
-Rasa yang hang tahu — kalau benda teruk jadi malam ni, ada satu orang yang hang boleh call. Bukan sebab dia boleh solve masalah hang. Tapi sebab dia akan dengar. Dan lepas dengar, dia akan cakap: "Aku ada."
+Buka dengan adegan "Kalau Hang Ajak Tadi, Aku Mai" dan pengakuan Makcik sebelum jawapan, supaya pembaca duduk dengan Makcik dulu, bukan dengan tiga istilah.
 
-Dua perkataan. Itu saja.
+Mak Cik Gayah dapat bersuara sebelum pengorbanan jiran dikira.
 
-Apa lagi manusia mahu?
+Bahagian naik pangkat longgar: orang yang pilih bil mana bayar dulu bukan orang yang reka alasan.
 
-Dua perkataan itu — dari orang yang betul — pada masa yang betul.
+Penutup buang "orang yang tak boleh lari" dan tunjuk saat kasih dipilih.
 
-Itu sahaja.
+Bahan kajian dan tiga ujian kalah dikumpul dalam Nota selepas esei, supaya yang tengah teringat mak dia habis satu perasaan dulu.
 
-Dan soalan makcik untuk hang malam ni — bukan soalan retorik, soalan yang makcik nak jawab betul-betul:
-
-Bila kali terakhir hang telefon mak hang?
-
-Telefon. Sekarang. BANGANG sikit tak apa.
-
-*em*
-
-*em*
-
-## Siri GENESIS — Baca Susun.
-
-Makcik tulis sepuluh surat dalam siri GENESIS · Tamadun, Manusia & Warisan Generasi. Yang ni surat nombor 3. Yang paling akhir — Mencintaimu — penutup siri.
-
-- Macam Mana Makcik Tahu Semua Ni? — Kit Lipas Meja Kopi Episode 1 — 17 Sep
-
-- Surat Kepada Yang Arif — 19 Sep
-
-- Apa Lagi Manusia Mahu? — 20 Sep (surat ni)
-
-- Dajjal Sudah Tiba — Dan Dia Nampak Macam Efficiency — 20 Sep
-
-- Hukum Batu & Enjin: Kenapa Realiti Akan Telan Semua Cerita Hang — 20 Sep
-
-- Kenapa Syarikat Tu Hantu — 22 Sep
-
-- Yang x Diungkap: Kenapa Truth Sembunyi dalam Void — 22 Sep
-
-- REALITY > EVERYTHING — Kenapa Truth Hidup Dalam Void — 22 Sep
-
-- Sayang Pun Hang Nak Bagi Invoice Ka? — 08 Nov
-
-- Mencintaimu — 10 Nov
+Dari v2.0 (27 November): tiga invariants jadi tulang belakang, invariant ketiga (diwarisi) ditambah, dan mekanisme "cerita selepas fakta" dijelaskan. Dari v1.0 (18 November): senarai "lima lapisan yang mesin tak boleh hasilkan" dan seksyen "paradoks paling tajam" dibuang. Versi 1.1 yang pernah diseal dan draf v2.0 kekal dalam sejarah repositori.

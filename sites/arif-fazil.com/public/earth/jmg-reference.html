@@ -1,36 +1,156 @@
 <!doctype html>
-<html lang="en">
+<!-- page: earth/jmg-reference v2 · arif-fazil.com/earth/jmg-reference.html · zen 2026-12-09 (SITE_CONSTITUTION RULE 1, RULE 2, RULE 5)
+     content-marker: jmg-reference-map-Φ leaflet-viewer-Φ · base map swapped to OpenStreetMap raster 2026-12-09 (CARTO basemaps are key-gated) -->
+<html lang="en" data-ring="ORGAN" data-organ="geox">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JMG MyGEMS 1:500,000 Bedrock — Malaysia (reference viewer)</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>JMG MyGEMS bedrock of Malaysia, 1:500,000 — reference map | Arif Fazil</title>
+<meta name="description" content="The JMG MyGEMS 1:500,000 bedrock map of Malaysia, shown live from JMG’s own server in a reference viewer. Nothing is copied or re-hosted.">
+<link rel="canonical" href="https://arif-fazil.com/earth/jmg-reference.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JMG MyGEMS bedrock of Malaysia, 1:500,000 — reference map | Arif Fazil">
+<meta property="og:description" content="The JMG MyGEMS 1:500,000 bedrock map of Malaysia, shown live from JMG’s own server in a reference viewer. Nothing is copied or re-hosted.">
+<meta property="og:url" content="https://arif-fazil.com/earth/jmg-reference.html">
+<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
+<link rel="stylesheet" href="/_shared/fed-nav.css">
+<link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
+<link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
+<link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209e">
 <style>
-  html,body{margin:0;height:100%;background:#0a0b0d;color:#e8eefc;font-family:system-ui,sans-serif}
-  #map{position:absolute;inset:0}
-  #hud{position:absolute;z-index:1000;top:12px;left:12px;max-width:360px;background:rgba(10,11,13,.88);
-       border:1px solid rgba(201,162,39,.35);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.45}
-  #hud b{color:#c9a227}
-  #hud a{color:#7aa7ff}
-  .tag{display:inline-block;margin-top:6px;padding:2px 7px;border-radius:999px;background:rgba(201,162,39,.15);
-       border:1px solid rgba(201,162,39,.35);color:#c9a227;font-size:11px}
+  /* jmg-reference · a Leaflet map as the one loud element. Shell = /earth/earth-family-coat.css.
+     No private palette: the viewer's colours are shared tokens. */
+  html, body { margin: 0; overflow-x: clip; }
+  body { background: var(--earth-paper); color: var(--earth-ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; }
+  .bleed { width: 100vw; margin-left: calc(50% - 50vw); }
+  #map { position: relative; height: clamp(440px, 78vh, 820px); background: var(--earth-paper); z-index: 1; }
+  /* The base map is darkened in the tile pane only: the JMG image sits in the overlay pane and keeps its true colours. */
+  #map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(.22) brightness(.8) contrast(1.02); }
+  @media (max-width: 560px) { #map { height: clamp(400px, 66vh, 560px); } }
+  #hud { max-width: var(--col); margin: 14px auto 48px; padding: 0 24px; font-size: 14px; line-height: 1.5; color: var(--earth-ink-soft); }
+  @media (max-width: 800px) { #hud { padding: 0 16px; } }
+  #hud b { color: var(--earth-ink); }
+  #hud a { color: var(--earth-ink-soft); text-decoration-color: var(--earth-ember); text-underline-offset: 3px; }
+  #hud a:hover { color: var(--earth-ink); }
+  #hud div { color: var(--earth-ember) !important; margin-top: 8px; }
+  .tag { font-family: var(--mono); font-size: 12.5px; color: var(--earth-ink-soft); }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "JMG MyGEMS bedrock of Malaysia, 1:500,000 — reference map | Arif Fazil",
+      "url": "https://arif-fazil.com/earth/jmg-reference.html",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": "arif-fazil.com", "url": "https://arif-fazil.com/" },
+      "author": { "@type": "Person", "name": "Muhammad Arif bin Fazil", "url": "https://arif-fazil.com/" },
+      "description": "The JMG MyGEMS 1:500,000 bedrock map of Malaysia, shown live from JMG’s own server in a reference viewer."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": "https://arif-fazil.com/earth/", "name": "Earth" },
+        { "@type": "ListItem", "position": 2, "item": "https://arif-fazil.com/earth/jmg-reference.html", "name": "JMG reference map" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<div id="map"></div>
-<div id="hud">
-  <b>JMG MyGEMS · 1:500,000 bedrock</b><br>
-  Live reference image served by <code>mygems.jmg.gov.my</code> (Jabatan Mineral dan Geosains Malaysia).
-  Nothing is copied or re-hosted here — the browser fetches the image from JMG.<br>
-  <span class="tag">SOURCE: JMG MyGEMS</span>
-  <span class="tag">BBOX 99.5,0.8,119.5,7.5</span><br>
-  <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">Open official JMG viewer ↗</a>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ══ CANONICAL FEDERATION NAVBAR (ALIGNED WITH ALL SURFACES) ══ -->
+<div id="fed-nav-root"></div>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/about">About</a>
+      <a href="/work">Work</a>
+      <a href="/earth" aria-current="page">Earth</a>
+      <a href="/words">Writing</a>
+      <a href="/world">World</a>
+    </nav>
+  </header>
+</noscript>
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
+
+
+<!-- ══ EARTH FAMILY RAIL · one list, same items and order on every Earth page ══ -->
+<nav class="earth-room-nav" id="earthNav" aria-label="Earth pages">
+  <button type="button" class="earth-nav-toggle" aria-expanded="false" aria-controls="earthNavList">Earth pages <b>JMG reference map</b></button>
+  <ul class="earth-nav-list" id="earthNavList">
+    <li><a href="/earth/malay-basin/">Malay Basin</a></li>
+    <li><a href="/earth/malay-basin-cross-section.html">Malay section</a></li>
+    <li><a href="/earth/kinabalu-basin/">Kinabalu Basin</a></li>
+    <li><a href="/earth/kinabalu-cross-section.html">Sabah section</a></li>
+    <li><a href="/earth/borneo-sections.html">NW Borneo</a></li>
+    <li><a href="/earth/sabah-observatory/">Observatory</a></li>
+    <li><a href="/earth/macrostrat-ingestion/">Bedrock & faults</a></li>
+    <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
+    <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
+  </ul>
+</nav>
+<nav class="earth-sibling-nav" aria-label="Page navigation">
+  <a class="earth-back" href="/earth/">Back to Earth</a>
+</nav>
+<script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
+
+
+<main id="main-content">
+
+  <header class="page-head family-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/earth/">Earth</a><span aria-hidden="true">›</span><span aria-current="page">JMG reference map</span>
+    </nav>
+    <p class="kicker">Reference viewer</p>
+    <h1>JMG MyGEMS bedrock of Malaysia, 1:500,000</h1>
+    <p class="lede">Live reference image served by <code>mygems.jmg.gov.my</code> (Jabatan Mineral dan Geosains Malaysia). Nothing is copied or re-hosted here — the browser fetches the image from JMG.</p>
+  </header>
+
+  <section class="bleed" aria-label="JMG MyGEMS bedrock reference map">
+    <div id="map"></div>
+  </section>
+
+  <div id="hud">
+    <b>JMG MyGEMS · 1:500,000 bedrock</b><br>
+    <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">Open official JMG viewer ↗</a>
+  </div>
+
+  <section id="data-sources" class="ds-block band family-wrap" aria-labelledby="dsv-k">
+    <h2 class="kicker" id="dsv-k">Data sources &amp; verification</h2>
+    <p><b>Sources.</b> JMG MyGEMS (Jabatan Mineral dan Geosains Malaysia), asked for each view at run time: the 1:500,000 bedrock reference image, served live by mygems.jmg.gov.my.</p>
+    <p><b>Labels.</b> Measured means read from a published source or a public dataset. Derived means computed from published values. Interpreted means an interpretation, such as a published one adopted here. Schematic means illustrative geometry only.</p>
+    <p><b>Limits.</b> Nothing is copied or re-hosted here — the browser fetches the image from JMG.</p>
+    <p><b>This version.</b> Layout rebuilt on 2026-12-09; the geological content was compared with the previous version and nothing geological was changed.</p>
+  </section>
+
+</main>
+
+<footer class="earth-footer">
+  <div class="doctrine">DITEMPA BUKAN DIBERI</div>
+  <p>Source: JMG MyGEMS (Jabatan Mineral dan Geosains Malaysia), asked for each view at run time. Nothing is copied or re-hosted here.</p>
+  <details class="audit-drawer" data-tier="LIVE">
+    <summary>Data sources &amp; verification</summary>
+    <div class="audit-body">
+      <p>Live reference image served by <code>mygems.jmg.gov.my</code> (Jabatan Mineral dan Geosains Malaysia). Nothing is copied or re-hosted here — the browser fetches the image from JMG.</p>
+      <p><span class="tag">SOURCE: JMG MyGEMS</span> · <span class="tag">BBOX 99.5,0.8,119.5,7.5</span></p>
+    </div>
+  </details>
+</footer>
+
+<script src="/_shared/leaflet/leaflet.js"></script>
 <script>
 const map = L.map('map', {zoomControl:true, preferCanvas:true}).setView([4.2,109.5],6);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:12
+// Base map: OpenStreetMap's own raster tiles — keyless, attributed. CARTO's basemaps now need an
+// API key: they answer HTTP 200 with an "API KEY REQUIRED" watermark on every tile.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom:12
 }).addTo(map);
 
 const BBOX = [0.8, 99.5, 7.5, 119.5]; // south, west, north, east
@@ -42,8 +162,22 @@ const jmg = L.imageOverlay(img, [[BBOX[0],BBOX[1]],[BBOX[2],BBOX[3]]], {
 }).addTo(map);
 
 map.fitBounds([[BBOX[0],BBOX[1]],[BBOX[2],BBOX[3]]]);
-jmg.on('error', ()=>document.getElementById('hud').insertAdjacentHTML('beforeend',
-  '<div style="color:#ff8a8a;margin-top:8px">JMG image failed to load (server may block this referer).</div>'));
+jmg.on('error', async ()=>{
+  // Measure the cause instead of guessing it: ArcGIS gates with HTTP 200 + {"error":{"code":499,"message":"Token Required"}}.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let why = "JMG image failed to load and the service did not answer its metadata probe.";
+  try {
+    const r = await fetch(SVC.replace(/\/export$/, "") + "?f=json");
+    const j = await r.json();
+    if (j && j.error) {
+      why = `JMG MyGEMS now requires a token (code ${esc(j.error.code ?? "?")}: ${esc(j.error.message || "error")}). The live reference image cannot be loaded. Nothing is re-hosted here.`;
+    } else if (j && j.name) {
+      why = "JMG service answered its metadata but the image did not load.";
+    }
+  } catch (e) { /* keep the default message */ }
+  document.getElementById('hud').insertAdjacentHTML("beforeend",
+    `<div style="color:#ff8a8a;margin-top:8px">${why}</div>`);
+});
 </script>
 </body>
 </html>

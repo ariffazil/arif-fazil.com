@@ -4,17 +4,23 @@
 class: operational_sot
 binding: true_for_site_agents
 not: kernel_SEAL
-as_of: 2026-09-13
+as_of: 2026-12-07
 ```
 
 AAA agents execute this site through a **capability fabric**, not one giant web-builder prompt.
 
-**Pipeline:** brief → architecture → implement → render → test → audit → review → Git evidence → approved deploy → post-deploy verify.
+**Pipeline:** brief → architecture → implement → render → test → audit → review → Git evidence → approved deploy → post-deploy verify (`parity` + `browser`).
 
 MCP connects. It does not govern. arifOS + human approval govern.
 
-Canonical load: skill `AGI-agentic-web-delivery` + `FORGE-agentic-web-builder`.
-Always first: `python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor`
+Canonical web skills (4 clear owners, no guessing):
+- `agi-agentic-web-delivery` — front-door orchestration, governance tiers, DONE criteria
+- `forge-agentic-web-builder` — build, additive deploy, split-root repair, origin parity
+- `arif-sites-ops` — site constitution, `site-preflight.py` gate, pitfall ledger
+- `browser-playwright-runner` — KVM8 `/usr/bin/google-chrome --no-sandbox` verification
+
+Always first (and after deploy with `--full`):
+`python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor --full`
 
 ## Orthogonal axes (do not collapse)
 
@@ -28,19 +34,20 @@ Always first: `python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor`
 | Consequence | Cost | read-only → worktree → commit → `make deploy` minus Caddy → Caddy T3 |
 | Tool | Adapter | Git, Playwright, `web_zen`, A-FORGE `forge_web_zen`, GitHub MCP |
 
-## Live public doors (2026-09-13)
+## Live public doors (2026-12-07)
 
 Do **not** invent `/engage` or `/agent` until Caddy is named. Those paths are explicit 17-byte 404.
 
 | Job | Live path |
 |---|---|
-| Human L1 | `/` |
-| Who | `/about` |
-| GEOX | `/earth` |
+| Human L1 | `/` (`/about`, `/work/`, `/facts`) |
+| GEOX | `/earth/` (`https://geox.arif-fazil.com/`) |
+| WELL | `https://well.arif-fazil.com/` (`/health`, `/mcp`, `/llms.txt`) |
 | arifOS | `/arifos/` |
-| Briefing / institution | `/institution/` |
-| Agent start-here | `/human` (static HTML + `/human.md`; not the SPA shell) |
-| Machine map | `/llms.txt` |
+| Briefing / institution | `/institution/` (split-root `/var/www/html/institution/`) |
+| Proof / verification | `/999/` |
+| Agent start-here | `/human/` (split-root `/var/www/html/human/index.html` + `/human.md`) |
+| Machine map | `/llms.txt` (split-root `/var/www/html/llms.txt`) |
 | Agent JSON | `/.well-known/agent.json` |
 | Public A2A | `/a2a` **HOLD 404** |
 

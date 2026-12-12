@@ -35,7 +35,7 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sans text-sm text-[#9AA0A8]">
               {presenceLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors">
+                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3">
                     {l.label}
                   </a>
                 </li>
@@ -51,7 +51,7 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sans text-sm text-[#9AA0A8]">
               {workLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors">
+                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3">
                     {l.label}
                   </a>
                 </li>
@@ -69,7 +69,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="hover:text-[#EDEAE2] transition-colors"
+                    className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3"
                     {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {l.label}

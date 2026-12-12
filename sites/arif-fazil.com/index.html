@@ -52,12 +52,26 @@
           "name": "Muhammad Arif bin Fazil",
           "alternateName": "Arif Fazil",
           "url": "https://arif-fazil.com",
-          "jobTitle": "Exploration Geoscientist",
+          "jobTitle": "Exploration Geoscientist & AI Governance Architect",
           "nationality": "Malaysian",
-          "description": "Turns uncertain Earth data into defensible decisions. Builds AI systems bounded by evidence and human authority.",
+          "description": "Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts.",
+          "knowsAbout": [
+            "Exploration geoscience",
+            "Malay Basin geology",
+            "Seismic interpretation",
+            "Well log correlation",
+            "Volumetric assessment",
+            "AI agent governance",
+            "Constitutional AI systems",
+            "Model Context Protocol",
+            "Evidence-bound decision making"
+          ],
           "sameAs": [
             "https://github.com/ariffazil",
-            "https://t.me/ariffazil"
+            "https://www.linkedin.com/in/arif-fazil",
+            "https://t.me/ariffazil",
+            "https://arifos.arif-fazil.com/",
+            "https://aaa.arif-fazil.com/"
           ]
         },
         {
@@ -76,15 +90,16 @@
     </script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,700,800&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>Ψ</text></svg>" />
 
-    <!-- arifOS WebMCP Surface — Tier 2 Agent Tool Registration -->
-    <script src="/_shared/webmcp/arifos-webmcp-adapter.js"></script>
+    <!-- arifOS WebMCP Surface — Tier 2 Agent Tool Registration (deferred: non-blocking) -->
+    <script defer src="/_shared/webmcp/arifos-webmcp-adapter.js"></script>
     <script>
-      (function () {
+      window.addEventListener('DOMContentLoaded', function () {
         if (typeof window.arifosWebMCP === 'undefined') return;
 
         arifosWebMCP.registerReadonly(
@@ -130,9 +145,9 @@
             return await res.json();
           }
         );
-      })();
+      });
     </script>
-    <link rel="alternate" type="application/rss+xml" title="MakcikGPT — Civic Intelligence" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Tulisan peribadi — Arif Fazil" href="/feed.xml" />
     <script type="module" src="/src/main.tsx"></script>
       <!-- Agentic Resource Discovery (ARD v0.91 / Lighthouse 13.5) -->
     <link rel="ard" type="application/json" href="/.well-known/ard.json" />
@@ -142,20 +157,24 @@
     <a href="#main-content" class="sr-only">Skip to content</a>
     <noscript>
       <main id="main-content" data-noscript-fallback="true" style="padding:2rem;max-width:48rem;margin:0 auto;font-family:sans-serif;color:#EDEAE2;background:#0A0B0D;">
-        <h1>Arif Fazil</h1>
-        <p>I turn uncertain Earth data into defensible decisions — and build AI systems that stay bounded by evidence and human authority.</p>
+        <h1>Arif Fazil — Exploration Geoscientist &amp; AI Governance Architect, Kuala Lumpur</h1>
+        <p>Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts.</p>
+        <p>Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries. Seven AI systems with a judge that is allowed to say no.</p>
         <h2>Doors</h2>
         <ul>
           <li><a href="/about" style="color:#E4572E;">About</a></li>
           <li><a href="/earth" style="color:#E4572E;">Earth</a></li>
-          <li><a href="/economics/" style="color:#E4572E;">Economics</a></li>
-          <li><a href="/words" style="color:#E4572E;">Words</a></li>
-          <li><a href="/world/makcikgpt/" style="color:#E4572E;">MakcikGPT</a></li>
-          <li><a href="/world" style="color:#E4572E;">World</a></li>
           <li><a href="/work" style="color:#E4572E;">Work</a></li>
+          <li><a href="/words" style="color:#E4572E;">Words</a></li>
+          <li><a href="/world" style="color:#E4572E;">World</a></li>
+          <li><a href="/orchestration" style="color:#E4572E;">Orchestration</a></li>
+          <li><a href="/facts" style="color:#E4572E;">Facts</a></li>
         </ul>
         <p><a href="/institution/" style="color:#E4572E;">Request a briefing</a> — professional conversation path.</p>
-        <p>Agents: start at <a href="/human" style="color:#E4572E;">/human</a> and <a href="/llms.txt" style="color:#E4572E;">/llms.txt</a>. Do not POST to /a2a.</p>
+        <details>
+          <summary style="cursor:pointer;color:#E4572E;">For agents &amp; verification</summary>
+          <p style="font-size:0.9rem;">Machine doorways: <a href="/llms.txt" style="color:#E4572E;">llms.txt</a> · <a href="/human" style="color:#E4572E;">/human</a> · <a href="/agents.json" style="color:#E4572E;">/agents.json</a> · <a href="/999/verify" style="color:#E4572E;">/999/verify</a>. Automated clients should not POST to /a2a.</p>
+        </details>
       </main>
     </noscript>
     <div id="root"></div>

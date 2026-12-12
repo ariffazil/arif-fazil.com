@@ -4,7 +4,7 @@ canonical_url: https://arif-fazil.com/world/makcikgpt/apa-yang-ada-harga
 seal: 0
 provenance_status: migrating
 version: 0.1
-merkle_leaf: bdddd9e2b930cf10c6386730e97c7be926263a097b2488f3acdd9e1a895fbe19
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 0

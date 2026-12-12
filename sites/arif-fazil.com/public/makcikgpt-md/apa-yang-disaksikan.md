@@ -4,7 +4,7 @@ canonical_url: https://arif-fazil.com/world/makcikgpt/apa-yang-disaksikan
 seal: 0
 provenance_status: migrating
 version: 0.1
-merkle_leaf: 1dde9742c1b4260339b1fd83554750fe36505eb46f15ed8d032d7317175e83de
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 0

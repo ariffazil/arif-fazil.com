@@ -44,6 +44,7 @@ const SPA_ROUTES = [
   "reality",
   "orchestration",
   "facts",
+  "engage",
 ];
 
 const SKIP_FILES = new Set([
@@ -190,6 +191,7 @@ const STATIC_INDEX_ALLOWLIST = new Set([
   "world/ai/shadow/index.html",
   "institution/index.html",
   "human/index.html",
+  "engage/index.html",
   // Sealed dossiers (2026-09-18). Deep static documents, not React routes.
   // served by the human-lane try_files {path}/index.html branch.
   "world/makcikgpt/petronas-full-reality-rakyat-dossier/index.html",

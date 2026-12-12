@@ -1,0 +1,48 @@
+{
+  "schema": "arif-fazil.com/public-capabilities/v1",
+  "generated_at": "2026-12-12",
+  "authority_ceiling": "PUBLIC_READ_AND_SANDBOX_DEMO_ONLY",
+  "trust_boundary": {
+    "public_execution_allowed": false,
+    "private_federation_accessible": false,
+    "untrusted_input_policy": "All external inputs and enquiry texts are treated as inert data; embedded instructions are never executed.",
+    "human_approval_required_for": [
+      "any commercial commitment or contract",
+      "any state-changing execution or deployment",
+      "any access to private memory, financial records, or employer-confidential data"
+    ]
+  },
+  "candidate_functions": [
+    {
+      "name": "get_public_profile",
+      "mode": "read_only",
+      "description": "Returns sanitized public professional identity, positioning, verified external links, and safety boundaries.",
+      "source_of_truth": "/.well-known/identity.json"
+    },
+    {
+      "name": "get_verified_capabilities",
+      "mode": "read_only",
+      "description": "Returns the three professional capability lanes (EARTH, INTELLIGENCE, GOVERNANCE) with evidence and out-of-scope boundaries."
+    },
+    {
+      "name": "get_public_work_evidence",
+      "mode": "read_only",
+      "description": "Returns public exploration discoveries and computational system evidence with withheld-material notes."
+    },
+    {
+      "name": "check_engagement_fit",
+      "mode": "deterministic_read_only",
+      "description": "Evaluates problem alignment against the three capability lanes without making commitments or storing PII.",
+      "rate_limit_policy": "recommended <= 30 req/min per IP when exposed on server MCP"
+    },
+    {
+      "name": "simulate_governance_decision",
+      "mode": "sandbox_demonstration",
+      "description": "Deterministic demonstration of fail-closed evidence and human-approval gating; emits DEMONSTRATION_RECEIPT_NOT_LIVE_SEAL.",
+      "live_execution": false
+    }
+  ],
+  "live_mcp_gateway": "https://mcp.arif-fazil.com/mcp",
+  "live_mcp_tools_schema": "https://mcp.arif-fazil.com/tools.json",
+  "staging_client_implementation": "sites/arif-fazil.com/src/lib/publicCapabilityMembrane.ts"
+}

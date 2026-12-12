@@ -132,10 +132,10 @@ export function About() {
           </h2>
           <div className="space-y-4">
             <a
-              href="mailto:arifos@arif-fazil.com"
+              href="mailto:arifbfazil@gmail.com"
               className="flex items-center gap-3 font-mono text-sm text-[#9AA0A8] hover:text-[#EDEAE2] transition-colors"
             >
-              <span className="text-[#E4572E]">↗</span> arifos@arif-fazil.com
+              <span className="text-[#E4572E]">↗</span> arifbfazil@gmail.com
             </a>
             <a
               href="https://github.com/ariffazil"
@@ -156,12 +156,12 @@ export function About() {
           </div>
 
           <div className="mt-12 pt-8 border-t border-[#1F2733]">
-            <p className="font-mono text-[11px] text-[#9AA0A8]/60 max-w-2xl">
+            <p className="font-mono text-[11px] text-[#9AA0A8] max-w-2xl">
               Personal site of ARIF FAZIL. Views are personal unless
               explicitly identified as published institutional material. No confidential
               subsurface or commercial information is presented.
             </p>
-            <p className="font-mono text-[11px] text-[#9AA0A8]/40 mt-2">
+            <p className="font-mono text-[11px] text-[#9AA0A8] mt-2">
               Ditempa bukan diberi — forged, not given.
             </p>
           </div>

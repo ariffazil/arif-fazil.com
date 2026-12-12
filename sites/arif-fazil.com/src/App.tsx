@@ -71,6 +71,7 @@ const PortfolioEvidence = lazy(() => import('@/pages/work/PortfolioEvidence').th
 const RealityOverview = lazy(() => import('@/pages/RealityOverview').then(m => ({ default: m.RealityOverview })));
 const Orchestration = lazy(() => import('@/pages/Orchestration').then(m => ({ default: m.Orchestration })));
 const Facts = lazy(() => import('@/pages/Facts').then(m => ({ default: m.Facts })));
+const Engage = lazy(() => import('@/pages/Engage').then(m => ({ default: m.Engage })));
 const NotFound = lazy(() => import('@/pages/NotFound').then(m => ({ default: m.NotFound })));
 const Privacy = lazy(() => import('@/pages/Legal').then(m => ({ default: m.Privacy })));
 const Terms = lazy(() => import('@/pages/Legal').then(m => ({ default: m.Terms })));
@@ -131,6 +132,8 @@ function FederationChrome() {
             <Route path="/orchestration/" element={<Orchestration />} />
             <Route path="/facts" element={<Facts />} />
             <Route path="/facts/" element={<Facts />} />
+            <Route path="/engage" element={<Engage />} />
+            <Route path="/engage/" element={<Engage />} />
 
             {/* 2. /earth */}
             <Route path="/earth" element={<EarthGlobeRedirect />} />

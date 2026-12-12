@@ -4,7 +4,7 @@ canonical_url: https://arif-fazil.com/world/makcikgpt/ada-apa-dengan-cinta
 seal: 0
 provenance_status: migrating
 version: 1.0
-merkle_leaf: 01cacf289067702a1d8acbb96d311271c09f3b23ce5d821cc885a769ad52d00c
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 3

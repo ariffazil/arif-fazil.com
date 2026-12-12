@@ -4,7 +4,7 @@ canonical_url: https://arif-fazil.com/world/makcikgpt/apa-yang-diwarisi
 seal: 0
 provenance_status: migrating
 version: 0.1
-merkle_leaf: 64f7c90876240761ddfb229adb3ed0a1546c113a49ddfcb34b0f7f49c8933dbb
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 0

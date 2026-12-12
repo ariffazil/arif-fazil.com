@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react'
 import { PageMeta } from '@/components/PageMeta'
 import { RevealOnScroll } from '@/components/RevealOnScroll'
 import { discoveries } from '@/data/discoveries'
+import publicIdentity from '@/data/public-identity.json'
+import { VERIFIED_CAPABILITY_LANES } from '@/lib/publicCapabilityMembrane'
+
 import { useNowStrip, ageLabel } from '@/hooks/useNowStrip'
 
 /**
@@ -278,7 +281,7 @@ export function Home() {
             </h1>
 
             <p className="mt-3 font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-[#D4A853]">
-              Exploration geoscientist (13 years, offshore Malaysia) · AI governance architect · Kuala Lumpur
+              {publicIdentity.headline} · {publicIdentity.location}
             </p>
 
             <p className="mt-6 max-w-4xl font-display text-xl md:text-2xl text-[#EDEAE2] leading-[1.45] font-normal">
@@ -287,14 +290,12 @@ export function Home() {
               agents with judges, verifiers and sealed receipts.
             </p>
 
-            <p className="mt-4 max-w-3xl font-sans text-base md:text-lg text-[#D4A853]/95 leading-relaxed">
-              Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries.
-              Seven AI systems with a judge that is allowed to say no.
+            <p className="mt-4 max-w-3xl font-sans text-base md:text-lg text-[#D4A853] leading-relaxed">
+              {publicIdentity.supporting_narrative}
             </p>
 
-            <p className="mt-4 max-w-3xl font-sans text-base md:text-lg text-[#9AA0A8] leading-relaxed">
-              I turn uncertain ground into defensible decisions — and I build the machines that do the
-              same, bounded by evidence and human authority.
+            <p className="mt-3 max-w-3xl font-sans text-base md:text-lg text-[#9AA0A8] leading-relaxed">
+              {publicIdentity.proof_line}
             </p>
 
             {/* Numbers, not manifesto. Each figure re-measures on every build. */}
@@ -339,32 +340,65 @@ export function Home() {
             </p>
 
             <div className="mt-8">
-              <Link
-                to="/institution"
-                className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
-              >
-                Request a briefing <span aria-hidden="true">→</span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/work"
+                  className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
+                >
+                  Explore verified work <span aria-hidden="true">→</span>
+                </Link>
+                <Link
+                  to="/engage"
+                  className="inline-flex items-center gap-2 border border-[#EDEAE2]/25 text-[#EDEAE2] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3 rounded hover:border-[#D4A853] hover:text-[#D4A853] transition-colors"
+                >
+                  Capability lanes &amp; enquiries <span aria-hidden="true">→</span>
+                </Link>
+                <a
+                  href="/institution/"
+                  className="font-mono text-xs uppercase tracking-[0.14em] text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B] px-2 py-2"
+                >
+                  Live briefing →
+                </a>
+              </div>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA0A8]">
-                <Link to="/work" className="hover:text-[#D4A853] transition-colors">
-                  Wells &amp; evidence →
+                <Link to="/earth" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
+                  Earth / GEOX →
                 </Link>
                 <span className="text-[#4B525E]">·</span>
-                <Link to="/words" className="hover:text-[#D4A853] transition-colors">
-                  Writing →
-                </Link>
-                <span className="text-[#4B525E]">·</span>
-                <Link to="/orchestration" className="hover:text-[#D4A853] transition-colors">
+                <Link to="/orchestration" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
                   How I run agents →
                 </Link>
                 <span className="text-[#4B525E]">·</span>
-                <Link to="/facts" className="hover:text-[#D4A853] transition-colors">
+                <Link to="/about" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
+                  About →
+                </Link>
+                <span className="text-[#4B525E]">·</span>
+                <Link to="/facts" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
                   Twenty facts →
                 </Link>
               </div>
             </div>
 
-            <NowStrip />
+            {/* Three capability lanes — progressive disclosure without 13-floor prerequisite */}
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+              {VERIFIED_CAPABILITY_LANES.map((lane) => (
+                <Link
+                  key={lane.id}
+                  to={`/engage#${lane.id}`}
+                  className="rounded border border-[#EDEAE2]/15 bg-[#101216] p-4 hover:border-[#D4A853]/60 transition-colors block"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4A853] mb-1">
+                    {lane.code}
+                  </div>
+                  <div className="font-sans text-sm font-semibold text-[#EDEAE2] mb-1.5">
+                    {lane.title}
+                  </div>
+                  <p className="font-sans text-xs text-[#9AA0A8] leading-relaxed">
+                    {lane.bounded_deliverable}
+                  </p>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -532,7 +566,7 @@ export function Home() {
                       </span>
                     </div>
                     <p className="mt-2 font-sans text-sm text-[#9AA0A8] leading-relaxed">{sys.desc}</p>
-                    <p className="mt-2 font-sans text-xs text-[#EDEAE2]/70 leading-relaxed">
+                    <p className="mt-2 font-sans text-xs text-[#EDEAE2]/85 leading-relaxed">
                       {sys.refuses}
                     </p>
                   </div>
@@ -622,11 +656,13 @@ export function Home() {
               /orchestration
             </Link>{' '}
             or check the numbers at{' '}
-            <Link to="/facts" className="text-[#D4A853] hover:underline">
+            <Link to="/facts" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
               /facts
             </Link>
             .
           </p>
+
+          <NowStrip />
         </div>
       </section>
 

@@ -4,7 +4,7 @@ canonical_url: https://arif-fazil.com/world/makcikgpt/cerita-selepas-fakta
 seal: 0
 provenance_status: migrating
 version: 0.1
-merkle_leaf: 2925b85e63bc7cd4a226e7f0d9c72f7143062a61bc4da15113ac457bb93bfa6a
+merkle_leaf: null
 epistemic_summary:
   obs_count: 0
   der_count: 0

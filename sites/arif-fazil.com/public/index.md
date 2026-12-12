@@ -1,0 +1,65 @@
+---
+title: "Arif Fazil — Exploration Geoscientist & AI Governance Architect"
+canonical: "https://arif-fazil.com/"
+did: "did:web:arif-fazil.com"
+generated_from: "src/data/public-identity.json"
+content_type: "text/markdown"
+---
+
+# Arif Fazil — Exploration Geoscientist & AI Governance Architect
+
+> Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts.
+> Bringing the discipline of subsurface uncertainty, evidence-based decision-making and operational risk into governed AI agent systems.
+
+Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries. Seven AI systems with a judge that is allowed to say no.
+
+## Core Capability Lanes
+
+- **EARTH — Exploration Decision Intelligence**: Subsurface interpretation, geological uncertainty, exploration risk, prospect evaluation methodology and AI-assisted geoscience workflows.
+- **INTELLIGENCE — Agent Orchestration**: Multi-agent architecture, MCP/A2A interoperability, tool integration, evidence flow and governed execution.
+- **GOVERNANCE — Institutional Decision Integrity**: AI action control, auditability, human authority, operational risk, institutional memory and decision-quality assurance.
+
+## Verified Subsurface & Systems Proof
+
+- **BEKANTAN-1 (2024, Central Malay Basin):** Shallowest flowing oil discovery recorded in the Malay Basin.
+- **PUTERI BASEMENT-1 (2017, Malay Basin):** Fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands, charge/seal risk calibrated.
+- **LEBAH EMAS-1 (2025, Central Malay Basin):** 11 hydrocarbon-bearing intervals; opened a new hinge play fairway.
+- **BUNGA TASBIH-1 (2020, Central Malay Basin):** Commercial oil in post-rift sands; syn-rift risk recalibrated across the margin.
+- **arifOS & Federation:** Evidence-grounded AI governance kernel, GEOX earth computation, and tamper-evident receipts ([/orchestration](https://arif-fazil.com/orchestration), [/work/](https://arif-fazil.com/work/)).
+
+*Personal professional contribution — not claims on behalf of PETRONAS. Withheld boundaries live on [/work/](https://arif-fazil.com/work/).*
+
+## Doors
+
+- [About](https://arif-fazil.com/about) — public professional journey
+- [Work & Evidence](https://arif-fazil.com/work/) — wells, systems, and evidence ledger
+- [Earth / GEOX](https://arif-fazil.com/earth/) — source-linked Earth computation
+- [Orchestration](https://arif-fazil.com/orchestration) — how a request becomes an audited action
+- [Briefing](https://arif-fazil.com/institution/) — live institutional engagement path
+- [Engage (Staging)](https://arif-fazil.com/engage/) — capability lanes and structured enquiry builder
+- [Design Partner Pilot](https://arif-fazil.com/pilot/) — 4-week supervised AI action control pilot
+- [Agent Contract](https://arif-fazil.com/human/) — machine retrieval & safety boundaries
+
+## Machine Discovery
+
+- Curated map: https://arif-fazil.com/llms.txt
+- MCP endpoint: https://mcp.arif-fazil.com/mcp (streamable-http, 2025-11-25)
+- MCP tool schema: https://mcp.arif-fazil.com/tools.json
+- Agent contract: https://arif-fazil.com/.well-known/agent.json
+- Public capability membrane: https://arif-fazil.com/.well-known/public-capabilities.json
+- A2A gateway: https://aaa.arif-fazil.com/a2a (DISPLAY_ONLY)
+
+## Contact
+
+- Briefing: https://arif-fazil.com/institution/
+- Email: arifbfazil@gmail.com
+- Telegram: https://t.me/ariffazil
+- GitHub: https://github.com/ariffazil
+
+## Boundaries
+
+- No authority is delegated by reading this site.
+- GEOX computes. It does not adjudicate.
+- State-changing operations require authenticated authorization and explicit human approval (Floor F1-F13).
+- Public POST /a2a on arif-fazil.com is not offered; AAA public A2A gateway at aaa.arif-fazil.com/a2a is DISPLAY_ONLY.
+- No confidential employer, subsurface proprietary, financial, or private personal material is published.

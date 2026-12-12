@@ -312,7 +312,7 @@ export function Home() {
                 ['13', 'years offshore', '/work/exploration-2013-2026/'],
                 ['4', 'basin discoveries', '/work'],
                 ['7', 'governed AI systems', '/orchestration'],
-                ['96', 'scored predictions', '/facts'],
+                ['100', 'scored predictions', '/facts'],
                 ['4 wk', 'supervised AI pilot', '/pilot/'],
               ].map(([n, label, href]) => (
                 <div key={label} className="group">

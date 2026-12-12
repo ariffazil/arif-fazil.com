@@ -196,7 +196,7 @@ probe_local "$TOP/surfaces.json" "kinabalu" "surfaces.json carries earth dossier
 probe_local "$TOP/earth/index.html" "/map/#earth" "earth page links to canonical /map/#earth"
 probe_local "$TOP/llms.json" "arif-fazil.com" "llms.json serves"
 probe_local "$TOP/llms.txt" "Does not adjudicate" "llms.txt is the compact professional map"
-probe_local "$TOP/human/index.html" "<title>Start here — agents</title>" "human/ is agent start-here (M1.3 SPA shell, canonical title intact)"
+probe_local "$TOP/human/index.html" "<title>Start here — agents" "human/ is agent start-here (M1.3 SPA shell, canonical title intact; prefix match tolerates committed site-brand suffix)"
 probe_local "$TOP/institution/index.html" "Briefing — " "institution/ is briefing (M1.3 SPA shell, canonical title intact)"
 probe_local "$TOP/institution/index.html" "name=\"description\"" "institution/ shell carries meta description"
 

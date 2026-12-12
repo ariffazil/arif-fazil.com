@@ -1,18 +1,20 @@
 /* JMG attribute normalizer. Ages are whole-epoch bounds from the coded domain.
    Hex colours are a display palette, not a JMG attribute. */
 function __jmgFactory() {
+  const ICS_VERSION = "2024-12";
+  const ICS_BASE_IRI = "http://resource.geosciml.org/classifier/ics/ischart/";
   const JMG_AGE_DOMAIN = {
-    "100": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0" },
-    "210": { name: "Quaternary", b_age: 2.58, t_age: 0.0, color: "#F9F97F" },
-    "211": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0" },
-    "212": { name: "Pleistocene", b_age: 2.58, t_age: 0.0117, color: "#F9F97F" },
-    "220": { name: "Cenozoic", b_age: 66.0, t_age: 2.58, color: "#FD9A52" },
-    "221": { name: "Neogene", b_age: 23.03, t_age: 2.58, color: "#FFFF00" },
-    "222": { name: "Pliocene", b_age: 5.333, t_age: 2.58, color: "#FFFF99" },
-    "223": { name: "Miocene", b_age: 23.03, t_age: 5.333, color: "#FFFF00" },
-    "224": { name: "Paleogene", b_age: 66.0, t_age: 23.03, color: "#FD9A52" },
-    "225": { name: "Oligocene", b_age: 33.9, t_age: 23.03, color: "#FDC07A" },
-    "330": { name: "Triassic", b_age: 251.9, t_age: 201.4, color: "#812B92" }
+    "100": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0", ics_iri: ICS_BASE_IRI + "Holocene" },
+    "210": { name: "Quaternary", b_age: 2.58, t_age: 0.0, color: "#F9F97F", ics_iri: ICS_BASE_IRI + "Quaternary" },
+    "211": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0", ics_iri: ICS_BASE_IRI + "Holocene" },
+    "212": { name: "Pleistocene", b_age: 2.58, t_age: 0.0117, color: "#F9F97F", ics_iri: ICS_BASE_IRI + "Pleistocene" },
+    "220": { name: "Cenozoic", b_age: 66.0, t_age: 2.58, color: "#FD9A52", ics_iri: ICS_BASE_IRI + "Cenozoic" },
+    "221": { name: "Neogene", b_age: 23.04, t_age: 2.58, color: "#FFFF00", ics_iri: ICS_BASE_IRI + "Neogene" },
+    "222": { name: "Pliocene", b_age: 5.333, t_age: 2.58, color: "#FFFF99", ics_iri: ICS_BASE_IRI + "Pliocene" },
+    "223": { name: "Miocene", b_age: 23.04, t_age: 5.333, color: "#FFFF00", ics_iri: ICS_BASE_IRI + "Miocene" },
+    "224": { name: "Paleogene", b_age: 66.0, t_age: 23.04, color: "#FD9A52", ics_iri: ICS_BASE_IRI + "Paleogene" },
+    "225": { name: "Oligocene", b_age: 33.9, t_age: 23.04, color: "#FDC07A", ics_iri: ICS_BASE_IRI + "Oligocene" },
+    "330": { name: "Triassic", b_age: 251.902, t_age: 201.4, color: "#812B92", ics_iri: ICS_BASE_IRI + "Triassic" }
   };
   const JMG_GLS_DOMAIN = {
     "100": "unconsolidated sediments",
@@ -112,7 +114,12 @@ function __jmgFactory() {
       descrip: gfd || hor || "",
       color: color,
       color_role: "display colour, not source attribute",
-      license_status: "UNKNOWN — no written JMG clearance on this page (live REST stream)"
+      ics_version: ICS_VERSION,
+      t_int_iri: tEntry ? tEntry.ics_iri : null,
+      b_int_iri: bEntry ? bEntry.ics_iri : null,
+      coverage_status: (/labuan/i.test(String(a.NAM || "")) || (!raw || Object.keys(a).length === 0)) ? "UNMEASURED_SHEET_GAP" : "MAPPED_1_500K",
+      license_guard: "888_HOLD",
+      license_status: "JMG All Rights Reserved — written permission required for reuse (888_HOLD; © 2026 JMG Disclaimer & Copyright Notice)"
     };
   }
 

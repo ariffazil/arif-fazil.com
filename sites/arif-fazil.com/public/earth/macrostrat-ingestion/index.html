@@ -8,6 +8,8 @@
 <title>Macrostrat Ingestion Packet — Geological Map of Malaysia (1:500k JMG) | Arif Fazil</title>
 <meta name="description" content="A local map reading of public JMG bedrock and fault services beside Macrostrat. Draft notes on this page have not been sent to Macrostrat or to JMG.">
 <link rel="canonical" href="https://arif-fazil.com/earth/macrostrat-ingestion/">
+<link rel="alternate" type="application/json" href="https://arif-fazil.com/earth/macrostrat-ingestion/index.json">
+<link rel="alternate" type="text/markdown" href="https://arif-fazil.com/earth/macrostrat-ingestion/index.md">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Macrostrat Ingestion Packet — Geological Map of Malaysia (1:500k JMG) | Arif Fazil">
 <meta property="og:description" content="Interactive dual-layer MapLibre GL JS viewport comparing Macrostrat 1:25M global compilation against live 1:500k JMG MyGEMS bedrock layers across 13 states and 3 Federal Territories.">
@@ -1107,7 +1109,7 @@
       <span class="badge">BEDROCK: 50× LARGER NOMINAL MAP SCALE (1:500K vs 1:25M)</span>
       <span class="badge">FAULTS: SCALE UNKNOWN · WKID 3375→3857 · NO CLAIM OF COMPLETENESS</span>
       <span class="badge">13 STATES + 2 FT · LABUAN GAP FLAGGED</span>
-      <span class="badge ember">JMG LICENCE: UNKNOWN (888 HOLD ON RE-HOSTING)</span>
+      <span class="badge ember">JMG LICENCE: ALL RIGHTS RESERVED — WRITTEN PERMISSION REQUIRED (888_HOLD)</span>
     </div>
   </div>
 
@@ -1304,13 +1306,13 @@
       <h2><span class="num">02</span>Interactive Schema Diff &amp; Provenance Guardrails</h2>
     </div>
     <p class="section-lede">
-      Audit how raw JMG MyGEMS ArcGIS REST attributes and coded domains (<code>FNM</code>, <code>GLN</code>, <code>GLL</code>, <code>AGE</code>, <code>GAM</code>, <code>GAX</code>, <code>GLS</code>, <code>HOR</code>, <code>GFD</code>, <code>NAM</code>) normalize into UW-Macrostrat's target ingestion schema (<code>strat_name</code>, <code>unit_name</code>, <code>t_int_name</code>, <code>b_int_name</code>, numeric <code>best_t_age</code> / <code>best_b_age</code> in Ma per ICS 2023, and lithology classes). Clicking any polygon on the map above also populates this live normalizer.
+      Audit how raw JMG MyGEMS ArcGIS REST attributes and coded domains (<code>FNM</code>, <code>GLN</code>, <code>GLL</code>, <code>AGE</code>, <code>GAM</code>, <code>GAX</code>, <code>GLS</code>, <code>HOR</code>, <code>GFD</code>, <code>NAM</code>) normalize into UW-Macrostrat's target ingestion schema (<code>strat_name</code>, <code>unit_name</code>, <code>t_int_name</code>, <code>b_int_name</code>, numeric <code>best_t_age</code> / <code>best_b_age</code> in Ma per ICS 2024-12, and lithology classes). Clicking any polygon on the map above also populates this live normalizer.
     </p>
 
     <details class="schema-panel" open>
       <summary>
         <span>◈ LIVE JMG MyGEMS → UW-MACROSTRAT SCHEMA NORMALIZER (BEDROCK &amp; FAULTS)</span>
-        <span style="font-size:0.68rem;color:var(--cyan)">ICS 2023 Numeric Age + Macrostrat maps.lines</span>
+        <span style="font-size:0.68rem;color:var(--cyan)">ICS 2024-12 Numeric Age + Macrostrat maps.lines</span>
       </summary>
       <div class="schema-body">
         <div class="mode-switch" role="group" aria-label="Schema normalizer mode">
@@ -1343,7 +1345,7 @@
             <pre id="rawJmgJsonPre"></pre>
           </div>
           <div class="code-box macro">
-            <h4 id="normJsonTitle">NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2023 Ma + Lexicon)</h4>
+            <h4 id="normJsonTitle">NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2024-12 Ma + Lexicon)</h4>
             <pre id="normMacroJsonPre"></pre>
           </div>
         </div>
@@ -1407,20 +1409,20 @@
               <tr>
                 <td><code>GLN</code> (Formation) / <code>GLL</code> (Unit Code)</td>
                 <td><code>FORMATION</code></td>
-                <td><code>strat_name</code></td>
-                <td>Uses the formation string (<code>GLN</code>, e.g., <em>Kelabit formation</em>) or, when GLN is null or starts with Unknown (including <em>Unknown lithodeme</em>), the map symbol (<code>GLL</code>, e.g., <em>P6Kb</em>, <em>LMiPi</em>).</td>
+                <td><code>strat_name</code>, <code>unit_code</code></td>
+                <td>Uses the formation string (<code>GLN</code>, e.g., <em>Kelabit formation</em>) when formal. When <code>GLN</code> is null or starts with <code>Unknown</code> (including <em>Unknown lithodeme</em>), <code>strat_name</code> stays <code>null</code> and <code>GLL</code> populates <code>unit_code</code> with <code>name_basis: "map_symbol"</code>.</td>
               </tr>
               <tr>
                 <td><code>FNM</code> (Feature Name) / <code>GFD</code> (Description)</td>
                 <td><code>LITHOLOGY</code></td>
                 <td><code>unit_name</code></td>
-                <td>Combines lithostratigraphic/lithodemic class (<code>FNM</code>) with primary unit label when <code>GLN</code> is generic.</td>
+                <td>Populates <code>unit_name</code> only when <code>GLN</code> names a formal unit; remains <code>null</code> for generic lithodemic classes so unverified symbols are not promoted to formal unit names.</td>
               </tr>
               <tr>
                 <td><code>GAM</code> (Min Age Code) &amp; <code>GAX</code> (Max Age Code)</td>
                 <td><code>ROCK_AGE</code></td>
                 <td><code>t_int_name</code>, <code>b_int_name</code>, <code>best_t_age</code>, <code>best_b_age</code></td>
-                <td>Resolves JMG 61-value coded domain (e.g., <code>212</code>→Pleistocene, <code>222</code>→Pliocene, <code>223</code>→Miocene, <code>225</code>→Oligocene, <code>330</code>→Triassic) to ICS 2023 bounds in Ma (e.g., Miocene–Pliocene → <code>best_b_age: 23.03</code>, <code>best_t_age: 2.58</code>). Never misreads coded integer <code>100</code> (Recent) as 100 Ma.</td>
+                <td>Resolves JMG 61-value coded domain (e.g., <code>212</code>→Pleistocene, <code>222</code>→Pliocene, <code>223</code>→Miocene, <code>225</code>→Oligocene, <code>330</code>→Triassic) to ICS 2024-12 bounds in Ma (e.g., Miocene–Pliocene → <code>best_b_age: 23.04</code>, <code>best_t_age: 2.58</code>) + CGI GeoSciML IRIs. Never misreads coded integer <code>100</code> (Recent) as 100 Ma.</td>
               </tr>
               <tr>
                 <td><code>HOR</code> (Horizon Lithology) &amp; <code>GLS</code> (33-value Domain)</td>
@@ -1649,7 +1651,7 @@
     Data source: Jabatan Mineral dan Geosains Malaysia (JMG MyGEMS 1:500,000 live REST) · Baseline: UW-Macrostrat (CC-BY 4.0) · Engine: MapLibre GL JS v5
   </p>
   <p style="margin-top:0.3rem;">
-    <a href="/earth/">← Back to Dynamic Earth Globe</a> · <a href="/earth/malay-basin/">Malay Basin</a> · <a href="/earth/kinabalu-basin/">Kinabalu Basin</a> · <a href="/earth/sabah-observatory/">Sabah Observatory</a>
+    <a href="/earth/">← Back to Dynamic Earth Globe</a> · <a href="/earth/malay-basin/">Malay Basin</a> · <a href="/earth/kinabalu-basin/">Kinabalu Basin</a> · <a href="/earth/sabah-observatory/">Sabah Observatory</a> · <a href="/earth/sabah-margin/">NW Sabah Margin</a> · <a href="./index.json">JSON Twin</a> · <a href="./index.md">Markdown Twin</a>
   </p>
 </footer>
 
@@ -1764,18 +1766,18 @@
     };
   }
 
-  // 61-value JMG Coded Age Domain (GAM / GAX) + ICS 2023 numeric intervals [best_b_age (older Ma), best_t_age (younger Ma)]
+  // 61-value JMG Coded Age Domain (GAM / GAX) + ICS 2024-12 numeric intervals [best_b_age (older Ma), best_t_age (younger Ma)]
   const JMG_AGE_DOMAIN = {
     "100": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0" },
     "210": { name: "Quaternary", b_age: 2.58, t_age: 0.0, color: "#F9F97F" },
     "211": { name: "Holocene", b_age: 0.0117, t_age: 0.0, color: "#FEF2E0" },
     "212": { name: "Pleistocene", b_age: 2.58, t_age: 0.0117, color: "#F9F97F" },
     "220": { name: "Cenozoic", b_age: 66.0, t_age: 2.58, color: "#FD9A52" },
-    "221": { name: "Neogene", b_age: 23.03, t_age: 2.58, color: "#FFFF00" },
+    "221": { name: "Neogene", b_age: 23.04, t_age: 2.58, color: "#FFFF00" },
     "222": { name: "Pliocene", b_age: 5.333, t_age: 2.58, color: "#FFFF99" },
-    "223": { name: "Miocene", b_age: 23.03, t_age: 5.333, color: "#FFFF00" },
-    "224": { name: "Paleogene", b_age: 66.0, t_age: 23.03, color: "#FD9A52" },
-    "225": { name: "Oligocene", b_age: 33.9, t_age: 23.03, color: "#FDC07A" },
+    "223": { name: "Miocene", b_age: 23.04, t_age: 5.333, color: "#FFFF00" },
+    "224": { name: "Paleogene", b_age: 66.0, t_age: 23.04, color: "#FD9A52" },
+    "225": { name: "Oligocene", b_age: 33.9, t_age: 23.04, color: "#FDC07A" },
     "226": { name: "Eocene", b_age: 56.0, t_age: 33.9, color: "#FDB46C" },
     "227": { name: "Paleocene", b_age: 66.0, t_age: 56.0, color: "#FDA47C" },
     "310": { name: "Cretaceous", b_age: 145.0, t_age: 66.0, color: "#7FC64E" },
@@ -3327,7 +3329,7 @@
       : "RAW JMG MyGEMS REST PAYLOAD (ArcGIS MapServer/{layerId})";
     if (normT) normT.textContent = isFault
       ? "NORMALIZED UW-MACROSTRAT maps.lines + GEOX PROVENANCE"
-      : "NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2023 Ma + Lexicon)";
+      : "NORMALIZED UW-MACROSTRAT INGESTION RECORD (ICS 2024-12 Ma + Lexicon)";
     if (isFault) loadFaultPreset(document.getElementById("faultSampleSelect")?.value || "bukit_tinggi");
     else loadSchemaPreset(document.getElementById("sampleSelect")?.value || "kinabalu");
   };
@@ -3466,6 +3468,37 @@
     initMaps();
     probeAllJmgEndpoints();
   });
+})();
+</script>
+<script>
+(function registerMacrostratWebMCP() {
+  if (!window.isSecureContext || !document.modelContext || typeof document.modelContext.registerTool !== "function") {
+    return;
+  }
+  const controller = new AbortController();
+  window.addEventListener("pagehide", function () { controller.abort(); }, { once: true });
+
+  document.modelContext.registerTool({
+    name: "macrostrat_get_provenance",
+    description: "Return JMG 1:500k 888_HOLD license guard, ICS 2024-12 status, and Labuan gap twin JSON.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: false },
+    async execute() {
+      const res = await fetch("/earth/macrostrat-ingestion/index.json");
+      return { content: [{ type: "text", text: await res.text() }] };
+    }
+  }, { signal: controller.signal }).catch(function () {});
+
+  document.modelContext.registerTool({
+    name: "macrostrat_get_manifest",
+    description: "Return JMG MyGEMS to Macrostrat ingestion manifest JSON.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: false },
+    async execute() {
+      const res = await fetch("/earth/macrostrat-ingestion/macrostrat_ingestion_manifest.json");
+      return { content: [{ type: "text", text: await res.text() }] };
+    }
+  }, { signal: controller.signal }).catch(function () {});
 })();
 </script>
 </body>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-ring="ORGAN" data-organ="geox">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwest Sabah Margin — GEOX Public Benchmark | Arif Fazil</title>
+  <meta name="description" content="Strictly public-data investigation of the Northwest Sabah Margin DWFTB: SW vs NE structural dichotomy, K-SAB-01..05 Kill Matrix, GEBCO_2026 TID provenance gate, and geox.evidence.v2 twins.">
+  <link rel="canonical" href="https://arif-fazil.com/earth/sabah-margin/">
+  <link rel="alternate" type="application/json" href="https://arif-fazil.com/earth/sabah-margin/index.json">
+  <link rel="alternate" type="text/markdown" href="https://arif-fazil.com/earth/sabah-margin/index.md">
+  <link rel="stylesheet" href="/_shared/design-system/tokens.css">
+  <link rel="stylesheet" href="/_shared/design-system/components.css">
+  <link rel="stylesheet" href="/earth/_shared/earth-shell.css?v=220cf4db">
+  <link rel="stylesheet" href="/earth/earth-family-coat.css?v=20261209e">
+  <style>
+    body { background: #0a0b0f; color: #edeae2; font-family: system-ui, -apple-system, sans-serif; margin: 0; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .kicker { font-family: monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #2ad3a8; margin-bottom: .5rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 .75rem; color: #edeae2; }
+    .lead { color: #b7b3a9; max-width: 780px; margin: 0 0 1.5rem; }
+    .twins { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; font-family: monospace; font-size: .8rem; }
+    .twins a { color: #d4a853; border: 1px solid rgba(212,168,83,.45); padding: .35rem .7rem; border-radius: 6px; text-decoration: none; }
+    .twins a:hover { background: rgba(212,168,83,.12); }
+    h2 { font-size: 1.35rem; margin: 2.25rem 0 .9rem; border-bottom: 1px solid #1f2733; padding-bottom: .45rem; color: #d4a853; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0 1.5rem; }
+    th, td { text-align: left; padding: .7rem .75rem; border-bottom: 1px solid #1f2733; vertical-align: top; }
+    th { font-family: monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #9aa0a8; }
+    .tag { display: inline-block; font-family: monospace; font-size: .74rem; padding: .15rem .45rem; border-radius: 4px; border: 1px solid #2f3a4a; }
+    .fail { color: #ff7b72; border-color: rgba(255,123,114,.4); }
+    .indet { color: #d4a853; border-color: rgba(212,168,83,.45); }
+    .pass { color: #2ad3a8; border-color: rgba(42,211,168,.45); }
+    .meta-box { border: 1px solid #1f2733; background: #10131a; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; font-size: .88rem; color: #b7b3a9; }
+    code { font-family: monospace; color: #d4a853; }
+  </style>
+</head>
+<body>
+  <main id="main-content" class="wrap">
+    <div class="kicker">GEOX Public-Data Benchmark · geox.evidence.v2 · 4.5°N–8.5°N, 113.5°E–117.5°E</div>
+    <h1>Northwest Sabah Margin</h1>
+    <p class="lead">
+      Falsifiable public-data investigation spanning the thinned continental crust of the Dangerous Grounds,
+      Sabah Trough foreland, and active deepwater fold-and-thrust belt (DWFTB). Zero proprietary seismic cubes
+      or confidential well data; <code>preferred_hypothesis: null</code> enforced.
+    </p>
+    <div class="twins">
+      <a href="/earth/">← Earth Hub</a>
+      <a href="/earth/sabah-margin/index.json">JSON Twin (geox.evidence.v2)</a>
+      <a href="/earth/sabah-margin/index.md">Markdown Twin</a>
+      <a href="/earth/data/sabah/cache_manifest.json">Cache Manifest (0.49 MB)</a>
+      <a href="https://geox.arif-fazil.com/gui/webmcp/">WebMCP / SEP-1865 Spec</a>
+    </div>
+
+    <h2>1. Along-Strike Structural Dichotomy (SW vs. NE DWFTB)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Southwestern (SW) Domain</th>
+          <th>Northeastern (NE) Domain</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Fold Strike</strong></td><td>NE–SW</td><td>NNE–SSW</td></tr>
+        <tr><td><strong>Propagation</strong></td><td>In-sequence seaward</td><td>Out-of-sequence</td></tr>
+        <tr><td><strong>Detachment Depth</strong></td><td>6.0–9.0 km (landward-dipping)</td><td>5.5–7.5 km (flat to seaward-dipping)</td></tr>
+        <tr><td><strong>Taper / Wavelength</strong></td><td>3°–5.4° taper</td><td>4–10 km tighter fold wavelength</td></tr>
+        <tr><td><strong>Stress &amp; Timing</strong></td><td>NW–SE present-day stress; continuing</td><td>Rotated N–S stress; peaked 9–7.3 Ma, ended 7.3–3 Ma</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Falsifiable Kill Matrix (K-SAB-01 – K-SAB-05)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Kill ID</th>
+          <th>Rival Hypothesis</th>
+          <th>Public Data Inputs &amp; Quantitative Falsifier</th>
+          <th>GEOX Output State</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>K-SAB-01</code></td>
+          <td><strong>H1:</strong> Pure Gravity-Driven Deltaic Collapse</td>
+          <td>Published restorations (8–13 km DWFTB shortening; &gt;14.7 km imbalance vs 0.9 km) exceed shelf extension; fold strike aligns with West Sabah shoreline.</td>
+          <td><span class="tag fail">FAIL</span> Retains hybrid gravity + basement shortening</td>
+        </tr>
+        <tr>
+          <td><code>K-SAB-02</code></td>
+          <td><strong>H2:</strong> Ongoing Oceanic Subduction beneath Sabah Trough</td>
+          <td>Franke et al. 2008 / Sidek et al. 2016 / Madon 2025 crustal constraints + GPlates <code>ZAHIROVIC2022</code> (40→0 Ma) + USGS seismicity show thinned continental lower plate without Wadati–Benioff zone.</td>
+          <td><span class="tag fail">FAIL</span> PLAUSIBLE thinned continental underthrusting</td>
+        </tr>
+        <tr>
+          <td><code>K-SAB-03</code></td>
+          <td><strong>H3:</strong> Mobile Shale Diapirism Required for All Inboard Folds</td>
+          <td>3D triangle-zone geometry (1.8 km forelimb vs 3.5 km backlimb) + GEBCO_2026 taper asymmetry explained by internal shear &amp; multiple detachments.</td>
+          <td><span class="tag indet">INDETERMINATE</span> <code>UNMEASURED: 3D_seismic_cube_proprietary</code></td>
+        </tr>
+        <tr>
+          <td><code>K-SAB-04</code></td>
+          <td><strong>H4:</strong> Recent Crestal Extension &amp; Mud Volcanism Preserve Oil Traps</td>
+          <td>GEBCO_2026 seafloor slump scarps &amp; piercing mud-volcano canopies correlate with seal breach and NE gas dominance vs SW oil/gas traps.</td>
+          <td><span class="tag indet">PLAUSIBLE_BREACH</span> <code>UNMEASURED: direct_pore_pressure, fault_SGR</code></td>
+        </tr>
+        <tr>
+          <td><code>K-SAB-05</code></td>
+          <td><strong>Bathymetric Provenance Gate</strong> (GEBCO_2026 TID Grid)</td>
+          <td>Direct echo-sounder/lidar (<code>TID 10–17</code>) retains <code>OBS</code>; satellite-gravity predicted cells (<code>TID 40</code>) automatically downgrade to <code>ESTIMATE</code>.</td>
+          <td><span class="tag pass">PASS</span> Automated provenance downgrading active</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Explicit UNMEASURED Bounds &amp; Provenance</h2>
+    <div class="meta-box">
+      <p><strong>UNMEASURED (UNKNOWN ≠ 0):</strong> <code>3D_seismic_cube_proprietary</code> · <code>direct_pore_pressure</code> · <code>well_biostrat_proprietary</code> · <code>fault_SGR</code></p>
+      <p><strong>ICS Chronostratigraphy:</strong> <code>2024-12 / 2026-06</code> (<a href="/earth/data/sabah/ics_geosciml_v2024_12.json" style="color:#d4a853">vendored GeoSciML</a>) · <strong>Vertical Datum:</strong> <code>MSL_GEBCO2026</code> · <strong>JMG 1:500k:</strong> Protected under <code>888_HOLD</code></p>
+      <p><strong>Baked Public Slices (0.49 MB / 250 MB cap):</strong> <a href="/earth/data/sabah/gplates_zahirovic2022_0_40ma.json" style="color:#2ad3a8">GPlates ZAHIROVIC2022 (0–40 Ma)</a> · <a href="/earth/data/sabah/pbdb_seasia_colls.parquet" style="color:#2ad3a8">PBDB SE Asia GeoParquet (559 colls)</a> · <a href="/earth/data/sabah/usgs_sabah_30d_m25.json" style="color:#2ad3a8">USGS 30d M2.5+</a></p>
+    </div>
+  </main>
+
+  <script>
+    (function registerSabahWebMCP() {
+      if (!window.isSecureContext || !document.modelContext || typeof document.modelContext.registerTool !== "function") {
+        return;
+      }
+      const controller = new AbortController();
+      window.addEventListener("pagehide", function () { controller.abort(); }, { once: true });
+
+      document.modelContext.registerTool({
+        name: "sabah_get_kill_matrix",
+        description: "Return NW Sabah Margin K-SAB-01..05 kill matrix and geox.evidence.v2 JSON.",
+        inputSchema: { type: "object", properties: {}, additionalProperties: false },
+        annotations: { readOnlyHint: true, untrustedContentHint: false },
+        async execute() {
+          const res = await fetch("/earth/sabah-margin/index.json");
+          return { content: [{ type: "text", text: await res.text() }] };
+        }
+      }, { signal: controller.signal }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

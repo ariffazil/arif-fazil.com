@@ -253,8 +253,15 @@ export function Home() {
   const { snap } = useNowStrip()
   const entries = snap?.receipts?.ledger_entries
   const entriesLabel = entries != null ? entries.toLocaleString('en-US') : null
-  const lastSeal = snap?.receipts?.last_seal?.slice(0, 10) ?? null
-  const staleHours = snap?.receipts?.chain_staleness_hours
+  const lastSealIso = snap?.receipts?.last_seal ?? null
+  const lastSeal = lastSealIso?.slice(0, 10) ?? null
+  const staleHours = (() => {
+    if (lastSealIso) {
+      const ms = Date.now() - Date.parse(lastSealIso)
+      if (Number.isFinite(ms) && ms >= 0) return ms / 3_600_000
+    }
+    return snap?.receipts?.chain_staleness_hours ?? null
+  })()
 
   return (
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
@@ -298,8 +305,9 @@ export function Home() {
               {publicIdentity.proof_line}
             </p>
 
-            {/* Numbers, not manifesto. Every metric is verifiable on the linked surface. */}
-            <dl className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 border-y border-[#EDEAE2]/10 py-5">
+            <div className="flex flex-col">
+              {/* Numbers, not manifesto. Every metric is verifiable on the linked surface. */}
+              <dl className="mt-8 order-2 md:order-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 border-y border-[#EDEAE2]/10 py-5">
               {[
                 ['13', 'years offshore', '/work/exploration-2013-2026/'],
                 ['4', 'basin discoveries', '/work'],
@@ -334,20 +342,21 @@ export function Home() {
               ))}
             </dl>
 
-            <div className="mt-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/engage"
-                  className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
-                >
-                  Start a pilot or briefing <span aria-hidden="true">→</span>
-                </Link>
-                <Link
-                  to="/work"
-                  className="inline-flex items-center gap-2 border border-[#EDEAE2]/25 text-[#EDEAE2] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3 rounded hover:border-[#D4A853] hover:text-[#D4A853] transition-colors"
-                >
-                  Explore verified work <span aria-hidden="true">→</span>
-                </Link>
+              <div className="mt-6 md:mt-8 order-1 md:order-2">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to="/engage"
+                    className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
+                  >
+                    Start a pilot or briefing <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    to="/work"
+                    className="inline-flex items-center gap-2 border border-[#EDEAE2]/25 text-[#EDEAE2] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3 rounded hover:border-[#D4A853] hover:text-[#D4A853] transition-colors"
+                  >
+                    Explore verified work <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             </div>
 

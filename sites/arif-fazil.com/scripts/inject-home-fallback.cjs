@@ -1,26 +1,66 @@
-// inject-home-fallback.cjs — SSR-lite for non-JS agents (HERMES audit P0, 2026-11-14)
+// inject-home-fallback.cjs — SSR-lite for non-JS agents (HERMES audit P0, 2026-11-14; synced to public-identity.json 2026-12-12)
 // Injects a <noscript> block with the real homepage content (mirror of index.md)
 // into dist/index.html. React replaces #root on mount; noscript is inert for JS clients.
 const fs = require('fs')
 const path = require('path')
 const file = path.join(__dirname, '..', 'dist', 'index.html')
-const mdPath = path.join(__dirname, '..', '..', '..', '..', 'var', 'www', 'html', 'arif', 'index.md')
+const identity = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '..', 'src', 'data', 'public-identity.json'), 'utf8')
+)
+const nowPath = path.join(__dirname, '..', 'public', 'data', 'now.json')
+const nowSnap = fs.existsSync(nowPath) ? JSON.parse(fs.readFileSync(nowPath, 'utf8')) : null
+const verifyLine = nowSnap
+  ? `Live verification record (observed ${nowSnap.generated_at ? nowSnap.generated_at.slice(0, 10) : 'build-time'}): ${
+      nowSnap.receipts?.ledger_entries != null ? `${nowSnap.receipts.ledger_entries} ledger entries, ` : ''
+    }chain ${nowSnap.receipts?.seal_verified ? 'verified' : 'unverified'}, last seal ${
+      nowSnap.receipts?.last_seal ? nowSnap.receipts.last_seal.slice(0, 10) : 'unknown'
+    }${
+      nowSnap.receipts?.chain_staleness_hours != null
+        ? ` (${Number(nowSnap.receipts.chain_staleness_hours).toFixed(1)}h stale, labelled honestly)`
+        : ''
+    }; ${nowSnap.kernel?.floors_measured ?? '?'}/${nowSnap.kernel?.floors_total ?? '?'} governance rules instrumented (${
+      nowSnap.kernel?.floors_unmeasured ?? '?'
+    } unmeasured, kernel=${nowSnap.kernel?.status ?? 'unknown'}).`
+  : 'Live verification record: see /999/verify and /data/now.json.'
 let html = fs.readFileSync(file, 'utf8')
-if (html.includes('<!-- SSR-FALLBACK -->')) { console.log('ssr-fallback: already present'); process.exit(0) }
-// Static content — kept in sync with homepage: hero, wells record, evidence, connect.
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+
+const linkedin = (identity.same_as || []).find((u) => u.includes('linkedin.com')) || 'https://www.linkedin.com/in/ariffazil'
+
 const block = `<!-- SSR-FALLBACK -->
 <noscript>
 <main>
-<h1>Arif Fazil — exploration geoscientist, Kuala Lumpur</h1>
-<p>I turn uncertain ground into defensible decisions. I read incomplete Earth data and refuse fake certainty — and I build AI systems that stay bounded by evidence and human authority. Ditempa bukan diberi — forged, not given.</p>
-<h2>Selected proof — three flagship outcomes</h2>
-<p>BEKANTAN-1 (2024, Central Malay Basin) — shallowest flowing oil discovery recorded in the Malay Basin. LEBAH EMAS-1 (2025) — 11 hydrocarbon-bearing intervals, new hinge play fairway. BUNGA TASBIH-1 (2020) — commercial oil in post-rift sands, syn-rift risk recalibrated across the margin. Decision, role, uncertainty, evidence and withheld boundaries: <a href="/work">/work</a>. Personal professional contribution, not on behalf of PETRONAS. Last verified 2026-08-17.</p>
-<h2>Evidence over assertion</h2>
-<p>Material claims link to evidence, or are marked as interpretation. Where evidence is incomplete, the system returns UNKNOWN or HOLD — it does not invent an answer. Verification: <a href="/999/">/999/</a>.</p>
+<h1>${esc(identity.display_name)} — ${esc(identity.headline)}, Kuala Lumpur</h1>
+<p>${esc(identity.entity_definition)}</p>
+<p>${esc(identity.supporting_narrative)}</p>
+<p>${esc(identity.proof_line)}</p>
+<h2>Capability lanes</h2>
+<ul>
+${(identity.engagement_lanes || [])
+  .map((l) => `<li><strong>${esc(l.title)}</strong>: ${esc(l.summary)}</li>`)
+  .join('\n')}
+</ul>
+<h2>Selected proof — four flagship outcomes</h2>
+<p>BEKANTAN-1 (2024, Central Malay Basin) — shallowest flowing oil discovery recorded in the Malay Basin. PUTERI BASEMENT-1 (2017, Malay Basin) — fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands, charge/seal risk calibrated (<a href="/earth/malay-basin/">Malay Basin map</a>). LEBAH EMAS-1 (2025) — 11 hydrocarbon-bearing intervals, new hinge play fairway. BUNGA TASBIH-1 (2020) — commercial oil in post-rift sands, syn-rift risk recalibrated across the margin. Decision, role, uncertainty, evidence and withheld boundaries: <a href="/work">/work</a>. Personal professional contribution, not on behalf of PETRONAS.</p>
+<h2>How a decision moves</h2>
+<p>Question → ground the evidence → independent policy check approves or stops the action → execution confined to the granted scope → tamper-evident audit receipt. Mechanism and authority boundaries: <a href="/orchestration">/orchestration</a>. Verification: <a href="/999/">/999/</a>.</p>
+<p>${esc(verifyLine)}</p>
+<h2>Doors</h2>
+<p><a href="/about">About</a> · <a href="/earth/">Earth</a> · <a href="/work/">Work</a> · <a href="/orchestration">Orchestration</a> · <a href="/engage/">Engage</a> · <a href="/pilot/">Pilot</a> · <a href="/institution/">Briefing</a> · <a href="/words/">Words</a> · <a href="/world/">World</a> · <a href="/facts">Facts</a></p>
 <h2>Connect</h2>
-<p>Briefing: <a href="/institution/">/institution/</a> · Contact: <a href="/contact/">/contact/</a> · Telegram: <a href="https://t.me/ariffazil">@ariffazil</a> · LinkedIn: <a href="https://linkedin.com/in/ariffazil">ariffazil</a> · GitHub: <a href="https://github.com/ariffazil">ariffazil</a></p>
+<p>Capability lanes &amp; enquiries: <a href="/engage/">/engage/</a> · Commercial briefing: <a href="/institution/">/institution/</a> · 4-week pilot: <a href="/pilot/">/pilot/</a> · Telegram: <a href="${esc(identity.contact.telegram)}">@ariffazil</a> · LinkedIn: <a href="${esc(linkedin)}">ariffazil</a> · GitHub: <a href="https://github.com/ariffazil">ariffazil</a></p>
+<p>For machines: <a href="/llms.txt">/llms.txt</a> · <a href="/index.md">/index.md</a> · <a href="/human/">/human/</a> · <a href="/.well-known/public-capabilities.json">public-capabilities.json</a>. Public POST /a2a is not offered on arif-fazil.com.</p>
 </main>
 </noscript>`
-html = html.replace('</body>', block + '\n</body>')
+const existing = /<noscript>[\s\S]*?<\/noscript>/
+if (existing.test(html)) {
+  html = html.replace(existing, block.replace('<!-- SSR-FALLBACK -->\n', ''))
+} else {
+  html = html.replace('</body>', block + '\n</body>')
+}
 fs.writeFileSync(file, html)
-console.log('ssr-fallback: injected, dist index.html now', html.length, 'bytes')
+console.log('ssr-fallback: rewritten from public-identity.json, dist index.html now', html.length, 'bytes')

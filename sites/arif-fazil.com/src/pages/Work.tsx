@@ -14,6 +14,11 @@ const featuredCases = [
     outcome: 'Shallowest flowing oil discovery recorded in the Malay Basin.',
   },
   {
+    id: 'puteri-basement',
+    decision: 'Originate and test a pre-Tertiary fractured granite basement play in the Malay Basin.',
+    outcome: 'Basement tested water-bearing (calibrating charge/seal risk bounds), while overlying K-5 sands discovered commercial hydrocarbons.',
+  },
+  {
     id: 'lebah-emas-1',
     decision: 'Test a frontier wildcat in the central Malay Basin, Group H–J sands.',
     outcome: '11 hydrocarbon-bearing intervals; opened a new hinge play fairway. Acreage subsequently entered commercial farm-out arrangements.',
@@ -144,7 +149,7 @@ export function Work() {
   return (
     <div className="min-h-screen bg-[#07090E] text-[#EDEAE2] py-16 md:py-24">
       <PageMeta
-        title="Selected Work & Evidence Ledger — Arif Fazil"
+        title="Selected Work & Evidence Ledger"
         description="Thirteen years of offshore decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
         path="/work/"
       />
@@ -257,7 +262,7 @@ export function Work() {
               </h2>
             </div>
             <span className="hidden sm:inline font-mono text-xs text-[#9AA0A8]">
-              3 Flagship Outcomes
+              4 Flagship Outcomes
             </span>
           </div>
 
@@ -384,7 +389,63 @@ export function Work() {
           )}
 
           <div className="mt-8 p-4 rounded border border-[#1F2733] bg-[#0A0D14] font-mono text-xs text-[#9AA0A8] leading-relaxed">
-            <span className="text-[#EDEAE2] font-semibold">Institutional Notice:</span> Work reflects personal professional contributions and publicly reported outcomes — never institutional claims on behalf of PETRONAS. Internal technical packs, seismic coordinates, and commercial evaluations are withheld under arifOS F1 Amanah.
+            <span className="text-[#EDEAE2] font-semibold">Institutional Notice:</span> Work reflects personal professional contributions and publicly reported outcomes — never institutional claims on behalf of PETRONAS. Internal technical packs, seismic coordinates, and commercial evaluations are withheld under strict custody boundaries.
+          </div>
+        </section>
+
+        {/* Section 1b: Enterprise Governance Crosswalk & Measured Telemetry (OBS 2026-12-13) */}
+        <section className="mb-16" aria-labelledby="standards-crosswalk">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-widest text-[#D4A853] mb-1">
+                Standards &amp; Live Measurements · Observed 2026-12-13
+              </div>
+              <h2 id="standards-crosswalk" className="font-display text-2xl md:text-3xl font-bold uppercase text-[#EDEAE2]">
+                Governance Standards &amp; Production Telemetry
+              </h2>
+            </div>
+            <a href="/pilot/" className="font-mono text-xs text-[#D4A853] hover:underline uppercase">
+              4-Week Pilot Spec →
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {[
+              ['96', 'Calibrated Predictions · CHRON', 'OBS 2026-12-13 (chron_calibration_state): 60.3% accuracy · 0.227 Brier (skill vs chance 0.092 — near baseline, published openly)'],
+              ['431 / 41', 'Cycles / Holds · arifFlow', 'OBS 2026-12-13 (flow_health): 431 invariant cycles & 41 recorded stops; live verify-to-execute quotient 1.14'],
+              ['10 Organs', 'Drift Witness · FRAME', 'OBS 2026-12-13 (frame_health): continuous baseline & probe monitoring established 2026-08-06'],
+              ['AGPL-3.0', 'Open Policy Runtime · arifOS', 'OBS 2026-12-13 (GitHub/PyPI): ariffazil/arifOS (54 stars, 10 forks), PyPI 1!2026.12.8 & live Streamable HTTP MCP'],
+            ].map(([metric, title, detail]) => (
+              <div key={title} className="rounded-lg border border-[#1F2733] bg-[#0F131D] p-5">
+                <div className="font-mono text-2xl font-bold text-[#EDEAE2] tabular-nums mb-1">{metric}</div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#D4A853] mb-2">{title}</div>
+                <p className="font-sans text-xs text-[#9AA0A8] leading-relaxed">{detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-[#1F2733]">
+            <table className="w-full min-w-[640px] text-left">
+              <thead>
+                <tr className="border-b border-[#1F2733] bg-[#0A0D14]">
+                  <th scope="col" className="font-mono text-[10px] uppercase tracking-widest text-[#D4A853] px-5 py-3">Framework / Standard</th>
+                  <th scope="col" className="font-mono text-[10px] uppercase tracking-widest text-[#9AA0A8] px-5 py-3">Runtime Mechanism in arifOS / MCP / A2A</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Malaysia AI Governance Bill (NAIO, Q1 2027)', 'Risk-tiered action gating, named human risk owner, and inspectable refusal records before execution.'],
+                  ['Singapore IMDA Agentic AI MGF (v1.5, May 2026)', 'Bounded tool scopes, sandboxed execution via A-FORGE, and stop-and-wait human approval gates.'],
+                  ['NIST AI RMF (Govern · Map · Measure · Manage)', 'Policy-before-execute kernel (arifOS), independent drift observer (FRAME), and prediction calibration (CHRON).'],
+                  ['ISO/IEC 42001 & EU AI Act (Aug 2026)', 'Separation of duties (propose ≠ verify ≠ judge ≠ execute), human-in-the-loop veto, and hash-chained audit logs.'],
+                ].map(([standard, mechanism]) => (
+                  <tr key={standard} className="border-b border-[#1F2733] last:border-b-0">
+                    <td className="px-5 py-3.5 align-top font-mono text-xs text-[#EDEAE2]">{standard}</td>
+                    <td className="px-5 py-3.5 align-top font-sans text-sm text-[#9AA0A8] leading-relaxed">{mechanism}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 

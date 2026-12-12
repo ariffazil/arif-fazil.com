@@ -132,7 +132,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-ink-soft pl-2 border-l border-ink-soft/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[#31C48D] animate-pulse" />
             <span className="text-ink font-medium tabular-nums">{formatKL(now)}</span>
-            <span className="text-ink-soft/60">MYT</span>
+            <span className="text-ink-soft">MYT</span>
           </div>
         </div>
 

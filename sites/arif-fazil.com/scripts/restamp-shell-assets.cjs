@@ -63,7 +63,7 @@ function canonicalFor(file) {
   return 'https://arif-fazil.com/' + rel;
 }
 
-function spaShell(title, desc, css, js, canonical, jsonLd) {
+function spaShell(title, desc, css, js, canonical, jsonLd, noscriptBlock = '') {
   return `<!doctype html>
 <html lang="en" data-ring="SOUL">
   <head>
@@ -78,7 +78,7 @@ function spaShell(title, desc, css, js, canonical, jsonLd) {
     ${jsonLd || ''}
   </head>
   <body>
-    <div id="root"></div>
+    ${noscriptBlock ? `${noscriptBlock}\n    ` : ''}<div id="root"></div>
   </body>
 </html>
 `;
@@ -127,10 +127,12 @@ function main() {
     // dead shell: full SPA re-stamp (title/description preserved, canonical = own route)
     const title = extract(html, /<title>([^<]+)<\/title>/) || 'Arif Fazil — arifOS';
     const desc = extract(html, /<meta name="description" content="([^"]*)"/);
-    // JSON-LD blocks survive shell replacement (coverage campaign 2026-11-21) —
-    // a dead shell's machine metadata must not die with its stale css hash.
+    // JSON-LD and <noscript> blocks survive shell replacement (coverage campaign 2026-11-21 + P0 2026-12-12) —
+    // a dead shell's machine metadata and non-JS content must not die with its stale css hash.
     const jsonLd = (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).join('\n');
-    fs.writeFileSync(f, spaShell(title, desc, css, js, canonicalFor(f), jsonLd));
+    const noscriptMatch = html.match(/<noscript>[\s\S]*?<\/noscript>/);
+    const noscriptBlock = noscriptMatch ? noscriptMatch[0] : '';
+    fs.writeFileSync(f, spaShell(title, desc, css, js, canonicalFor(f), jsonLd, noscriptBlock));
     replaced += 1;
   }
   if (replaced > 0) {

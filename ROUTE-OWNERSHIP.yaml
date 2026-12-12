@@ -1,7 +1,7 @@
 # ROUTE-OWNERSHIP.yaml — arif-fazil.com serving topology
-# Authority: Arif F13 ruling round-2 (2026-11-21). One owner per route family,
-# one deploy target per serving tree. Read before any design-sync or deploy.
-# Verified against the live origin 2026-11-21 (see docs/agentic-web/DEPLOY-LESSON-2026-11-21.md).
+# Authority: Arif F13 ruling round-2 (2026-11-21); constellation audit sync (2026-12-07).
+# One owner per route family, one deploy target per serving tree. Read before any design-sync or deploy.
+# Verified against the live origin + Caddy vhosts 2026-12-07 (web_zen.py parity).
 
 serving_trees:
   - tree: apex-spa
@@ -34,6 +34,32 @@ serving_trees:
     source: sites/arif-fazil.com/dist/aaa/
     owner: AAA repo (github.com/ariffazil/AAA)
     serves: ["/aaa/**"]
+
+  - tree: split-trinity-static
+    deploy_target: /var/www/html/
+    source: sites/arif-fazil.com/public/
+    owner: arif-fazil.com repo (site)
+    serves: ["/institution/**", "/human/**", "/laws/**", "/connect/**", "/llms.txt", "/robots.txt", "/missions.json"]
+    note: "Caddy handles /institution/*, /human/*, /laws/*, /connect/* and @root_static from /var/www/html/ (NOT /var/www/html/arif/); keep institution/ and llms.txt synced in both"
+
+  - tree: proof-static
+    deploy_target: /var/www/html/arif/
+    source: sites/arif-fazil.com/public/{000,999}/
+    owner: arif-fazil.com repo (site)
+    serves: ["/000/**", "/999/**"]
+
+  - tree: geox-subdomain
+    deploy_target: /var/www/html/geox/
+    source: sites/geox.arif-fazil.com/ (+ GEOX repo)
+    owner: GEOX + arif-fazil.com
+    serves: ["https://geox.arif-fazil.com/**"]
+
+  - tree: well-subdomain
+    deploy_target: /var/www/html/well/
+    source: /root/WELL/index.html
+    owner: WELL repo (/root/WELL)
+    serves: ["https://well.arif-fazil.com/", "https://well.arif-fazil.com/llms.txt"]
+    note: "Caddy serves static index.html + llms.txt from /var/www/html/well/ and proxies /health, /mcp* to 127.0.0.1:18083"
 
 route_families:
   - prefix: /

@@ -62,13 +62,13 @@ const MATRIX: {
     audit: 'Git + deploy receipt',
   },
   {
-    resource: 'Public A2A POST /a2a',
+    resource: 'Public A2A on arif-fazil.com (/a2a)',
     discover: 'No',
     read: 'No',
     write: 'No',
     auth: '—',
     approval: 'HOLD',
-    audit: 'Explicit 404',
+    audit: 'Explicit 404 (AAA gateway at aaa.arif-fazil.com/a2a is DISPLAY_ONLY)',
   },
 ]
 
@@ -128,10 +128,28 @@ export function Human() {
               — who Arif is
             </li>
             <li>
-              <a className="text-[#EDEAE2] hover:underline" href="/institution/">
+              <a className="text-[#EDEAE2] underline underline-offset-4" href="/.well-known/public-capabilities.json">
+                /.well-known/public-capabilities.json
+              </a>{' '}
+              — isolated public read-only &amp; sandbox capability schema
+            </li>
+            <li>
+              <a className="text-[#EDEAE2] underline underline-offset-4" href="/index.md">
+                /index.md
+              </a>{' '}
+              — Markdown homepage representation (<code>Accept: text/markdown</code>)
+            </li>
+            <li>
+              <Link className="text-[#EDEAE2] underline underline-offset-4" to="/engage">
+                /engage/
+              </Link>{' '}
+              — three capability lanes (staging) &amp; structured enquiry guidance
+            </li>
+            <li>
+              <a className="text-[#EDEAE2] underline underline-offset-4" href="/institution/">
                 /institution/
               </a>{' '}
-              — human briefing / engagement
+              — human briefing / engagement (live door)
             </li>
           </ul>
         </div>
@@ -211,7 +229,7 @@ export function Human() {
             <li>No authority is delegated by reading this site.</li>
             <li>GEOX computes. It does not adjudicate.</li>
             <li>Do not infer private, confidential, or employer information from public pages.</li>
-            <li>Public A2A on this host is not offered. Do not treat a 404 as an invitation to retry.</li>
+            <li>Public A2A on arif-fazil.com is not offered. Federation A2A routing sits at <code>https://aaa.arif-fazil.com/a2a</code> (<code>A2A-Version: 1.0</code>, <code>DISPLAY_ONLY</code>).</li>
             <li>
               Civic commentary (MakcikGPT) is editorial, not the professional identity contract.
               See /llms.txt Optional.

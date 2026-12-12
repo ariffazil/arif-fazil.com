@@ -23,9 +23,17 @@ export function About() {
           <h1 className="font-display text-4xl md:text-6xl font-black uppercase tracking-tight text-[#EDEAE2] mb-6">
             ARIF FAZIL
           </h1>
-          <p className="font-sans text-xl md:text-2xl text-[#9AA0A8] leading-relaxed max-w-2xl">
-            Exploration geoscientist. Builder of governed systems.
-            Based in Kuala Lumpur, Malaysia.
+          <p className="font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-[#E4572E] mb-5">
+            Exploration geoscientist (13 years, offshore Malaysia) · AI governance architect · Kuala Lumpur
+          </p>
+          <p className="font-display text-xl md:text-2xl text-[#EDEAE2] leading-relaxed max-w-2xl">
+            Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the
+            builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed
+            receipts.
+          </p>
+          <p className="mt-4 font-sans text-lg md:text-xl text-[#E4572E] leading-relaxed max-w-2xl">
+            Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries.
+            Seven AI systems with a judge that is allowed to say no.
           </p>
         </div>
       </section>
@@ -41,7 +49,7 @@ export function About() {
               For thirteen years, I worked as an exploration geoscientist across offshore
               Malaysia with PETRONAS Carigali, specialising in basin analysis, seismic
               interpretation, and deepwater prospect evaluation across the Malay Basin,
-              Sarawak Basin, and Sabah frontiers. Today, I build independently as a systems architect.
+              Sarawak Basin, and Sabah frontiers. Alongside subsurface geoscience, I architect governed AI systems.
             </p>
             <p>
               Thirteen years of subsurface drilling taught me an unbending truth: the earth does not
@@ -124,10 +132,10 @@ export function About() {
           </h2>
           <div className="space-y-4">
             <a
-              href="mailto:arifos@arif-fazil.com"
+              href="mailto:arifbfazil@gmail.com"
               className="flex items-center gap-3 font-mono text-sm text-[#9AA0A8] hover:text-[#EDEAE2] transition-colors"
             >
-              <span className="text-[#E4572E]">↗</span> arifos@arif-fazil.com
+              <span className="text-[#E4572E]">↗</span> arifbfazil@gmail.com
             </a>
             <a
               href="https://github.com/ariffazil"
@@ -148,12 +156,12 @@ export function About() {
           </div>
 
           <div className="mt-12 pt-8 border-t border-[#1F2733]">
-            <p className="font-mono text-[11px] text-[#9AA0A8]/60 max-w-2xl">
+            <p className="font-mono text-[11px] text-[#9AA0A8] max-w-2xl">
               Personal site of ARIF FAZIL. Views are personal unless
               explicitly identified as published institutional material. No confidential
               subsurface or commercial information is presented.
             </p>
-            <p className="font-mono text-[11px] text-[#9AA0A8]/40 mt-2">
+            <p className="font-mono text-[11px] text-[#9AA0A8] mt-2">
               Ditempa bukan diberi — forged, not given.
             </p>
           </div>

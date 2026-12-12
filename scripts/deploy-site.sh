@@ -956,6 +956,14 @@ fi
 jq -e '.schema == "arif-sites.mutation-manifest.v1"' "$MANIFEST_PATH" >/dev/null \
   || die "pre-mutation barrier: invalid manifest"
 
+if [[ -d "$WEBROOT" ]]; then
+  if ! invoke_gate "preflight.content_drift" \
+    bash "$REPO_ROOT/scripts/preflight-content-drift.sh" "$NEW_STAGE" "$WEBROOT"; then
+    write_receipt "failed_pre_swap" false false "$BUILD_HASH" "$SOURCE_COMMIT" "" "preflight.content_drift rejected tree that drops live content"
+    die "preflight.content_drift gate rejected swap before mutation (set ALLOW_CONTENT_DROP=1 to override intentionally)"
+  fi
+fi
+
 # ── Promote Primary + Split Roots ───────────────────────────────────────────
 OLD_STAGE="$STAGING_ROOT/${WEBROOT_NAME}.old.${TS}.$$"
 MUTATION_STARTED=1

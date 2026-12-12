@@ -234,6 +234,60 @@ export function Engage() {
         </div>
       </section>
 
+      {/* ── WHY NOW · 2026–2027 REGULATORY & INDUSTRY CONTEXT ─────────── */}
+      <section className="border-b border-[#EDEAE2]/10 py-14 md:py-16 bg-[#0A0B0D]">
+        <div className="mx-auto max-w-[1100px] px-6">
+          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#D4A853] mb-3">
+            01b · Why Now · Regulatory &amp; Sector Drivers
+          </div>
+          <h2 className="font-display text-2xl md:text-3xl font-normal text-[#EDEAE2] mb-6">
+            Provable decisions before enforcement arrives
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div className="rounded border border-[#EDEAE2]/15 bg-[#101216] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4A853] mb-1.5">
+                Malaysia · NAIO Bill
+              </div>
+              <p className="text-[#EDEAE2]/90 leading-relaxed">
+                Public consultation on Malaysia&apos;s AI Governance Bill ran in Jul 2026, with risk-tiered oversight expected in Parliament around Q1 2027.
+              </p>
+            </div>
+            <div className="rounded border border-[#EDEAE2]/15 bg-[#101216] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4A853] mb-1.5">
+                Singapore · IMDA MGF v1.5
+              </div>
+              <p className="text-[#EDEAE2]/90 leading-relaxed">
+                IMDA&apos;s Model AI Governance Framework for Agentic AI (updated May 2026) sets auditable controls for action boundaries and human accountability.
+              </p>
+            </div>
+            <div className="rounded border border-[#EDEAE2]/15 bg-[#101216] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4A853] mb-1.5">
+                Global · EU AI Act · ISO 42001
+              </div>
+              <p className="text-[#EDEAE2]/90 leading-relaxed">
+                EU AI Act general application took effect Aug 2026. Controls map directly to NIST AI RMF, ISO/IEC 42001, and human-in-the-loop auditability.
+              </p>
+            </div>
+            <div className="rounded border border-[#EDEAE2]/15 bg-[#101216] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4A853] mb-1.5">
+                Upstream Energy AI
+              </div>
+              <p className="text-[#EDEAE2]/90 leading-relaxed">
+                As regional energy operators deploy agentic AI into upstream evaluation, decisions need physics-grounded evidence and auditable uncertainty bounds.
+              </p>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.14em]">
+            <a href="/pilot/" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
+              4-week pilot spec &amp; 8 exit criteria →
+            </a>
+            <a href="/institution/" className="text-[#9AA0A8] underline underline-offset-4 hover:text-[#EDEAE2]">
+              Commercial terms &amp; briefing path →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── SANDBOX DEMO & FIT CHECK ─────────────────────────────────── */}
       <section className="border-b border-[#EDEAE2]/10 py-14 md:py-20" id="enquiry-builder">
         <div className="mx-auto max-w-[1100px] px-6 grid grid-cols-1 lg:grid-cols-2 gap-10">

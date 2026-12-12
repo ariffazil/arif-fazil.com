@@ -234,9 +234,9 @@ const SYSTEMS = [
 const DECISION_FLOW = [
   ['Question', '“Is this interval worth testing?”'],
   ['Ground', 'GEOX checks it against well and seismic evidence.'],
-  ['Judge', 'arifOS rules admissible or HOLD. It refuses when authority or proof is missing.'],
+  ['Judge', 'arifOS checks policy and approves or stops the action when authority or proof is missing.'],
   ['Scope', 'A-FORGE changes state only inside the granted scope.'],
-  ['Receipt', 'Sealed, timestamped, public. If the chain is stale, the seal is not a seal.'],
+  ['Receipt', 'Hash-chained, timestamped, public. If the chain is stale, the seal is not claimed.'],
 ] as const
 
 // ALIGNMENT 2026-11-22: /world/petronas/shadow/ and /map have no client route (both
@@ -260,7 +260,7 @@ export function Home() {
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
       <PageMeta
         title="Arif Fazil — Exploration Geoscientist & AI Governance Architect"
-        description="Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts."
+        description="Exploration geoscientist (13 years offshore Malaysia, 4 discoveries) and architect of arifOS — policy-before-execute AI governance, MCP/A2A orchestration, and 4-week supervised pilots."
         path="/"
       />
 
@@ -298,66 +298,61 @@ export function Home() {
               {publicIdentity.proof_line}
             </p>
 
-            {/* Numbers, not manifesto. Each figure re-measures on every build. */}
+            {/* Numbers, not manifesto. Every metric is verifiable on the linked surface. */}
             <dl className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 border-y border-[#EDEAE2]/10 py-5">
               {[
                 ['13', 'years offshore', '/work/exploration-2013-2026/'],
                 ['4', 'basin discoveries', '/work'],
-                ['7', 'AI systems', '/orchestration'],
-                ['12 / 13', 'floors instrumented', '/facts'],
-                [entriesLabel ?? '—', 'verified ledger entries', '/999/verify'],
+                ['7', 'governed AI systems', '/orchestration'],
+                ['96', 'calibrated predictions', '/facts'],
+                ['4 wk', 'supervised AI pilot', '/pilot/'],
               ].map(([n, label, href]) => (
                 <div key={label} className="group">
                   <dt className="font-mono text-2xl md:text-3xl text-[#EDEAE2] tabular-nums">
-                    <Link to={href} className="hover:text-[#D4A853] transition-colors">
-                      {n}
-                    </Link>
+                    {href === '/pilot/' ? (
+                      <a href={href} className="hover:text-[#D4A853] transition-colors">
+                        {n}
+                      </a>
+                    ) : (
+                      <Link to={href} className="hover:text-[#D4A853] transition-colors">
+                        {n}
+                      </Link>
+                    )}
                   </dt>
                   <dd className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AA0A8] mt-1">
-                    <Link to={href} className="hover:text-[#D4A853] transition-colors">
-                      {label}
-                    </Link>
+                    {href === '/pilot/' ? (
+                      <a href={href} className="hover:text-[#D4A853] transition-colors">
+                        {label}
+                      </a>
+                    ) : (
+                      <Link to={href} className="hover:text-[#D4A853] transition-colors">
+                        {label}
+                      </Link>
+                    )}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <p className="mt-5 font-mono text-[11px] leading-relaxed text-[#9AA0A8]">
-              The ledger says what it can prove:{' '}
-              {snap?.receipts?.seal_verified != null
-                ? `chain ${snap.receipts.seal_verified ? 'verified' : 'not verified'}, last seal ${lastSeal ?? 'unknown'}${
-                    staleHours != null ? `, ${staleHours.toFixed(1)}h stale and labelled as such` : ''
-                  }`
-                : 'seal state unmeasured on this build'}
-              .{' '}
-              {snap?.kernel.floors_measured != null
-                ? `${snap.kernel.floors_measured} of ${snap.kernel.floors_total} governance floors instrumented, ${snap.kernel.floors_unmeasured} unmeasured, none failing`
-                : 'floor instrumentation unmeasured on this build'}
-              .{' '}
-              <Link to="/999/verify" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
-                check it yourself →
-              </Link>
-            </p>
-
             <div className="mt-8">
               <div className="flex flex-wrap items-center gap-3">
                 <Link
-                  to="/work"
+                  to="/engage"
                   className="inline-flex items-center gap-2 bg-[#D4A853] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-[0.14em] px-6 py-3 rounded hover:bg-[#E2BC6B] transition-colors"
                 >
-                  Explore verified work <span aria-hidden="true">→</span>
+                  Start a pilot or briefing <span aria-hidden="true">→</span>
                 </Link>
                 <Link
-                  to="/engage"
+                  to="/work"
                   className="inline-flex items-center gap-2 border border-[#EDEAE2]/25 text-[#EDEAE2] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3 rounded hover:border-[#D4A853] hover:text-[#D4A853] transition-colors"
                 >
-                  Capability lanes &amp; enquiries <span aria-hidden="true">→</span>
+                  Explore verified work <span aria-hidden="true">→</span>
                 </Link>
                 <a
                   href="/institution/"
                   className="font-mono text-xs uppercase tracking-[0.14em] text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B] px-2 py-2"
                 >
-                  Live briefing →
+                  Commercial briefing →
                 </a>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA0A8]">
@@ -660,6 +655,24 @@ export function Home() {
               /facts
             </Link>
             .
+          </p>
+
+          <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#9AA0A8] max-w-3xl">
+            Live verification record:{' '}
+            {entriesLabel ? `${entriesLabel} ledger entries, ` : ''}
+            {snap?.receipts?.seal_verified != null
+              ? `chain ${snap.receipts.seal_verified ? 'verified' : 'not verified'}, last seal ${lastSeal ?? 'unknown'}${
+                  staleHours != null ? `, ${staleHours.toFixed(1)}h stale and labelled as such` : ''
+                }`
+              : 'seal state unmeasured on this build'}
+            .{' '}
+            {snap?.kernel.floors_measured != null
+              ? `${snap.kernel.floors_measured} of ${snap.kernel.floors_total} governance rules instrumented, ${snap.kernel.floors_unmeasured} unmeasured, none failing`
+              : 'rule instrumentation unmeasured on this build'}
+            .{' '}
+            <Link to="/999/verify" className="text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B]">
+              inspect the proof chain →
+            </Link>
           </p>
 
           <NowStrip />

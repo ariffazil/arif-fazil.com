@@ -389,7 +389,63 @@ export function Work() {
           )}
 
           <div className="mt-8 p-4 rounded border border-[#1F2733] bg-[#0A0D14] font-mono text-xs text-[#9AA0A8] leading-relaxed">
-            <span className="text-[#EDEAE2] font-semibold">Institutional Notice:</span> Work reflects personal professional contributions and publicly reported outcomes — never institutional claims on behalf of PETRONAS. Internal technical packs, seismic coordinates, and commercial evaluations are withheld under arifOS F1 Amanah.
+            <span className="text-[#EDEAE2] font-semibold">Institutional Notice:</span> Work reflects personal professional contributions and publicly reported outcomes — never institutional claims on behalf of PETRONAS. Internal technical packs, seismic coordinates, and commercial evaluations are withheld under strict custody boundaries.
+          </div>
+        </section>
+
+        {/* Section 1b: Enterprise Governance Crosswalk & Measured Telemetry (OBS 2026-12-13) */}
+        <section className="mb-16" aria-labelledby="standards-crosswalk">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-widest text-[#D4A853] mb-1">
+                Standards &amp; Live Measurements · Observed 2026-12-13
+              </div>
+              <h2 id="standards-crosswalk" className="font-display text-2xl md:text-3xl font-bold uppercase text-[#EDEAE2]">
+                Governance Standards &amp; Production Telemetry
+              </h2>
+            </div>
+            <a href="/pilot/" className="font-mono text-xs text-[#D4A853] hover:underline uppercase">
+              4-Week Pilot Spec →
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {[
+              ['96', 'Calibrated Predictions', '60.3% accuracy · 0.227 Brier (skill vs chance 0.092 — near baseline, published openly)'],
+              ['431 / 41', 'Cycles / Recorded Holds', 'arifFlow invariant cycles & recorded stops; live verify-to-execute quotient 1.14'],
+              ['10 Organs', 'Independent Drift Witness', 'FRAME continuous baseline & probe monitoring since 2026-08-06'],
+              ['AGPL-3.0', 'Open Policy Runtime', 'arifOS on GitHub, PyPI (1!2026.12.8) & Streamable HTTP MCP endpoint'],
+            ].map(([metric, title, detail]) => (
+              <div key={title} className="rounded-lg border border-[#1F2733] bg-[#0F131D] p-5">
+                <div className="font-mono text-2xl font-bold text-[#EDEAE2] tabular-nums mb-1">{metric}</div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#D4A853] mb-2">{title}</div>
+                <p className="font-sans text-xs text-[#9AA0A8] leading-relaxed">{detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-[#1F2733]">
+            <table className="w-full min-w-[640px] text-left">
+              <thead>
+                <tr className="border-b border-[#1F2733] bg-[#0A0D14]">
+                  <th scope="col" className="font-mono text-[10px] uppercase tracking-widest text-[#D4A853] px-5 py-3">Framework / Standard</th>
+                  <th scope="col" className="font-mono text-[10px] uppercase tracking-widest text-[#9AA0A8] px-5 py-3">Runtime Mechanism in arifOS / MCP / A2A</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Malaysia AI Governance Bill (NAIO, Q1 2027)', 'Risk-tiered action gating, named human risk owner, and inspectable refusal records before execution.'],
+                  ['Singapore IMDA Agentic AI MGF (v1.5, May 2026)', 'Bounded tool scopes, sandboxed execution via A-FORGE, and stop-and-wait human approval gates.'],
+                  ['NIST AI RMF (Govern · Map · Measure · Manage)', 'Policy-before-execute kernel (arifOS), independent drift observer (FRAME), and prediction calibration (CHRON).'],
+                  ['ISO/IEC 42001 & EU AI Act (Aug 2026)', 'Separation of duties (propose ≠ verify ≠ judge ≠ execute), human-in-the-loop veto, and hash-chained audit logs.'],
+                ].map(([standard, mechanism]) => (
+                  <tr key={standard} className="border-b border-[#1F2733] last:border-b-0">
+                    <td className="px-5 py-3.5 align-top font-mono text-xs text-[#EDEAE2]">{standard}</td>
+                    <td className="px-5 py-3.5 align-top font-sans text-sm text-[#9AA0A8] leading-relaxed">{mechanism}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 

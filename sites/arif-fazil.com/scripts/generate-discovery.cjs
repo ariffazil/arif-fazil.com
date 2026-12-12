@@ -47,12 +47,13 @@ function todayISO() {
 function buildSitemap(pieces) {
   const urls = [
     // L0 & Identity / Engagement
-    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "weekly", lastmod: "2026-11-29" },
+    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "weekly", lastmod: todayISO() },
+    { loc: `${SITE_BASE}/engage/`, priority: 0.95, changefreq: "weekly", lastmod: todayISO() },
     { loc: `${SITE_BASE}/orchestration`, priority: 0.95, changefreq: "monthly", lastmod: "2026-11-29" },
     { loc: `${SITE_BASE}/facts`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-29" },
     { loc: `${SITE_BASE}/about`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly" },
+    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly", lastmod: todayISO() },
+    { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly", lastmod: todayISO() },
     { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
     { loc: `${SITE_BASE}/privacy/`, priority: 0.6, changefreq: "yearly", lastmod: "2026-11-14" },
 
@@ -130,6 +131,23 @@ function buildSitemap(pieces) {
     { loc: `${SITE_BASE}/machine/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
     { loc: `${SITE_BASE}/machines/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
   ];
+  // Personal essays under /words/writing/<slug>/ (discovered from public/words/writing/)
+  const writingDir = path.join(SITE_ROOT, "public/words/writing");
+  if (fs.existsSync(writingDir)) {
+    const essaySlugs = fs
+      .readdirSync(writingDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(writingDir, e.name, "index.html")))
+      .map((e) => e.name)
+      .sort();
+    for (const slug of essaySlugs) {
+      urls.push({
+        loc: `${SITE_BASE}/words/writing/${slug}/`,
+        priority: 0.75,
+        changefreq: "monthly",
+      });
+    }
+  }
+
   // Canonical landing first, then every onsite BM piece (M-series)
   urls.push({ loc: CANONICAL_LANDING, priority: 0.5, changefreq: "weekly" });
   for (const p of pieces) {
@@ -182,21 +200,21 @@ Primary hubs:
 
 ## Start Here
 - [About](https://arif-fazil.com/about): Who Arif Fazil is — 13 years offshore exploration geoscience and governed AI systems.
-- [Selected Work](https://arif-fazil.com/work/): Verified offshore wells and computational systems, with explicit withheld-material notes.
+- [Selected Work](https://arif-fazil.com/work/): Verified offshore wells, standards crosswalk (Malaysia NAIO Bill, Singapore IMDA MGF v1.5, NIST AI RMF, ISO/IEC 42001), and measured system telemetry.
 - [Exploration 2013–2026](https://arif-fazil.com/work/exploration-2013-2026/): Web-native career artifact — thirteen years of offshore exploration geoscience, evidence-tagged.
 - [Earth / GEOX](https://arif-fazil.com/earth/): Source-linked Earth model (Macrostrat, PB2002, USGS). Computes. Does not adjudicate.
-- [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — organs, constitutional floors, sealed receipt.
-- [Briefing](https://arif-fazil.com/institution/): Human / institutional engagement path.
-- [Engage](https://arif-fazil.com/engage/): Three capability lanes (Earth, Intelligence, Governance) and structured enquiry guidance.
+- [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — proposal, verification, policy check, scoped execution, and tamper-evident audit receipt.
+- [Engage](https://arif-fazil.com/engage/): Three bounded capability lanes (Earth, Intelligence, Governance), regulatory alignment, and structured enquiry guidance.
 - [Design Partner Pilot](https://arif-fazil.com/pilot/): 4-week supervised AI action control around your agent workflow — eight measurable criteria, receipt chain.
+- [Briefing](https://arif-fazil.com/institution/): Human / institutional engagement path and commercial bands.
 - [Facts](https://arif-fazil.com/facts): Dated, sourced statements with a number and an evidence link each.
 - [Agent Contract](https://arif-fazil.com/human/): What machines may retrieve, sandbox boundaries, and what requires human approval.
 
 ## Read-only resources
 - [Portfolio evidence ledger](https://arif-fazil.com/work/exploration-2013-2026/evidence/): Every claim tagged by truth class and publication class.
-- [arifOS](https://arif-fazil.com/arifos/): Governance layer — judge before execute. Not a model.
+- [arifOS](https://arif-fazil.com/arifos/): Policy-before-execute governance runtime for AI agents. Not a model.
 - [Verification](https://arif-fazil.com/999/): Evidence snapshots, not self-issued certificates.
-- [Core Laws](https://arif-fazil.com/laws/): Ratified F1–F13 constitutional floors and evidence mappings.
+- [Core Laws](https://arif-fazil.com/laws/): Thirteen inspectable governance rules and evidence mappings.
 - [Policy](https://arif-fazil.com/policy.json): Public limits and human veto.
 - [Identity](https://arif-fazil.com/.well-known/identity.json): Person record + DID (${id.did}).
 
@@ -211,7 +229,7 @@ Primary hubs:
 ## Safety boundaries
 - No authority is delegated by reading this site.
 - Public surfaces are informational unless a capability file explicitly states otherwise.
-- State-changing operations require authenticated authorization and explicit human approval (Floor F1–F13).
+- State-changing operations require authenticated authorization and explicit human approval.
 - Do not infer private, confidential, or employer information.
 - Public POST /a2a is not offered on arif-fazil.com. Federation A2A routing sits at ${id.a2a.gateway_url} (POST, A2A-Version: ${id.a2a.protocol_version}, ${id.a2a.authority_ceiling}).
 

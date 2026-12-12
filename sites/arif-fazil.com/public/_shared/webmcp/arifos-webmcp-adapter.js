@@ -4,7 +4,8 @@
  * ═══════════════════════════════════════════════════════════════════════
  * 
  * Unified adapter serving TWO ecosystems:
- *   1. W3C navigator.modelContext — via @mcp-b/global polyfill (production)
+ *   1. W3C WebMCP — document.modelContext (Chrome origin trial) with
+ *      navigator.modelContext kept for the @mcp-b/global polyfill
  *   2. Jason WebMCP widget — legacy fallback
  * 
  * Guards every tool with F1-F13 constitutional floors:
@@ -150,18 +151,31 @@
 
     registered.push(tool);
 
-    // ── Path 1: W3C navigator.modelContext (via @mcp-b/global) ──
-    if (typeof navigator !== 'undefined' && navigator.modelContext?.registerTool) {
+    // ── Path 1: W3C WebMCP ── document.modelContext is the shipped surface
+    //    (Chrome origin trial); navigator.modelContext is the polyfill's. Without an
+    //    origin-trial token neither exists, and this path stays a no-op.
+    const mc =
+      (typeof document !== 'undefined' && document.modelContext) ||
+      (typeof navigator !== 'undefined' && navigator.modelContext) ||
+      null;
+    if (mc && typeof mc.registerTool === 'function') {
       try {
-        navigator.modelContext.registerTool({
+        const registration = mc.registerTool({
           name, description,
           inputSchema: tool.inputSchema,
-          readOnlyHint: tool.readOnlyHint,
+          // Chrome reads hints from `annotations`; older polyfills read the top level.
+          annotations: { readOnlyHint: !!tool.readOnlyHint },
+          readOnlyHint: !!tool.readOnlyHint,
           async execute(args) {
             const result = await guarded(args, undefined);
             return await normalizeResult(result);
           }
         });
+        if (registration && typeof registration.catch === 'function') {
+          registration.catch((e) =>
+            console.debug(`[WebMCP:W3C] ${name} — rejected (${e.message})`)
+          );
+        }
         console.log(`[WebMCP:W3C] ${name} (${options.readonly ? 'RO' : 'RW'})`);
       } catch (e) {
         console.debug(`[WebMCP:W3C] ${name} — unavailable (${e.message})`);
@@ -194,7 +208,11 @@
   }
 
   function isSupported() {
-    return !!(navigator.modelContext?.registerTool);
+    const handle =
+      (typeof document !== 'undefined' && document.modelContext) ||
+      (typeof navigator !== 'undefined' && navigator.modelContext) ||
+      null;
+    return !!(handle && typeof handle.registerTool === 'function');
   }
 
   window.arifosWebMCP = {

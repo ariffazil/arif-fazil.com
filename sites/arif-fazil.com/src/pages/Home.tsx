@@ -112,7 +112,7 @@ function NowStrip() {
   return (
     <div className="mt-10 border-t border-[#EDEAE2]/10 pt-4 min-h-[44px]">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em]">
-        <span className="text-[#9AA0A8]">Now · observed {ageLabel(snap.generated_at)} ago</span>
+        <span className="text-[#9AA0A8]">Latest snapshot · observed {ageLabel(snap.generated_at)} ago</span>
         {chips.map((c) => (
           <span key={c.k} className="text-[#9AA0A8]">
             <span className="text-[#D4A853]">{c.k}</span> {c.v}
@@ -304,7 +304,7 @@ export function Home() {
                 ['13', 'years offshore', '/work/exploration-2013-2026/'],
                 ['4', 'basin discoveries', '/work'],
                 ['7', 'governed AI systems', '/orchestration'],
-                ['96', 'calibrated predictions', '/facts'],
+                ['96', 'scored predictions', '/facts'],
                 ['4 wk', 'supervised AI pilot', '/pilot/'],
               ].map(([n, label, href]) => (
                 <div key={label} className="group">
@@ -347,29 +347,6 @@ export function Home() {
                   className="inline-flex items-center gap-2 border border-[#EDEAE2]/25 text-[#EDEAE2] font-mono text-xs font-semibold uppercase tracking-[0.14em] px-6 py-3 rounded hover:border-[#D4A853] hover:text-[#D4A853] transition-colors"
                 >
                   Explore verified work <span aria-hidden="true">→</span>
-                </Link>
-                <a
-                  href="/institution/"
-                  className="font-mono text-xs uppercase tracking-[0.14em] text-[#D4A853] underline underline-offset-4 hover:text-[#E2BC6B] px-2 py-2"
-                >
-                  Commercial briefing →
-                </a>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9AA0A8]">
-                <Link to="/earth" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
-                  Earth / GEOX →
-                </Link>
-                <span className="text-[#4B525E]">·</span>
-                <Link to="/orchestration" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
-                  How I run agents →
-                </Link>
-                <span className="text-[#4B525E]">·</span>
-                <Link to="/about" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
-                  About →
-                </Link>
-                <span className="text-[#4B525E]">·</span>
-                <Link to="/facts" className="underline underline-offset-4 hover:text-[#D4A853] transition-colors">
-                  Twenty facts →
                 </Link>
               </div>
             </div>

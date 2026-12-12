@@ -51,9 +51,9 @@ def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     artifacts = []
 
-    # 1. GPlates ZAHIROVIC2022 (0, 10, 20, 30, 40 Ma) clipped to SE Asia (95..130E, -10..20N)
+    # 1. GPlates ZAHIROVIC2022 (0-250 Ma @ 10 Ma, 26 slices) clipped to SE Asia (95..130E, -10..20N)
     gplates_slices = {}
-    for age_ma in [0, 10, 20, 30, 40]:
+    for age_ma in range(0, 260, 10):
         url = f"https://gws.gplates.org/reconstruct/coastlines/?model=ZAHIROVIC2022&time={age_ma}"
         fc = fetch_json(url)
         kept = []
@@ -70,48 +70,42 @@ def main():
                 })
         gplates_slices[str(age_ma)] = {"type": "FeatureCollection", "age_ma": age_ma, "features": kept}
 
-    gplates_path = os.path.join(OUT_DIR, "gplates_zahirovic2022_0_40ma.json")
-    with open(gplates_path, "w", encoding="utf-8") as f:
-        json.dump({"model": "ZAHIROVIC2022", "bbox": [95.0, -10.0, 130.0, 20.0], "slices": gplates_slices}, f, separators=(",", ":"))
+    gplates_path = os.path.join(OUT_DIR, "gplates_zahirovic2022_0_250ma.json.gz")
+    with gzip.open(gplates_path, "wt", encoding="utf-8") as f:
+        json.dump({"model": "ZAHIROVIC2022", "slices_count": 26, "bbox": [95.0, -10.0, 130.0, 20.0], "slices": gplates_slices}, f, separators=(",", ":"))
     artifacts.append({
-        "file": "gplates_zahirovic2022_0_40ma.json",
-        "source": "gws.gplates.org (ZAHIROVIC2022)",
+        "file": "gplates_zahirovic2022_0_250ma.json.gz",
+        "source": "gws.gplates.org (ZAHIROVIC2022, 26 slices 0-250 Ma)",
         "license": "GPLv2",
         "bytes": os.path.getsize(gplates_path),
         "sha256": sha256_file(gplates_path),
     })
 
-    # 2. USGS 30-day M2.5+ seismicity around NW Borneo / Sabah (0..12N, 110..122E)
-    end_dt = datetime.datetime.now(datetime.timezone.utc)
-    start_dt = end_dt - datetime.timedelta(days=30)
-    usgs_url = (
-        "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
-        f"&starttime={start_dt.strftime('%Y-%m-%dT%H:%M:%S')}"
-        f"&endtime={end_dt.strftime('%Y-%m-%dT%H:%M:%S')}"
-        "&minlatitude=0&maxlatitude=12&minlongitude=110&maxlongitude=122&minmagnitude=2.5&limit=2000"
-    )
+    # 2. USGS 30-day M2.5+ global feed (2.5_month.geojson)
+    usgs_url = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson"
     usgs_data = fetch_json(usgs_url)
-    usgs_path = os.path.join(OUT_DIR, "usgs_sabah_30d_m25.json")
+    usgs_path = os.path.join(OUT_DIR, "usgs_2.5_month.geojson")
     with open(usgs_path, "w", encoding="utf-8") as f:
         json.dump(usgs_data, f, separators=(",", ":"))
     artifacts.append({
-        "file": "usgs_sabah_30d_m25.json",
-        "source": "earthquake.usgs.gov FDSNWS (30d M2.5+)",
+        "file": "usgs_2.5_month.geojson",
+        "source": "earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
         "license": "Public Domain (USGS)",
+        "fetched_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "feature_count": len(usgs_data.get("features", [])),
         "bytes": os.path.getsize(usgs_path),
         "sha256": sha256_file(usgs_path),
     })
 
-    # 3. PBDB SE Asia fossil collections (105..125E, -5..15N)
-    pbdb_url = "https://paleobiodb.org/data1.2/colls/list.json?lngmin=105&lngmax=125&latmin=-5&latmax=15&show=coords,time,strat"
+    # 3. PBDB SE Asia fossil occurrences (95..125E, -5..20N)
+    pbdb_url = "https://paleobiodb.org/data1.2/occs/list.json?lngmin=95&lngmax=125&latmin=-5&latmax=20"
     pbdb_data = fetch_json(pbdb_url)
-    pbdb_path = os.path.join(OUT_DIR, "pbdb_seasia_colls.json")
+    pbdb_path = os.path.join(OUT_DIR, "pbdb_seasia_occs.json")
     with open(pbdb_path, "w", encoding="utf-8") as f:
         json.dump(pbdb_data, f, separators=(",", ":"))
     artifacts.append({
-        "file": "pbdb_seasia_colls.json",
-        "source": "paleobiodb.org/data1.2/colls/list.json",
+        "file": "pbdb_seasia_occs.json",
+        "source": "paleobiodb.org/data1.2/occs/list.json",
         "license": "CC-BY-4.0",
         "record_count": len(pbdb_data.get("records", [])),
         "bytes": os.path.getsize(pbdb_path),
@@ -129,12 +123,12 @@ def main():
             with open(tmp_ndjson, "w", encoding="utf-8") as nf:
                 for r in records:
                     nf.write(json.dumps(r) + "\n")
-            parquet_path = os.path.join(OUT_DIR, "pbdb_seasia_colls.parquet")
+            parquet_path = os.path.join(OUT_DIR, "pbdb_seasia_occs.parquet")
             con.execute(f"COPY (SELECT * FROM read_json_auto('{tmp_ndjson}')) TO '{parquet_path}' (FORMAT PARQUET, COMPRESSION ZSTD)")
             os.remove(tmp_ndjson)
             artifacts.append({
-                "file": "pbdb_seasia_colls.parquet",
-                "source": "DuckDB ZSTD Parquet from PBDB SE Asia",
+                "file": "pbdb_seasia_occs.parquet",
+                "source": "DuckDB ZSTD Parquet from PBDB SE Asia occurrences",
                 "license": "CC-BY-4.0",
                 "bytes": os.path.getsize(parquet_path),
                 "sha256": sha256_file(parquet_path),

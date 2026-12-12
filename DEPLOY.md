@@ -1,124 +1,86 @@
-# DEPLOY.md — arif-fazil.com Deploy Runbook for Agents
+# DEPLOY.md — arif-fazil.com Constellation Deploy Runbook
 
-> **One command: `make deploy`. That's the contract. Everything below is the explanation.**
+> **One rule:** Build in `/root/arif-fazil.com` (or organ repo), deploy **additively without Caddy reload**, then verify **origin SHA-256 parity + headless Chrome render**.
 
-## Quick Start
+## Non-Negotiable Safety Boundaries
+
+1. **NEVER run whole `make deploy`, `caddy reload`, or `systemctl reload caddy`** unless F13 explicitly orders a Caddy routing change (`T3 HOLD`).
+2. **NEVER run `rsync --delete`** without running `python3 scripts/web-zen/web_zen.py orphan --src ... --dest ...` first (`scripts/sync-serving-roots.sh` is safe-additive by default unless `--allow-delete` is passed).
+3. **NEVER write receipts, `.env`, or internal scratch files inside `/root/arif-fazil.com`** — write Lane B receipts under `/root/forge_work/receipts/`.
+4. **Canonical repo:** `/root/arif-fazil.com` (NOT `/var/www/html`, NOT `/root/arif-sites`).
+
+---
+
+## Serving Topology (Caddy-Measured)
+
+| Surface | Canonical Source | Caddy-Served Webroot |
+|---|---|---|
+| React SPA (`/`, `/about`, `/work/`, `/facts`, `/doctrine`, `/missions`) | `/root/arif-fazil.com/sites/arif-fazil.com/src/` | `/var/www/html/arif/` (`index.html` + `assets/`) |
+| Root-static discovery (`/llms.txt`, `/robots.txt`, `/missions.json`, `/rsl.xml`) | `/root/arif-fazil.com/sites/arif-fazil.com/public/` | `/var/www/html/` (mirror in `/var/www/html/arif/`) |
+| Split-root families (`/institution/`, `/human/`, `/laws/`, `/connect/`, `/earth/**`) | `/root/arif-fazil.com/sites/arif-fazil.com/public/` | `/var/www/html/<family>/` (note `/earth/` also mirrored in `/var/www/html/arif/earth/`) |
+| Static root subtrees (`/000/`, `/999/`, `/verify/`) | `/root/arif-fazil.com/sites/arif-fazil.com/public/` | `/var/www/html/arif/{000,999}/` |
+| GEOX (`geox.arif-fazil.com`) | `/root/arif-fazil.com/sites/geox.arif-fazil.com/` + `/root/GEOX/` | `/var/www/html/geox/` (+ API `:8081`) |
+| WELL (`well.arif-fazil.com`) | `/root/WELL/index.html` | `/var/www/html/well/index.html` (+ `/health`, `/mcp` → `:18083`) |
+| AAA Attention Cockpit (`aaa.arif-fazil.com`) | `/root/AAA/a2a-server/` | SSR reverse proxy → `127.0.0.1:3001` |
+
+---
+
+## Sanctioned Deploy Workflows
+
+### 1. Pre-Flight Before Any Edit
+```bash
+cd /root/arif-fazil.com
+python3 scripts/web-zen/web_zen.py doctor
+```
+
+### 2. React SPA Update (No Caddy Reload)
+```bash
+cd /root/arif-fazil.com/sites/arif-fazil.com
+npm run build
+# Additive sync ONLY (preserves live-referenced chunk hashes + overlays)
+rsync -av --update dist/index.html /var/www/html/arif/index.html
+rsync -av --update dist/assets/ /var/www/html/arif/assets/
+```
+> If only `/var/www/html/arif/assets/` updates without `/var/www/html/arif/index.html`, browsers request the old chunk hash. Always sync both.
+
+### 3. Split-Root Static Pages (`/institution/`, `/earth/`, `/llms.txt`, `/999/`)
+- Edit canonical source in `sites/arif-fazil.com/public/...` (and run `npm run build` if SPA data also changed).
+- Sync split roots safely (additive default):
+  ```bash
+  bash /root/arif-fazil.com/scripts/sync-serving-roots.sh --verify-only
+  ```
+- When updating split files directly (`/institution/index.html`, `/llms.txt`, `/earth/*`), sync BOTH `/var/www/html/<rel>` AND `/var/www/html/arif/<rel>` so split-root handlers never drift.
+- Exception: `/var/www/html/human/index.html` is the richer agent start-here document served by Caddy (`handle /human/* { root * /var/www/html }`); do not overwrite it with an empty SPA shell.
+
+### 4. Organ Static Surface (`well.arif-fazil.com`)
+```bash
+cp -a /var/www/html/well/index.html /root/backups/well-index-$(date +%Y%m%dT%H%M%S).html
+install -m 644 /root/WELL/index.html /var/www/html/well/index.html
+```
+
+---
+
+## Mandatory Post-Deploy Verification (Reality Loop)
+
+Never trust `HTTP 200` alone or Cloudflare edge cache alone (`max-age=300` / `CDN-Cache-Control`). Run the full origin + browser suite:
 
 ```bash
-cd /var/www/html
-make deploy
+# 1. Origin SHA-256 parity (--resolve <host>:443:127.0.0.1) + split-root mirrors + organ APIs
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py parity
+
+# 2. Headless system Chrome (/usr/bin/google-chrome --no-sandbox) desktop + mobile DOM/overflow check
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py browser
+
+# 3. Single combined gate (sense + verify + parity + browser + ephemeral)
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor --full
 ```
 
-That verifies surfaces, builds the SPA, validates Caddy, and reloads. All gates must pass.
-
-## What `make deploy` does
-
-```
-verify → build → reload
-  │        │        └── Validate Caddy config + systemctl reload caddy
-  │        └── npm build + regenerate discovery catalogs
-  └── verify-surfaces.cjs (every live surface must return 200)
-```
-
-If any gate fails, the deploy stops. **Fail-closed.**
-
-## Repository Map
-
-| Path | Role |
-|------|------|
-| `/var/www/html/` | **DEPLOYED SITE** — this is what Caddy serves. Also a git repo (`arif-sites`). |
-| `/root/arif-fazil.com/` | **CANONICAL SOURCE** — the authoritative repo (`arif-fazil.com`). Deploy scripts here. |
-| `/etc/caddy/Caddyfile` | **CADDY CONFIG** — on the VPS, not in git. Edit here, validate with `caddy validate`. |
-| `/var/www/html/arif/` | **SPA ROOT** — Caddy serves React app + static files from here. |
-
-## Key Files
-
-| File | Purpose | Agent Must |
-|------|---------|------------|
-| `surfaces.json` | **CANONICAL** route catalog | Read before adding/removing any route |
-| `scripts/verify-surfaces.cjs` | Pre-deploy truth check | Run before every deploy |
-| `scripts/generate-discovery.cjs` | Generate sitemap + llms from essays | Run after content changes |
-| `sites/arif-fazil.com/` | React SPA source | Build with `npm run build` |
-| `arif/robots.txt` | Crawler policy + AI directives | Update when bot policy changes |
-| `arif/rsl.xml` | RSL 1.0 license | Update when licensing changes |
-| `llms.txt` | AI site overview | Generated, never hand-edit |
-| `llms-full.txt` | Full content for AI agents | Generated from MD sources |
-| `AGENTS.md` | Coding agent instructions | Read before touching any file |
-
-## Adding a New Page
-
-1. Add the route to `sites/arif-fazil.com/src/App.tsx`
-2. Add the surface entry to `surfaces.json` with `status: "live"`
-3. Run `make verify` — if it passes, the route resolves
-4. Run `make deploy`
-5. Commit: `git commit -m "feat: add /new-page"`
-
-## Removing a Page
-
-1. Change status to `"gone"` in `surfaces.json` (never delete the entry)
-2. Remove the route from `App.tsx`
-3. Run `make verify` — gone surfaces are excluded from verification
-4. Run `make deploy`
-5. Commit with `fix:` or `chore:` prefix
-
-## Modifying Caddy Config
-
-```bash
-vim /etc/caddy/Caddyfile
-caddy validate --config /etc/caddy/Caddyfile  # MUST pass
-systemctl reload caddy                          # apply
-make verify                                     # confirm surfaces still resolve
-```
-
-## Emergency Rollback
-
-```bash
-git log --oneline -5              # find the last good commit
-git revert <bad-commit>           # or git reset --hard <good-commit>
-make deploy                       # re-deploy the last good state
-```
-
-## Agent Contract
-
-Every agent that touches this site must:
-
-1. **Read `surfaces.json` first** — it's the constitution of what exists
-2. **Run `make verify` before deploy** — never ship a lying catalog
-3. **Never hand-edit generated files** — `llms.txt`, `llms.json`, `page.json`, `sitemap.xml`, `missions.json` are generated views
-4. **Status `gone`, never delete** — historical surfaces document what was removed
-5. **Fail-closed** — a 404 from a live surface blocks deploy. Fix the surface or update its status.
-6. **Commit after deploy** — the repo must reflect what's live
-
-## Common Tasks
-
-```bash
-make status         # "is everything up?"
-make dry-run        # "will deploy succeed?"
-make verify         # "are all surfaces truthful?"
-make build          # "just rebuild the SPA"
-make reload         # "just reload Caddy"
-make help           # "what commands are available?"
-```
-
-## Secrets & Environment
-
-- All secrets live in `/root/.secrets/vault.env` — never in this repo
-- Caddy uses Cloudflare Origin CA for TLS — not Let's Encrypt
-- No `.env` files in the web root
-
-## Federation Context
-
-This site is part of the arifOS federation. Related deploys:
-
-| Organ | Deploy Command | Health Check |
-|-------|---------------|--------------|
-| arifOS | `cd /root/arifOS && make deploy-local` | `curl :8088/health` |
-| A-FORGE | `cd /root/A-FORGE && systemctl restart a-forge` | `curl :7071/health` |
-| GEOX | `cd /root/geox && systemctl restart geox-mcp` | `curl :8081/health` |
-| WEALTH | `cd /root/WEALTH && systemctl restart wealth-organ` | `curl :18082/health` |
-| WELL | `cd /root/WELL && systemctl restart well` | `curl :18083/health` |
+Also available for full site / route checks:
+- Route preflight gate: `python3 /root/AAA/skills/arif-sites-ops/scripts/site-preflight.py --check /<route>/`
+- Surface catalog check: `node /root/arif-fazil.com/scripts/verify-surfaces.cjs --base=https://arif-fazil.com`
+- Served hash attribution: `python3 /root/arif-fazil.com/scripts/verify-served-state.py --url ... --source ...`
 
 ---
 
 *DITEMPA BUKAN DIBERI — Forged, Not Given.*
-*Last updated: 2026-07-31. Canonical source: /var/www/html/DEPLOY.md*
+*Updated: 2026-12-07. Canonical source: `/root/arif-fazil.com/DEPLOY.md`.*

@@ -75,7 +75,6 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
 </style>
 <!-- Leaflet CSS -->
 <link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 /* ─── GIS LOCATOR MAP & INTERACTIVE CONTROLS ─── */
 .gis-locator-card {
@@ -188,10 +187,15 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
   }
 }
 </script>
+<link rel="stylesheet" href="/_shared/fed-nav.css">
 <link rel="stylesheet" href="/earth/_shared/earth-coat.css?v=20261125d">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div id="fed-nav-root"></div>
+<noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/about">About</a><a href="/work">Work</a><a href="/earth" aria-current="page">Earth</a><a href="/words">Writing</a><a href="/world">World</a></nav></header></noscript>
+<script>window.FED_NAV_SLOTS=[["/about","about","About"],["/work","work","Work"],["/earth","earth","Earth"],["/words","words","Writing"],["/world","world","World"]];</script>
+<script src="/_shared/fed-nav.js?v=ddd34a8f" data-active="earth" defer></script>
 <nav class="earth-room-nav" aria-label="Earth pages">
   <a href="/earth/">Earth</a>
   <a href="/earth/malay-basin/">Malay Basin</a>
@@ -201,6 +205,7 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
   <a href="/earth/borneo-sections.html">NW Borneo</a>
   <a href="/earth/sabah-observatory/">Observatory</a>
   <a href="/earth/macrostrat-ingestion/">Bedrock map</a>
+  <a href="/earth/carbonate-provinces/">Carbonates</a>
 </nav>
 <div class="container">
 
@@ -209,6 +214,7 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
   <div>
     <div class="sub">REGIONAL CROSS-SECTION · OFFSHORE PENINSULAR MALAYSIA</div>
     <h1>Malay Basin — NW–SE Transect</h1>
+    <p style="font-family:var(--mono);font-size:.68rem;color:var(--text-dim);margin:.5rem 0" role="note">Labels reviewed <time datetime="2026-11-30">2026-11-30</time> · labels MEASURED / INTERPRETED / UNTESTED</p>
     <a href="https://arif-fazil.com/earth/malay-basin/" class="back-btn">← BACK TO DOSSIER</a>
   </div>
   <div class="src">
@@ -762,6 +768,7 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
   <a href="https://arif-fazil.com/earth/malay-basin/" style="color:#38bdf8">◂ BACK TO DOSSIER</a> · <a href="https://arif-fazil.com/earth/kinabalu-basin/" style="color:#38bdf8">↗ KINABALU BASIN</a> · <a href="https://geox.arif-fazil.com" style="color:#38bdf8">LAUNCH GEOX COCKPIT ↗</a>
 </div>
 
+</main>
 </div>
 <!-- ═══ GEOX CONTRAST BRIDGE ═══ -->
 <div style="padding:2.8rem 2rem;background:linear-gradient(135deg,#0A0B0D 0%,#1A1E24 100%);border-top:2px solid #E8733B;border-bottom:1px solid #2A2F37">
@@ -778,15 +785,10 @@ body{background:var(--bg-deep);color:var(--text-primary);font-family:'Inter',-ap
   </div>
 </div>
 
-</main>
 <!-- /#main-content -->
 <!-- Leaflet JS & Transect Script -->
+<!-- Leaflet served from the same origin (_shared); external CDN fallback removed 2026-11-27: CSP script-src forbids unpkg and the local copy is the sanctioned lane -->
 <script src="/_shared/leaflet/leaflet.js"></script>
-<script>
-if (typeof L === 'undefined') {
-  document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');
-}
-</script>
 <script>
 let tMap, tBaseLayer, tWellGroup;
 const T_TILES = {

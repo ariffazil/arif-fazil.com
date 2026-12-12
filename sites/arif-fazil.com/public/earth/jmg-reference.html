@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JMG MyGEMS 1:500,000 Bedrock — Malaysia (reference viewer)</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/_shared/leaflet/leaflet.css">
 <style>
   html,body{margin:0;height:100%;background:#0a0b0d;color:#e8eefc;font-family:system-ui,sans-serif}
   #map{position:absolute;inset:0}
@@ -26,7 +26,7 @@
   <span class="tag">BBOX 99.5,0.8,119.5,7.5</span><br>
   <a href="https://mygems.jmg.gov.my/portal/apps/webappviewer/index.html?id=90702a483ab6489bbaab210e038c2ed9" target="_blank" rel="noreferrer">Open official JMG viewer ↗</a>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/_shared/leaflet/leaflet.js"></script>
 <script>
 const map = L.map('map', {zoomControl:true, preferCanvas:true}).setView([4.2,109.5],6);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -42,8 +42,22 @@ const jmg = L.imageOverlay(img, [[BBOX[0],BBOX[1]],[BBOX[2],BBOX[3]]], {
 }).addTo(map);
 
 map.fitBounds([[BBOX[0],BBOX[1]],[BBOX[2],BBOX[3]]]);
-jmg.on('error', ()=>document.getElementById('hud').insertAdjacentHTML('beforeend',
-  '<div style="color:#ff8a8a;margin-top:8px">JMG image failed to load (server may block this referer).</div>'));
+jmg.on('error', async ()=>{
+  // Measure the cause instead of guessing it: ArcGIS gates with HTTP 200 + {"error":{"code":499,"message":"Token Required"}}.
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let why = "JMG image failed to load and the service did not answer its metadata probe.";
+  try {
+    const r = await fetch(SVC.replace(/\/export$/, "") + "?f=json");
+    const j = await r.json();
+    if (j && j.error) {
+      why = `JMG MyGEMS now requires a token (code ${esc(j.error.code ?? "?")}: ${esc(j.error.message || "error")}). The live reference image cannot be loaded. Nothing is re-hosted here.`;
+    } else if (j && j.name) {
+      why = "JMG service answered its metadata but the image did not load.";
+    }
+  } catch (e) { /* keep the default message */ }
+  document.getElementById('hud').insertAdjacentHTML("beforeend",
+    `<div style="color:#ff8a8a;margin-top:8px">${why}</div>`);
+});
 </script>
 </body>
 </html>

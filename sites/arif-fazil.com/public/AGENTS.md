@@ -4,7 +4,7 @@
 
 ## FILE GOVERNANCE MODE: FAIL-CLOSED (2026-08-01 · F13)
 
-**Before any write, read:** `https://arif-fazil.com/canon/file-authority.yaml`
+**Before any write, read:** `https://arif-fazil.com/words/doctrine/file-authority.yaml`
 
 - You may not create files outside `forge_work/proposals/<agent-id>/<mission>/` or `receipts/<agent-id>/`.
 - You may not modify CANON files unless a lease is explicitly granted by ARIF.

@@ -7,6 +7,7 @@
 const presenceLinks = [
   { label: 'About', href: '/about' },
   { label: 'Writing', href: '/words/' },
+  { label: 'Engage', href: '/engage/' },
   { label: 'Briefing', href: '/institution/' },
 ] as const
 
@@ -35,7 +36,7 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sans text-sm text-[#9AA0A8]">
               {presenceLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors">
+                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3">
                     {l.label}
                   </a>
                 </li>
@@ -51,7 +52,7 @@ export default function Footer() {
             <ul className="space-y-2.5 font-sans text-sm text-[#9AA0A8]">
               {workLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors">
+                  <a href={l.href} className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3">
                     {l.label}
                   </a>
                 </li>
@@ -69,7 +70,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <a
                     href={l.href}
-                    className="hover:text-[#EDEAE2] transition-colors"
+                    className="hover:text-[#EDEAE2] transition-colors inline-block -my-3 py-3"
                     {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     {l.label}
@@ -83,25 +84,29 @@ export default function Footer() {
 
         {/* Single subordinate machine & creed line */}
         <div className="mt-12 pt-6 border-t border-[#EDEAE2]/10 flex flex-col gap-3">
-          <p className="font-mono text-[11px] tracking-[0.06em] text-[#9AA0A8]/75">
+          <p className="font-mono text-[11px] tracking-[0.06em] text-[#9AA0A8]">
             For machines:{' '}
-            <a href="/human/" className="hover:text-[#EDEAE2] transition-colors">
+            <a href="/human/" className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors">
               /human
             </a>
             {' · '}
-            <a href="/llms.txt" className="hover:text-[#EDEAE2] transition-colors">
+            <a href="/llms.txt" className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors">
               /llms.txt
             </a>
             {' · '}
-            <a href="/map" className="hover:text-[#EDEAE2] transition-colors">
-              /map
+            <a href="/index.md" className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors">
+              /index.md
+            </a>
+            {' · '}
+            <a href="/.well-known/public-capabilities.json" className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors">
+              capabilities
             </a>
             {' · '}
             <a
               href="https://mcp.arif-fazil.com/"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[#EDEAE2] transition-colors"
+              className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors"
             >
               mcp
             </a>
@@ -110,9 +115,9 @@ export default function Footer() {
             <p className="font-display italic text-sm text-[#D4A853]">
               Ditempa bukan diberi — forged, not given.
             </p>
-            <p className="font-mono text-[11px] tracking-[0.06em] text-[#9AA0A8]/60">
+            <p className="font-mono text-[11px] tracking-[0.06em] text-[#9AA0A8]">
               © 2026 ARIF FAZIL ·{' '}
-              <a href="/privacy/" className="hover:text-[#EDEAE2] transition-colors">
+              <a href="/privacy/" className="underline underline-offset-4 hover:text-[#EDEAE2] transition-colors">
                 Privacy
               </a>
             </p>

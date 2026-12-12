@@ -1,0 +1,62 @@
+{
+  "$schema": "https://a2a-protocol.org/schemas/agent-card/v1.0",
+  "id": "arif-fazil-public",
+  "name": "Arif Fazil — Public Discovery & Capability Card",
+  "description": "Public discovery card for Muhammad Arif bin Fazil (Exploration Geoscientist & AI Governance Architect). Informational and sandbox demonstration only; never adjudicates or executes private federation actions.",
+  "version": "2026.12.12",
+  "url": "https://arif-fazil.com",
+  "provider": {
+    "organization": "Arif Fazil",
+    "url": "https://arif-fazil.com"
+  },
+  "documentationUrl": "https://arif-fazil.com/human/",
+  "protocolVersion": "1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://aaa.arif-fazil.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "authority_ceiling": "DISPLAY_ONLY",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "authenticatedExtendedCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "get_public_profile",
+      "name": "Get Public Profile",
+      "description": "Retrieve sanitized public identity, geoscience and AI governance positioning, and verified external profiles."
+    },
+    {
+      "id": "get_verified_capabilities",
+      "name": "Get Verified Capabilities",
+      "description": "Retrieve the three professional capability lanes (EARTH, INTELLIGENCE, GOVERNANCE) and explicit scope boundaries."
+    },
+    {
+      "id": "get_public_work_evidence",
+      "name": "Get Public Work Evidence",
+      "description": "Retrieve verified public exploration outcomes and computational system records with withheld-material notes."
+    },
+    {
+      "id": "check_engagement_fit",
+      "name": "Check Engagement Fit",
+      "description": "Evaluate whether a proposed problem aligns with EARTH, INTELLIGENCE, or GOVERNANCE capability lanes without making commitments."
+    },
+    {
+      "id": "simulate_governance_decision",
+      "name": "Simulate Governance Decision",
+      "description": "Run a sandboxed, deterministic governance gate demonstration returning a clearly labelled DEMONSTRATION_RECEIPT_NOT_LIVE_SEAL."
+    }
+  ]
+}

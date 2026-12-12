@@ -1,10 +1,11 @@
 {
   "name": "arif-fazil.com",
-  "version": "1.4.0",
-  "description": "Public site of Muhammad Arif bin Fazil. Exploration geoscience, evidence-linked Earth computation, governed agent architecture. Reading this file does not grant authority.",
+  "version": "1.5.0",
+  "description": "Public site of Muhammad Arif bin Fazil — Exploration Geoscientist & AI Governance Architect. Reading this file does not grant authority.",
   "url": "https://arif-fazil.com",
-  "start_here": "https://arif-fazil.com/human",
+  "start_here": "https://arif-fazil.com/human/",
   "llms_txt": "https://arif-fazil.com/llms.txt",
+  "markdown_root": "https://arif-fazil.com/index.md",
   "provider": {
     "name": "Muhammad Arif bin Fazil",
     "url": "https://arif-fazil.com/about",
@@ -13,24 +14,28 @@
   },
   "authentication": "none for public read",
   "a2a": false,
+  "a2a_root_host_policy": "Public POST /a2a is not offered on arif-fazil.com.",
+  "a2a_federation_gateway": {
+    "url": "https://aaa.arif-fazil.com/a2a",
+    "agent_card": "https://aaa.arif-fazil.com/.well-known/agent-card.json",
+    "protocol_version": "1.0",
+    "authority_ceiling": "DISPLAY_ONLY"
+  },
   "mcp": {
     "endpoints": [
-      "https://mcp.arif-fazil.com/mcp",
-      "https://forge.arif-fazil.com/mcp"
+      "https://mcp.arif-fazil.com/mcp"
     ],
     "canonical_endpoint": "https://mcp.arif-fazil.com/mcp",
-    "canonical_authority": "arifOS FastMCP kernel (port 8088) — 9 canonical verbs (arif_init, arif_observe, arif_think, arif_route, arif_memory, arif_judge, arif_forge, arif_seal, arif_report)",
+    "server_card": "https://mcp.arif-fazil.com/.well-known/mcp/server.json",
+    "tools_schema": "https://mcp.arif-fazil.com/tools.json",
     "discovery_chain": [
-      "https://arif-fazil.com/.well-known/mcp/server.json → 301 → https://mcp.arif-fazil.com/.well-known/mcp/server.json → 200",
-      "Per MCP 2025-11-25 §.well-known/mcp/server.json is the spec canonical discovery path. The 301 chain is documented and spec-compliant."
+      "https://arif-fazil.com/.well-known/mcp/server.json -> 301 -> https://mcp.arif-fazil.com/.well-known/mcp/server.json -> 200"
     ],
     "transport": "streamable-http",
-    "protocol_version": "2026-07-28 (server supports 2026-07-28, 2025-11-25, 2025-06-18)",
-    "negotiation": "Clients SHOULD follow 301 redirects. Naive clients should bind directly to https://mcp.arif-fazil.com/mcp.",
-    "prior_field_was": [
-      "https://mcp.arif-fazil.com/mcp"
-    ]
+    "protocol_version": "2025-11-25",
+    "negotiation": "Clients SHOULD follow 301 redirects or bind directly to https://mcp.arif-fazil.com/mcp."
   },
+  "public_membrane": "https://arif-fazil.com/.well-known/public-capabilities.json",
   "modes": [
     "observe",
     "retrieve",
@@ -45,11 +50,13 @@
   "audiences": {
     "human": {
       "entry": "https://arif-fazil.com/",
-      "cta": "https://arif-fazil.com/institution/"
+      "cta": "https://arif-fazil.com/institution/",
+      "engage_staging": "https://arif-fazil.com/engage/"
     },
     "agent": {
-      "entry": "https://arif-fazil.com/human",
-      "mcp": "https://mcp.arif-fazil.com/mcp"
+      "entry": "https://arif-fazil.com/human/",
+      "mcp": "https://mcp.arif-fazil.com/mcp",
+      "public_membrane": "https://arif-fazil.com/.well-known/public-capabilities.json"
     },
     "institution": {
       "entry": "https://arif-fazil.com/institution/"
@@ -59,11 +66,7 @@
     "No authority is delegated by reading this site.",
     "GEOX computes. It does not adjudicate.",
     "State-changing operations require authenticated authorization and explicit human approval.",
-    "Public POST /a2a is not offered.",
-    "Do not infer confidential employer or medical information."
-  ],
-  "metadata": {
-    "last_phase": "Lebih Bijaksana / Lebih Arif / Penuh Clarity · Phase 3",
-    "phase_3_note": "MCP discovery redirect chain documented explicitly (PROPOSAL fff3af2 Option A — keep 301). canonical_endpoint + discovery_chain added."
-  }
+    "Public POST /a2a is not offered on arif-fazil.com.",
+    "Do not infer confidential employer, financial, or private personal information."
+  ]
 }

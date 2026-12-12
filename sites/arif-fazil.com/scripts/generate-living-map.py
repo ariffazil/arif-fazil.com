@@ -956,7 +956,9 @@ async function boot(){
   if(grid) grid.innerHTML = subdomains.map(renderSubdomain).join('');
 
   const gd = document.getElementById('gen-date');
-  if(gd) gd.textContent = `Catalog v${version} · 2026-11-22`;
+  if(gd) gd.textContent = `Catalog v${version} · ${data.last_updated || '2026-11-28'}`;
+  const hsub = document.getElementById('hud-surfaces-sub');
+  if(hsub) hsub.textContent = `${surfaces.length} Surfaces Berdaftar (${live.length} Live · ${redirects.length} Redirect · ${machines.length} Machine)`;
 }
 
 // Live Clock in MYT

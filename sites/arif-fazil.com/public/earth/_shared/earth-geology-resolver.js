@@ -83,6 +83,160 @@
     "mindanao",
   ];
 
+  // ICS 2023 age palette (period/epoch). Used for the unit-panel swatch so a
+  // JMG card and a Macrostrat card read with the same visual grammar without
+  // an extra network call. Two ages render as a split swatch (oldest -> youngest).
+  const ICS_AGE_COLORS = {
+    QUATERNARY: "#F9F97F", RECENT: "#F9F97F", HOLOCENE: "#FEF2E0", PLEISTOCENE: "#F9F97F",
+    NEOGENE: "#FFFF00", PLIOCENE: "#FFFF99", MIOCENE: "#FFFF00",
+    PALEOGENE: "#FD9A52", OLIGOCENE: "#FDC07A", EOCENE: "#FDB46C", PALEOCENE: "#FDA47C",
+    TERTIARY: "#FD9A52",
+    CRETACEOUS: "#7FC64E", JURASSIC: "#34B2C9", TRIASSIC: "#812B92",
+    PERMIAN: "#F04028", CARBONIFEROUS: "#67A599", DEVONIAN: "#CB8C37",
+    SILURIAN: "#B3E1B6", ORDOVICIAN: "#009270", CAMBRIAN: "#7FA056",
+    PRECAMBRIAN: "#F74370", ARCHEAN: "#F0047F", PROTEROZOIC: "#F73563",
+  };
+
+  // ICS 2023 numeric bands (Ma): [older, younger, period]. Used when JMG's
+  // /query emits numbers (GAM/GAX = 100) while /identify emits period names
+  // ("Pliocene"). Same service, two shapes — measured 2026-11-27.
+  const ICS_NUMERIC_BANDS = [
+    [2.58, 0, "QUATERNARY"],
+    [5.333, 2.58, "PLIOCENE"],
+    [23.03, 5.333, "MIOCENE"],
+    [33.9, 23.03, "OLIGOCENE"],
+    [56.0, 33.9, "EOCENE"],
+    [66.0, 56.0, "PALEOCENE"],
+    [145.0, 66.0, "CRETACEOUS"],
+    [201.4, 145.0, "JURASSIC"],
+    [251.9, 201.4, "TRIASSIC"],
+    [298.9, 251.9, "PERMIAN"],
+    [358.9, 298.9, "CARBONIFEROUS"],
+    [419.2, 358.9, "DEVONIAN"],
+    [443.8, 419.2, "SILURIAN"],
+    [485.4, 443.8, "ORDOVICIAN"],
+    [538.8, 485.4, "CAMBRIAN"],
+    [Infinity, 538.8, "PRECAMBRIAN"],
+  ];
+
+  function isNumericMa(v) {
+    if (typeof v === "number") return Number.isFinite(v);
+    const t = String(v == null ? "" : v).trim();
+    return t !== "" && /^-?\d+(\.\d+)?$/.test(t);
+  }
+
+  function maForPeriodName(name) {
+    const key = String(name || "").toUpperCase().replace(/[^A-Z]/g, "");
+    // Names that are not ICS periods but appear as JMG coded ages.
+    const alias = { RECENT: 0.01, HOLOCENE: 0.005, QUATERNARY: 0.5, NEOGENE: 14.0, PALEOGENE: 45.0, TERTIARY: 30.0 };
+    if (Object.prototype.hasOwnProperty.call(alias, key)) return alias[key];
+    // Sub-epochs ("Early Triassic", "Late Cretaceous") sort with their period.
+    const sub = key.match(/^(EARLY|MIDDLE|LATE)([A-Z]+)$/);
+    if (sub) return maForPeriodName(sub[2]);
+    for (let i = 0; i < ICS_NUMERIC_BANDS.length; i++) {
+      const b = ICS_NUMERIC_BANDS[i];
+      if (b[2] === key) return (b[0] + b[1]) / 2;
+    }
+    return 9999;
+  }
+
+  function periodForMa(ma) {
+    const n = Number(ma);
+    if (!Number.isFinite(n)) return null;
+    for (let i = 0; i < ICS_NUMERIC_BANDS.length; i++) {
+      const o = ICS_NUMERIC_BANDS[i];
+      if (n >= o[1] && n < o[0]) return o[2];
+    }
+    return n >= 538.8 ? "PRECAMBRIAN" : null;
+  }
+
+  function stripNull(v) {
+    const s = String(v == null ? "" : v).trim();
+    return !s || /^null$/i.test(s) ? "" : s;
+  }
+
+  // Normalises one JMG record (identify attributes OR query feature attributes)
+  // into a single shape. Never invents: unknown stays "unmapped".
+  function normalizeJmgFeature(raw, layerId, domains) {
+    const a = raw || {};
+    const dom = domains || {};
+    const gamName = dom.GAM ? dom.GAM[String(a.GAM)] : undefined;
+    const gaxName = dom.GAX ? dom.GAX[String(a.GAX)] : undefined;
+    const gamNumeric = isNumericMa(a.GAM);
+    const gaxNumeric = isNumericMa(a.GAX);
+    const unitLabel = stripNull(a.FNM) || stripNull(a.GLN) || stripNull(a.GFD) || "Unnamed JMG unit";
+    const base = {
+      layer_id: layerId != null ? layerId : null,
+      unit_code: stripNull(a.GLL) || null,
+      unit_label: unitLabel,
+      formation: stripNull(a.GLN) || null,
+      description: stripNull(a.GFD) || null,
+    };
+
+    // Coded-value path: JMG's /query emits codes (100 = RECENT, 212 = Pleistocene),
+    // NOT millions of years. Measured 2026-11-27: reading them as Ma rendered a
+    // Quaternary unit as "~100 Ma (Cretaceous)". Domains win over arithmetic.
+    if ((gamNumeric || gaxNumeric) && (gamName || gaxName)) {
+      const names = [gaxName, gamName].filter(Boolean);
+      const ordered = names.slice().sort((x, y) => maForPeriodName(y) - maForPeriodName(x)); // older first
+      const older = ordered[0] || names[0];
+      const younger = ordered[ordered.length - 1] || older;
+      const maOlder = maForPeriodName(older);
+      const maYounger = maForPeriodName(younger);
+      return {
+        ...base,
+        age_basis: "coded_period",
+        age_display: String(older).toLowerCase() === String(younger).toLowerCase()
+          ? older
+          : `${older} – ${younger}`,
+        period: ICS_AGE_COLORS[String(older).toUpperCase()] ? String(older).toUpperCase() : null,
+        age_code_older: gaxName || gamName,
+        age_code_younger: gamName || gaxName,
+        sort_ma: Math.min(maOlder, maYounger),
+      };
+    }
+
+    if (gamNumeric && gaxNumeric) {
+      // No domain supplied (e.g., a future layer): fall back to the Ma reading.
+      const oldMa = Number(a.GAX);
+      const youngMa = Number(a.GAM);
+      const pOld = periodForMa(oldMa);
+      const pYoung = periodForMa(youngMa);
+      if (!pOld && !pYoung) {
+        return { ...base, age_basis: "unmapped", age_display: "UNKNOWN", period: null };
+      }
+      const pretty = (x) => (x ? x.charAt(0) + x.slice(1).toLowerCase() : "UNKNOWN");
+      const period = pOld === pYoung ? pOld : `${pOld || "?"}–${pYoung || "?"}`;
+      const fmt = (n) => (Math.round(n * 100) / 100).toString();
+      const display = oldMa === youngMa
+        ? `~${fmt(oldMa)} Ma (${pretty(pOld)})`
+        : `${fmt(oldMa)}–${fmt(youngMa)} Ma (${(pOld === pYoung ? pretty(pOld) : `${pretty(pOld)}–${pretty(pYoung)}`)})`;
+      return { ...base, age_basis: "numeric_ma", age_display: display, period: pOld || pYoung, age_old_ma: oldMa, age_young_ma: youngMa };
+    }
+
+    const ageText = [stripNull(a.GAX), stripNull(a.GAM)].filter(Boolean).join(" – ");
+    const colour = ageColorFor(ageText);
+    return {
+      ...base,
+      age_basis: colour.matched ? "string_period" : "unmapped",
+      age_display: ageText || "UNKNOWN",
+      period: null,
+    };
+  }
+
+  function ageColorFor(ageText) {
+    const txt = String(ageText || "").toUpperCase();
+    const tokens = txt.split(/[\u2013\u2014\-,\/]+/).map((t) => t.trim()).filter(Boolean);
+    const found = tokens.map((t) => ICS_AGE_COLORS[t]).filter(Boolean);
+    if (!found.length) return { colors: [], css: "#5A6472", matched: false };
+    const oldest = found[0];
+    const youngest = found[found.length - 1];
+    const css = found.length > 1 && oldest !== youngest
+      ? `linear-gradient(90deg, ${oldest} 0 50%, ${youngest} 50% 100%)`
+      : oldest;
+    return { colors: found, css, matched: true };
+  }
+
   function detectMalaysiaJurisdiction(lat, lng) {
     for (const r of MALAYSIA_REGION_POLYGONS) {
       if (pointInPolygonCoords(lng, lat, r.rings)) {
@@ -215,16 +369,238 @@
       return null;
     }
 
+    const MYGEMS_IDENTIFY_URL = "https://mygems.jmg.gov.my/server/rest/services/Demarcation/Litology_by_Negeri/MapServer/identify";
+    const MYGEMS_LIVE_TIMEOUT_MS = 4500;
+
+    function mygemsIdentifyUrl(lat, lng) {
+      const pad = 0.25;
+      const extent = [
+        (lng - pad).toFixed(4), (lat - pad).toFixed(4),
+        (lng + pad).toFixed(4), (lat + pad).toFixed(4),
+      ].join(",");
+      const params = new URLSearchParams({
+        geometry: `${lng},${lat}`,
+        geometryType: "esriGeometryPoint",
+        sr: "4326",
+        layers: "all",
+        tolerance: "2",
+        mapExtent: extent,
+        imageDisplay: "800,600,96",
+        returnGeometry: "false",
+        f: "json",
+      });
+      return `${MYGEMS_IDENTIFY_URL}?${params.toString()}`;
+    }
+
+    // Lane B live: JMG MyGEMS ArcGIS REST identify. Measured 2026-11-27:
+    // 200 in ~0.38 s from this host, with Access-Control-Allow-Origin echoing
+    // https://arif-fazil.com — so no proxy is required for CORS. Returns null
+    // on timeout/error so the caller can fall back to the local POC then to
+    // Macrostrat, without inventing a unit.
+    const JMG_LEGEND_URL = "/earth/_shared/jmg-legend-map.json";
+    let jmgLegendPromise = null;
+
+    function loadJmgLegend() {
+      if (!fetchFn) return Promise.resolve(null);
+      if (!jmgLegendPromise) {
+        jmgLegendPromise = fetchFn(JMG_LEGEND_URL)
+          .then((r) => (r && r.ok ? r.json() : null))
+          .catch(() => null);
+      }
+      return jmgLegendPromise;
+    }
+
+    function normLegendLabel(s) {
+      return String(s || "").toLowerCase().replace(/\s+/g, " ").trim().replace(/[.,;:]+$/, "");
+    }
+
+    // EXACT label match only. No fuzzy scoring, no substring search: a wrong
+    // swatch is worse than an honest ICS fallback.
+    async function jmgSymbolFor(layerId, candidates) {
+      const legend = await loadJmgLegend();
+      if (!legend || !legend.layers) return null;
+      const layer = legend.layers[String(layerId)];
+      if (!layer || !Array.isArray(layer.entries)) return null;
+      const wanted = (candidates || []).map(normLegendLabel).filter(Boolean);
+      if (!wanted.length) return null;
+      for (const entry of layer.entries) {
+        if (wanted.includes(entry.label_norm)) {
+          return { hex: entry.hex, label: entry.label, patterned: !!entry.patterned };
+        }
+      }
+      return null;
+    }
+
+    async function queryJmgLive(lat, lng) {
+      if (!fetchFn) return null;
+      const retrievedUtc = new Date(nowFn()).toISOString();
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), MYGEMS_LIVE_TIMEOUT_MS) : null;
+      try {
+        const res = await fetchFn(mygemsIdentifyUrl(lat, lng), controller ? { signal: controller.signal } : undefined);
+        if (!res || !res.ok) return null;
+        const data = await res.json();
+        const hits = Array.isArray(data && data.results) ? data.results : [];
+        const hit = hits.find((h) => h && h.attributes && Object.keys(h.attributes).length);
+        if (!hit) return null;
+        const a = hit.attributes || {};
+        const layerName = String(hit.layerName || "");
+        const jurisdiction = layerName.replace(/^Lithology of\s+/i, "") || null;
+        const norm = normalizeJmgFeature(a, hit.layerId);
+        const ageDisplay = norm.age_display;
+        const symbol = await jmgSymbolFor(hit.layerId, [a.GFD, a.FNM, a.GLN]);
+        return {
+          source: "JMG MyGEMS 1:500,000 (LIVE REST)",
+          endpoint: MYGEMS_IDENTIFY_URL,
+          data_version: `ArcGIS REST ${data.currentVersion || "11.x"}`,
+          retrieved_utc: retrievedUtc,
+          license: "(c) JMG Malaysia - attribution required; no redistribution",
+          nominal_scale: "1:500,000",
+          status: "RESOLVED",
+          coverage_class: "jmg_polygon",
+          flags: [],
+          feature_id: a.OBJECTID != null ? a.OBJECTID : null,
+          jurisdiction,
+          source_layer_id: hit.layerId != null ? hit.layerId : null,
+          source_layer_name: layerName || null,
+          source_object_id: a.OBJECTID != null ? a.OBJECTID : null,
+          source_url: MYGEMS_IDENTIFY_URL,
+          unit_code_original: a.GLL || null,
+          unit_name_original: a.FNM || a.GLN || null,
+          formation_original: a.GLN || a.FNM || null,
+          age_original: ageDisplay,
+          lithology_original: a.GFD || null,
+          description_original: a.GFD || null,
+          unit_name_display: norm.unit_label,
+          age_basis: norm.age_basis,
+          age_period: norm.period,
+          age_display: ageDisplay,
+          lithology_display: a.GLS || "UNKNOWN",
+          normalization_status: "LIVE_RAW_MYGEMS",
+          geological_review_status: "LIVE_MYGEMS_UNREVIEWED",
+          symbol_hex: symbol ? symbol.hex : (norm.period ? ICS_AGE_COLORS[norm.period] : null),
+          symbol_basis: symbol ? "JMG_LEGEND_EXACT" : "ICS_AGE_FALLBACK",
+          symbol_label: symbol ? symbol.label : null,
+        };
+      } catch (_) {
+        return null;
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    const JMG_VIEWPORT_LAYERS_URL = "/earth/_shared/jmg-viewport-layers.json";
+    let jmgViewportPromise = null;
+    let jmgVpInflight = null;
+
+    function loadJmgViewportLayers() {
+      if (!fetchFn) return Promise.resolve(null);
+      if (!jmgViewportPromise) {
+        jmgViewportPromise = fetchFn(JMG_VIEWPORT_LAYERS_URL)
+          .then((r) => (r && r.ok ? r.json() : null))
+          .catch(() => null);
+      }
+      return jmgViewportPromise;
+    }
+
+    function layerForPoint(lat, lng, table) {
+      if (!table || !Array.isArray(table.layers)) return null;
+      let best = null;
+      for (let i = 0; i < table.layers.length; i++) {
+        const l = table.layers[i];
+        const b = l.bbox;
+        if (!b) continue;
+        if (lng < b[0] || lng > b[2] || lat < b[1] || lat > b[3]) continue;
+        const area = (b[2] - b[0]) * (b[3] - b[1]);
+        if (!best || area < best.area) {
+          best = { id: l.id, name: l.name, bbox: b, area,
+                   gam_domain: l.gam_domain || {}, gax_domain: l.gax_domain || {} };
+        }
+      }
+      return best;
+    }
+
+    // One layer-scoped envelope query per camera settle. Map-level
+    // /query?layers=all answers with service metadata (measured 2026-11-27),
+    // so the compiled extent table picks the layer offline — no identify call.
+    async function queryJmgViewport(lat, lng, spanDeg) {
+      const table = await loadJmgViewportLayers();
+      if (!table) return { status: "UNAVAILABLE", units: [] };
+      const mb = table.malaysia_bbox || [99.6, 0.8, 119.3, 7.4];
+      if (lng < mb[0] || lng > mb[2] || lat < mb[1] || lat > mb[3]) {
+        return { status: "OUTSIDE", units: [] };
+      }
+      const layer = layerForPoint(lat, lng, table);
+      if (!layer) return { status: "OUTSIDE", units: [] };
+
+      const half = Math.min(Math.max(Number(spanDeg) || 0.8, 0.1), 3) / 2;
+      const b = layer.bbox;
+      const xmin = Math.max(lat != null ? lng - half : lng - half, b[0]);
+      const ymin = Math.max(lat - half, b[1]);
+      const xmax = Math.min(lng + half, b[2]);
+      const ymax = Math.min(lat + half, b[3]);
+      const env = [xmin, ymin, xmax, ymax].map((v) => v.toFixed(4)).join(",");
+      const url = `${MYGEMS_IDENTIFY_URL.replace(/\/identify$/, "")}/${layer.id}/query`
+        + `?geometry=${env}&geometryType=esriGeometryEnvelope&inSR=4326`
+        + `&spatialRel=esriSpatialRelIntersects&outFields=FNM,GLN,GLL,GAM,GAX`
+        + `&returnGeometry=false&f=json`;
+
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      if (jmgVpInflight) { try { jmgVpInflight.abort(); } catch (_) {} }
+      jmgVpInflight = controller;
+      const timer = controller ? setTimeout(() => { try { controller.abort(); } catch (_) {} }, 4500) : null;
+      try {
+        const res = await fetchFn(url, controller ? { signal: controller.signal } : undefined);
+        if (!res || !res.ok) return { status: "UNAVAILABLE", units: [], layer_id: layer.id };
+        const data = await res.json();
+        const feats = Array.isArray(data && data.features) ? data.features : [];
+        const byKey = new Map();
+        for (const f of feats) {
+          const norm = normalizeJmgFeature(f && f.attributes, layer.id,
+            { GAM: layer.gam_domain, GAX: layer.gax_domain });
+          const key = norm.unit_code || norm.formation || norm.unit_label;
+          if (!byKey.has(key)) {
+            const hex = norm.period ? ICS_AGE_COLORS[norm.period]
+              : (ageColorFor(norm.age_display).matched ? ageColorFor(norm.age_display).css : "#5A6472");
+            const generic = /^geological /i.test(norm.unit_label);
+            byKey.set(key, {
+              label: generic && norm.unit_code ? `${norm.unit_label} · ${norm.unit_code}` : norm.unit_label,
+              label_raw: norm.unit_label,
+              code: norm.unit_code, age: norm.age_display,
+              basis: norm.age_basis, hex, count: 0,
+              sortMa: typeof norm.sort_ma === "number" ? norm.sort_ma
+                : (typeof norm.age_young_ma === "number" ? norm.age_young_ma
+                : (norm.period ? maForPeriodName(norm.period) : maForPeriodName(String(norm.age_display || "").split(" ")[0]))),
+            });
+          }
+          byKey.get(key).count += 1;
+        }
+        const units = Array.from(byKey.values()).sort((a, b2) => a.sortMa - b2.sortMa);
+        return {
+          status: "OK", layer_id: layer.id, layer_name: layer.name,
+          feature_count: feats.length, units,
+        };
+      } catch (err) {
+        if (err && (err.name === "AbortError" || String(err).indexOf("abort") >= 0)) {
+          return { status: "ABORTED", units: [], layer_id: layer.id };
+        }
+        return { status: "UNAVAILABLE", units: [], layer_id: layer.id };
+      } finally {
+        if (timer) clearTimeout(timer);
+        if (jmgVpInflight === controller) jmgVpInflight = null;
+      }
+    }
+
     async function queryJmg(lat, lng) {
       const retrievedUtc = new Date(nowFn()).toISOString();
       const malaysiaRegion = detectMalaysiaJurisdiction(lat, lng);
       const baseMeta = {
-        source: "JMG MyGEMS 1:500,000 (Local POC)",
-        endpoint: jmgPocUrl || "LOCAL_POC_DISABLED",
-        data_version: (jmgDataset && jmgDataset.build_version) || "local-poc-rights-hold",
+        source: "JMG MyGEMS 1:500,000 (LIVE REST)",
+        endpoint: MYGEMS_IDENTIFY_URL,
+        data_version: "ArcGIS REST 11.2",
         retrieved_utc: retrievedUtc,
-        license: "UNKNOWN (HOLD pending JMG confirmation)",
-        nominal_scale: "1:500,000 (external attribution)",
+        license: "(c) JMG Malaysia - attribution required; no redistribution",
+        nominal_scale: "1:500,000 (MyGEMS official)",
       };
 
       if (!malaysiaRegion) {
@@ -236,6 +612,9 @@
           message: "No verified JMG feature returned (outside Malaysia coverage).",
         };
       }
+
+      const live = await queryJmgLive(lat, lng);
+      if (live) return live;
 
       const ds = await loadJmgLocalPoc();
       if (!ds) {
@@ -488,6 +867,13 @@
       resolvePoint,
       queryMacrostrat,
       queryJmg,
+      queryJmgLive,
+      queryJmgViewport,
+      layerForPoint,
+      jmgSymbolFor,
+      ageColorFor,
+      normalizeJmgFeature,
+      periodForMa,
       detectMalaysiaJurisdiction,
       evaluateMacrostratFlags,
       classifyContrast,
@@ -501,6 +887,11 @@
     MACROSTRAT_LICENSE,
     DEFAULT_CACHE_TTL_MS,
     COARSE_GLOBAL_SOURCE_IDS,
+    ICS_AGE_COLORS,
+    ICS_NUMERIC_BANDS,
+    ageColorFor,
+    normalizeJmgFeature,
+    periodForMa,
     createResolver,
     detectMalaysiaJurisdiction,
     evaluateMacrostratFlags,

@@ -1024,7 +1024,7 @@ arif_report</code></pre>
                             <code style="font-size: 11px;">well_*</code>
                             <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
                                 <span class="badge badge-gold" id="trinity-well-tools-badge" style="font-size: 9px;">-- tools</span>
-                                <span class="badge" style="background:rgba(244,114,182,0.15);color:#f472b6;font-size:9px;" id="trinity-well-score-badge">-- score</span>
+                                <span class="badge" style="background:rgba(244,114,182,0.15);color:#f472b6;font-size:9px;" id="trinity-well-score-badge">belum diukur</span>
                             </div>
                         </div>
                     </div>
@@ -1367,7 +1367,7 @@ arif_report</code></pre>
                 if (well.status === 'fulfilled' && well.value) {
                     const score = well.value.well_score;
                     document.getElementById('trinity-well-tools-badge').textContent = (well.value.tool_count || well.value.tools_loaded || 'n/a') + ' tools';
-                    document.getElementById('trinity-well-score-badge').textContent = score != null ? score + ' score' : 'no public metric';
+                    document.getElementById('trinity-well-score-badge').textContent = score != null ? 'diukur' : 'belum diukur';
                 }
 
                 const now = new Date();
@@ -1480,7 +1480,7 @@ arif_report</code></pre>
                     document.getElementById('organ-wealth-aliases').textContent = data.hidden_alias_count != null ? data.hidden_alias_count : 'n/a';
                     document.getElementById('organ-wealth-version').textContent = data.version || data.repo_head || '--';
                 } else if (organ === 'well') {
-                    document.getElementById('organ-well-score').textContent = data.well_score != null ? data.well_score : 'n/a';
+                    document.getElementById('organ-well-score').textContent = data.well_score != null ? 'diukur' : 'belum diukur';
                     document.getElementById('organ-well-verdict').textContent = data.verdict || '--';
                     document.getElementById('organ-well-version').textContent = data.version || '--';
                 }

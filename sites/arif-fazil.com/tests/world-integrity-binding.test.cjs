@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const SCRIPT = path.resolve(__dirname, '../../../scripts/bind-world-state-integrity.cjs');
+const SCRIPT = path.resolve(__dirname, '../scripts/bind-world-state-integrity.cjs');
 
 function fixture(oldHash, newPayload) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'world-integrity-'));

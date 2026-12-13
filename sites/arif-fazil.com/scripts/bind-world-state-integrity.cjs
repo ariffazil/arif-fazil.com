@@ -5,9 +5,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const root = path.resolve(__dirname, '..');
-const statePath = process.env.WORLD_STATE || path.join(root, 'sites/arif-fazil.com/public/world-state.json');
-const indexPath = process.env.WORLD_INDEX || path.join(root, 'sites/arif-fazil.com/public/world/index.html');
+const siteRoot = path.resolve(__dirname, '..');
+const statePath = process.env.WORLD_STATE || path.join(siteRoot, 'public/world-state.json');
+const indexPath = process.env.WORLD_INDEX || path.join(siteRoot, 'public/world/index.html');
 
 const stateBytes = fs.readFileSync(statePath);
 const stateHash = crypto.createHash('sha256').update(stateBytes).digest('hex');

@@ -126,7 +126,8 @@ function build(snap, publicState) {
   }).join('');
 
   const edgeBlock = (() => {
-    const src = (publicState && publicState.federation_edges) || (snap.federation_edges || null);
+    const src = (snap.federation_edges) || (publicState && publicState.federation_edges) || null;
+    if (src && !snap.federation_edges && publicState) assertSnapshotFresh(publicState);
     if (!src || typeof src !== 'object') {
       return `<p style="color:#888;font-size:.8rem;margin:.2rem 0">Edge rows are not published in the snapshot; per-edge detail requires the live page.</p>`;
     }

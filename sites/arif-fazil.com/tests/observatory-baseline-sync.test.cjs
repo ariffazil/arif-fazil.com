@@ -9,7 +9,7 @@ const SCRIPT = path.resolve(__dirname, '../../../scripts/sync-observatory-baseli
 const BEGIN = '<!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->';
 const END = '<!-- OBSERVATORY-NOJS-BASELINE:END -->';
 
-function fixture(observedAt) {
+function fixture(observedAt, publicState = null) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'observatory-baseline-'));
   const snapshot = {
     observed_at: observedAt,
@@ -23,7 +23,7 @@ function fixture(observedAt) {
   const publicStatePath = path.join(dir, 'public-state.json');
   const pagePath = path.join(dir, 'index.html');
   fs.writeFileSync(snapshotPath, JSON.stringify(snapshot));
-  fs.writeFileSync(publicStatePath, JSON.stringify({ federation_edges: { edges: [] } }));
+  fs.writeFileSync(publicStatePath, JSON.stringify(publicState || { federation_edges: { edges: [] } }));
   fs.writeFileSync(pagePath, `<html><body>${BEGIN}<div data-observed-at="${observedAt}" data-floor-count="0" data-organ-count="0">STALE VISIBLE CONTENT</div>${END}</body></html>`);
   return {
     dir,
@@ -73,5 +73,20 @@ test('write then check accepts a complete freshly rendered baseline', () => {
   const checked = run(['--check'], f.env);
   assert.equal(checked.status, 0, checked.stdout + checked.stderr);
   assert.match(checked.stdout, /complete block agrees/);
+  fs.rmSync(f.dir, { recursive: true, force: true });
+});
+
+test('fresh snapshot wins over stale public-state edges', () => {
+  const observedAt = new Date().toISOString();
+  const stalePublicState = {
+    observed_at: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    federation_edges: { edges: [{ source: 'STALE_EDGE', target: 'MUST_NOT_EMBED' }] },
+  };
+  const f = fixture(observedAt, stalePublicState);
+  const written = run(['--write'], f.env);
+  assert.equal(written.status, 0, written.stdout + written.stderr);
+  const checked = run(['--check'], f.env);
+  assert.equal(checked.status, 0, checked.stdout + checked.stderr);
+  assert.doesNotMatch(fs.readFileSync(f.pagePath, 'utf8'), /STALE_EDGE/);
   fs.rmSync(f.dir, { recursive: true, force: true });
 });

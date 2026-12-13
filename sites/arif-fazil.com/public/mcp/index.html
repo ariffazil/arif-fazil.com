@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/_shared/design-system/tokens.css" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>arifOS MCP — Constitutional AI Gateway</title>
+    <title>arifOS MCP endpoint</title>
     <meta name="description" content="Constitutional tools, prompts, and resources for reality-aligned AI. MCP endpoint at /mcp, health at /health, 13 constitutional floors enforced.">
     <link rel="canonical" href="https://mcp.arif-fazil.com/">
     <meta property="og:type" content="website">
@@ -209,7 +209,11 @@
             .grid-3 { grid-template-columns: 1fr; }
             .grid-4 { grid-template-columns: repeat(2, 1fr); }
             .grid-2 { grid-template-columns: 1fr; }
+            #federation-organs { grid-template-columns: 1fr !important; }
+            .endpoint-block, pre { max-width: 100%; overflow-x: auto; }
+            code { overflow-wrap: anywhere; }
         }
+        html, body { overflow-x: clip; max-width: 100vw; }
     </style>
   <script src="/_shared/unified-header-loader.js" defer></script>
 </head>
@@ -724,8 +728,8 @@ arif_report</code></pre>
                 <!-- Gap Table -->
                 <div>
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
-                        <h3 style="margin-bottom: 0;">Tracked Gaps <span id="gap-count" style="color: var(--text-muted); font-weight: 400; font-size: 14px;">(6 active)</span></h3>
-                        <span class="badge" style="background: rgba(239,68,68,0.1); color: var(--red); font-size: 9px;" id="gap-severity-summary">2 HIGH · 3 MEDIUM · 1 LOW</span>
+                        <h3 style="margin-bottom: 0;">Tracked Gaps <span id="gap-count" style="color: var(--text-muted); font-weight: 400; font-size: 14px;">(4 open · 7 resolved)</span></h3>
+                        <span class="badge" style="background: rgba(239,68,68,0.1); color: var(--red); font-size: 9px;" id="gap-severity-summary">2 HIGH · 2 MEDIUM</span>
                     </div>
                     <div style="overflow-x: auto;">
                         <table style="font-size: 12px;">
@@ -740,21 +744,61 @@ arif_report</code></pre>
                                 </tr>
                             </thead>
                             <tbody id="gap-table-body">
+                                <tr id="gap-g07">
+                                    <td><code style="color: var(--gold);">G07</code></td>
+                                    <td>F6 human-readiness floor unmeasured — kernel remains in fail-closed HOLD</td>
+                                    <td><span class="badge" style="background:rgba(239,68,68,0.1);color:var(--red);font-size:9px;">HIGH</span></td>
+                                    <td><span style="font-size:11px;color:var(--cyan);">GOVERNANCE</span></td>
+                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">Preserve fail-closed HOLD until a real measurement instrument is authorized</td>
+                                </tr>
+                                <tr id="gap-g08">
+                                    <td><code style="color: var(--gold);">G08</code></td>
+                                    <td>Receipt wiring across 13 organs — Phase 1 external canary LIVE (GCS 30d retention + Cloud Run 10m OIDC witness); 13-organ rollout pending</td>
+                                    <td><span class="badge" style="background:rgba(239,68,68,0.1);color:var(--red);font-size:9px;">HIGH</span></td>
+                                    <td><span style="font-size:11px;color:var(--cyan);">EVIDENCE</span></td>
+                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">Phase 1 external canary verified 2026-11-27 (gs://arifos-witness-receipts-us + arifos-external-witness); scale receipt hooks across remaining organs</td>
+                                </tr>
+                                <tr id="gap-g09">
+                                    <td><code style="color: var(--gold);">G09</code></td>
+                                    <td>Offsite Drive backup verification blind — gws OAuth refresh token expired</td>
+                                    <td><span class="badge" style="background:rgba(239,68,68,0.1);color:var(--red);font-size:9px;">HIGH</span></td>
+                                    <td><span style="font-size:11px;color:var(--cyan);">INFRA</span></td>
+                                    <td><span style="font-size:11px;color:var(--green);">RESOLVED</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">Re-consented gws OAuth 2026-11-27 17:01 +08; backup-verify-gate manual run VERDICT=PASS (exit 0, a1_offsite=8of8-match, restic_check=rc0-no-errors)</td>
+                                </tr>
+                                <tr id="gap-g10">
+                                    <td><code style="color: var(--gold);">G10</code></td>
+                                    <td>Multi-node model parity drift (legacy Qwen aliases remaining on backup node)</td>
+                                    <td><span class="badge" style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:9px;">MEDIUM</span></td>
+                                    <td><span style="font-size:11px;color:var(--cyan);">ROUTING</span></td>
+                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">Remove legacy Qwen aliases on backup node to restore parity</td>
+                                </tr>
+                                <tr id="gap-g11">
+                                    <td><code style="color: var(--gold);">G11</code></td>
+                                    <td>Static federation registry observed update staged (68→231 tools; dead XERJ removed from active MCP surface)</td>
+                                    <td><span class="badge" style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:9px;">MEDIUM</span></td>
+                                    <td><span style="font-size:11px;color:var(--cyan);">REGISTRY</span></td>
+                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">Promote staged observed registry via one-writer lane</td>
+                                </tr>
                                 <tr id="gap-g01">
                                     <td><code style="color: var(--gold);">G01</code></td>
                                     <td>GEOX tool count unverified — live probe returns no tool count</td>
                                     <td><span class="badge" style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:9px;">MEDIUM</span></td>
                                     <td><span style="font-size:11px;color:var(--cyan);">GOVERNANCE</span></td>
-                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
-                                    <td style="color:var(--text-muted);font-size:11px;">Add tool_count to GEOX /health or create MCP probe</td>
+                                    <td><span style="font-size:11px;color:var(--green);">RESOLVED</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">tool_count (29) with MCP discovery provenance added to GEOX /health; independent MCP discovery verified (29 == 29)</td>
                                 </tr>
                                 <tr id="gap-g02">
                                     <td><code style="color: var(--gold);">G02</code></td>
                                     <td>well_assess_metabolism failing per federation_audit</td>
                                     <td><span class="badge" style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:9px;">MEDIUM</span></td>
                                     <td><span style="font-size:11px;color:var(--cyan);">GOVERNANCE</span></td>
-                                    <td><span style="font-size:11px;color:var(--gold);">OPEN</span></td>
-                                    <td style="color:var(--text-muted);font-size:11px;">Investigate WELL metabolism tool; add to gap table</td>
+                                    <td><span style="font-size:11px;color:var(--green);">RESOLVED</span></td>
+                                    <td style="color:var(--text-muted);font-size:11px;">well_assess_metabolism default calibrated to biological human substrate; verified deterministic execution across all modes</td>
                                 </tr>
                                 <tr id="gap-g03">
                                     <td><code style="color: var(--gold);">G03</code></td>
@@ -861,6 +905,7 @@ arif_report</code></pre>
                                 <div style="font-size: 11px; color: var(--text-muted);">Confidence</div>
                             </div>
                         </div>
+                        <div style="font-size: 10px; color: var(--text-muted); margin-top: 8px;" id="metrics-stamp">telemetry --</div>
                     </div>
                 </div>
 
@@ -997,7 +1042,7 @@ arif_report</code></pre>
 
                     <div style="margin-top: 12px; padding: 12px; background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.2); border-radius: 8px;">
                         <div style="font-size: 11px; font-weight: 600; color: var(--gold); margin-bottom: 4px;">Constitutional Membrane</div>
-                        <div style="font-size: 11px; color: var(--text-secondary);">All four organs are wrapped by the same 13-floor governance layer. arifOS is the only organ that can emit SEAL/CAUTION/HOLD/VOID. GEOX, WEALTH, and WELL provide evidence; arifOS provides verdict.</div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">All four organs are wrapped by the same 13-floor governance layer. arifOS is the only organ that can emit SEAL/SABAR/HOLD/VOID. GEOX, WEALTH, and WELL provide evidence; arifOS provides verdict.</div>
                     </div>
                 </div>
             </div>
@@ -1178,6 +1223,8 @@ arif_report</code></pre>
             if (m.vitality_index != null) document.getElementById('vitality').textContent = Number(m.vitality_index).toFixed(2);
             if (m.peace_squared != null) document.getElementById('peace').textContent = Number(m.peace_squared).toFixed(2);
             if (m.confidence != null) document.getElementById('confidence').textContent = Number(m.confidence).toFixed(2);
+            const stamp = document.getElementById('metrics-stamp');
+            if (stamp && m.timestamp) stamp.textContent = 'telemetry ' + String(m.timestamp).replace('T', ' ').replace('+00:00', 'Z');
         }
 
         async function fetchMetrics() {
@@ -1448,7 +1495,9 @@ arif_report</code></pre>
                     const active = lf.status === 'ACTIVE';
                     lfBadge.textContent = lf.status;
                     lfBadge.className = 'badge ' + (active ? 'badge-green' : 'badge-gold');
-                    lfDetail.textContent = `${lf.traced_tools_count} tools traced · ${lf.host}`;
+                    lfDetail.textContent = (lf.traced_tools_count != null)
+                        ? `${lf.traced_tools_count} tools traced · ${lf.host || ''}`
+                        : `${lf.reason ? lf.reason + ' · ' : ''}${lf.host || 'host unknown'} · no trace count reported`;
                 } else {
                     lfBadge.textContent = 'N/A';
                     lfBadge.className = 'badge';
@@ -1515,7 +1564,7 @@ arif_report</code></pre>
 
 <!-- CanonFooter (WEB_ATLAS shell invariant I4) -->
 <footer class="canon-footer" style="margin-top:3rem;padding:1.2rem 1.5rem;border-top:1px solid #1e293b;font-size:0.8rem;color:#94a3b8;text-align:center;">
-  <div><strong>arifOS · Federation Intelligence</strong> — governed by <a href="/canon/atlas.yaml" style="color:#60a5fa">WEB_ATLAS</a> · <a href="/canon/file-authority.yaml" style="color:#60a5fa">file authority</a></div>
+  <div><strong>arifOS · Federation Intelligence</strong> — governed by <a href="/words/doctrine/atlas.yaml" style="color:#60a5fa">WEB_ATLAS</a> · <a href="/words/doctrine/file-authority.yaml" style="color:#60a5fa">file authority</a></div>
   <div style="margin-top:0.3rem;font-style:italic;">DITEMPA BUKAN DIBERI — Yang benar dikarang, bukan diberi.</div>
 </footer>
 <script>
@@ -1550,5 +1599,6 @@ arif_report</code></pre>
   }).catch(function () { /* fallback: static rows stay */ });
 })();
 </script>
+<section id="auth" style="max-width:860px;margin:32px auto;padding:0 20px"><h2>Auth</h2><p>External actors stay OBSERVE_ONLY; verified access is by arrangement.</p></section>
 </body>
 </html>

@@ -1,9 +1,14 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-11-27",
   "note": "Single source for the Tracked Gaps table on this page. Page renders from this file; if fetch fails, static rows remain as fallback. Update statuses here, not in HTML.",
   "gaps": [
-    { "id": "G01", "gap": "GEOX tool count unverified — live probe returns no tool count", "severity": "MEDIUM", "class": "GOVERNANCE", "status": "OPEN", "action": "Add tool_count to GEOX /health or create MCP probe" },
-    { "id": "G02", "gap": "well_assess_metabolism failing per federation_audit", "severity": "MEDIUM", "class": "GOVERNANCE", "status": "OPEN", "action": "Investigate WELL metabolism tool; add to gap table" },
+    { "id": "G07", "gap": "F6 human-readiness floor unmeasured — kernel remains in fail-closed HOLD", "severity": "HIGH", "class": "GOVERNANCE", "status": "OPEN", "action": "Preserve fail-closed HOLD until a real measurement instrument is authorized" },
+    { "id": "G08", "gap": "Receipt wiring across 13 organs — Phase 1 external canary LIVE (GCS 30d retention + Cloud Run 10m OIDC witness); 13-organ rollout pending", "severity": "HIGH", "class": "EVIDENCE", "status": "OPEN", "action": "Phase 1 external canary verified 2026-11-27 (gs://arifos-witness-receipts-us + arifos-external-witness); scale receipt hooks across remaining organs" },
+    { "id": "G09", "gap": "Offsite Drive backup verification blind — gws OAuth refresh token expired", "severity": "HIGH", "class": "INFRA", "status": "RESOLVED", "action": "Re-consented gws OAuth 2026-11-27 17:01 +08; backup-verify-gate manual run VERDICT=PASS (exit 0, a1_offsite=8of8-match, restic_check=rc0-no-errors)" },
+    { "id": "G10", "gap": "Multi-node model parity drift (legacy Qwen aliases remaining on backup node)", "severity": "MEDIUM", "class": "ROUTING", "status": "OPEN", "action": "Remove legacy Qwen aliases on backup node to restore parity" },
+    { "id": "G11", "gap": "Static federation registry observed update staged (68→231 tools; dead XERJ removed from active MCP surface)", "severity": "MEDIUM", "class": "REGISTRY", "status": "OPEN", "action": "Promote staged observed registry via one-writer lane" },
+    { "id": "G01", "gap": "GEOX tool count unverified — live probe returns no tool count", "severity": "MEDIUM", "class": "GOVERNANCE", "status": "RESOLVED", "action": "tool_count (29) with MCP discovery provenance added to GEOX /health; independent MCP discovery verified (29 == 29)" },
+    { "id": "G02", "gap": "well_assess_metabolism failing per federation_audit", "severity": "MEDIUM", "class": "GOVERNANCE", "status": "RESOLVED", "action": "well_assess_metabolism default calibrated to biological human substrate; verified deterministic execution across all modes" },
     { "id": "G03", "gap": "AAA/A-FORGE MCP discovery — internal bridges mislabeled as public gaps", "severity": "MEDIUM", "class": "LABELING", "status": "RESOLVED", "action": "Reclassified as internal-only; removed from public surface" },
     { "id": "G04", "gap": "WEALTH tool count mislabeled — 15 public + 68 aliases ≠ \"50\"", "severity": "LOW", "class": "LABELING", "status": "RESOLVED", "action": "Observatory now shows public vs alias distinction" },
     { "id": "G05", "gap": "Langfuse contradiction — page label vs actual status", "severity": "LOW", "class": "LABELING", "status": "RESOLVED", "action": "Langfuse status now driven by live probe" },

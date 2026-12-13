@@ -18,12 +18,24 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = path.join(ROOT, 'sites/arif-fazil.com/public/arifos/index.html');
+const PAGE = process.env.OBS_PAGE || path.join(ROOT, 'sites/arif-fazil.com/public/arifos/index.html');
 const SNAP_URL = process.env.OBS_SNAPSHOT_URL || 'https://arif-fazil.com/api/observatory/v1/snapshot';
 const SNAP_FILE = process.env.OBS_SNAPSHOT_FILE || '/var/www/html/arifos/.well-known/observatory-snapshot-latest.json';
 const PUBLIC_STATE_FILE = process.env.OBS_PUBLIC_STATE_FILE || '/var/www/html/arifos/public-state.json';
 const BEGIN = '<!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->';
 const END = '<!-- OBSERVATORY-NOJS-BASELINE:END -->';
+
+function assertSnapshotFresh(snap) {
+  const observedAt = String(snap.observed_at || '');
+  const observedMs = Date.parse(observedAt);
+  if (!observedAt || !Number.isFinite(observedMs)) {
+    throw new Error('live snapshot has no valid observed_at — refusing to certify an undated baseline');
+  }
+  const ageMinutes = (Date.now() - observedMs) / 60000;
+  if (ageMinutes > 45 || ageMinutes < -5) {
+    throw new Error('live snapshot is stale or future-dated (' + ageMinutes.toFixed(1) + ' min) — refresh evidence before certifying the baseline');
+  }
+}
 
 function get(url, timeoutMs = 20000) {
   return new Promise((resolve) => {
@@ -219,6 +231,12 @@ function inject(html, block) {
     console.error('❌ no observatory snapshot available (' + SNAP_FILE + ' or ' + SNAP_URL + ') — refusing to write a baseline from nothing');
     process.exit(2);
   }
+  try {
+    assertSnapshotFresh(snap);
+  } catch (err) {
+    console.error('❌ ' + err.message);
+    process.exit(1);
+  }
   const block = BEGIN + build(snap, publicState) + END;
   const html = fs.readFileSync(PAGE, 'utf8');
 
@@ -242,23 +260,12 @@ function inject(html, block) {
         ', organs ' + declaredOrgan + '/' + organCount);
       process.exit(1);
     }
-    const observedAt = String(snap.observed_at || '');
-    const observedMs = Date.parse(observedAt);
-    if (!observedAt || !Number.isFinite(observedMs)) {
-      console.error('❌ live snapshot has no valid observed_at — refusing to certify an undated baseline');
+    const embeddedBlock = (html.match(new RegExp(BEGIN + '[\\s\\S]*?' + END)) || [])[0] || '';
+    if (embeddedBlock !== block) {
+      console.error('❌ complete no-JS baseline differs from a fresh render of the live snapshot — refusing to certify stale visible content');
       process.exit(1);
     }
-    const ageMinutes = (Date.now() - observedMs) / 60000;
-    if (ageMinutes > 45 || ageMinutes < -5) {
-      console.error('❌ live snapshot is stale or future-dated (' + ageMinutes.toFixed(1) + ' min) — refresh evidence before certifying the baseline');
-      process.exit(1);
-    }
-    const embeddedObserved = (html.match(/data-observed-at="([^"]+)"/) || [])[1] ?? '';
-    if (embeddedObserved !== observedAt) {
-      console.error('❌ baseline observed_at disagrees with the live snapshot: ' + (embeddedObserved || 'MISSING') + ' != ' + observedAt);
-      process.exit(1);
-    }
-    console.log('✅ Observatory no-JS baseline present, zero [object Object], fresh observed_at, and agrees with the live snapshot (floors ' + floorCount + ', organs ' + organCount + ')');
+    console.log('✅ Observatory no-JS baseline present, zero [object Object], fresh observed_at, and the complete block agrees with the live snapshot (floors ' + floorCount + ', organs ' + organCount + ')');
     process.exit(0);
   }
 

@@ -209,3 +209,18 @@ Canonical Witness Ledger: [EXTERNAL_WITNESS_LEDGER.md](https://github.com/ariffa
 
 > *DITEMPA BUKAN DIBERI — Forged, Not Given.*  
 > *Satu domain. Satu web surface. Banyak organ, tetap bersempadan. 999 SEAL ALIVE.*
+
+---
+
+<!-- FEDERATION-STANDARD v2026-12-13 START :: 333-AGI federation alignment :: source: this README's own statements + live probe 2026-12-13 -->
+## 🔗 Federation Identity
+| Field | Value |
+|---|---|
+| Organ | `arif-fazil.com` · SURFACE · human_web_surface |
+| Role | The human-facing website of the federation, built and served from this repository |
+| Public URL | https://arif-fazil.com (answered 2026-12-13) |
+| Authority | None. The site shows; it authorizes nothing. |
+| Federation overview | The whole federation in plain language: [arifOS README](https://github.com/ariffazil/arifOS/blob/main/README.md), section "One federation, distinct responsibilities". The ratified boundaries are in [FEDERATION_CONTRACT.md](https://github.com/ariffazil/arifOS/blob/main/FEDERATION_CONTRACT.md). |
+| Agent discovery (A2A) | https://aaa.arif-fazil.com/.well-known/agent.json - AAA owns the federation's single discovery card; no component publishes a competing copy |
+| Flow graph | [FEDERATION_CONTRACT.md](https://github.com/ariffazil/arifOS/blob/main/FEDERATION_CONTRACT.md) section 4 authority chain and section 2 organ map (ratified, public). |
+<!-- FEDERATION-STANDARD v2026-12-13 END -->

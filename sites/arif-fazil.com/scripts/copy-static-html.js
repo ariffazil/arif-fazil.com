@@ -78,13 +78,13 @@ const ROUTE_META = {
   },
   work: {
     title: "Selected Work — Arif Fazil",
-    description: "Selected offshore exploration work, public evidence, roles, outcomes, and governed AI systems by Arif Fazil.",
+    description: "Selected exploration work, public evidence, roles, outcomes, and governed AI systems by Arif Fazil.",
     path: "/work/",
     h1: "The Work & the Record",
   },
   "work/exploration-2013-2026": {
     title: "Exploration 2013–2026 — Arif Fazil",
-    description: "Thirteen years of offshore exploration geoscience, evidence-tagged. Malay Basin and offshore Sabah — flagged work, uncertainty discipline, and what was proven.",
+    description: "Thirteen years of exploration geoscience on Malaysian basins, evidence-tagged. Malay Basin and Sabah — flagged work, uncertainty discipline, and what was proven.",
     path: "/work/exploration-2013-2026/",
     h1: "Arif Fazil — Subsurface · Systems · Intelligence",
   },

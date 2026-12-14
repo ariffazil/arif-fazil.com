@@ -200,9 +200,9 @@ Primary hubs:
 - About: https://arif-fazil.com/about
 
 ## Start Here
-- [About](https://arif-fazil.com/about): Who Arif Fazil is — 13 years offshore exploration geoscience and governed AI systems.
-- [Selected Work](https://arif-fazil.com/work/): Verified offshore wells, standards crosswalk (Malaysia NAIO Bill, Singapore IMDA MGF v1.5, NIST AI RMF, ISO/IEC 42001), and measured system telemetry.
-- [Exploration 2013–2026](https://arif-fazil.com/work/exploration-2013-2026/): Web-native career artifact — thirteen years of offshore exploration geoscience, evidence-tagged.
+- [About](https://arif-fazil.com/about): Who Arif Fazil is — 13 years of exploration geoscience on Malaysian basins and governed AI systems.
+- [Selected Work](https://arif-fazil.com/work/): Verified wells, standards crosswalk (Malaysia NAIO Bill, Singapore IMDA MGF v1.5, NIST AI RMF, ISO/IEC 42001), and measured system telemetry.
+- [Exploration 2013–2026](https://arif-fazil.com/work/exploration-2013-2026/): Web-native career artifact — thirteen years of exploration geoscience on Malaysian basins, evidence-tagged.
 - [Earth / GEOX](https://arif-fazil.com/earth/): Source-linked Earth model (Macrostrat, PB2002, USGS). Computes. Does not adjudicate.
 - [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — proposal, verification, policy check, scoped execution, and tamper-evident audit receipt.
 - [Engage](https://arif-fazil.com/engage/): Three bounded capability lanes (Earth, Intelligence, Governance), regulatory alignment, and structured enquiry guidance.

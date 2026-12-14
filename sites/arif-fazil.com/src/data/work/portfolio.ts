@@ -95,7 +95,7 @@ export const thirtySecondArif = {
     {
       id: 'earth',
       title: 'EARTH',
-      body: 'Thirteen years reading the subsurface across the Malay Basin and offshore Sabah — seismic interpretation, structural and sequence stratigraphy, petroleum systems, prospect maturation. Work that has carried prospects from regional screening to drill-or-drop, including first-of-trend plays and honest close-outs.',
+      body: 'Thirteen years reading the subsurface across the Malay Basin and Sabah — seismic interpretation, structural and sequence stratigraphy, petroleum systems, prospect maturation. Work that has carried prospects from regional screening to drill-or-drop, including first-of-trend plays and honest close-outs.',
     },
     {
       id: 'decisions',
@@ -151,7 +151,7 @@ export const theatres = [
   },
   {
     id: 'offshore-sabah',
-    name: 'OFFSHORE SABAH',
+    name: 'SABAH',
     description: 'Frontier and deepwater — sparse data, high consequence, structurally complex. The Kinabalu Basin integrated study, the Layang-Layang outboard evaluation area, the inherited dry-hole corpus, and platform subsurface assurance all belong to this theatre.',
     geox_link: '/earth/kinabalu-basin/',
     geox_label: 'Explore Kinabalu Basin →',
@@ -196,7 +196,7 @@ export const flagshipCases: FlagshipCase[] = [
     id: 'kinabalu-ibs',
     project: 'KINABALU BASIN INTEGRATED STUDY',
     year: 'Phase I',
-    basin: 'Offshore Sabah',
+    basin: 'Sabah',
     role: 'Integrated Study · Regional Framework Author',
     problem: 'Sparse, conflicting datasets across a structurally complex frontier basin. Regional questions had no shared reference framework — every team was reading from a different map.',
     earth_signal: 'Compiling an 88-well database exposed a seismic-motif signature that mapped a new play indicator. It also surfaced contested biostratigraphic questions that could not be left unresolved if the framework was to hold.',
@@ -242,7 +242,7 @@ export const flagshipCases: FlagshipCase[] = [
     id: 'dry-hole-corpus',
     project: 'INHERITED DRY-HOLE CORPUS',
     year: 'Inherited record',
-    basin: 'Offshore Sabah',
+    basin: 'Sabah',
     block: 'Outboard fairway (multiple blocks)',
     role: 'Subsurface Assurance · Prospect-Risk Calibration',
     problem: 'Six inherited dry holes — Solisip, Pekaka, Maligan, Kudat, Balambangan, Kalutan — plus the early-career Wakid-3 deepwater evaluation, sat in the record as failures with no shared calibration value.',
@@ -339,7 +339,7 @@ export const nextHorizon = {
 // ─── CLAIMS ────────────────────────────────────────────────────────────────
 export const claims: Claim[] = [
   { id: 'C01', statement: '13 years exploration geoscience, 2013–2026', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 (Sept 2026); career form (29 Sept 2026)' },
-  { id: 'C02', statement: '2 basin theatres — Malay Basin & offshore Sabah', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },
+  { id: 'C02', statement: '2 basin theatres — Malay Basin & Sabah', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },
   { id: 'C03', statement: '4+ wells named in the public record', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2; well names are published identifiers' },
   { id: 'C04', statement: '1 independent kernel — published, live (arifOS)', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'GitHub ariffazil/arifOS; PyPI published' },
   { id: 'C05', statement: 'Lebah Emas-1: eleven hydrocarbon-bearing reservoirs across Group H, I, J sandstone targets', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },

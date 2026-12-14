@@ -54,7 +54,7 @@ export function ExplorationPortfolio() {
       </a>
       <PageMeta
         title="Exploration 2013–2026"
-        description="Thirteen years of exploration geoscience on Malaysia’s offshore basins, evidence-tagged. Malay Basin and offshore Sabah — flagged work, uncertainty discipline, and what was proven."
+        description="Thirteen years of exploration geoscience on Malaysian basins, evidence-tagged. Malay Basin and Sabah — flagged work, uncertainty discipline, and what was proven."
         path="/work/exploration-2013-2026/"
       />
 
@@ -178,7 +178,7 @@ export function ExplorationPortfolio() {
         <section aria-labelledby="theatres" id="theatres">
           <SectionLabel n="03" title="Where the Work Lives — Two Theatres, One Margin" />
           <p className="max-w-3xl text-base leading-relaxed text-[#9AA0A8] mb-10">
-            The Malay Basin and offshore NW Sabah are not two separate stories — they are different
+            The Malay Basin and NW Sabah are not two separate stories — they are different
             expressions of the same regional tectonic machine. Reading that connection is a core part
             of the technical contribution.
           </p>

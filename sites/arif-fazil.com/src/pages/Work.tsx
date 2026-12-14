@@ -159,7 +159,7 @@ export function Work() {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#31C48D] uppercase tracking-widest mb-3">
             <span>EXPLORATION GEOSCIENCE</span>
             <span>·</span>
-            <span>OFFSHORE WELLS</span>
+            <span>WELLS</span>
             <span>·</span>
             <span>GOVERNED SYSTEMS</span>
           </div>

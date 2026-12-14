@@ -23,6 +23,7 @@ import e22 from "./22-agentic-intelligence-big-bang";
 import e23 from "./23-the-last-scarcity-witness-theory-of-human-want";
 import e24 from "./24-reality-engineering-governed-agent-systems";
 import eAmodei from "./amodei-flight-recorder";
+import eApexTrial from "./apex-theory-on-trial";
 
 // Lightweight Medium-linked essay modules (auto-generated from articles.json)
 import g0 from "./generated/g_fifteen_dollar_bouncer";
@@ -76,9 +77,18 @@ import g47 from "./generated/g_scar_behind_the_vision";
 import g48 from "./generated/g_manifesto_of_forged_intelligence";
 import g49 from "./generated/g_arifos_as_a_prism";
 
-export const essayModules = [eAmodei, e24, e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e15, e18, e19, e20, e21, e22, e23, g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, g16, g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32, g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48, g49];
+export const essayModules = [eApexTrial, eAmodei, e24, e01, e02, e03, e04, e05, e06, e07, e08, e09, e10, e11, e12, e13, e15, e18, e19, e20, e21, e22, e23, g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, g16, g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32, g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48, g49];
 
 export const allEssays: EssayMeta[] = [
+  {
+    title: `Eureka or Rabbit Hole: APEX Theory on Trial`,
+    date: "2026-12-13",
+    slug: "apex-theory-on-trial",
+    excerpt: `For eighteen months I have been building a theory of intelligence that starts with contrast, binds itself to authority, and ends with evidence. This week I put it in front of the literature instead of an audience. What holds, what must be tested, and what must be withdrawn — with an experiment anyone can run at the end.`,
+    tags: ["apex-theory", "literature-review", "ai-governance", "falsification", "geoscience", "ai-safety", "arifos"],
+    mediumUrl: "",
+    isDirectPublication: true,
+  },
   {
     title: `Reality Engineering for Governed Agent Systems: A Constitutional Runtime Architecture and Falsifiable Research Agenda`,
     date: "2026-10-19",
@@ -686,6 +696,7 @@ const CURATED_SLUGS: Record<string, string> = {
   "second-brain-forged-from-scars": "Human Reflection",
   "the-last-scarcity-witness-theory-of-human-want": "Human Reflection",
   "amodei-flight-recorder": "AI Governance",
+  "apex-theory-on-trial": "AI Governance",
 };
 
 const DOMAIN_ORDER = [

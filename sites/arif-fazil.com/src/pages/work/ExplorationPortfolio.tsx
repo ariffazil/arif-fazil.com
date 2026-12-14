@@ -54,7 +54,7 @@ export function ExplorationPortfolio() {
       </a>
       <PageMeta
         title="Exploration 2013–2026"
-        description="Thirteen years of offshore exploration geoscience, evidence-tagged. Malay Basin and offshore Sabah — flagged work, uncertainty discipline, and what was proven."
+        description="Thirteen years of exploration geoscience on Malaysia's offshore basins, evidence-tagged. Malay Basin and offshore Sabah — flagged work, uncertainty discipline, and what was proven."
         path="/work/exploration-2013-2026/"
       />
 

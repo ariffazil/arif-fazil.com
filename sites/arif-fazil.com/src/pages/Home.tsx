@@ -267,7 +267,7 @@ export function Home() {
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
       <PageMeta
         title="Arif Fazil — Exploration Geoscientist & AI Governance Architect"
-        description="Exploration geoscientist (13 years offshore Malaysia, 4 discoveries) and architect of arifOS — policy-before-execute AI governance, MCP/A2A orchestration, and 4-week supervised pilots."
+        description="Exploration geoscientist (13 years on Malaysia's offshore basins, 4 discoveries) and architect of arifOS — policy-before-execute AI governance, MCP/A2A orchestration, and 4-week supervised pilots."
         path="/"
       />
 
@@ -292,7 +292,7 @@ export function Home() {
             </p>
 
             <p className="mt-6 max-w-4xl font-display text-xl md:text-2xl text-[#EDEAE2] leading-[1.45] font-normal">
-              Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the
+              Arif Fazil is an exploration geoscientist (13 years, Malaysia's offshore basins) and the
               builder of <span className="text-[#D4A853]">arifOS</span>, a governed federation of AI
               agents with judges, verifiers and sealed receipts.
             </p>
@@ -309,7 +309,7 @@ export function Home() {
               {/* Numbers, not manifesto. Every metric is verifiable on the linked surface. */}
               <dl className="mt-8 order-2 md:order-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 border-y border-[#EDEAE2]/10 py-5">
               {[
-                ['13', 'years offshore', '/work/exploration-2013-2026/'],
+                ['13', 'years exploration', '/work/exploration-2013-2026/'],
                 ['4', 'basin discoveries', '/work'],
                 ['7', 'governed AI systems', '/orchestration'],
                 ['100', 'scored predictions', '/facts'],

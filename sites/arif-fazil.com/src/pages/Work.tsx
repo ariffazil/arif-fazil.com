@@ -150,7 +150,7 @@ export function Work() {
     <div className="min-h-screen bg-[#07090E] text-[#EDEAE2] py-16 md:py-24">
       <PageMeta
         title="Selected Work & Evidence Ledger"
-        description="Thirteen years of offshore decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
+        description="Thirteen years of exploration decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
         path="/work/"
       />
       <div className="mx-auto max-w-[1280px] px-6">
@@ -167,7 +167,7 @@ export function Work() {
             The Work & The Record
           </h1>
           <p className="font-sans text-lg text-[#9AA0A8] max-w-3xl leading-relaxed mb-6">
-            Thirteen years of offshore decisions under incomplete data, and the systems built so machines cannot pretend certainty.
+            Thirteen years of exploration decisions under incomplete data, and the systems built so machines cannot pretend certainty.
             Each record follows the same discipline: context, uncertainty, evidence, role, outcome, and what remains withheld.
           </p>
 

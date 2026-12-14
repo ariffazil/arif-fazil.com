@@ -18,12 +18,24 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = path.join(ROOT, 'sites/arif-fazil.com/public/arifos/index.html');
+const PAGE = process.env.OBS_PAGE || path.join(ROOT, 'sites/arif-fazil.com/public/arifos/index.html');
 const SNAP_URL = process.env.OBS_SNAPSHOT_URL || 'https://arif-fazil.com/api/observatory/v1/snapshot';
 const SNAP_FILE = process.env.OBS_SNAPSHOT_FILE || '/var/www/html/arifos/.well-known/observatory-snapshot-latest.json';
 const PUBLIC_STATE_FILE = process.env.OBS_PUBLIC_STATE_FILE || '/var/www/html/arifos/public-state.json';
 const BEGIN = '<!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->';
 const END = '<!-- OBSERVATORY-NOJS-BASELINE:END -->';
+
+function assertSnapshotFresh(snap) {
+  const observedAt = String(snap.observed_at || '');
+  const observedMs = Date.parse(observedAt);
+  if (!observedAt || !Number.isFinite(observedMs)) {
+    throw new Error('live snapshot has no valid observed_at — refusing to certify an undated baseline');
+  }
+  const ageMinutes = (Date.now() - observedMs) / 60000;
+  if (ageMinutes > 45 || ageMinutes < -5) {
+    throw new Error('live snapshot is stale or future-dated (' + ageMinutes.toFixed(1) + ' min) — refresh evidence before certifying the baseline');
+  }
+}
 
 function get(url, timeoutMs = 20000) {
   return new Promise((resolve) => {
@@ -95,7 +107,6 @@ function build(snap, publicState) {
   const organsObj = unwrapEnvelope(snap.organs);
   const organs = (organsObj && typeof organsObj === 'object' && !Array.isArray(organsObj)) ? organsObj : {};
   const sig = unwrapEnvelope(snap.signature) || {};
-  const ri = snap.runtime_identity || {};
 
   const floorIds = Object.keys(floors)
     .filter((k) => /^F\d+$/i.test(k))
@@ -115,7 +126,8 @@ function build(snap, publicState) {
   }).join('');
 
   const edgeBlock = (() => {
-    const src = (publicState && publicState.federation_edges) || (snap.federation_edges || null);
+    const src = (snap.federation_edges) || (publicState && publicState.federation_edges) || null;
+    if (src && !snap.federation_edges && publicState) assertSnapshotFresh(publicState);
     if (!src || typeof src !== 'object') {
       return `<p style="color:#888;font-size:.8rem;margin:.2rem 0">Edge rows are not published in the snapshot; per-edge detail requires the live page.</p>`;
     }
@@ -152,20 +164,15 @@ function build(snap, publicState) {
     ['recorded tests', scalarize(caps.tested_count)],
   ].map(([k, v]) => `${esc(k)} ${esc(v === undefined || v === null ? 'UNKNOWN' : v)}`).join(' · ');
 
-  const driftObj = unwrapEnvelope(ri.drift);
-  const driftStr = (driftObj && typeof driftObj === 'object')
-    ? Object.entries(driftObj).map(([k, v]) => `${k}=${scalarize(v)}`).join(' · ')
-    : (esc(ri.deployment_drift_status || driftObj || 'UNKNOWN'));
-
   return `
 <noscript>
-<div data-obs-baseline="1" data-floor-count="${floorIds.length}" data-organ-count="${Object.keys(organs).length}"
+<div data-obs-baseline="1" data-observed-at="${esc(snap.observed_at || 'unknown')}" data-floor-count="${floorIds.length}" data-organ-count="${Object.keys(organs).length}"
      style="max-width:1100px;margin:1rem auto;padding:0 1rem;font-family:'Inter',system-ui,sans-serif;color:#e5e5e5">
   <div style="border:1px solid #2a2a30;border-left:3px solid #D4A853;border-radius:.5rem;padding:.75rem 1rem;margin-bottom:1rem;background:#111113">
     <strong style="display:block;margin-bottom:.25rem">arifOS Observatory — no-JS baseline (Governed Knowledge Factory)</strong>
-    <span style="color:#888;font-size:.8rem">These are the published measurements, rendered server-side from the signed snapshot
-    so a reader without JavaScript still sees the truth. The live page remains authoritative for a reader
-    with JavaScript. Nothing below is authored by hand.</span>
+    <span style="color:#888;font-size:.8rem">Published snapshot observed ${stamp}. These are the measurements carried by that snapshot,
+    rendered server-side so a reader without JavaScript still sees the evidence. The live page remains authoritative for a reader
+    with JavaScript. Nothing below is authored by hand; values older than 45 minutes must be refreshed, not presented as current.</span>
   </div>
 
   <h2 style="font-size:1rem;margin:1rem 0 .4rem">Constitutional floors — per floor, own state</h2>
@@ -195,12 +202,12 @@ function build(snap, publicState) {
   ${edgeBlock}
 
   <p style="color:#888;font-size:.78rem;margin:1.2rem 0 0">
-    Runtime identity: source <code>${esc(ri.source_commit || '?')}</code> · deployed <code>${esc(ri.deployed_commit || '?')}</code> ·
-    build <code>${esc(ri.build_commit || ri.built_commit || '?')}</code> ·
-    drift <code>${esc(driftStr)}</code>.
     Snapshot observed ${stamp} · ${signed}.
-    Machine-readable: <a href="/api/observatory/v1/snapshot">/api/observatory/v1/snapshot</a> ·
-    <a href="/api/public-state">/api/public-state</a>.</p>
+    Runtime identity and current capability counts are intentionally not hardcoded in this static shell;
+    read their current values from the machine-readable publications:
+    <a href="/api/observatory/v1/snapshot">/api/observatory/v1/snapshot</a> ·
+    <a href="/api/public-state">/api/public-state</a> ·
+    <a href="/.well-known/public-state.json">/.well-known/public-state.json</a>.</p>
 </div>
 </noscript>`;
 }
@@ -225,6 +232,12 @@ function inject(html, block) {
     console.error('❌ no observatory snapshot available (' + SNAP_FILE + ' or ' + SNAP_URL + ') — refusing to write a baseline from nothing');
     process.exit(2);
   }
+  try {
+    assertSnapshotFresh(snap);
+  } catch (err) {
+    console.error('❌ ' + err.message);
+    process.exit(1);
+  }
   const block = BEGIN + build(snap, publicState) + END;
   const html = fs.readFileSync(PAGE, 'utf8');
 
@@ -248,7 +261,12 @@ function inject(html, block) {
         ', organs ' + declaredOrgan + '/' + organCount);
       process.exit(1);
     }
-    console.log('✅ Observatory no-JS baseline present, zero [object Object], and agrees with the live snapshot (floors ' + floorCount + ', organs ' + organCount + ')');
+    const embeddedBlock = (html.match(new RegExp(BEGIN + '[\\s\\S]*?' + END)) || [])[0] || '';
+    if (embeddedBlock !== block) {
+      console.error('❌ complete no-JS baseline differs from a fresh render of the live snapshot — refusing to certify stale visible content');
+      process.exit(1);
+    }
+    console.log('✅ Observatory no-JS baseline present, zero [object Object], fresh observed_at, and the complete block agrees with the live snapshot (floors ' + floorCount + ', organs ' + organCount + ')');
     process.exit(0);
   }
 

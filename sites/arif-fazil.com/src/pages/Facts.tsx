@@ -21,7 +21,7 @@ const FACTS: Fact[] = [
   {
     id: 'F-01',
     claim:
-      'Arif Fazil has worked 13 years in offshore exploration geoscience, from 2013 to 2026, inside PETRONAS Carigali in Kuala Lumpur. The career record is published as a web artifact with every milestone tied to a document, not a CV summary.',
+      'Arif Fazil has worked 13 years in exploration geoscience on Malaysia’s offshore basins, from 2013 to 2026, inside PETRONAS Carigali in Kuala Lumpur. The career record is published as a web artifact with every milestone tied to a document, not a CV summary.',
     number: '13 years',
     date: '2013–2026',
     source: '/work/exploration-2013-2026/',

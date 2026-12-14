@@ -26,7 +26,7 @@ export const VERIFIED_CAPABILITY_LANES: CapabilityLane[] = [
       'Technical Assurance & Peer-Review Committees',
     ],
     arif_contribution:
-      '13 years offshore Malaysia exploration geoscience (Malay Basin & Sabah deepwater): prospect-risk framing, seismic-stratigraphic synthesis, post-drill risk recalibration, and evidence-bounded subsurface AI workflows.',
+      '13 years of exploration geoscience on Malaysia’s offshore basins (Malay Basin & Sabah deepwater): prospect-risk framing, seismic-stratigraphic synthesis, post-drill risk recalibration, and evidence-bounded subsurface AI workflows.',
     public_evidence: [
       { label: 'Exploration Record 2013–2026', path: '/work/exploration-2013-2026/' },
       { label: 'Malay & Sabah Basin Cases (4 discoveries)', path: '/work/' },

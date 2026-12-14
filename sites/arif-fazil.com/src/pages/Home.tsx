@@ -267,7 +267,7 @@ export function Home() {
     <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2]">
       <PageMeta
         title="Arif Fazil — Exploration Geoscientist & AI Governance Architect"
-        description="Exploration geoscientist (13 years on Malaysia’s offshore basins, 4 discoveries) and architect of arifOS — policy-before-execute AI governance, MCP/A2A orchestration, and 4-week supervised pilots."
+        description="Exploration geoscientist (13 years on Malaysian basins, 4 discoveries) and architect of arifOS — policy-before-execute AI governance, MCP/A2A orchestration, and 4-week supervised pilots."
         path="/"
       />
 
@@ -292,7 +292,7 @@ export function Home() {
             </p>
 
             <p className="mt-6 max-w-4xl font-display text-xl md:text-2xl text-[#EDEAE2] leading-[1.45] font-normal">
-              Arif Fazil is an exploration geoscientist (13 years, Malaysia’s offshore basins) and the
+              Arif Fazil is an exploration geoscientist (13 years, Malaysian basins) and the
               builder of <span className="text-[#D4A853]">arifOS</span>, a governed federation of AI
               agents with judges, verifiers and sealed receipts.
             </p>

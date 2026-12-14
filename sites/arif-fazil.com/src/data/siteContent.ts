@@ -55,7 +55,7 @@ export const machineLinks: LinkItem[] = machineNav.map(({ label, href, external 
 
 // Plain — no scores, no stats, no framing
 export const trustStrip = [
-  '13 years exploration geoscience, Malaysia’s offshore basins',
+  '13 years exploration geoscience, Malaysian basins',
   'Geology, geophysics, and a bit of economics',
   'I build things when the work calls for it',
 ];
@@ -94,7 +94,7 @@ export const wellsPortfolio: WellItem[] = [
   {
     name: 'LEBAH EMAS-1',
     playType: 'Western Hinge Margin Wildcat',
-    basin: 'Offshore Terengganu · Block PM6/12',
+    basin: 'Terengganu · Block PM6/12',
     summary: 'Frontier wildcat targeting Group H, I, and J sandstone reservoirs along the western hinge fault zone.',
     role: 'Prospect Framing & Discovery Evaluation.',
     impact: 'Logged 11 hydrocarbon-bearing intervals (oil and gas), confirming a working petroleum system and opening a new hinge play fairway along the basin margin. Block later included in commercial farm-out.',

@@ -55,7 +55,7 @@ export const machineLinks: LinkItem[] = machineNav.map(({ label, href, external 
 
 // Plain — no scores, no stats, no framing
 export const trustStrip = [
-  '13 years exploration geoscience, Malaysia's offshore basins',
+  '13 years exploration geoscience, Malaysia’s offshore basins',
   'Geology, geophysics, and a bit of economics',
   'I build things when the work calls for it',
 ];

@@ -99,3 +99,25 @@ ${rows}
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, html);
 console.log(`✓ words hub shell: ${essays.length} essays (essays-only, makcik cross-linked), dateModified ${latest}`);
+
+// 2026-12-16 FI-002: the same list as markdown, for agents (Accept: text/markdown / direct fetch).
+// Same data, same writer — no second generator. Before this, /words/index.md fell through to the SPA.
+const md = [
+  "# Words — Essays · Arif Fazil",
+  "",
+  "Essays on geology, risk, honesty in AI, and the North. Written to be read.",
+  "",
+  `${essays.length} essays · newest first · updated ${latest}. Civic column: [/world/makcikgpt/](https://arif-fazil.com/world/makcikgpt/).`,
+  "",
+  ...essays.map((e) => {
+    const onsite = e.dest && e.dest.type === "onsite" && e.dest.path;
+    const href = onsite ? `https://arif-fazil.com${e.dest.path}` : (e.dest && (e.dest.url || e.dest.path)) || "#";
+    const series = e.series && e.series.id ? ` · ${e.series.id}` : "";
+    return `- ${e.date}${series} — [${String(e.title).replace(/[\[\]]/g, "")}](${href})${onsite ? "" : " ↗"}`;
+  }),
+  "",
+  "Doctrine: https://arif-fazil.com/words/doctrine/ · Wiki: https://arif-fazil.com/words/wiki/",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(path.dirname(OUT), "index.md"), md);
+console.log(`✓ words hub markdown: ${essays.length} entries -> public/words/index.md`);

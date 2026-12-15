@@ -81,7 +81,7 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/missions.json": ['"schema"', "investigate", "Six missions"],
     "https://arif-fazil.com/": [
         "uncertain Earth data",
-        "Request a briefing",
+        "Request &amp; briefing",
     ],
     "https://arif-fazil.com/human": [
         "does not grant authority",

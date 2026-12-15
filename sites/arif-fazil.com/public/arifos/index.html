@@ -180,6 +180,14 @@ html[data-organ="arifos"] section.obs-collapsible > h2 .obs-alarm-badge[data-lev
 ]}
 </script>
   <!-- M1.4: unified-header retired on this surface — obs-canon-header is the single nav -->
+<style id="legibility-floor">
+/* 2026-12-16 FI-002 — legibility floor for this page only: no reading text under 12px.
+   These are the elements that SET the small sizes (measured in a browser at 390px); their
+   children inherit. Scoped to this page so shared CSS used elsewhere is untouched. */
+html[data-organ="arifos"] :is(.organ-signal-meta,.observatory-meta,.floor-cell .floor-meta,.floor-meta,.organ-facts,
+.organ-signal-name,.lp-scope,.lp-sot,.lp-label,.la-label,.la-note,.arc-asof,.obs-witness-controls,.obs-role-d,.organ-role,
+.identity-note,.observatory-label,.obs-btn,.obs-witness-cell .n,.pill,h2 .marker,table.drift,table.drift code){font-size:.75rem!important}
+</style>
 </head>
 <body data-prerender-as-of="2026-11-18" data-prerender-state="STATIC_FALLBACK" data-state="loading" data-source="GET /api/observatory/v1/snapshot" data-observed-at="" data-age-seconds="0" data-evidence-class="reported" data-confidence="0.85" data-namespace="arifos" data-freshness-state="loading"><!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->
 <noscript>

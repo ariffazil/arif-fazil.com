@@ -33,7 +33,7 @@ export function About() {
           </p>
           <p className="mt-4 font-sans text-lg md:text-xl text-[#E4572E] leading-relaxed max-w-2xl">
             Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries.
-            Seven AI systems with a judge that is allowed to say no.
+            AI systems with a judge that is allowed to say no.
           </p>
         </div>
       </section>

@@ -142,16 +142,16 @@ footer .fine{flex-basis:100%;max-width:46rem}
     <h1>
       <span>Thirteen years reading incomplete Earth data.</span>
       <span>Four Malay Basin exploration discoveries.</span>
-      <span>Seven AI systems with a judge that is allowed to say <em>no.</em></span>
+      <span>AI systems with a judge that is allowed to say <em>no.</em></span>
     </h1>
     <p class="rule">Know what is observed, name what is unknown, never let confidence outrun evidence.</p>
 
     <nav class="doors" aria-label="Doors">
-      <a href="/work/"><b>Wells &amp; evidence</b><small>understanding my work</small></a>
+      <a href="/work/"><b>Wells &amp; evidence</b><small>geological: role, decision, uncertainty</small></a>
       <a href="/arifos/"><b>arifOS</b><small>the judge before the action</small></a>
       <a href="/words/"><b>Essays &amp; doctrine</b><small>read the writing</small></a>
       <a href="/earth/"><b>Earth</b><small>subsurface &amp; Malay Basin</small></a>
-      <a href="/999/"><b>Evidence &amp; provenance</b><small>verify a claim</small></a>
+      <a href="/999/"><b>Evidence &amp; provenance</b><small>governance: the sealed record</small></a>
       <a href="/engage/"><b>Request &amp; briefing</b><small>work with me</small></a>
     </nav>
   </section>
@@ -162,17 +162,14 @@ footer .fine{flex-basis:100%;max-width:46rem}
       <ol class="strata" id="strata" aria-hidden="true"><!--STRATA--></ol>
     </div>
     <figcaption id="core-cap"><b id="n"><!--N--></b>sealed decision records, one layer each, newest <span class="v">on top</span><span class="h">on the right</span>.</figcaption>
-    <div class="mix" id="mix" title="Proportion of rows in the ledger file, not their order.">
-      <div class="bar" aria-hidden="true"><span class="can" id="mix-can" style="flex:<!--N--> 0 0"></span><span class="oth" id="mix-oth" style="flex:<!--OTH--> 0 0"></span></div>
-      <b id="mix-total"><!--TOTAL--></b> rows in the file · <b id="mix-oth-n"><!--OTH--></b> from other writers · verification <b id="mix-state"><!--VSTATE--></b> · <a href="/999/verify">raw →</a>
-    </div>
+    <p class="mix">verification <b id="mix-state"><!--VSTATE--></b> · <a href="/999/verify" title="the full ledger file, including rows from other writers">inspect the record →</a></p>
   </figure>
 </main>
 
 <footer>
   <i>Ditempa bukan diberi — forged, not given.</i>
   <span>for machines: <a href="/llms.txt">llms.txt</a> · <a href="/index.md">index.md</a> · <a href="/.well-known/public-capabilities.json">capabilities</a> · <a href="/feed.xml">rss</a> · Telegram <a href="https://t.me/ariffazil">@ariffazil</a> · <a href="https://www.linkedin.com/in/ariffazil">LinkedIn</a> · <a href="https://github.com/ariffazil">GitHub</a></span>
-  <span class="fine">Personal site of Arif Fazil. Discoveries listed are personal professional contribution, not on behalf of PETRONAS. Views and interpretations are personal; no confidential subsurface or commercial information is presented. Layer tones are texture; layer count and order are the ledger’s.</span>
+  <span class="fine">Personal site of Arif Fazil. Work reflects personal professional contributions and publicly reported outcomes — never institutional claims on behalf of PETRONAS. Views and interpretations are personal; no confidential subsurface or commercial information is presented. The core: layer count and order are the ledger’s, tones are texture; a gap means no seal was recorded, not that no work happened; a layer records a decision, it does not prove it right.</span>
 </footer>
 <div class="tip" id="tip" role="presentation"></div>
 <script type="application/json" id="baked"><!--BAKED--></script>
@@ -203,7 +200,7 @@ footer .fine{flex-basis:100%;max-width:46rem}
     g.style.setProperty('--gap', Math.min(32, 4+hours/24)+'%');
     const d=last?new Date(last).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
     document.getElementById('gap-label').innerHTML = days>=1
-      ? `${days} days<br>no new layer<br>since ${d}` : 'laid today';
+      ? `${days} days<br>since the last<br>recorded seal` : 'laid today';
   }
   ol.addEventListener('pointermove',e=>{
     const li=e.target.closest('li'); if(!li){tip.style.opacity=0;return}
@@ -219,13 +216,6 @@ footer .fine{flex-basis:100%;max-width:46rem}
     document.getElementById('n').textContent=v.canonical_entries;
     if(v.head!==baked.head||v.canonical_entries!==baked.n) draw(v.canonical_entries, v.head);
     gap(v.chain_staleness_hours||0, v.last_seal);
-    const fp=v.file_population||{}, oth=fp.noncanonical_entries, tot=fp.total_lines;
-    if(Number.isFinite(oth)&&Number.isFinite(tot)){
-      document.getElementById('mix-can').style.flex=v.canonical_entries+' 0 0';
-      document.getElementById('mix-oth').style.flex=oth+' 0 0';
-      document.getElementById('mix-total').textContent=tot;
-      document.getElementById('mix-oth-n').textContent=oth;
-    }
     if(v.verification_state) document.getElementById('mix-state').textContent=String(v.verification_state).toLowerCase();
   }).catch(()=>{});
 })();

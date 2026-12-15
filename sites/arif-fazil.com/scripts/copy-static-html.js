@@ -175,7 +175,9 @@ function stampRouteShell(spaHtml, route) {
   html = html.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`);
   html = html.replace(/<meta name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
-  const fallback =
+  // 2026-12-16 FI-002: rich no-JS body from published data where available (lib/route-fallback.cjs)
+  const rich = require("./lib/route-fallback.cjs").body(route, meta);
+  const fallback = rich ||
     `<main style="padding:2rem;max-width:48rem;margin:0 auto;font-family:sans-serif;">` +
     `<h1>${escapeHtml(meta.h1)}</h1>` +
     `<p>${escapeHtml(meta.description)}</p>` +

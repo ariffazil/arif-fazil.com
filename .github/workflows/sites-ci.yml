@@ -94,6 +94,11 @@ jobs:
           set -euo pipefail
           node scripts/sync-observatory-baseline.mjs --check
           echo "✅ Observatory no-JS baseline agrees with the published snapshot"
+      - name: Phantom-200 guard (served site)
+        # a 200 is not content: no empty 200s, no homepage <title> on a non-home path
+        run: |
+          set -euo pipefail
+          node sites/arif-fazil.com/scripts/check-phantom-200.mjs https://arif-fazil.com
       - name: AAA surface drift guard (dead local refs + generated contract)
         run: |
           set -euo pipefail

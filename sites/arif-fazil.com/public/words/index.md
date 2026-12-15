@@ -6,13 +6,13 @@ Essays on geology, risk, honesty in AI, and the North. Written to be read.
 
 - 2026-12-13 · LIT — [Eureka or Rabbit Hole: APEX Theory on Trial](https://arif-fazil.com/words/writing/apex-theory-on-trial)
 - 2026-11-14 · M1-CANON — [The Flight Recorder of the Agentic Transition](https://arif-fazil.com/words/amodei-flight-recorder)
-- 2026-09-20 · S9 — [The Last Scarcity: A Witness Theory of Human Want](https://arif-fazil.com/writing/the-last-scarcity-witness-theory-of-human-want)
+- 2026-09-20 · S9 — [The Last Scarcity: A Witness Theory of Human Want](https://arif-fazil.com/words/writing/the-last-scarcity-witness-theory-of-human-want/)
 - 2026-09-17 · M1 — [Every PETRONAS Chairman & Chief Executive 1974–2026 — Sovereign Intelligence Dossier](https://arif-fazil.com/world/petronas/shadow/)
-- 2026-07-04 · S2 — [Agentic Intelligence Big Bang: Why Naming Is the First Act of Creation](https://arif-fazil.com/writing/agentic-intelligence-big-bang)
-- 2026-07-04 · S3 — [Agentic Intelligence Big Bang](https://arif-fazil.com/writing/agentic-intelligence-big-bang)
+- 2026-07-04 · S2 — [Agentic Intelligence Big Bang: Why Naming Is the First Act of Creation](https://arif-fazil.com/words/writing/agentic-intelligence-big-bang/)
+- 2026-07-04 · S3 — [Agentic Intelligence Big Bang](https://arif-fazil.com/words/writing/agentic-intelligence-big-bang/)
 - 2026-07-03 · S3 — [The Tool Is the Thought](https://arif-fazil.com/words/writing/the-tool-is-the-thought/)
 - 2026-07-03 · S3 — [Survival of the Fittest Tools](https://arif-fazil.com/words/writing/survival-of-the-fittest-tools/)
-- 2026-07-03 · S3 — [Three Timelines, One Boundary](https://arif-fazil.com/writing/three-timelines-one-boundary)
+- 2026-07-03 · S3 — [Three Timelines, One Boundary](https://arif-fazil.com/words/writing/three-timelines-one-boundary/)
 - 2026-06-11 · S5 — [The Mind Is Not The Model: A 6-Axis Constitutional Coordinate System](https://arif-fazil.com/words/writing/the-mind-is-not-the-model-6-axis-constitutional-coordinate-system/)
 - 2026-06-09 · S5 — [Growing Intelligence Without Losing Our Soul: From BINATANG to WARGA](https://medium.com/@arifbfazil/growing-intelligence-without-losing-soul) ↗
 - 2026-06-09 · S7 — [Growing Intelligence Without Losing Our Soul: From BINATANG to WARGA](https://medium.com/@arifbfazil/growing-intelligence-without-losing-soul) ↗

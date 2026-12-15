@@ -9,6 +9,11 @@ const ROOT = path.join(__dirname, "..");
 const essays = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/essays.json"), "utf8"));
 // legacy /writing/* is 301'd by Caddy to /words/writing/*; resolve the same way
 const toFile = (p) => path.join(ROOT, "public", p.replace(/^\/writing\//, "/words/writing/").replace(/\/?$/, "/index.html"));
+test("no onsite essay links through the legacy /writing/ redirect", () => {
+  const legacy = essays.filter((e) => e.dest && e.dest.type === "onsite" && /^\/writing\//.test(e.dest.path)).map((e) => `${e.id} ${e.dest.path}`);
+  assert.deepStrictEqual(legacy, [], `legacy /writing/ paths (301 hop, URL does not answer as itself):\n${legacy.join("\n")}`);
+});
+
 test("every onsite essay dest.path resolves to a real page", () => {
   const broken = essays
     .filter((e) => e.dest && e.dest.type === "onsite" && !e.dest.path.startsWith("/world/makcikgpt/"))

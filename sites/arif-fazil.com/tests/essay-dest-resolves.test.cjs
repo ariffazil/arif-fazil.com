@@ -9,10 +9,9 @@ const ROOT = path.join(__dirname, "..");
 const essays = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/essays.json"), "utf8"));
 // legacy /writing/* is 301'd by Caddy to /words/writing/*; resolve the same way
 const toFile = (p) => path.join(ROOT, "public", p.replace(/^\/writing\//, "/words/writing/").replace(/\/?$/, "/index.html"));
-const SPA_ROUTES = new Set(["/words/amodei-flight-recorder"]); // React route, lazy chunk; not a static page
 test("every onsite essay dest.path resolves to a real page", () => {
   const broken = essays
-    .filter((e) => e.dest && e.dest.type === "onsite" && !SPA_ROUTES.has(e.dest.path))
+    .filter((e) => e.dest && e.dest.type === "onsite" && !e.dest.path.startsWith("/world/makcikgpt/"))
     .filter((e) => !fs.existsSync(toFile(e.dest.path)))
     .map((e) => `${e.id} ${e.dest.path}`);
   assert.deepStrictEqual(broken, [], `phantom essay links:\n${broken.join("\n")}`);

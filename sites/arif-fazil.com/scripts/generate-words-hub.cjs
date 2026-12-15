@@ -120,4 +120,22 @@ const md = [
   "",
 ].join("\n");
 fs.writeFileSync(path.join(path.dirname(OUT), "index.md"), md);
+
+// Direct-publication essays that live as React routes under /words/<slug> get a static shell too,
+// built from the hub shell above (scripts/lib/words-shell.cjs). Same writer, same data.
+const { readEssay, essayShell } = require("./lib/words-shell.cjs");
+const ESSAY_DIR = path.join(SITE_ROOT, "src/data/essays");
+for (const e of essays) {
+  const p = e.dest && e.dest.type === "onsite" && e.dest.path;
+  if (!p || !/^\/words\/[a-z0-9-]+\/?$/.test(p)) continue;
+  const slug = p.replace(/^\/words\//, "").replace(/\/$/, "");
+  const src = path.join(ESSAY_DIR, slug + ".ts");
+  if (!fs.existsSync(src)) continue;
+  const essay = readEssay(src);
+  if (!essay.html || !essay.title) continue;
+  const dir = path.join(path.dirname(OUT), slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), essayShell(html, essay, "/words/" + slug));
+  console.log(`✓ words essay shell: /words/${slug}/ (${essay.html.length} chars of essay text)`);
+}
 console.log(`✓ words hub markdown: ${essays.length} entries -> public/words/index.md`);

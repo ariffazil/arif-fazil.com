@@ -11,7 +11,7 @@ content_type: "text/markdown"
 > Arif Fazil is an exploration geoscientist (13 years, Malaysian basins) and the builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed receipts.
 > Bringing the discipline of subsurface uncertainty, evidence-based decision-making and operational risk into governed AI agent systems.
 
-Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries. Seven AI systems with a judge that is allowed to say no.
+Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries. AI systems with a judge that is allowed to say no.
 
 ## Core Capability Lanes
 

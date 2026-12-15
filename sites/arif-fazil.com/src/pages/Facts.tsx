@@ -48,9 +48,11 @@ const FACTS: Fact[] = [
   {
     id: 'F-04',
     claim:
-      'BUNGA TASBIH-1, 2009, found commercial oil in post-rift sands and forced a recalibration of syn-rift risk across the margin. It is published as a learning case, not a triumph: what changed in the model matters more than the result.',
+      'BUNGA TASBIH-1 found commercial oil in post-rift sands and forced a recalibration of syn-rift risk across the margin. It is published as a learning case, not a triumph: what changed in the model matters more than the result.',
     number: '1 recalibration',
-    date: '2009',
+    // 2026-12-16: 2009 had no source; site data says 2020 (discoveries.ts) and 2024 (portfolio.ts,
+    // likely the MBR+ award year). Year withheld until a primary record confirms it.
+    date: 'year unconfirmed',
     source: '/work',
     sourceLabel: 'wells & evidence',
   },

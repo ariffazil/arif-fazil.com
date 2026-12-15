@@ -51,6 +51,29 @@ function get(url, timeoutMs = 20000) {
   });
 }
 
+function getText(url, timeoutMs = 20000) {
+  return new Promise((resolve) => {
+    const mod = url.startsWith('https') ? https : http;
+    const req = mod.get(url, { timeout: timeoutMs, headers: { accept: 'text/html' } }, (res) => {
+      if (res.statusCode !== 200) { res.resume(); resolve(null); return; }
+      let b = '';
+      res.setEncoding('utf8');
+      res.on('data', (c) => { b += c; });
+      res.on('end', () => resolve(b));
+    });
+    req.on('timeout', () => { req.destroy(); resolve(null); });
+    req.on('error', () => resolve(null));
+  });
+}
+
+// 2026-12-16 FI-002: the served /arifos/ page is not built from this repo, so checking the repo
+// copy certified a file nobody reads (the served baseline was 24 days stale while CI argued about
+// the repo copy). OBS_PAGE_URL makes --check read the page visitors actually get.
+const PAGE_URL = process.env.OBS_PAGE_URL || '';
+// The snapshot republishes every 30 min and the served baseline is refreshed at :02/:32, so one
+// publish cycle of lag is expected. Allowed lag = cadence + 5 min grace. Older than that still fails.
+const MAX_LAG_MIN = Number(process.env.OBS_MAX_LAG_MIN || 35);
+
 function readJsonFile(p) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; }
 }
@@ -239,7 +262,15 @@ function inject(html, block) {
     process.exit(1);
   }
   const block = BEGIN + build(snap, publicState) + END;
-  const html = fs.readFileSync(PAGE, 'utf8');
+  if (PAGE_URL && mode !== 'check') {
+    console.error('❌ OBS_PAGE_URL is read-only — --write needs a file path (OBS_PAGE)');
+    process.exit(2);
+  }
+  const html = PAGE_URL ? await getText(PAGE_URL + (PAGE_URL.includes('?') ? '&' : '?') + 'baseline-check=' + Date.now()) : fs.readFileSync(PAGE, 'utf8');
+  if (html == null) {
+    console.error('❌ served page unreachable (' + PAGE_URL + ') — cannot certify what visitors see');
+    process.exit(2);
+  }
 
   if (mode === 'check') {
     if (!html.includes(BEGIN)) {
@@ -263,7 +294,15 @@ function inject(html, block) {
     }
     const embeddedBlock = (html.match(new RegExp(BEGIN + '[\\s\\S]*?' + END)) || [])[0] || '';
     if (embeddedBlock !== block) {
-      console.error('❌ complete no-JS baseline differs from a fresh render of the live snapshot — refusing to certify stale visible content');
+      const embeddedAt = Date.parse((embeddedBlock.match(/data-observed-at="([^"]+)"/) || [])[1] || '');
+      const lagMin = (Date.parse(snap.observed_at) - embeddedAt) / 60000;
+      if (Number.isFinite(lagMin) && lagMin > 0 && lagMin <= MAX_LAG_MIN) {
+        console.log('⚠️  baseline is one publish cycle behind the live snapshot (' + lagMin.toFixed(1) + ' min ≤ ' + MAX_LAG_MIN +
+          ' min allowed) — visible content is the previous snapshot, labelled with its own observed_at');
+        process.exit(0);
+      }
+      console.error('❌ complete no-JS baseline differs from a fresh render of the live snapshot (lag ' +
+        (Number.isFinite(lagMin) ? lagMin.toFixed(1) + ' min' : 'unknown') + ', allowed ' + MAX_LAG_MIN + ') — refusing to certify stale visible content');
       process.exit(1);
     }
     console.log('✅ Observatory no-JS baseline present, zero [object Object], fresh observed_at, and the complete block agrees with the live snapshot (floors ' + floorCount + ', organs ' + organCount + ')');

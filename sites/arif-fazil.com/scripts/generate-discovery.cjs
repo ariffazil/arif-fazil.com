@@ -318,6 +318,9 @@ ${lanes}
 
 - [About](${SITE_BASE}/about) — public professional journey
 - [Work & Evidence](${SITE_BASE}/work/) — wells, systems, and evidence ledger
+- [Essays](${SITE_BASE}/words/) — essays and doctrine (markdown: ${SITE_BASE}/words/index.md)
+- [Observatory](${SITE_BASE}/arifos/) — public evidence of what the governance kernel measured
+- [Verify the record](${SITE_BASE}/999/) — sealed decision ledger (raw: ${SITE_BASE}/999/verify)
 - [Earth / GEOX](${SITE_BASE}/earth/) — source-linked Earth computation
 - [Orchestration](${SITE_BASE}/orchestration) — how a request becomes an audited action
 - [Briefing](${SITE_BASE}/institution/) — live institutional engagement path
@@ -328,6 +331,7 @@ ${lanes}
 ## Machine Discovery
 
 - Curated map: ${SITE_BASE}/llms.txt
+- Sitemap: ${SITE_BASE}/sitemap.xml
 - MCP endpoint: ${id.mcp.endpoint} (${id.mcp.transport}, ${id.mcp.protocol_version})
 - MCP tool schema: ${id.mcp.tools_schema}
 - Agent contract: ${SITE_BASE}/.well-known/agent.json

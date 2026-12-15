@@ -33,6 +33,9 @@ Thirteen years reading incomplete Earth data. Four Malay Basin exploration disco
 
 - [About](https://arif-fazil.com/about) — public professional journey
 - [Work & Evidence](https://arif-fazil.com/work/) — wells, systems, and evidence ledger
+- [Essays](https://arif-fazil.com/words/) — essays and doctrine (markdown: https://arif-fazil.com/words/index.md)
+- [Observatory](https://arif-fazil.com/arifos/) — public evidence of what the governance kernel measured
+- [Verify the record](https://arif-fazil.com/999/) — sealed decision ledger (raw: https://arif-fazil.com/999/verify)
 - [Earth / GEOX](https://arif-fazil.com/earth/) — source-linked Earth computation
 - [Orchestration](https://arif-fazil.com/orchestration) — how a request becomes an audited action
 - [Briefing](https://arif-fazil.com/institution/) — live institutional engagement path
@@ -43,6 +46,7 @@ Thirteen years reading incomplete Earth data. Four Malay Basin exploration disco
 ## Machine Discovery
 
 - Curated map: https://arif-fazil.com/llms.txt
+- Sitemap: https://arif-fazil.com/sitemap.xml
 - MCP endpoint: https://mcp.arif-fazil.com/mcp (streamable-http, 2025-11-25)
 - MCP tool schema: https://mcp.arif-fazil.com/tools.json
 - Agent contract: https://arif-fazil.com/.well-known/agent.json

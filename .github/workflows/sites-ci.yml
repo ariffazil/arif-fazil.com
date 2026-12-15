@@ -87,6 +87,9 @@ jobs:
           fi
           echo "✅ no secret shapes in source"
       - name: Observatory no-JS baseline guard
+        env:
+          # check the page visitors get, not the repo copy (served /arifos/ is not built from source)
+          OBS_PAGE_URL: https://arif-fazil.com/arifos/
         run: |
           set -euo pipefail
           node scripts/sync-observatory-baseline.mjs --check

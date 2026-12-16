@@ -167,11 +167,19 @@
     .doors{grid-template-columns:1fr}
     .clock-mini{margin-left:0}
   }
+/* triad constellation */
+.constellation{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 24px;border-bottom:1px solid var(--structure);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--carbon)}
+.constellation a{color:var(--muted)}
+.constellation a:hover{color:var(--bone);text-decoration:none}
+.constellation a[aria-current="true"]{color:var(--humanity)}
+@media (max-width:640px){.constellation{padding:8px 16px;gap:10px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- 2026-12-16 TRIAD constellation switcher -->
+<div class="constellation" aria-label="arifOS federation"><a href="https://arif-fazil.com/" aria-current="true">ARIF FAZIL</a><span>·</span><a href="https://aaa.arif-fazil.com/">ATTENTION</a><span>·</span><a href="https://mcp.arif-fazil.com/">CONNECT</a><span>·</span><a href="https://arif-fazil.com/arifos/">EVIDENCE</a></div>
 <header class="site">
   <div class="wrap">
     <div class="bar">

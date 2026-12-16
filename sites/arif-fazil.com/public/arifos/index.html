@@ -188,8 +188,24 @@ html[data-organ="arifos"] :is(.organ-signal-meta,.observatory-meta,.floor-cell .
 .organ-signal-name,.lp-scope,.lp-sot,.lp-label,.la-label,.la-note,.arc-asof,.obs-witness-controls,.obs-role-d,.organ-role,
 .identity-note,.observatory-label,.obs-btn,.obs-witness-cell .n,.pill,h2 .marker,table.drift,table.drift code){font-size:.75rem!important}
 </style>
+<style id="triad-constellation">
+.constellation{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 24px;border-bottom:1px solid #30343B;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9AA0A8;background:#0A0B0D;position:relative;z-index:60}
+.constellation a{color:#9AA0A8;text-decoration:none}
+.constellation a:hover{color:#E8E6DF;text-decoration:none}
+.constellation a[aria-current="true"]{color:#E63946}
+@media (max-width:640px){.constellation{padding:8px 16px;gap:10px}}
+</style>
+<style id="triad-accent-red">
+html[data-organ="arifos"] .obs-brand .obs-brand-dot{color:#E63946}
+html[data-organ="arifos"] .obs-nav a:hover,html[data-organ="arifos"] .obs-nav a[aria-current]{color:#E63946}
+html[data-organ="arifos"] h1 em,html[data-organ="arifos"] .obs-accent{color:#E63946}
+html[data-organ="arifos"] main > section > h2,html[data-organ="arifos"] .obs-sec-head{border-left-color:#E63946}
+</style>
 </head>
-<body data-prerender-as-of="2026-11-18" data-prerender-state="STATIC_FALLBACK" data-state="loading" data-source="GET /api/observatory/v1/snapshot" data-observed-at="" data-age-seconds="0" data-evidence-class="reported" data-confidence="0.85" data-namespace="arifos" data-freshness-state="loading"><!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->
+<body data-prerender-as-of="2026-11-18" data-prerender-state="STATIC_FALLBACK" data-state="loading" data-source="GET /api/observatory/v1/snapshot" data-observed-at="" data-age-seconds="0" data-evidence-class="reported" data-confidence="0.85" data-namespace="arifos" data-freshness-state="loading">
+<!-- 2026-12-16 TRIAD constellation switcher -->
+<div class="constellation" aria-label="arifOS federation"><a href="https://arif-fazil.com/">ARIF FAZIL</a><span>·</span><a href="https://aaa.arif-fazil.com/">ATTENTION</a><span>·</span><a href="https://mcp.arif-fazil.com/">CONNECT</a><span>·</span><a href="https://arif-fazil.com/arifos/" aria-current="true">EVIDENCE</a></div>
+<!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->
 <noscript>
 <div data-obs-baseline="1" data-observed-at="2026-12-13T01:44:48Z" data-floor-count="13" data-organ-count="8"
      style="max-width:1100px;margin:1rem auto;padding:0 1rem;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#E8E6DF">

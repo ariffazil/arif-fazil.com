@@ -17,8 +17,8 @@
 
 ## Checklist
 - [ ] No secrets, API keys, or credentials in the diff
-- [ ] Commit trailer includes `REPO=arif-sites`
+- [ ] Commit trailer includes `REPO=arif-fazil.com`
 
 ---
 <!-- Keep this trailer at the bottom of the last commit message -->
-REPO=arif-sites
+REPO=arif-fazil.com

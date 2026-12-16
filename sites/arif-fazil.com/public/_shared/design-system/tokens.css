@@ -85,7 +85,7 @@
   --state-pending: #FFD600;      /* SABAR — amber, processing */
   --state-hold: #FF9500;         /* 888_HOLD — orange, awaiting human */
   --state-void: #9CA3AF;         /* VOID — grey, fail-closed */ /* AA fix 2026-11-21, was #616161 3.18:1 */
-  --state-danger: #FF1744;       /* BREACH — red, critical */ /* AA fix 2026-11-21, was #D50000 3.59:1 */
+  --state-breach: #FF1744;       /* BREACH — red, critical */ /* AA fix 2026-11-21, was #D50000 3.59:1 */
   --state-info: #58A6FF;         /* INFO — blue, neutral */
 
   /* ─── TYPOGRAPHY (F4 Clarity — ΔS ≤ 0) ─────────────────────────────── */
@@ -413,7 +413,7 @@ body {
 }
 
 .badge-breach {
-  background: var(--state-danger);
+  background: var(--state-breach);
   color: #000; /* AA fix 2026-11-21 — #fff fails 4.5:1 on the brighter danger */
 }
 
@@ -591,7 +591,7 @@ body {
 .status-dot--pending { background: var(--state-pending); }
 .status-dot--hold { background: var(--state-hold); }
 .status-dot--void { background: var(--state-void); }
-.status-dot--danger { background: var(--state-danger); }
+.status-dot--danger { background: var(--state-breach); }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }

@@ -55,6 +55,8 @@ jobs:
       - name: Install
         working-directory: sites/arif-fazil.com
         run: npm ci --legacy-peer-deps
+      - name: ZEN template gate (CI)
+        run: node sites/arif-fazil.com/scripts/zen-template/check.mjs
       - name: Build
         working-directory: sites/arif-fazil.com
         run: npm run build

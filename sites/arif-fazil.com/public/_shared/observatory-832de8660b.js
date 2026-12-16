@@ -1766,7 +1766,7 @@
           '.loop-phase .lp-sot{font-family:ui-monospace,monospace;font-size:.58rem;color:var(--text-faint,#8892A6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
           '.loop-phase .lp-scope{font-family:ui-monospace,monospace;font-size:.55rem;color:var(--text-faint,#8892A6);opacity:.8;line-height:1.35;word-break:break-word}',
           '.loop-phase.is-flow{border-left:3px solid var(--state-info,#58A6FF)}',
-          '.loop-phase.is-critical{border-left:3px solid var(--state-danger,#FF1744)}',
+          '.loop-phase.is-critical{border-left:3px solid var(--state-breach,#FF1744)}',
           '.loop-phase.is-human{border-left:3px solid var(--state-pending,#FFD600)}',
           '.loop-phase.is-sim{border-left:3px solid var(--state-pending,#FFD600);opacity:.85}',
           '.loop-phase.is-sim .lp-value::after{content:" · simulated";font-size:.55rem;color:var(--state-pending,#FFD600)}',

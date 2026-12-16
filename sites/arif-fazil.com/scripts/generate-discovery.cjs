@@ -39,99 +39,27 @@ function loadPublicIdentity() {
   return JSON.parse(fs.readFileSync(IDENTITY_PATH, "utf8"));
 }
 
+// F13 "jalan C D" (C6) — the route list comes from the canon route registry
+// (canon/route-registry.view.json, generated from web-canon/canon/route-registry.yaml
+// by generate-nav-view.py). The hardcoded url array was retired 2026-12-16.
+function loadRegistryUrls() {
+  const viewPath = path.join(SITE_ROOT, "..", "..", "canon", "route-registry.view.json");
+  const reg = JSON.parse(fs.readFileSync(viewPath, "utf8"));
+  return reg.records.map((r) => ({
+    loc: `${SITE_BASE}${r.canonical_path}`,
+    priority: (r.sitemap && r.sitemap.priority) || 0.5,
+    changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+    ...(r.sitemap && r.sitemap.lastmod ? { lastmod: r.sitemap.lastmod } : {}),
+  }));
+}
+
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 function buildSitemap(pieces) {
-  const urls = [
-    // L0 & Identity / Engagement
-    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "weekly", lastmod: todayISO() },
-    { loc: `${SITE_BASE}/engage/`, priority: 0.95, changefreq: "weekly", lastmod: todayISO() },
-    { loc: `${SITE_BASE}/orchestration`, priority: 0.95, changefreq: "monthly", lastmod: "2026-11-29" },
-    { loc: `${SITE_BASE}/facts`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-29" },
-    { loc: `${SITE_BASE}/about`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly", lastmod: todayISO() },
-    { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly", lastmod: todayISO() },
-    { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/privacy/`, priority: 0.6, changefreq: "yearly", lastmod: "2026-11-14" },
-
-    // Room 1: Earth (9 canonical subpages + lifecycle + PDF)
-    { loc: `${SITE_BASE}/earth/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/kinabalu-cross-section.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/borneo-sections.html`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/sabah-observatory/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/macrostrat-ingestion/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/sabah-margin/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-12-13" },
-    { loc: `${SITE_BASE}/earth/lifecycle/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-
-    // Room 2: Economics & Wealth (Coupled Sovereign-Corporate + Live Boards)
-    { loc: `${SITE_BASE}/economics/`, priority: 0.9, changefreq: "daily" },
-    { loc: `${SITE_BASE}/economics/briefing/`, priority: 0.9, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/economics/`, priority: 0.8, changefreq: "daily" },
-    { loc: `${SITE_BASE}/wealth/malaysia/`, priority: 0.9, changefreq: "weekly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/petronas/`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/economics/klci/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/economics/usdmyr/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/gold/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/oil/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/gas/`, priority: 0.85, changefreq: "daily" },
-
-    // Room 3: World, Shadow Atlases, Geopolitics & 2027 Forecast
-    { loc: `${SITE_BASE}/world/`, priority: 0.8, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/petronas/shadow/`, priority: 0.85, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/petronas/shadow/tengku-muhammad-taufik/`, priority: 0.55, changefreq: "weekly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/world/politics/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.5, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.45, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/mahathir-mohamad/`, priority: 0.45, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/compare/`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/playbook/`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/ai/shadow/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/2027/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/malaysia/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/receipts/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/ai-agents-2027-dossier.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-09-18" },
-
-    // Room 4: Words (Essays, Doctrine, Constitution, Wiki & Papers)
-    { loc: `${SITE_BASE}/words/`, priority: 0.85, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/writing/`, priority: 0.85, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/doctrine/`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/constitution/`, priority: 0.85, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/wiki/`, priority: 0.75, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/papers/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/words/papers/reality-engineering/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/witness-theory/`, priority: 0.8, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/laws/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/charter/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-
-    // Room 5: Work & Exploration Portfolio
-    { loc: `${SITE_BASE}/work/`, priority: 0.85, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/evidence/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/portfolio.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/missions/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-28" },
-
-    // Room 6: Constitutional Kernel, Map, Proof & Verification
-    { loc: `${SITE_BASE}/000/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/sanctuary/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/999/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/ledger`, priority: 0.8, changefreq: "weekly", lastmod: "2026-09-20" },
-    { loc: `${SITE_BASE}/receipts/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/arifos/`, priority: 0.75, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/federation/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/discovery/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/map/`, priority: 0.85, changefreq: "weekly", lastmod: "2026-11-28" },
-    { loc: `${SITE_BASE}/machine/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/machines/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-  ];
+  let urls = loadRegistryUrls();
   // Personal essays under /words/writing/<slug>/ (discovered from public/words/writing/)
   const writingDir = path.join(SITE_ROOT, "public/words/writing");
   if (fs.existsSync(writingDir)) {
@@ -158,6 +86,9 @@ function buildSitemap(pieces) {
       changefreq: "yearly",
     });
   }
+
+  // dedup by loc, registry rows (first) win over dynamic pushes
+  urls = [...urls.reduce((m, u) => (m.has(u.loc) ? m : m.set(u.loc, u)), new Map()).values()];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

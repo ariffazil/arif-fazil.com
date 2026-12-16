@@ -1,0 +1,2697 @@
+schema: canon/route-registry/v1
+supersedes_draft: aaa.orthogonal_zen.route_registry.draft.v1
+status: LIVE
+landed_at: '2026-12-16T01:45:00Z'
+landed_by: FI-003 qwen-code, F13 order "jalan C D" (checklist item C6)
+home: /root/web-canon/canon/route-registry.yaml (LAW) — arif-fazil.com/canon/route-registry.yaml is a one-way MIRROR
+method: articles derived from content indexes; non-article from sitemap + LAW nav + page-instruments + public tree + src/App.tsx
+counts:
+  sitemap_paths: 151
+  records: 151
+  article_derived: 80
+  non_article_derived: 71
+  unknown_source_owner: 0
+  by_family:
+    /: 1
+    /engage: 1
+    /orchestration: 1
+    /facts: 1
+    /about: 1
+    /pilot: 1
+    /institution: 1
+    /human: 1
+    /privacy: 1
+    /earth: 11
+    /economics: 2
+    /world: 78
+    /wealth: 1
+    /petronas: 1
+    /gold: 1
+    /oil: 1
+    /gas: 1
+    /words: 26
+    /witness-theory: 1
+    /laws: 1
+    /charter: 1
+    /work: 5
+    /000: 1
+    /sanctuary: 1
+    /999: 1
+    /verify: 1
+    /ledger: 1
+    /receipts: 1
+    /arifos: 1
+    /federation: 1
+    /discovery: 1
+    /map: 1
+    /machine: 1
+    /machines: 1
+  rendering_mode:
+    static: 66
+    spa: 5
+    'null': 80
+  nav_slot:
+    primary: 6
+    none: 139
+    secondary: 5
+    machine: 1
+  instrument_registered: 9
+  sitemap_meta_matched: 151
+unknown_source_owner_paths: []
+unresolved_non_sitemap_spa_routes:
+- /AAA/
+- /aaa/
+- /arif/
+- /bio/
+- /briefing/
+- /canon/
+- /compliance/
+- /discoveries/
+- /doctrine/
+- /economics/gas/
+- /economics/gold/
+- /economics/klci/
+- /economics/makcikgpt/
+- /economics/oil/
+- /economics/usdmyr/
+- /essays/
+- /evidence/
+- /genesis/
+- /graph/
+- /hermes/makcikgpt/
+- /home/
+- /klci/
+- /makcikgpt/
+- /makcikgpt/index/
+- /malaysia/
+- /missions/
+- /politics/
+- /politics/ns-election/
+- /politics/ns-election/playbook/
+- /politics/shadow/
+- /politics/shadow/anwar-ibrahim/
+- /politics/shadow/board/
+- /politics/shadow/derita/
+- /proof/
+- /propa/
+- /read/
+- /reality/
+- /rss/
+- /terms/
+- /usdmyr/
+policy:
+  slash:
+    extensionless: trailing-slash
+    files: exact
+    non_canonical: 301-to-canonical (Caddy changes = separate T3, not in this landing)
+    rule: Do not blind-redirect existing canonical URLs.
+    applied: '2026-12-16 F13 "sah — jalan Caddy T3 tu sekali": 60 non-canonical forms now 308 -> existing canonical (live re-measured set; 84 were already redirecting; 7 file-canonicals stay exact 404 on
+      opposite form; no canonical was flipped)'
+  capability_door:
+    single_door: /.well-known/public-capabilities.json
+    capabilities_route: NOT_A_ROUTE (keep 404; never add /capabilities to this registry)
+    assertion: any href containing "capabilit" must equal /.well-known/public-capabilities.json
+  derived:
+  - canon/navigation.json (view)
+  - src/data/navCanon.ts
+  - public/sitemap.xml
+  - public/llms.txt
+  - public/llms.json
+  - public/llms-full.txt
+  - public/page.json
+  - .well-known/agent.json shells
+  - '*.md mirrors'
+  - webmcp manifest
+  nav_rule_D1:
+    primary:
+    - Earth
+    - World
+    - Words
+    - Work
+    - About
+    brand: /
+    secondary:
+    - MakcikGPT
+    - Evidence
+    - Institution
+    - Site Map
+    - Connect
+  hold_404_do_not_add_without_caddy_named:
+    /a2a:
+      bytes: 17
+      reason: public_A2A_HOLD
+    /engage:
+      bytes: 17
+      reason: 'use_/institution/ (NOTE 2026-12-16: /engage/ now serves the Connect door and is in the registry — this hold is the bare-/engage form)'
+    /agent:
+      bytes: 17
+      reason: use_/human
+    /architecture:
+      bytes: 17
+      reason: use_/human_trust_zones
+  caddy_note: '@spa_routes is an allowlist. New first-class paths 404 until a matcher exists. Matcher change requires Caddy reload = T3 888_HOLD unless Arif names it.'
+  aliases_ok:
+    /missions: /work/missions/
+    /doctrine: /words/doctrine/
+    /propa/: /vitals/
+  phantom_200_resolution:
+    paths:
+    - /world/reality/
+    - /world/chaos/
+    - /world/enigma/
+    - /world/future/
+    declared_expected_status: 404
+    serving_note: SPA fallback serves 12962B shell at 200; truthful 404 requires @spa_routes matcher change = T3 888_HOLD (caddy_note)
+    date: '2026-12-16'
+    applied: '2026-12-16 F13 "sah — jalan Caddy T3 tu sekali": @phantom handle returns 404 "Not Found" for all 8 forms (live-verified)'
+records:
+- route_id: route:home
+  canonical_path: /
+  parent: null
+  label: Home
+  nav_slot: primary
+  instrument_id: seismic-descent
+  instrument_status: sealed
+  source_owner: site:public/.
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '1'
+    changefreq: weekly
+    lastmod: '2026-12-15'
+  nav_order: 0
+- route_id: route:engage
+  canonical_path: /engage/
+  parent: /
+  label: Connect
+  nav_slot: secondary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/engage
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.95'
+    changefreq: weekly
+    lastmod: '2026-12-15'
+  nav_order: 5
+- route_id: route:orchestration
+  canonical_path: /orchestration
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:src/App.tsx
+  rendering_mode: spa
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.95'
+    changefreq: monthly
+    lastmod: '2026-11-29'
+- route_id: route:facts
+  canonical_path: /facts
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:src/App.tsx
+  rendering_mode: spa
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: monthly
+    lastmod: '2026-11-29'
+- route_id: route:about
+  canonical_path: /about
+  parent: /
+  label: About
+  nav_slot: primary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:src/App.tsx
+  rendering_mode: spa
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: monthly
+  nav_order: 5
+- route_id: route:pilot
+  canonical_path: /pilot/
+  parent: /
+  label: Pilot
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/pilot
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: weekly
+    lastmod: '2026-12-15'
+- route_id: route:institution
+  canonical_path: /institution/
+  parent: /
+  label: Institution
+  nav_slot: secondary
+  instrument_id: proof-engine
+  instrument_status: proposed
+  source_owner: site:public/institution
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: monthly
+    lastmod: '2026-12-15'
+  nav_order: 3
+- route_id: route:human
+  canonical_path: /human/
+  parent: /
+  label: Agent contract
+  nav_slot: machine
+  instrument_id: the-pulse
+  instrument_status: proposed
+  source_owner: site:public/human
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+- route_id: route:privacy
+  canonical_path: /privacy/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/privacy
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.6'
+    changefreq: yearly
+    lastmod: '2026-11-14'
+- route_id: route:earth
+  canonical_path: /earth/
+  parent: /
+  label: Earth
+  nav_slot: primary
+  instrument_id: basin-cross-section
+  instrument_status: proposed
+  source_owner: site:public/earth
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+  nav_order: 1
+- route_id: route:earth.malay-basin
+  canonical_path: /earth/malay-basin/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/malay-basin
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.malay-basin-cross-section.html
+  canonical_path: /earth/malay-basin-cross-section.html
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/malay-basin-cross-section.html
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.kinabalu-basin
+  canonical_path: /earth/kinabalu-basin/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/kinabalu-basin
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.kinabalu-cross-section.html
+  canonical_path: /earth/kinabalu-cross-section.html
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/kinabalu-cross-section.html
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.borneo-sections.html
+  canonical_path: /earth/borneo-sections.html
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/borneo-sections.html
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.sabah-observatory
+  canonical_path: /earth/sabah-observatory/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/sabah-observatory
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.macrostrat-ingestion
+  canonical_path: /earth/macrostrat-ingestion/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/macrostrat-ingestion
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.sabah-margin
+  canonical_path: /earth/sabah-margin/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/sabah-margin
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-12-13'
+- route_id: route:earth.lifecycle
+  canonical_path: /earth/lifecycle/
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/lifecycle
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:earth.kinabalu-basin.pdf
+  canonical_path: /earth/kinabalu-basin.pdf
+  parent: /earth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/earth/kinabalu-basin.pdf
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:economics
+  canonical_path: /economics/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/economics
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: daily
+- route_id: route:economics.briefing
+  canonical_path: /economics/briefing/
+  parent: /economics/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:src/App.tsx
+  rendering_mode: spa
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: daily
+- route_id: route:world.economics
+  canonical_path: /world/economics/
+  parent: /world/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/economics
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: daily
+- route_id: route:wealth.malaysia
+  canonical_path: /wealth/malaysia/
+  parent: /wealth/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/wealth/malaysia
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: weekly
+    lastmod: '2026-11-28'
+- route_id: route:petronas
+  canonical_path: /petronas/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/petronas
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: weekly
+- route_id: route:world.economics.klci
+  canonical_path: /world/economics/klci/
+  parent: /world/economics/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/economics/klci
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: daily
+- route_id: route:world.economics.usdmyr
+  canonical_path: /world/economics/usdmyr/
+  parent: /world/economics/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/economics/usdmyr
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: daily
+- route_id: route:gold
+  canonical_path: /gold/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/gold
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: daily
+- route_id: route:oil
+  canonical_path: /oil/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/oil
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: daily
+- route_id: route:gas
+  canonical_path: /gas/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/gas
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: daily
+- route_id: route:world
+  canonical_path: /world/
+  parent: /
+  label: World
+  nav_slot: primary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: daily
+  nav_order: 2
+- route_id: article:m1-4-leadership-archive
+  canonical_path: /world/petronas/shadow/
+  parent: /words/
+  label: Every PETRONAS Chairman & Chief Executive 1974–2026 — Sovereign Intelligence Dos
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.85'
+    changefreq: weekly
+- route_id: route:world.petronas.shadow.tengku-muhammad-taufik
+  canonical_path: /world/petronas/shadow/tengku-muhammad-taufik/
+  parent: /world/petronas/shadow/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/petronas/shadow/tengku-muhammad-taufik
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.55'
+    changefreq: weekly
+    lastmod: '2026-11-28'
+- route_id: route:world.politics
+  canonical_path: /world/politics/
+  parent: /world/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+- route_id: route:world.politics.shadow
+  canonical_path: /world/politics/shadow/
+  parent: /world/politics/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/shadow
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.5'
+    changefreq: monthly
+- route_id: route:world.politics.shadow.anwar-ibrahim
+  canonical_path: /world/politics/shadow/anwar-ibrahim/
+  parent: /world/politics/shadow/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/shadow/anwar-ibrahim
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.45'
+    changefreq: monthly
+- route_id: route:world.politics.shadow.mahathir-mohamad
+  canonical_path: /world/politics/shadow/mahathir-mohamad/
+  parent: /world/politics/shadow/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/shadow/mahathir-mohamad
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.45'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:world.politics.ns-election
+  canonical_path: /world/politics/ns-election/
+  parent: /world/politics/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/ns-election
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: weekly
+- route_id: route:world.politics.ns-election.compare
+  canonical_path: /world/politics/ns-election/compare/
+  parent: /world/politics/ns-election/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/ns-election/compare
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: weekly
+- route_id: route:world.politics.ns-election.playbook
+  canonical_path: /world/politics/ns-election/playbook/
+  parent: /world/politics/ns-election/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/politics/ns-election/playbook
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: weekly
+- route_id: route:world.ai.shadow
+  canonical_path: /world/ai/shadow/
+  parent: /world/ai/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/ai/shadow
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: weekly
+- route_id: route:world.2027
+  canonical_path: /world/2027/
+  parent: /world/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/2027
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-09-18'
+- route_id: route:world.2027.malaysia
+  canonical_path: /world/2027/malaysia/
+  parent: /world/2027/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/2027/malaysia
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-09-18'
+- route_id: route:world.2027.receipts
+  canonical_path: /world/2027/receipts/
+  parent: /world/2027/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/2027/receipts
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+    lastmod: '2026-09-18'
+- route_id: route:world.2027.ai-agents-2027-dossier.pdf
+  canonical_path: /world/2027/ai-agents-2027-dossier.pdf
+  parent: /world/2027/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/2027/ai-agents-2027-dossier.pdf
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-09-18'
+- route_id: route:words
+  canonical_path: /words/
+  parent: /
+  label: Words
+  nav_slot: primary
+  instrument_id: essays-ledger
+  instrument_status: proposed
+  source_owner: site:public/words
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: weekly
+  nav_order: 3
+- route_id: route:words.writing
+  canonical_path: /words/writing/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/words/writing
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: weekly
+- route_id: route:words.doctrine
+  canonical_path: /words/doctrine/
+  parent: /words/
+  label: Doctrine - 13 floors + 13 shadow paradoxes ported verbatim f
+  nav_slot: none
+  instrument_id: floors-doctrine
+  instrument_status: proposed
+  source_owner: site:public/words/doctrine
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.9'
+    changefreq: monthly
+- route_id: route:words.constitution
+  canonical_path: /words/constitution/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/words/constitution
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+- route_id: route:words.wiki
+  canonical_path: /words/wiki/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/words/wiki
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: route:words.papers
+  canonical_path: /words/papers/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/words/papers
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: article:reality-engineering
+  canonical_path: /words/papers/reality-engineering/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/papers/reality-engineering/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/papers/reality-engineering
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:witness-theory
+  canonical_path: /witness-theory/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/witness-theory
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: weekly
+    lastmod: '2026-11-18'
+- route_id: route:laws
+  canonical_path: /laws/
+  parent: /
+  label: The Tablet - 13 floors as engraved column, quiet serif. Zero
+  nav_slot: none
+  instrument_id: the-tablet
+  instrument_status: proposed
+  source_owner: site:public/laws
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:charter
+  canonical_path: /charter/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/charter
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:work
+  canonical_path: /work/
+  parent: /
+  label: Work
+  nav_slot: primary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/work
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+  nav_order: 4
+- route_id: route:work.exploration-2013-2026
+  canonical_path: /work/exploration-2013-2026/
+  parent: /work/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/work/exploration-2013-2026
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: monthly
+    lastmod: '2026-10-02'
+- route_id: route:work.exploration-2013-2026.evidence
+  canonical_path: /work/exploration-2013-2026/evidence/
+  parent: /work/exploration-2013-2026/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:src/App.tsx
+  rendering_mode: spa
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+    lastmod: '2026-10-02'
+- route_id: route:work.exploration-2013-2026.portfolio.pdf
+  canonical_path: /work/exploration-2013-2026/portfolio.pdf
+  parent: /work/exploration-2013-2026/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/work/exploration-2013-2026/portfolio.pdf
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-10-02'
+- route_id: route:work.missions
+  canonical_path: /work/missions/
+  parent: /work/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/work/missions
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: monthly
+    lastmod: '2026-11-28'
+- route_id: route:000
+  canonical_path: /000/
+  parent: /
+  label: Origin
+  nav_slot: none
+  instrument_id: the-terminal
+  instrument_status: built
+  source_owner: site:public/000
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+- route_id: route:sanctuary
+  canonical_path: /sanctuary/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/sanctuary
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:999
+  canonical_path: /999/
+  parent: /
+  label: Evidence
+  nav_slot: secondary
+  instrument_id: vault-chain
+  instrument_status: proposed
+  source_owner: site:public/999
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+  nav_order: 2
+- route_id: route:verify
+  canonical_path: /verify/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/verify
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: weekly
+    lastmod: '2026-11-18'
+- route_id: route:ledger
+  canonical_path: /ledger
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/ledger
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.8'
+    changefreq: weekly
+    lastmod: '2026-09-20'
+- route_id: route:receipts
+  canonical_path: /receipts/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/receipts
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: weekly
+    lastmod: '2026-11-18'
+- route_id: route:arifos
+  canonical_path: /arifos/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/arifos
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: route:federation
+  canonical_path: /federation/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/federation
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:discovery
+  canonical_path: /discovery/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/discovery
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.7'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:map
+  canonical_path: /map/
+  parent: /
+  label: Site Map
+  nav_slot: secondary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/map
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.85'
+    changefreq: weekly
+    lastmod: '2026-11-28'
+  nav_order: 4
+- route_id: route:machine
+  canonical_path: /machine/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/machine
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.6'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: route:machines
+  canonical_path: /machines/
+  parent: /
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/machines
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.6'
+    changefreq: monthly
+    lastmod: '2026-11-18'
+- route_id: article:s3-4
+  canonical_path: /words/writing/agentic-intelligence-big-bang/
+  parent: /words/
+  label: Agentic Intelligence Big Bang
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-04'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:lit-apex-theory-on-trial
+  canonical_path: /words/writing/apex-theory-on-trial/
+  parent: /words/
+  label: 'Eureka or Rabbit Hole: APEX Theory on Trial'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-12-13'
+  language: en
+  provenance_status: unsealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s6-11
+  canonical_path: /words/writing/contrast-governed-anomaly-detection-formal-bridge-avo-attention/
+  parent: /words/
+  label: Contrast-Governed Anomaly Detection (EUREKA I)
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-05'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s6-13
+  canonical_path: /words/writing/contrast-primitive-derivation-avo-fluid-factor-attention-residual/
+  parent: /words/
+  label: The Contrast Primitive Derivation — Completing the Trilogy (EUREKA III)
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-05'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:growing-intelligence-without-losing-our-soul-from-binatang-to-warga
+  canonical_path: /words/writing/growing-intelligence-without-losing-our-soul-from-binatang-to-warga/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/growing-intelligence-without-losing-our-soul-from-binatang-to-warga/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/growing-intelligence-without-losing-our-soul-from-binatang-to-warga
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:i-didnt-invent-a-token-i-invented-a-question
+  canonical_path: /words/writing/i-didnt-invent-a-token-i-invented-a-question/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/i-didnt-invent-a-token-i-invented-a-question/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/i-didnt-invent-a-token-i-invented-a-question
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:i-hate-ai-i-hate-dsg-and-i-built-both-anyway
+  canonical_path: /words/writing/i-hate-ai-i-hate-dsg-and-i-built-both-anyway/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/i-hate-ai-i-hate-dsg-and-i-built-both-anyway/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/i-hate-ai-i-hate-dsg-and-i-built-both-anyway
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:petronas-23-years-in-brazil
+  canonical_path: /words/writing/petronas-23-years-in-brazil/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/petronas-23-years-in-brazil/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/petronas-23-years-in-brazil
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s6-12
+  canonical_path: /words/writing/physics-constrained-attention-zoeppritz-constitutional-floor/
+  parent: /words/
+  label: 'Physics-Constrained Attention: Zoeppritz as Constitutional Floor (EUREKA II)'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-05'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:reality-engineering-governed-agent-systems
+  canonical_path: /words/writing/reality-engineering-governed-agent-systems/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/reality-engineering-governed-agent-systems/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/reality-engineering-governed-agent-systems
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s3-2
+  canonical_path: /words/writing/survival-of-the-fittest-tools/
+  parent: /words/
+  label: Survival of the Fittest Tools
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-03'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:the-agi-paradox-why-bigger-models-wont-save-us
+  canonical_path: /words/writing/the-agi-paradox-why-bigger-models-wont-save-us/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/the-agi-paradox-why-bigger-models-wont-save-us/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/the-agi-paradox-why-bigger-models-wont-save-us
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s9-3
+  canonical_path: /words/writing/the-last-scarcity-witness-theory-of-human-want/
+  parent: /words/
+  label: 'The Last Scarcity: A Witness Theory of Human Want'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-20'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s5-2
+  canonical_path: /words/writing/the-mind-is-not-the-model-6-axis-constitutional-coordinate-system/
+  parent: /words/
+  label: 'The Mind Is Not The Model: A 6-Axis Constitutional Coordinate System'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-11'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:the-third-axis-of-failure-what-acemoglu-missed
+  canonical_path: /words/writing/the-third-axis-of-failure-what-acemoglu-missed/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/the-third-axis-of-failure-what-acemoglu-missed/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/the-third-axis-of-failure-what-acemoglu-missed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s3-1
+  canonical_path: /words/writing/the-tool-is-the-thought/
+  parent: /words/
+  label: The Tool Is the Thought
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-03'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:s3-3
+  canonical_path: /words/writing/three-timelines-one-boundary/
+  parent: /words/
+  label: Three Timelines, One Boundary
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-03'
+  language: en
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens
+  canonical_path: /words/writing/truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: article:zed-console-bukan-authority
+  canonical_path: /words/writing/zed-console-bukan-authority/
+  parent: /words/
+  label: ''
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:public/words/writing/zed-console-bukan-authority/
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  source_artifact: public/words/writing/zed-console-bukan-authority
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.75'
+    changefreq: monthly
+- route_id: route:world.makcikgpt
+  canonical_path: /world/makcikgpt/
+  parent: /world/
+  label: MakcikGPT
+  nav_slot: secondary
+  instrument_id: null
+  instrument_status: null
+  source_owner: site:public/world/makcikgpt
+  rendering_mode: static
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  registry_source: derived:non-article
+  sitemap:
+    priority: '0.5'
+    changefreq: weekly
+  nav_order: 1
+- route_id: article:m-gen-cerita-selepas-fakta
+  canonical_path: /world/makcikgpt/cerita-selepas-fakta
+  parent: /world/makcikgpt/
+  label: Cerita Selepas Fakta
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-apa-yang-diwarisi
+  canonical_path: /world/makcikgpt/apa-yang-diwarisi
+  parent: /world/makcikgpt/
+  label: Apa Yang Diwarisi
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-apa-yang-disaksikan
+  canonical_path: /world/makcikgpt/apa-yang-disaksikan
+  parent: /world/makcikgpt/
+  label: Apa Yang Disaksikan
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-apa-yang-ada-harga
+  canonical_path: /world/makcikgpt/apa-yang-ada-harga
+  parent: /world/makcikgpt/
+  label: Apa Yang Ada Harga
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-ada-apa-dengan-cinta
+  canonical_path: /world/makcikgpt/ada-apa-dengan-cinta
+  parent: /world/makcikgpt/
+  label: Ada Apa Dengan Cinta
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-amanah-tawakkal-takdir-luck
+  canonical_path: /world/makcikgpt/amanah-tawakkal-takdir-luck
+  parent: /world/makcikgpt/
+  label: Amanah, Tawakkal, Sabar, Takdir, Luck
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-24'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-tak-kenal-maka-tak-sayang
+  canonical_path: /world/makcikgpt/tak-kenal-maka-tak-sayang
+  parent: /world/makcikgpt/
+  label: Tak Kenal Maka Tak Sayang
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-14'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-meta-ai-dajjal-ke
+  canonical_path: /world/makcikgpt/meta-ai-dajjal-ke
+  parent: /world/makcikgpt/
+  label: Meta AI Ni Dajjal Ke?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-11'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-mencintaimu
+  canonical_path: /world/makcikgpt/mencintaimu
+  parent: /world/makcikgpt/
+  label: Mencintaimu
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-10'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-sayang-yang-percuma
+  canonical_path: /world/makcikgpt/sayang-yang-percuma
+  parent: /world/makcikgpt/
+  label: Sayang Pun Hang Nak Bagi Invoice Ka?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-08'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-harga-sebuah-maruah-manusia
+  canonical_path: /world/makcikgpt/harga-sebuah-maruah-manusia
+  parent: /world/makcikgpt/
+  label: Harga Sebuah Maruah Manusia
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-05'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-siapa-akan-ketuk-pintu
+  canonical_path: /world/makcikgpt/siapa-akan-ketuk-pintu
+  parent: /world/makcikgpt/
+  label: Hang Dah Mengadu Dekat AI. Tapi Siapa Akan Ketuk Pintu?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-11-02'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-hukum-kereta-sentuhan-tak-dinamai
+  canonical_path: /world/makcikgpt/hukum-kereta-sentuhan-tak-dinamai
+  parent: /world/makcikgpt/
+  label: 'Hukum Kereta: Sentuhan yang Tak Dinamai'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-10-30'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-9
+  canonical_path: /world/makcikgpt/anak-jantan-punya-tanah
+  parent: /world/makcikgpt/
+  label: 'Anak Jantan Punya Tanah, Anak Orang Punya Ijazah: Pintu Tak Pernah Bertanya, Kit'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-10-27'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-7
+  canonical_path: /world/makcikgpt/gentari-dossier
+  parent: /world/makcikgpt/
+  label: 'Gentari: Dossier Realiti — Apa Dia, Siapa Punya, Berapa Besar'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-10-19'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-6
+  canonical_path: /world/makcikgpt/gentari-15-benda-bangang
+  parent: /world/makcikgpt/
+  label: 'Gentari: 15 Benda Yang Tak Masuk Akal'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-10-19'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-4
+  canonical_path: /world/makcikgpt/taufik-pergi-mana
+  parent: /world/makcikgpt/
+  label: Taufik Lepas Ni Pergi Mana? Empat Sebab CEO Takut, Satu Sebab Dia Stay
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-10-05'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-11
+  canonical_path: /world/makcikgpt/nexg-mykad-siapa-beli
+  parent: /world/makcikgpt/
+  label: Hang Beli MyKad Hang Sendiri Ke, Atau Ishak Beli Depa?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-27'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-reality-over-everything
+  canonical_path: /world/makcikgpt/reality-over-everything
+  parent: /world/makcikgpt/
+  label: REALITY > EVERYTHING — Kenapa Truth Hidup Dalam Void
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-22'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-yang-x-diungkap
+  canonical_path: /world/makcikgpt/yang-x-diungkap-truth-sembunyi-dalam-void
+  parent: /world/makcikgpt/
+  label: 'Yang x Diungkap: Kenapa Truth Sembunyi dalam Void'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-22'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-kenapa-syarikat-tu-hantu
+  canonical_path: /world/makcikgpt/kenapa-syarikat-tu-hantu
+  parent: /world/makcikgpt/
+  label: Kenapa Syarikat Tu Hantu
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-22'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-hukum-batu-realiti-atas-segalanya
+  canonical_path: /world/makcikgpt/hukum-batu-realiti-atas-segalanya
+  parent: /world/makcikgpt/
+  label: 'Hukum Batu & Enjin: Kenapa Realiti Akan Telan Semua Cerita Hang'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-20'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-dajjal-nampak-macam-efficiency
+  canonical_path: /world/makcikgpt/dajjal-sudah-tiba-dan-dia-nampak-macam-efficiency
+  parent: /world/makcikgpt/
+  label: Dajjal Sudah Tiba — Dan Dia Nampak Macam Efficiency
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-20'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-apa-lagi-manusia-mahu
+  canonical_path: /world/makcikgpt/apa-lagi-manusia-mahu
+  parent: /world/makcikgpt/
+  label: Apa Lagi Manusia Mahu?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-20'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-surat-kepada-yang-arif
+  canonical_path: /world/makcikgpt/surat-kepada-yang-arif
+  parent: /world/makcikgpt/
+  label: Surat Kepada Yang Arif — Dari Makcik. Duduk Dulu.
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-19'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m5-5
+  canonical_path: /world/makcikgpt/bang-non-pergi-kuching
+  parent: /world/makcikgpt/
+  label: Bang Non Pergi Kuching, Cakap Aku Nak Setel, Tapi Makcik Tanya — Setel Apa?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m4-3
+  canonical_path: /world/makcikgpt/ai-johor-makcik-tanya
+  parent: /world/makcikgpt/
+  label: 'Bang Non, Hang Tanya Makcik Pasal AI. Makcik Tanya Hang Balik — Hang Tahu Pasal '
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: migrating
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-pda-1974-bukan-undang-undang
+  canonical_path: /world/makcikgpt/pda-1974-bukan-undang-undang
+  parent: /world/makcikgpt/
+  label: PDA 1974 Tu Bukan Undang-Undang. Tu Rampasan Tanah. Makcik Nak Baca Batang Tubuh
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-gen-kit-lipas-meja-kopi
+  canonical_path: /world/makcikgpt/kit-lipas-meja-kopi
+  parent: /world/makcikgpt/
+  label: Macam Mana Makcik Tahu Semua Ni? — Kit Lipas Meja Kopi Episode 1
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-dna-2010-ramalan-datang
+  canonical_path: /world/makcikgpt/dna-2010-ramalan-datang
+  parent: /world/makcikgpt/
+  label: Bangang, Atau Taat?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-17'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-7
+  canonical_path: /world/makcikgpt/petronas-bod-evolution
+  parent: /world/makcikgpt/
+  label: 'BOD PETRONAS: Tadak Minyak, Tadak AGM, Tadak Siapa Boleh Tanya'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-14'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m-petronas-ai-transformasi-copilot
+  canonical_path: /world/makcikgpt/petronas-ai-transformasi-tapi-awak-pakai-copilot
+  parent: /world/makcikgpt/
+  label: Anak Makcik Kerja PETRONAS. Dia Pulang Rumah Cakap Satu Benda.
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-14'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-3
+  canonical_path: /world/makcikgpt/taufik-pengecut-dengan-title
+  parent: /world/makcikgpt/
+  label: Pengecut Tak Berani Confront — Edisi Khas
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-09-09'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-2
+  canonical_path: /world/makcikgpt/taufik-klcc-ceo-petronas
+  parent: /world/makcikgpt/
+  label: 'Tengku Taufik: GM Bangunan, CEO Minyak Negara'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-08-21'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-10
+  canonical_path: /world/makcikgpt/mykad-rm75-billion
+  parent: /world/makcikgpt/
+  label: 'RM7.5 Bilion Beli Kilang MyKad Hang — Makcik Tanya: Untuk Siapa?'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-08-21'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m6-1
+  canonical_path: /world/makcikgpt/nusantara-ai-paradox
+  parent: /world/makcikgpt/
+  label: Orang Nusantara Tak Ada AI Sendiri — Dan Makcik Nak Tanya Kenapa
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-08-20'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-9
+  canonical_path: /world/makcikgpt/syaitan-ingat-dirinya-malaikat
+  parent: /world/makcikgpt/
+  label: Syaitan yang Ingat Dirinya Malaikat
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-08-09'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-8
+  canonical_path: /world/makcikgpt/suara-terlalu-siap
+  parent: /world/makcikgpt/
+  label: Suara Yang Tak Letak Dalam Mulut Manusia
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-08-02'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m5-4
+  canonical_path: /world/makcikgpt/chennah-bangang
+  parent: /world/makcikgpt/
+  label: 8 BANGANG Anthony Loke — Chennah Version
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-29'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-6
+  canonical_path: /world/makcikgpt/anak-sarawak-bayar-pda-anak-bangla-telefon
+  parent: /world/makcikgpt/
+  label: Anak Sarawak Bayar PDA, Anak Bangla Telefon Je Dapat
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-29'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m5-3
+  canonical_path: /world/makcikgpt/dap-8-tahun-bangang
+  parent: /world/makcikgpt/
+  label: 8 Benda BANGANG DAP Dalam Kerajaan
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-28'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m5-2
+  canonical_path: /world/makcikgpt/anwar-jung-shadow
+  parent: /world/makcikgpt/
+  label: 'Anwar Ibrahim: Dulu Reformis, Sekarang Mangkuk Ayun'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-28'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-5
+  canonical_path: /world/makcikgpt/searah-senyum-media-suap
+  parent: /world/makcikgpt/
+  label: Bila Senyum CEO PETRONAS Lebih Manis Dari Senyum Orang Italy
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-22'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-4
+  canonical_path: /world/makcikgpt/searah-kekal-milik-penuh
+  parent: /world/makcikgpt/
+  label: '"Kekal Milik Penuh Malaysia" — Tapi Pejabat di London, Kongsi 50-50 Dengan Orang'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-22'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-7
+  canonical_path: /world/makcikgpt/searah-bernama-lewat
+  parent: /world/makcikgpt/
+  label: Bernama Baru Sampai. Makcik Dah Lama Tanya.
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-18'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-6
+  canonical_path: /world/makcikgpt/petronas-visi-misi
+  parent: /world/makcikgpt/
+  label: Ada Apa Pada Visi dan Misi Hang?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-14'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-5
+  canonical_path: /world/makcikgpt/petronas-atm-kerajaan
+  parent: /world/makcikgpt/
+  label: PETRONAS Memang ATM. Tapi Siapa Jaga Mesin Tu?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-13'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m4-2
+  canonical_path: /world/makcikgpt/ai-johor-rakyat-2026
+  parent: /world/makcikgpt/
+  label: AI Makan Kerja, Johor Pilih Bos, Rakyat Bayar Semua
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-06'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-4
+  canonical_path: /world/makcikgpt/petronas-hive-sale
+  parent: /world/makcikgpt/
+  label: Bila Petronas Kata 'Strategic Partnership', Makcik Kata 'Mereka Nak Lepas Beban'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-05'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-3
+  canonical_path: /world/makcikgpt/suriname-exxon-cabut
+  parent: /world/makcikgpt/
+  label: Exxon Cabut dari Suriname, PETRONAS Masih Hebat?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-05'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m5-1
+  canonical_path: /world/makcikgpt/sam-altman-elon-musk-anwar-akal
+  parent: /world/makcikgpt/
+  label: Sam Altman, Elon Musk, Anwar Ibrahim — Depa Ada Akal Ka?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m4-1
+  canonical_path: /world/makcikgpt/daily-2026-07-01
+  parent: /world/makcikgpt/
+  label: Duit Raya dan Tekanan Harga — Dua Cerita, Satu Hari
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: null
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m3-2
+  canonical_path: /world/makcikgpt/ytl-monopoli
+  parent: /world/makcikgpt/
+  label: Satu Tangan Kuasa Semua — Air, Api, Rangkaian, AI
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m3-1
+  canonical_path: /world/makcikgpt/ilmu-bbb
+  parent: /world/makcikgpt/
+  label: ILMU 'Sovereign AI' Konon — Tapi Bila DiAudit, Menangis
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-3
+  canonical_path: /world/makcikgpt/searah-followup
+  parent: /world/makcikgpt/
+  label: SEARAH Dah Beroperasi — Tapi Bocor Pun Dah Sampai Mahkamah
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-2
+  canonical_path: /world/makcikgpt/petronas-dna
+  parent: /world/makcikgpt/
+  label: PETRONAS DNA — Dulu Bulldog, Sekarang Anjing
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-07-01'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m1-1
+  canonical_path: /world/makcikgpt/iran-hormuz
+  parent: /world/makcikgpt/
+  label: 'Iran Hormuz dan Malaysia: Rightsizing Tak Habis-Habis'
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-30'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-2
+  canonical_path: /world/makcikgpt/cerita-makcik
+  parent: /world/makcikgpt/
+  label: Kenapa Gas Sarawak Punya Dah Masuk Tangan Orang Italy?
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-07'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly
+- route_id: article:m2-1
+  canonical_path: /world/makcikgpt/siasatan-harakah
+  parent: /world/makcikgpt/
+  label: Persoalan RM70 Bilion
+  nav_slot: none
+  instrument_id: null
+  source_owner: content:src/data/essays.json
+  indexable: true
+  expected_status: 200
+  lifecycle: canonical
+  content_date: '2026-06-07'
+  language: bm
+  provenance_status: sealed
+  registry_source: derived:content-index
+  sitemap:
+    priority: '0.3'
+    changefreq: yearly

@@ -105,6 +105,8 @@ policy:
     files: exact
     non_canonical: 301-to-canonical (Caddy changes = separate T3, not in this landing)
     rule: Do not blind-redirect existing canonical URLs.
+    applied: '2026-12-16 F13 "sah — jalan Caddy T3 tu sekali": 60 non-canonical forms now 308 -> existing canonical (live re-measured set; 84 were already redirecting; 7 file-canonicals stay exact 404 on
+      opposite form; no canonical was flipped)'
   capability_door:
     single_door: /.well-known/public-capabilities.json
     capabilities_route: NOT_A_ROUTE (keep 404; never add /capabilities to this registry)
@@ -161,6 +163,7 @@ policy:
     declared_expected_status: 404
     serving_note: SPA fallback serves 12962B shell at 200; truthful 404 requires @spa_routes matcher change = T3 888_HOLD (caddy_note)
     date: '2026-12-16'
+    applied: '2026-12-16 F13 "sah — jalan Caddy T3 tu sekali": @phantom handle returns 404 "Not Found" for all 8 forms (live-verified)'
 records:
 - route_id: route:home
   canonical_path: /

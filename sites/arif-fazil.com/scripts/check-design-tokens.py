@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent.parent  # sites/arif-fazil.com -> repo
-SOT = Path(__file__).resolve().parent.parent / "tokens/design-tokens.json"
+SOT = Path(__file__).resolve().parent.parent.parent.parent / "canon" / "design-tokens.json"
 HEX = re.compile(r"^\s*(--[a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{6})\s*;", re.M)
 ALIAS = re.compile(r"^\s*(--[a-z0-9-]+)\s*:\s*var\(\s*(--[a-z0-9-]+)\s*\)\s*;", re.M)
 
@@ -57,7 +57,7 @@ def main() -> int:
     args = sys.argv[1:]
     repo = Path(args[args.index("--repo-root") + 1]) if "--repo-root" in args else REPO
     sot = json.loads(SOT.read_text())
-    tokens, bgs = sot["tokens"], sot["backgrounds"]
+    tokens, bgs = sot.get("tokens") or sot.get("functional"), sot["backgrounds"]
     failures = []
 
     # 1 + 2: parity and contrast

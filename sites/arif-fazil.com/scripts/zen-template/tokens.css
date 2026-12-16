@@ -1,0 +1,56 @@
+/* ORTHOGONAL ZEN — primer color A (F13 choice 2026-12-16)
+   Canonical palette: carbon #0A0B0D · bone #E8E6DF · structure #30343B · muted #9AA0A8
+   Accents: sovereign #E63946 · intelligence #326BFF · humanity #FFD600
+   Type: IBM Plex Sans / Serif / Mono. */
+:root{
+  --carbon:#0A0B0D; --carbon-2:#11141A; --carbon-3:#171B22;
+  --bone:#E8E6DF; --bone-dim:#B8B6AE; --muted:#9AA0A8;
+  --structure:#30343B; --structure-hover:#3F454F;
+  --sovereign:#E63946; --intelligence:#326BFF; --humanity:#FFD600;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1100px; --radius:2px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--carbon);color:var(--bone);-webkit-text-size-adjust:100%}
+body{background:var(--carbon);color:var(--bone);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:var(--bone);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--humanity);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bone);color:var(--carbon);padding:.4rem .8rem;z-index:2}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+header.site{border-bottom:1px solid var(--structure);background:var(--carbon)}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{font-family:var(--mono);letter-spacing:.12em;font-size:14px;font-weight:500;white-space:nowrap}
+.brand .psi{color:var(--sovereign)}
+nav.primary{display:flex;gap:18px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;flex-wrap:wrap;margin-left:auto}
+nav.primary a[aria-current="page"]{color:var(--humanity)}
+nav.secondary{display:flex;gap:14px;font-family:var(--mono);font-size:11px;color:var(--muted);flex-wrap:wrap}
+nav.secondary a{color:var(--muted)}
+main{padding:56px 0 48px;flex:1}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,6vw,64px);line-height:1.05;margin:14px 0 12px;max-width:860px}
+h1 em{font-style:normal;color:var(--sovereign)}
+h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin:40px 0 12px}
+.lede{font-size:clamp(16px,1.6vw,19px);color:var(--bone);max-width:680px;margin:0 0 12px}
+p{margin:0 0 12px;max-width:720px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--structure);border:1px solid var(--structure);margin:32px 0 0}
+.card{background:var(--carbon);padding:20px 18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:6px 0 4px}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.card a{display:block}
+.tags{margin:18px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:2px 6px;border:1px solid var(--structure);color:var(--muted)}
+.tag.sovereign{color:var(--sovereign);border-color:var(--sovereign)}
+.tag.intelligence{color:var(--intelligence);border-color:var(--intelligence)}
+.tag.humanity{color:var(--humanity);border-color:var(--humanity)}
+code,pre{font-family:var(--mono);font-size:12.5px}
+code{background:var(--carbon-3);padding:2px 6px;border-radius:var(--radius);color:var(--humanity)}
+footer.site{border-top:1px solid var(--structure);padding:24px 0;font-family:var(--mono);font-size:11px;color:var(--muted)}
+footer.site a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.wrap{padding:0 16px}.bar{gap:12px}nav.primary{gap:12px;margin-left:0}}

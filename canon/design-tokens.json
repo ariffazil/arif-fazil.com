@@ -3,8 +3,8 @@
   "schema": "canon/design-tokens/v2",
   "version": "2.0.0",
   "primer": "PRIMER-1",
-  "ratified_by": null,
-  "ratified_at": null,
+  "ratified_by": "Muhammad Arif bin Fazil (F13) — 'sah — A, deploy C tu' 2026-12-16",
+  "ratified_at": "2026-12-16T02:20:00Z",
   "doctrine": "One canon, two renderings. Every human token has a machine twin. Design is the F4 Clarity floor made visible. Red is rationed - maruah is scarce by definition.",
   "color": {
     "human": {
@@ -354,16 +354,7 @@
     },
     "state-void": {
       "value": "#9CA3AF",
-      "role": "VOID — grey, fail-closed",
-      "minContrast": 4.5,
-      "usage": [
-        "text",
-        "badge-bg"
-      ]
-    },
-    "state-danger": {
-      "value": "#FF1744",
-      "role": "BREACH — red, critical",
+      "role": "VOID — grey fail-closed (one meaning in every tree)",
       "minContrast": 4.5,
       "usage": [
         "text",
@@ -422,6 +413,21 @@
         "text",
         "accent"
       ]
+    },
+    "state-breach": {
+      "value": "#FF1744",
+      "role": "BREACH — critical (renamed from state-danger per F13 ruling A)",
+      "minContrast": 4.5,
+      "usage": [
+        "text",
+        "badge-bg"
+      ]
+    },
+    "arifos": {
+      "verdict.sabar": {
+        "value": "#8892A6",
+        "role": "arifos declared verdict-sabar rendering (was the VOID swap) — not a state meaning"
+      }
     }
   },
   "backgrounds": {
@@ -454,11 +460,9 @@
         "state-operational": "#3DDC97",
         "state-pending": "#F4B740",
         "state-hold": "#F97D3D",
-        "state-void": "#8892A6",
-        "state-danger": "#E5484D",
         "state-info": "#7C9CFF"
       },
-      "overrideReason": "arifos organ keeps its own verdict palette (recorded musyawarah 2026-11-17). Declared here so the parity gate can distinguish INTENTIONAL divergence from silent drift.",
+      "overrideReason": "arifos organ keeps its own verdict palette for operational/pending/hold/info. VOID/DANGER swap REMOVED 2026-12-16 per F13 ruling A: state-void = grey fail-closed everywhere; breach = #FF1744.",
       "flaggedFor888": [
         "arifos VOID resolves to verdict-sabar (#8892A6) and DANGER to verdict-void (#E5484D) — semantic collision with canonical VOID=grey fail-closed. Kept as declared override; not silently flipped. Needs a sovereign ruling."
       ]
@@ -466,8 +470,8 @@
   },
   "notes": {
     "merge": "2026-12-16 F13 \"jalan C D\" item C11 (TOKEN-CONTRACT.draft.md act 1): site 89-key schema absorbed under brand/functional/backgrounds/tokenUsageRules/authority. ratified_by null — F13 signature required.",
-    "collision_void_danger": "Single source of truth for FUNCTIONAL color tokens only. Compiled by scripts/compile-design-tokens.py; parity + WCAG enforced by scripts/check-design-tokens.py (prebuild gate). Non-functional palettes (SOUL/MIND/BODY/ORGAN rings, typography, spacing) stay hand-maintained per tree.",
-    "void_danger_ruling": "OPEN FORK — options A (recommended: split namespaces, state-danger->state-breach) / B (semantic_aliases map). Not chosen; check-design-tokens.py one-meaning-per-name assertion lands with the ruling."
+    "collision_void_danger": "RESOLVED 2026-12-16 by F13 ruling A: one meaning per name — state-void = grey fail-closed (#9CA3AF) in every tree; state-danger renamed state-breach (#FF1744); the arifos swap removed (was state-void=#8892A6, state-danger=#E5484D); declared override kept as functional.arifos.verdict.sabar=#8892A6.",
+    "void_danger_ruling": "RATIFIED: option A (F13 'sah — A, deploy C tu' 2026-12-16)"
   },
   "updated": "2026-12-16"
 }

@@ -28,6 +28,8 @@ def build(sot):
            f"   source: tokens/design-tokens.json v{sot['version']} ({sot['updated']}) */",
            ":root {"]
     for name, spec in tokens.items():
+        if not isinstance(spec, dict) or "value" not in spec:
+            continue  # nested declaration blocks (e.g. functional.arifos) are not CSS vars
         note = spec.get("role", "")
         if spec.get("textUse") == "forbidden":
             note += " — decorative only, never as text"
@@ -39,7 +41,7 @@ def build(sot):
         flat[tree_name] = {
             "file": tree["file"],
             "label": tree["label"],
-            "values": {n: overrides.get(n, s["value"]).upper() for n, s in tokens.items()},
+            "values": {n: overrides.get(n, s["value"]).upper() for n, s in tokens.items() if isinstance(s, dict) and "value" in s},
         }
     return "\n".join(css) + "\n", flat
 

@@ -17,7 +17,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TOKENS_DIR = HERE.parent / "tokens"
-SOT = Path("/root/web-canon/canon/design-tokens.json")
+def _resolve_sot():
+    """Env override > repo mirror (hermetic builds) > LAW absolute (VPS tooling).
+
+    The repo mirror canon/design-tokens.json is kept byte-identical to the LAW
+    home /root/web-canon/canon/design-tokens.json (every act writes both).
+    """
+    import os
+    cands = []
+    if os.environ.get("DESIGN_TOKENS_SOT"):
+        cands.append(Path(os.environ["DESIGN_TOKENS_SOT"]))
+    cands.append(Path(__file__).resolve().parents[3] / "canon" / "design-tokens.json")
+    cands.append(Path("/root/web-canon/canon/design-tokens.json"))
+    for c in cands:
+        if c.is_file():
+            return c
+    raise SystemExit("design-tokens.json SOT not found: " + ", ".join(str(c) for c in cands))
+
+
+SOT = _resolve_sot()
 CSS_OUT = TOKENS_DIR / "design-tokens.compiled.css"
 JSON_OUT = TOKENS_DIR / "design-tokens.compiled.json"
 

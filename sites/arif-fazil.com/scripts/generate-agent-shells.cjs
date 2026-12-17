@@ -453,7 +453,7 @@ const currentSignalHtml = leadPiece ? `
         ${esc(leadPiece.domain || 'CIVIC INTELLIGENCE')} · ${esc(leadPiece.date || '')}${leadPiece.version_lineage && leadPiece.version_lineage.last_updated && leadPiece.version_lineage.last_updated !== leadPiece.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(leadPiece.version_lineage.last_updated)}</span>` : ''}
       </span>
       <span style="font-family:monospace; font-size:0.7rem; color:#94A3B8; background:#070B14; border:1px solid #1E293B; padding:2px 8px; border-radius:4px;">
-        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · SEAL 999
+        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · ${leadPiece.seal && leadPiece.seal !== '0' ? `SEAL ${esc(leadPiece.seal)}${leadPiece.version_lineage ? ' · LINEAGE' : ''}` : `BELUM DISEAL${leadPiece.version_lineage ? ' · LINIUS' : ''}`}
       </span>
     </div>
     <h2 style="font-size: 1.85rem; font-weight: 900; margin: 0 0 0.75rem 0; line-height: 1.2;">
@@ -534,7 +534,7 @@ const dispatchesListHtml = `
                 Series ${esc(p.series?.id || 'M')} · ${esc(p.date || '')}${p.version_lineage && p.version_lineage.last_updated && p.version_lineage.last_updated !== p.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(p.version_lineage.last_updated)}</span>` : ''}
               </span>
               <span style="font-family: monospace; font-size: 0.65rem; color: #64748B; background:#070B14; padding:2px 6px; border-radius:3px;">
-                SEAL 999 · LINEAGE
+                ${p.seal && p.seal !== '0' ? `SEAL ${esc(p.seal)}${p.version_lineage ? ' · LINEAGE' : ''}` : `BELUM DISEAL${p.version_lineage ? ' · LINIUS' : ''}`}
               </span>
             </div>
             <h4 style="margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3;">
@@ -648,7 +648,7 @@ writeRoute(
       <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:#E8B84B;">Mula di sini</h2>
       <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
       <ol style="margin:0 0 0 1.1rem;color:#D1D5DB;font-size:.92rem;line-height:1.7;">
-        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
+        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.1)</a> — tiga invariant</li>
         <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
         <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
         <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>

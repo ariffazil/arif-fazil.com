@@ -116,14 +116,14 @@ a.btn-primary{background:var(--primary);color:#0d0c0b;border-color:transparent}
   var UNK = 'UNKNOWN';
   var want = (location.pathname.split('/').filter(Boolean).pop() || '');
   if (want === 'release' || want === 'index.html') want = '';
-  fetch('/api/public-state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){
+  fetch('/api/public-state',{cache:'no-store'}).then(function(r){if(!r.ok) throw new Error('public-state HTTP '+r.status); return r.json()}).then(function(ps){
     if(!ps||ps.schema!=='arifos.public-state.v1') throw new Error('bad schema');
     var rel=ps.release||{}, mcp=ps.mcp||{}, planes=ps.planes||{}, fed=ps.federation||{}, rec=ps.receipt||{}, snap=ps.snapshot||{};
     if (want && want !== rel.release_id && want !== rel.release_name) {
       document.getElementById('title').textContent = 'Release ' + want + ' (not current)';
       document.getElementById('v-headline').innerHTML = '<span class="warn">Current live public-state is ' + (rel.release_id||UNK) + ' — archived release pages are P1.</span>';
     } else {
-      document.getElementById('title').textContent = 'Release ' + (rel.release_id || 'current');
+      document.getElementById('title').textContent = 'Release ' + (rel.release_id || rel.release_name || UNK);
       document.getElementById('path-label').textContent = '/verify/release/' + (rel.release_id || '');
     }
     document.getElementById('v-release').textContent = rel.release_id || rel.release_name || UNK;
@@ -145,7 +145,11 @@ a.btn-primary{background:var(--primary);color:#0d0c0b;border-color:transparent}
       : 'No open findings in public-state.';
   }).catch(function(e){
     if (typeof console !== 'undefined' && console.warn) console.warn('public-state unavailable', e);
+    var ids=['v-release','v-headline','v-tools','v-align','v-source','v-deployed','v-transport','v-gov','v-fed','v-receipt','v-snap','v-hash'];
+    for (var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if (el) el.textContent=UNK; }
+    var a=document.getElementById('v-align'); if (a) a.className='unknown';
     document.getElementById('v-headline').textContent = 'UNKNOWN — public state unavailable';
+    var f=document.getElementById('findings'); if (f) f.textContent = UNK;
   });
 })();
 </script>

@@ -72,7 +72,8 @@ async function renderPage(publicState, opts = {}) {
   const consoleStub = { warn() {}, log() {}, error() {} }
   const fetch = async () => {
     if (opts.reject) throw new Error(opts.reject)
-    return { json: async () => publicState }
+    const status = opts.status || 200
+    return { ok: status >= 200 && status < 300, status, json: async () => publicState }
   }
   const ctx = { document, location, fetch, console: consoleStub }
   vm.createContext(ctx)
@@ -84,6 +85,11 @@ async function renderPage(publicState, opts = {}) {
 
 test('absent release block renders the literal label UNKNOWN on every release field', async () => {
   const els = await renderPage({ schema: 'arifos.public-state.v1' })
+  assert.equal(
+    els.get('title').textContent,
+    'Release UNKNOWN',
+    'an absent release_id/name must read "Release UNKNOWN", never the status word "Release current"'
+  )
   for (const id of RELEASE_FIELDS) {
     const el = els.get(id)
     assert.equal(
@@ -93,6 +99,7 @@ test('absent release block renders the literal label UNKNOWN on every release fi
     )
     assert.ok(!el.textContent.includes('—'), `${id} must not fall back to an em-dash`)
     assert.ok(!/^\?$/.test(el.textContent), `${id} must not fall back to a question mark`)
+    assert.notEqual(el.textContent, '…', `${id} must not stay on the static ellipsis placeholder`)
   }
 })
 
@@ -124,13 +131,35 @@ test('present deployment_alignment IN_SYNC still renders ok', async () => {
   assert.equal(align.className, 'ok')
 })
 
-test('fetch failure shows a bounded label and never interpolates the raw exception', async () => {
+test('fetch failure shows bounded UNKNOWN everywhere and never interpolates the raw exception', async () => {
   const SENTINEL = 'SENTINEL-RAW-EXCEPTION-7f3a'
-  const els = await renderPage(null, { reject: SENTINEL })
-  const headline = els.get('v-headline').textContent
-  assert.ok(!headline.includes(SENTINEL), 'raw exception string leaked into the human surface')
-  assert.ok(!headline.includes('Failed to load'), 'raw failure copy is not the site idiom')
-  assert.equal(headline, 'UNKNOWN — public state unavailable')
+  for (const opts of [{ reject: SENTINEL }, { status: 503 }]) {
+    const els = await renderPage(null, opts)
+    const headline = els.get('v-headline').textContent
+    assert.ok(!headline.includes('Failed to load'), 'raw failure copy is not the site idiom')
+    assert.equal(headline, 'UNKNOWN — public state unavailable')
+    assert.ok(headline.startsWith('UNKNOWN'), 'bounded headline must lead with the UNKNOWN label')
+    for (const id of RELEASE_FIELDS) {
+      if (id === 'v-headline') continue
+      const el = els.get(id)
+      assert.equal(
+        el.textContent,
+        'UNKNOWN',
+        `${id} must be UNKNOWN when the public state fails to load, got ${JSON.stringify(el.textContent)}`
+      )
+      assert.notEqual(el.textContent, '…', `${id} must not stay on the static ellipsis placeholder`)
+    }
+    assert.equal(els.get('v-align').className, 'unknown', 'a failed load is not a passing alignment state')
+    const findings = els.get('findings')
+    assert.equal(findings.textContent, 'UNKNOWN')
+    assert.notEqual(findings.textContent, '…')
+    for (const el of els.values()) {
+      for (const leak of [SENTINEL, 'public-state HTTP']) {
+        assert.ok(!String(el.textContent).includes(leak), `raw failure detail leaked into textContent of ${el.id}`)
+        assert.ok(!String(el.innerHTML).includes(leak), `raw failure detail leaked into innerHTML of ${el.id}`)
+      }
+    }
+  }
 })
 
 test('page has no em-dash absence fallback and declares the .unknown CSS class', () => {

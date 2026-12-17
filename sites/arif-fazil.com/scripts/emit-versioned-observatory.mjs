@@ -28,7 +28,10 @@ if (!fs.existsSync(PAGE)) {
   process.exit(1);
 }
 let page = fs.readFileSync(PAGE, "utf8");
-// point the page at the content-addressed copy; replace either bare observatory.js or prior observatory-<hash>.js
-page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js(\?v=[a-z0-9-]+)?/g, `/_shared/${versionedName}`);
+// point the page at the content-addressed copy; replace either bare observatory.js or prior observatory-<hash>.js.
+// The ref is consumed up to the closing quote ( `[^"'\s>]*` ) on purpose: a stray suffix — e.g. a lost "?v="
+// cache token glued to the filename as ".jsT0140" (introduced 2a213f06) — previously SURVIVED this replacement
+// and re-emitted a 404 reference on every build.
+page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js[^"'\s>]*/g, `/_shared/${versionedName}`);
 fs.writeFileSync(PAGE, page);
 console.log(`emit-versioned-observatory: ${versionedName} (sha256-10 ${hash}) → /arifos/ reference updated`);

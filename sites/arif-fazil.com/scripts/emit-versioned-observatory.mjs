@@ -29,9 +29,10 @@ if (!fs.existsSync(PAGE)) {
 }
 let page = fs.readFileSync(PAGE, "utf8");
 // point the page at the content-addressed copy; replace either bare observatory.js or prior observatory-<hash>.js.
-// The ref is consumed up to the closing quote ( `[^"'\s>]*` ) on purpose: a stray suffix — e.g. a lost "?v="
-// cache token glued to the filename as ".jsT0140" (introduced 2a213f06) — previously SURVIVED this replacement
-// and re-emitted a 404 reference on every build.
-page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js[^"'\s>]*/g, `/_shared/${versionedName}`);
+// The ref is consumed past ".js" only for a glued token (e.g. a lost "?v=" cache token as ".jsT0140",
+// introduced 2a213f06) or a query/fragment — NOT for a dotted suffix such as ".js.map", which must be
+// preserved. The earlier pattern stopped at ".js" and left the stray token glued on, so every build
+// re-emitted a 404 reference.
+page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js(?:[?#][^"'\s>]*|[A-Za-z0-9_-]+)?/g, `/_shared/${versionedName}`);
 fs.writeFileSync(PAGE, page);
 console.log(`emit-versioned-observatory: ${versionedName} (sha256-10 ${hash}) → /arifos/ reference updated`);

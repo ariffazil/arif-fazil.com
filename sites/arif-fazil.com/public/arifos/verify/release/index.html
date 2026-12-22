@@ -20,7 +20,7 @@ h1{font-size:1.6rem;margin:.35rem 0 .75rem}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
 a.btn{display:inline-flex;padding:.55rem .9rem;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;border:1px solid var(--border);color:var(--text)}
 a.btn-primary{background:var(--primary);color:#0d0c0b;border-color:transparent}
-.warn{color:var(--amber)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.warn{color:var(--amber)}.ok{color:var(--ok)}.bad{color:var(--bad)}.unknown{color:var(--muted)}
 .mono{font-family:ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
 </style>
 <script src="/_shared/unified-header-loader.js?v=20260718"></script>
@@ -113,37 +113,43 @@ a.btn-primary{background:var(--primary);color:#0d0c0b;border-color:transparent}
 </main>
 <script>
 (function(){
+  var UNK = 'UNKNOWN';
   var want = (location.pathname.split('/').filter(Boolean).pop() || '');
   if (want === 'release' || want === 'index.html') want = '';
-  fetch('/api/public-state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){
+  fetch('/api/public-state',{cache:'no-store'}).then(function(r){if(!r.ok) throw new Error('public-state HTTP '+r.status); return r.json()}).then(function(ps){
     if(!ps||ps.schema!=='arifos.public-state.v1') throw new Error('bad schema');
     var rel=ps.release||{}, mcp=ps.mcp||{}, planes=ps.planes||{}, fed=ps.federation||{}, rec=ps.receipt||{}, snap=ps.snapshot||{};
     if (want && want !== rel.release_id && want !== rel.release_name) {
       document.getElementById('title').textContent = 'Release ' + want + ' (not current)';
-      document.getElementById('v-headline').innerHTML = '<span class="warn">Current live public-state is ' + (rel.release_id||'?') + ' — archived release pages are P1.</span>';
+      document.getElementById('v-headline').innerHTML = '<span class="warn">Current live public-state is ' + (rel.release_id||UNK) + ' — archived release pages are P1.</span>';
     } else {
-      document.getElementById('title').textContent = 'Release ' + (rel.release_id || 'current');
+      document.getElementById('title').textContent = 'Release ' + (rel.release_id || rel.release_name || UNK);
       document.getElementById('path-label').textContent = '/verify/release/' + (rel.release_id || '');
     }
-    document.getElementById('v-release').textContent = rel.release_id || rel.release_name || '—';
-    document.getElementById('v-headline').textContent = ps.headline || '—';
-    document.getElementById('v-tools').textContent = (mcp.public_tools!=null?mcp.public_tools+'/8':'—') + (mcp.tools_list?' · '+mcp.tools_list:'');
-    var a=document.getElementById('v-align'); a.textContent=rel.deployment_alignment||'—'; a.className=rel.deployment_alignment==='DRIFTED'?'bad':'ok';
-    document.getElementById('v-source').textContent = rel.source_commit_full || rel.source_commit || '—';
-    document.getElementById('v-deployed').textContent = rel.deployed_commit_full || rel.deployed_commit || '—';
-    document.getElementById('v-transport').textContent = planes.transport || '—';
-    document.getElementById('v-gov').textContent = planes.governance || '—';
-    document.getElementById('v-fed').textContent = (fed.state||'—') + (fed.transport_edges?' · '+fed.transport_edges:'');
-    document.getElementById('v-receipt').textContent = planes.receipt || rec.verify || '—';
-    document.getElementById('v-snap').textContent = (snap.id||'—') + (snap.signature_state?' · '+snap.signature_state:'');
-    document.getElementById('v-hash').textContent = mcp.tool_surface_hash || '—';
+    document.getElementById('v-release').textContent = rel.release_id || rel.release_name || UNK;
+    document.getElementById('v-headline').textContent = ps.headline || UNK;
+    document.getElementById('v-tools').textContent = (mcp.public_tools!=null?mcp.public_tools+'/8':UNK) + (mcp.tools_list?' · '+mcp.tools_list:'');
+    var a=document.getElementById('v-align'); var al=rel.deployment_alignment; a.textContent=al||UNK; a.className=al?(al==='DRIFTED'?'bad':'ok'):'unknown';
+    document.getElementById('v-source').textContent = rel.source_commit_full || rel.source_commit || UNK;
+    document.getElementById('v-deployed').textContent = rel.deployed_commit_full || rel.deployed_commit || UNK;
+    document.getElementById('v-transport').textContent = planes.transport || UNK;
+    document.getElementById('v-gov').textContent = planes.governance || UNK;
+    document.getElementById('v-fed').textContent = (fed.state||UNK) + (fed.transport_edges?' · '+fed.transport_edges:'');
+    document.getElementById('v-receipt').textContent = planes.receipt || rec.verify || UNK;
+    document.getElementById('v-snap').textContent = (snap.id||UNK) + (snap.signature_state?' · '+snap.signature_state:'');
+    document.getElementById('v-hash').textContent = mcp.tool_surface_hash || UNK;
     if (rel.connect_url) document.getElementById('btn-connect').href = rel.connect_url;
     var open=(ps.findings&&ps.findings.open)||[];
     document.getElementById('findings').innerHTML = open.length
       ? open.map(function(f){return '<div style="margin:.4rem 0"><a href="/findings/'+f.id+'">'+f.id+'</a> · '+f.severity+' · '+f.description+'</div>';}).join('')
       : 'No open findings in public-state.';
   }).catch(function(e){
-    document.getElementById('v-headline').textContent = 'Failed to load public-state: ' + e;
+    if (typeof console !== 'undefined' && console.warn) console.warn('public-state unavailable', e);
+    var ids=['v-release','v-headline','v-tools','v-align','v-source','v-deployed','v-transport','v-gov','v-fed','v-receipt','v-snap','v-hash'];
+    for (var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if (el) el.textContent=UNK; }
+    var a=document.getElementById('v-align'); if (a) a.className='unknown';
+    document.getElementById('v-headline').textContent = 'UNKNOWN — public state unavailable';
+    var f=document.getElementById('findings'); if (f) f.textContent = UNK;
   });
 })();
 </script>

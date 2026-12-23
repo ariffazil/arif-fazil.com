@@ -42,10 +42,29 @@ function loadPublicIdentity() {
 // F13 "jalan C D" (C6) — the route list comes from the canon route registry
 // (canon/route-registry.view.json, generated from web-canon/canon/route-registry.yaml
 // by generate-nav-view.py). The hardcoded url array was retired 2026-12-16.
-function loadRegistryUrls() {
+const { execFileSync } = require("child_process");
+
+function gitLastMod(relPathFromSite) {
+  try {
+    const out = execFileSync(
+      "git",
+      ["-C", SITE_ROOT, "log", "-1", "--format=%cs", "--", relPathFromSite],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadRegistryRecords() {
   const viewPath = path.join(SITE_ROOT, "..", "..", "canon", "route-registry.view.json");
   const reg = JSON.parse(fs.readFileSync(viewPath, "utf8"));
-  return reg.records.map((r) => ({
+  return reg.records;
+}
+
+function loadRegistryUrls() {
+  return loadRegistryRecords().map((r) => ({
     loc: `${SITE_BASE}${r.canonical_path}`,
     priority: (r.sitemap && r.sitemap.priority) || 0.5,
     changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
@@ -69,10 +88,31 @@ function buildSitemap(pieces) {
       .map((e) => e.name)
       .sort();
     for (const slug of essaySlugs) {
+      const lm = gitLastMod(`public/words/writing/${slug}/index.html`);
       urls.push({
         loc: `${SITE_BASE}/words/writing/${slug}/`,
         priority: 0.75,
         changefreq: "monthly",
+        ...(lm ? { lastmod: lm } : {}),
+      });
+    }
+  }
+
+  // Papers under /words/papers/<slug>/ (discovered from public/words/papers/)
+  const papersDir = path.join(SITE_ROOT, "public/words/papers");
+  if (fs.existsSync(papersDir)) {
+    const paperSlugs = fs
+      .readdirSync(papersDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(papersDir, e.name, "index.html")))
+      .map((e) => e.name)
+      .sort();
+    for (const slug of paperSlugs) {
+      const lm = gitLastMod(`public/words/papers/${slug}/index.html`);
+      urls.push({
+        loc: `${SITE_BASE}/words/papers/${slug}/`,
+        priority: 0.75,
+        changefreq: "monthly",
+        ...(lm ? { lastmod: lm } : {}),
       });
     }
   }
@@ -80,15 +120,37 @@ function buildSitemap(pieces) {
   // Canonical landing first, then every onsite BM piece (M-series)
   urls.push({ loc: CANONICAL_LANDING, priority: 0.5, changefreq: "weekly" });
   for (const p of pieces) {
+    const lm = (p.version_lineage && p.version_lineage.last_updated) || p.date || null;
     urls.push({
       loc: `${SITE_BASE}${p.dest.path}`,
       priority: 0.3,
       changefreq: "yearly",
+      ...(lm && /^\d{4}-\d{2}-\d{2}$/.test(lm) ? { lastmod: lm } : {}),
     });
   }
 
-  // dedup by loc, registry rows (first) win over dynamic pushes
-  urls = [...urls.reduce((m, u) => (m.has(u.loc) ? m : m.set(u.loc, u)), new Map()).values()];
+  // dedup by loc, registry rows win, BUT backfill missing lastmod from dynamic sources / git log
+  const dedupMap = new Map();
+  for (const u of urls) {
+    if (!dedupMap.has(u.loc)) {
+      dedupMap.set(u.loc, { ...u });
+    } else if (!dedupMap.get(u.loc).lastmod && u.lastmod) {
+      dedupMap.get(u.loc).lastmod = u.lastmod;
+    }
+  }
+  for (const u of dedupMap.values()) {
+    if (u.lastmod) continue;
+    const p = u.loc.replace(SITE_BASE, "") || "/";
+    if (p === "/") continue;
+    const rel = p.replace(/^\/+/, "").replace(/\/+$/, "");
+    for (const cand of [`public/${rel}/index.html`, `public/${rel}.html`, `public/${rel}`]) {
+      if (fs.existsSync(path.join(SITE_ROOT, cand))) {
+        const lm = gitLastMod(cand);
+        if (lm) { u.lastmod = lm; break; }
+      }
+    }
+  }
+  urls = [...dedupMap.values()];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -602,13 +664,173 @@ ${pieces.map(p => `- [${p.title}](https://arif-fazil.com${p.dest.path}) (${p.dat
 
 
 
-  // Sync canonical surfaces.json to public for vite build and machine serving
+  // Reconcile canonical surfaces.json from route registry + essays + MakcikGPT + preserved metadata
   const canonicalSurfacesPath = path.resolve(SITE_ROOT, "../../surfaces.json");
-  if (fs.existsSync(canonicalSurfacesPath)) {
-    writeIfChanged(
-      path.join(SITE_ROOT, "public/surfaces.json"),
-      fs.readFileSync(canonicalSurfacesPath, "utf8")
-    );
+  const fallbackSurfacesPath = path.join(SITE_ROOT, "public/surfaces.json");
+  const baseSurfacesPath = fs.existsSync(canonicalSurfacesPath) ? canonicalSurfacesPath : fallbackSurfacesPath;
+  if (fs.existsSync(baseSurfacesPath)) {
+    const existing = JSON.parse(fs.readFileSync(baseSurfacesPath, "utf8"));
+    const existingSurfaces = Array.isArray(existing.surfaces) ? existing.surfaces : [];
+    const existingPatterns = Array.isArray(existing.route_patterns) ? existing.route_patterns : [];
+
+    const isTemplatePath = (p) => /[:<>{}]/.test(String(p || ""));
+    const routePatternsMap = new Map();
+    for (const pat of existingPatterns) {
+      routePatternsMap.set(pat.path, { ...pat, clickable: false, type: "pattern" });
+    }
+
+    const byPath = new Map();
+    for (const s of existingSurfaces) {
+      if (isTemplatePath(s.path)) {
+        routePatternsMap.set(s.path, {
+          ...s,
+          clickable: false,
+          type: s.status === "redirect" ? "redirect_pattern" : "pattern",
+        });
+        continue;
+      }
+      // Keep explicit retired/redirect metadata authoritative
+      if (s.path === "/world/petronas/gentari/") {
+        byPath.set(s.path, {
+          ...s,
+          status: "gone",
+          code: 410,
+          type: "retired",
+        });
+        continue;
+      }
+      if (s.path === "/constellation/") {
+        byPath.set(s.path, {
+          ...s,
+          status: "redirect",
+          code: 301,
+          type: "redirect",
+          redirects_to: "/words/doctrine/",
+        });
+        continue;
+      }
+      if (s.path === "/wealth/article/:slug") {
+        routePatternsMap.set(s.path, { ...s, clickable: false, type: "redirect_pattern" });
+        continue;
+      }
+      byPath.set(s.path, s);
+    }
+
+    // Add every concrete record from canon/route-registry.view.json
+    const regRecords = loadRegistryRecords();
+    const mkByPath = new Map(pieces.map((p) => [p.dest.path, p]));
+    for (const r of regRecords) {
+      const rp = r.canonical_path;
+      if (!rp || isTemplatePath(rp)) continue;
+      if (!byPath.has(rp)) {
+        const mk = mkByPath.get(rp);
+        if (mk) {
+          byPath.set(rp, {
+            path: rp,
+            title: mk.title,
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: (r.sitemap && r.sitemap.priority) || 0.3,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "yearly",
+            description: `MakcikGPT article: ${mk.title}`,
+          });
+        } else if (rp.startsWith("/words/writing/")) {
+          const slug = rp.replace(/^\/words\/writing\//, "").replace(/\/$/, "");
+          byPath.set(rp, {
+            path: rp,
+            title: slug.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: (r.sitemap && r.sitemap.priority) || 0.75,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+            description: `Essay under /words/writing/${slug}/`,
+          });
+        } else {
+          byPath.set(rp, {
+            path: rp,
+            title: r.label || rp,
+            mission: "interpret",
+            status: "live",
+            type: r.instrument_registered ? "page" : "page",
+            priority: (r.sitemap && r.sitemap.priority) || 0.5,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+            description: `Canonical route registered in route-registry.yaml (${r.rendering_mode || "static"})`,
+          });
+        }
+      }
+    }
+
+    // Ensure every discovered paper directory is in surfaces.json
+    const papersDir = path.join(SITE_ROOT, "public/words/papers");
+    if (fs.existsSync(papersDir)) {
+      for (const e of fs.readdirSync(papersDir, { withFileTypes: true })) {
+        if (!e.isDirectory() || !fs.existsSync(path.join(papersDir, e.name, "index.html"))) continue;
+        const pp = `/words/papers/${e.name}/`;
+        if (!byPath.has(pp)) {
+          byPath.set(pp, {
+            path: pp,
+            title: e.name.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: 0.75,
+            changefreq: "monthly",
+            description: `Working paper at ${pp}`,
+          });
+        }
+      }
+    }
+
+    // Ensure every MakcikGPT piece is present
+    for (const p of pieces) {
+      const mp = p.dest && p.dest.path;
+      if (!mp) continue;
+      if (!byPath.has(mp)) {
+        byPath.set(mp, {
+          path: mp,
+          title: p.title,
+          mission: "interpret",
+          status: "live",
+          type: "document",
+          priority: 0.3,
+          changefreq: "yearly",
+          description: `MakcikGPT article: ${p.title}`,
+        });
+      }
+    }
+
+    // Ensure every writing essay directory is present
+    const writingDir = path.join(SITE_ROOT, "public/words/writing");
+    if (fs.existsSync(writingDir)) {
+      for (const e of fs.readdirSync(writingDir, { withFileTypes: true })) {
+        if (!e.isDirectory() || !fs.existsSync(path.join(writingDir, e.name, "index.html"))) continue;
+        const wp = `/words/writing/${e.name}/`;
+        if (!byPath.has(wp)) {
+          byPath.set(wp, {
+            path: wp,
+            title: e.name.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: 0.75,
+            changefreq: "monthly",
+            description: `Essay at ${wp}`,
+          });
+        }
+      }
+    }
+
+    const reconciled = {
+      ...existing,
+      last_updated: todayISO(),
+      surfaces: [...byPath.values()],
+      route_patterns: [...routePatternsMap.values()],
+    };
+    const serialized = JSON.stringify(reconciled, null, 2) + "\n";
+    writeIfChanged(canonicalSurfacesPath, serialized);
+    writeIfChanged(path.join(SITE_ROOT, "public/surfaces.json"), serialized);
   }
 
   // Keep the existing root-level JSON sources in sync for site tooling.

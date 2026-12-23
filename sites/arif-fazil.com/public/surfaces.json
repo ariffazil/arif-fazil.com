@@ -48,7 +48,7 @@
       "mission": "interpret",
       "status": "live",
       "type": "page",
-      "priority": 1.0,
+      "priority": 1,
       "changefreq": "monthly",
       "description": "Professional homepage for Arif Fazil — exploration geoscientist who builds governed AI systems"
     },
@@ -143,16 +143,6 @@
       "description": "The Economics door: Bursa, Ringgit, oil macro intelligence, Malaysia economic briefing. One door for the domain — links the boards (/oil/ /gas/ /gold/ /world/economics/), the PETRONAS dossier (/petronas/), the daily briefing (/economics/briefing/) and the live WEALTH organ cockpit (wealth.arif-fazil.com)."
     },
     {
-      "path": "/economics/article/:slug",
-      "title": "WEALTH Article",
-      "mission": "interpret",
-      "status": "live",
-      "type": "dynamic_page",
-      "priority": 0.7,
-      "changefreq": "monthly",
-      "description": "Individual WEALTH capital intelligence article"
-    },
-    {
       "path": "/work/",
       "title": "Selected Work — Arif Fazil",
       "mission": "interpret",
@@ -211,16 +201,6 @@
       "priority": 0.85,
       "changefreq": "daily",
       "description": "Canonical landing for MakcikGPT civic intelligence series. Articles investigate Malaysian sovereignty, resource governance, institutional integrity, and technology accountability."
-    },
-    {
-      "path": "/world/makcikgpt/:slug",
-      "title": "MakcikGPT Article",
-      "mission": "interpret",
-      "status": "live",
-      "type": "dynamic_page",
-      "priority": 0.7,
-      "changefreq": "monthly",
-      "description": "Individual MakcikGPT article in Bahasa Malaysia. Generated from essays.json."
     },
     {
       "path": "/world/oil/",
@@ -394,16 +374,6 @@
       "redirects_to": "/world/makcikgpt/"
     },
     {
-      "path": "/writing/:slug",
-      "title": "Essay",
-      "mission": "interpret",
-      "status": "live",
-      "type": "dynamic_page",
-      "priority": 0.7,
-      "changefreq": "monthly",
-      "description": "Individual essay page"
-    },
-    {
       "path": "/doctrine/",
       "title": "Doctrine — Constitution, Federation Topology, Manifesto",
       "mission": "decide",
@@ -495,7 +465,7 @@
     },
     {
       "path": "/constellation/",
-      "redirects_to": "/doctrine",
+      "redirects_to": "/words/doctrine/",
       "status": "redirect",
       "code": 301,
       "type": "redirect",
@@ -532,28 +502,12 @@
       "redirects_to": "/economics/"
     },
     {
-      "path": "/wealth/article/:slug",
-      "redirects_to": "/economics/article/:slug",
-      "status": "redirect",
-      "code": 301,
-      "type": "redirect",
-      "description": "Legacy wealth article — canonical is /economics/article/:slug"
-    },
-    {
       "path": "/essays/",
       "redirects_to": "/writing",
       "status": "redirect",
       "code": 301,
       "type": "redirect",
       "description": "Legacy essays path — canonical is /writing"
-    },
-    {
-      "path": "/essays/:slug",
-      "redirects_to": "/writing/:slug",
-      "status": "redirect",
-      "code": 301,
-      "type": "redirect",
-      "description": "Legacy essay — canonical is /writing/:slug"
     },
     {
       "path": "/wealth/makcikgpt/",
@@ -564,28 +518,12 @@
       "description": "Legacy MakcikGPT path — canonical is /world/makcikgpt/"
     },
     {
-      "path": "/wealth/makcikgpt/:slug",
-      "redirects_to": "/world/makcikgpt/:slug",
-      "status": "redirect",
-      "code": 301,
-      "type": "redirect",
-      "description": "Legacy MakcikGPT article — canonical is /world/makcikgpt/:slug"
-    },
-    {
       "path": "/economics/makcikgpt/",
       "redirects_to": "/world/makcikgpt/",
       "status": "redirect",
       "code": 301,
       "type": "redirect",
       "description": "Legacy MakcikGPT path — canonical is /world/makcikgpt/"
-    },
-    {
-      "path": "/economics/makcikgpt/:slug",
-      "redirects_to": "/world/makcikgpt/:slug",
-      "status": "redirect",
-      "code": 301,
-      "type": "redirect",
-      "description": "Legacy MakcikGPT article — canonical is /world/makcikgpt/:slug"
     },
     {
       "path": "/genesis/",
@@ -632,14 +570,6 @@
       "code": 301,
       "type": "redirect",
       "description": "Bare MakcikGPT path — canonical is /world/makcikgpt/"
-    },
-    {
-      "path": "/makcikgpt/:slug",
-      "redirects_to": "/world/makcikgpt/:slug",
-      "status": "redirect",
-      "code": 301,
-      "type": "redirect",
-      "description": "Bare MakcikGPT article — canonical is /world/makcikgpt/:slug"
     },
     {
       "path": "/vitals/",
@@ -1143,8 +1073,9 @@
       "path": "/world/petronas/gentari/",
       "title": "Gentari — Dossier Realiti (retired)",
       "status": "gone",
-      "type": "gone",
-      "description": "Retired dossier surface. Measured 2026-11-18: HTTP 410 Gone (intentional — the Caddy vhost has served an honest 410 for this path since 2026-11-11T16:45Z; it briefly served the World hub and the PETRONAS page is /petronas/)."
+      "type": "retired",
+      "description": "Retired dossier surface. Measured 2026-11-18: HTTP 410 Gone (intentional — the Caddy vhost has served an honest 410 for this path since 2026-11-11T16:45Z; it briefly served the World hub and the PETRONAS page is /petronas/).",
+      "code": 410
     },
     {
       "path": "/world/petronas/",
@@ -1345,6 +1276,836 @@
       "changefreq": "monthly",
       "redirects_to": "/institution/",
       "description": "Legacy contact route — serves 301 → /institution/."
+    },
+    {
+      "path": "/engage/",
+      "title": "Connect",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": "0.95",
+      "changefreq": "weekly",
+      "description": "Canonical route registered in route-registry.yaml (static)"
+    },
+    {
+      "path": "/orchestration",
+      "title": "/orchestration",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": "0.95",
+      "changefreq": "monthly",
+      "description": "Canonical route registered in route-registry.yaml (spa)"
+    },
+    {
+      "path": "/facts",
+      "title": "/facts",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "description": "Canonical route registered in route-registry.yaml (spa)"
+    },
+    {
+      "path": "/earth/sabah-margin/",
+      "title": "/earth/sabah-margin/",
+      "mission": "interpret",
+      "status": "live",
+      "type": "page",
+      "priority": "0.85",
+      "changefreq": "monthly",
+      "description": "Canonical route registered in route-registry.yaml (static)"
+    },
+    {
+      "path": "/words/writing/agentic-intelligence-big-bang/",
+      "title": "agentic intelligence big bang",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/agentic-intelligence-big-bang/"
+    },
+    {
+      "path": "/words/writing/apex-theory-on-trial/",
+      "title": "apex theory on trial",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/apex-theory-on-trial/"
+    },
+    {
+      "path": "/words/writing/contrast-governed-anomaly-detection-formal-bridge-avo-attention/",
+      "title": "contrast governed anomaly detection formal bridge avo attention",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/contrast-governed-anomaly-detection-formal-bridge-avo-attention/"
+    },
+    {
+      "path": "/words/writing/contrast-primitive-derivation-avo-fluid-factor-attention-residual/",
+      "title": "contrast primitive derivation avo fluid factor attention residual",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/contrast-primitive-derivation-avo-fluid-factor-attention-residual/"
+    },
+    {
+      "path": "/words/writing/growing-intelligence-without-losing-our-soul-from-binatang-to-warga/",
+      "title": "growing intelligence without losing our soul from binatang to warga",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/growing-intelligence-without-losing-our-soul-from-binatang-to-warga/"
+    },
+    {
+      "path": "/words/writing/i-didnt-invent-a-token-i-invented-a-question/",
+      "title": "i didnt invent a token i invented a question",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/i-didnt-invent-a-token-i-invented-a-question/"
+    },
+    {
+      "path": "/words/writing/i-hate-ai-i-hate-dsg-and-i-built-both-anyway/",
+      "title": "i hate ai i hate dsg and i built both anyway",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/i-hate-ai-i-hate-dsg-and-i-built-both-anyway/"
+    },
+    {
+      "path": "/words/writing/petronas-23-years-in-brazil/",
+      "title": "petronas 23 years in brazil",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/petronas-23-years-in-brazil/"
+    },
+    {
+      "path": "/words/writing/physics-constrained-attention-zoeppritz-constitutional-floor/",
+      "title": "physics constrained attention zoeppritz constitutional floor",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/physics-constrained-attention-zoeppritz-constitutional-floor/"
+    },
+    {
+      "path": "/words/writing/reality-engineering-governed-agent-systems/",
+      "title": "reality engineering governed agent systems",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/reality-engineering-governed-agent-systems/"
+    },
+    {
+      "path": "/words/writing/survival-of-the-fittest-tools/",
+      "title": "survival of the fittest tools",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/survival-of-the-fittest-tools/"
+    },
+    {
+      "path": "/words/writing/the-agi-paradox-why-bigger-models-wont-save-us/",
+      "title": "the agi paradox why bigger models wont save us",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/the-agi-paradox-why-bigger-models-wont-save-us/"
+    },
+    {
+      "path": "/words/writing/the-last-scarcity-witness-theory-of-human-want/",
+      "title": "the last scarcity witness theory of human want",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/the-last-scarcity-witness-theory-of-human-want/"
+    },
+    {
+      "path": "/words/writing/the-mind-is-not-the-model-6-axis-constitutional-coordinate-system/",
+      "title": "the mind is not the model 6 axis constitutional coordinate system",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/the-mind-is-not-the-model-6-axis-constitutional-coordinate-system/"
+    },
+    {
+      "path": "/words/writing/the-third-axis-of-failure-what-acemoglu-missed/",
+      "title": "the third axis of failure what acemoglu missed",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/the-third-axis-of-failure-what-acemoglu-missed/"
+    },
+    {
+      "path": "/words/writing/the-tool-is-the-thought/",
+      "title": "the tool is the thought",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/the-tool-is-the-thought/"
+    },
+    {
+      "path": "/words/writing/three-timelines-one-boundary/",
+      "title": "three timelines one boundary",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/three-timelines-one-boundary/"
+    },
+    {
+      "path": "/words/writing/truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens/",
+      "title": "truth is not cheap why the path to agi will consume more tokens",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/truth-is-not-cheap-why-the-path-to-agi-will-consume-more-tokens/"
+    },
+    {
+      "path": "/words/writing/zed-console-bukan-authority/",
+      "title": "zed console bukan authority",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.75",
+      "changefreq": "monthly",
+      "description": "Essay under /words/writing/zed-console-bukan-authority/"
+    },
+    {
+      "path": "/world/makcikgpt/cerita-selepas-fakta",
+      "title": "Cerita Selepas Fakta",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Cerita Selepas Fakta"
+    },
+    {
+      "path": "/world/makcikgpt/apa-yang-diwarisi",
+      "title": "Apa Yang Diwarisi",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Apa Yang Diwarisi"
+    },
+    {
+      "path": "/world/makcikgpt/apa-yang-disaksikan",
+      "title": "Apa Yang Disaksikan",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Apa Yang Disaksikan"
+    },
+    {
+      "path": "/world/makcikgpt/apa-yang-ada-harga",
+      "title": "Apa Yang Ada Harga",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Apa Yang Ada Harga"
+    },
+    {
+      "path": "/world/makcikgpt/ada-apa-dengan-cinta",
+      "title": "Ada Apa Dengan Cinta",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Ada Apa Dengan Cinta"
+    },
+    {
+      "path": "/world/makcikgpt/amanah-tawakkal-takdir-luck",
+      "title": "Amanah, Tawakkal, Sabar, Takdir, Luck",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Amanah, Tawakkal, Sabar, Takdir, Luck"
+    },
+    {
+      "path": "/world/makcikgpt/tak-kenal-maka-tak-sayang",
+      "title": "Tak Kenal Maka Tak Sayang",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Tak Kenal Maka Tak Sayang"
+    },
+    {
+      "path": "/world/makcikgpt/meta-ai-dajjal-ke",
+      "title": "Meta AI Ni Dajjal Ke?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Meta AI Ni Dajjal Ke?"
+    },
+    {
+      "path": "/world/makcikgpt/mencintaimu",
+      "title": "Mencintaimu",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Mencintaimu"
+    },
+    {
+      "path": "/world/makcikgpt/sayang-yang-percuma",
+      "title": "Sayang Pun Hang Nak Bagi Invoice Ka?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Sayang Pun Hang Nak Bagi Invoice Ka?"
+    },
+    {
+      "path": "/world/makcikgpt/harga-sebuah-maruah-manusia",
+      "title": "Harga Sebuah Maruah Manusia",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Harga Sebuah Maruah Manusia"
+    },
+    {
+      "path": "/world/makcikgpt/siapa-akan-ketuk-pintu",
+      "title": "Hang Dah Mengadu Dekat AI. Tapi Siapa Akan Ketuk Pintu?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Hang Dah Mengadu Dekat AI. Tapi Siapa Akan Ketuk Pintu?"
+    },
+    {
+      "path": "/world/makcikgpt/hukum-kereta-sentuhan-tak-dinamai",
+      "title": "Hukum Kereta: Sentuhan yang Tak Dinamai",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Hukum Kereta: Sentuhan yang Tak Dinamai"
+    },
+    {
+      "path": "/world/makcikgpt/anak-jantan-punya-tanah",
+      "title": "Anak Jantan Punya Tanah, Anak Orang Punya Ijazah: Pintu Tak Pernah Bertanya, Kita Yang Disuruh Undur",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Anak Jantan Punya Tanah, Anak Orang Punya Ijazah: Pintu Tak Pernah Bertanya, Kita Yang Disuruh Undur"
+    },
+    {
+      "path": "/world/makcikgpt/gentari-dossier",
+      "title": "Gentari: Dossier Realiti — Apa Dia, Siapa Punya, Berapa Besar",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Gentari: Dossier Realiti — Apa Dia, Siapa Punya, Berapa Besar"
+    },
+    {
+      "path": "/world/makcikgpt/gentari-15-benda-bangang",
+      "title": "Gentari: 15 Benda Yang Tak Masuk Akal",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Gentari: 15 Benda Yang Tak Masuk Akal"
+    },
+    {
+      "path": "/world/makcikgpt/taufik-pergi-mana",
+      "title": "Taufik Lepas Ni Pergi Mana? Empat Sebab CEO Takut, Satu Sebab Dia Stay",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Taufik Lepas Ni Pergi Mana? Empat Sebab CEO Takut, Satu Sebab Dia Stay"
+    },
+    {
+      "path": "/world/makcikgpt/nexg-mykad-siapa-beli",
+      "title": "Hang Beli MyKad Hang Sendiri Ke, Atau Ishak Beli Depa?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Hang Beli MyKad Hang Sendiri Ke, Atau Ishak Beli Depa?"
+    },
+    {
+      "path": "/world/makcikgpt/reality-over-everything",
+      "title": "REALITY > EVERYTHING — Kenapa Truth Hidup Dalam Void",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: REALITY > EVERYTHING — Kenapa Truth Hidup Dalam Void"
+    },
+    {
+      "path": "/world/makcikgpt/yang-x-diungkap-truth-sembunyi-dalam-void",
+      "title": "Yang x Diungkap: Kenapa Truth Sembunyi dalam Void",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Yang x Diungkap: Kenapa Truth Sembunyi dalam Void"
+    },
+    {
+      "path": "/world/makcikgpt/kenapa-syarikat-tu-hantu",
+      "title": "Kenapa Syarikat Tu Hantu",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Kenapa Syarikat Tu Hantu"
+    },
+    {
+      "path": "/world/makcikgpt/hukum-batu-realiti-atas-segalanya",
+      "title": "Hukum Batu & Enjin: Kenapa Realiti Akan Telan Semua Cerita Hang",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Hukum Batu & Enjin: Kenapa Realiti Akan Telan Semua Cerita Hang"
+    },
+    {
+      "path": "/world/makcikgpt/dajjal-sudah-tiba-dan-dia-nampak-macam-efficiency",
+      "title": "Dajjal Sudah Tiba — Dan Dia Nampak Macam Efficiency",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Dajjal Sudah Tiba — Dan Dia Nampak Macam Efficiency"
+    },
+    {
+      "path": "/world/makcikgpt/apa-lagi-manusia-mahu",
+      "title": "Apa Lagi Manusia Mahu?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Apa Lagi Manusia Mahu?"
+    },
+    {
+      "path": "/world/makcikgpt/surat-kepada-yang-arif",
+      "title": "Surat Kepada Yang Arif — Dari Makcik. Duduk Dulu.",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Surat Kepada Yang Arif — Dari Makcik. Duduk Dulu."
+    },
+    {
+      "path": "/world/makcikgpt/bang-non-pergi-kuching",
+      "title": "Bang Non Pergi Kuching, Cakap Aku Nak Setel, Tapi Makcik Tanya — Setel Apa?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bang Non Pergi Kuching, Cakap Aku Nak Setel, Tapi Makcik Tanya — Setel Apa?"
+    },
+    {
+      "path": "/world/makcikgpt/ai-johor-makcik-tanya",
+      "title": "Bang Non, Hang Tanya Makcik Pasal AI. Makcik Tanya Hang Balik — Hang Tahu Pasal AI Johor Hang Sendiri Ka?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bang Non, Hang Tanya Makcik Pasal AI. Makcik Tanya Hang Balik — Hang Tahu Pasal AI Johor Hang Sendiri Ka?"
+    },
+    {
+      "path": "/world/makcikgpt/pda-1974-bukan-undang-undang",
+      "title": "PDA 1974 Tu Bukan Undang-Undang. Tu Rampasan Tanah. Makcik Nak Baca Batang Tubuh, Barulah Kita Boleh Tanya — Ini Selesai Ke Macam Mana?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: PDA 1974 Tu Bukan Undang-Undang. Tu Rampasan Tanah. Makcik Nak Baca Batang Tubuh, Barulah Kita Boleh Tanya — Ini Selesai Ke Macam Mana?"
+    },
+    {
+      "path": "/world/makcikgpt/kit-lipas-meja-kopi",
+      "title": "Macam Mana Makcik Tahu Semua Ni? — Kit Lipas Meja Kopi Episode 1",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Macam Mana Makcik Tahu Semua Ni? — Kit Lipas Meja Kopi Episode 1"
+    },
+    {
+      "path": "/world/makcikgpt/dna-2010-ramalan-datang",
+      "title": "Bangang, Atau Taat?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bangang, Atau Taat?"
+    },
+    {
+      "path": "/world/makcikgpt/petronas-bod-evolution",
+      "title": "BOD PETRONAS: Tadak Minyak, Tadak AGM, Tadak Siapa Boleh Tanya",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: BOD PETRONAS: Tadak Minyak, Tadak AGM, Tadak Siapa Boleh Tanya"
+    },
+    {
+      "path": "/world/makcikgpt/petronas-ai-transformasi-tapi-awak-pakai-copilot",
+      "title": "Anak Makcik Kerja PETRONAS. Dia Pulang Rumah Cakap Satu Benda.",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Anak Makcik Kerja PETRONAS. Dia Pulang Rumah Cakap Satu Benda."
+    },
+    {
+      "path": "/world/makcikgpt/taufik-pengecut-dengan-title",
+      "title": "Pengecut Tak Berani Confront — Edisi Khas",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Pengecut Tak Berani Confront — Edisi Khas"
+    },
+    {
+      "path": "/world/makcikgpt/taufik-klcc-ceo-petronas",
+      "title": "Tengku Taufik: GM Bangunan, CEO Minyak Negara",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Tengku Taufik: GM Bangunan, CEO Minyak Negara"
+    },
+    {
+      "path": "/world/makcikgpt/mykad-rm75-billion",
+      "title": "RM7.5 Bilion Beli Kilang MyKad Hang — Makcik Tanya: Untuk Siapa?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: RM7.5 Bilion Beli Kilang MyKad Hang — Makcik Tanya: Untuk Siapa?"
+    },
+    {
+      "path": "/world/makcikgpt/nusantara-ai-paradox",
+      "title": "Orang Nusantara Tak Ada AI Sendiri — Dan Makcik Nak Tanya Kenapa",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Orang Nusantara Tak Ada AI Sendiri — Dan Makcik Nak Tanya Kenapa"
+    },
+    {
+      "path": "/world/makcikgpt/syaitan-ingat-dirinya-malaikat",
+      "title": "Syaitan yang Ingat Dirinya Malaikat",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Syaitan yang Ingat Dirinya Malaikat"
+    },
+    {
+      "path": "/world/makcikgpt/suara-terlalu-siap",
+      "title": "Suara Yang Tak Letak Dalam Mulut Manusia",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Suara Yang Tak Letak Dalam Mulut Manusia"
+    },
+    {
+      "path": "/world/makcikgpt/chennah-bangang",
+      "title": "8 BANGANG Anthony Loke — Chennah Version",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: 8 BANGANG Anthony Loke — Chennah Version"
+    },
+    {
+      "path": "/world/makcikgpt/anak-sarawak-bayar-pda-anak-bangla-telefon",
+      "title": "Anak Sarawak Bayar PDA, Anak Bangla Telefon Je Dapat",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Anak Sarawak Bayar PDA, Anak Bangla Telefon Je Dapat"
+    },
+    {
+      "path": "/world/makcikgpt/dap-8-tahun-bangang",
+      "title": "8 Benda BANGANG DAP Dalam Kerajaan",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: 8 Benda BANGANG DAP Dalam Kerajaan"
+    },
+    {
+      "path": "/world/makcikgpt/anwar-jung-shadow",
+      "title": "Anwar Ibrahim: Dulu Reformis, Sekarang Mangkuk Ayun",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Anwar Ibrahim: Dulu Reformis, Sekarang Mangkuk Ayun"
+    },
+    {
+      "path": "/world/makcikgpt/searah-senyum-media-suap",
+      "title": "Bila Senyum CEO PETRONAS Lebih Manis Dari Senyum Orang Italy",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bila Senyum CEO PETRONAS Lebih Manis Dari Senyum Orang Italy"
+    },
+    {
+      "path": "/world/makcikgpt/searah-kekal-milik-penuh",
+      "title": "\"Kekal Milik Penuh Malaysia\" — Tapi Pejabat di London, Kongsi 50-50 Dengan Orang Italy",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: \"Kekal Milik Penuh Malaysia\" — Tapi Pejabat di London, Kongsi 50-50 Dengan Orang Italy"
+    },
+    {
+      "path": "/world/makcikgpt/searah-bernama-lewat",
+      "title": "Bernama Baru Sampai. Makcik Dah Lama Tanya.",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bernama Baru Sampai. Makcik Dah Lama Tanya."
+    },
+    {
+      "path": "/world/makcikgpt/petronas-visi-misi",
+      "title": "Ada Apa Pada Visi dan Misi Hang?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Ada Apa Pada Visi dan Misi Hang?"
+    },
+    {
+      "path": "/world/makcikgpt/petronas-atm-kerajaan",
+      "title": "PETRONAS Memang ATM. Tapi Siapa Jaga Mesin Tu?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: PETRONAS Memang ATM. Tapi Siapa Jaga Mesin Tu?"
+    },
+    {
+      "path": "/world/makcikgpt/ai-johor-rakyat-2026",
+      "title": "AI Makan Kerja, Johor Pilih Bos, Rakyat Bayar Semua",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: AI Makan Kerja, Johor Pilih Bos, Rakyat Bayar Semua"
+    },
+    {
+      "path": "/world/makcikgpt/petronas-hive-sale",
+      "title": "Bila Petronas Kata 'Strategic Partnership', Makcik Kata 'Mereka Nak Lepas Beban'",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Bila Petronas Kata 'Strategic Partnership', Makcik Kata 'Mereka Nak Lepas Beban'"
+    },
+    {
+      "path": "/world/makcikgpt/suriname-exxon-cabut",
+      "title": "Exxon Cabut dari Suriname, PETRONAS Masih Hebat?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Exxon Cabut dari Suriname, PETRONAS Masih Hebat?"
+    },
+    {
+      "path": "/world/makcikgpt/sam-altman-elon-musk-anwar-akal",
+      "title": "Sam Altman, Elon Musk, Anwar Ibrahim — Depa Ada Akal Ka?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Sam Altman, Elon Musk, Anwar Ibrahim — Depa Ada Akal Ka?"
+    },
+    {
+      "path": "/world/makcikgpt/daily-2026-07-01",
+      "title": "Duit Raya dan Tekanan Harga — Dua Cerita, Satu Hari",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Duit Raya dan Tekanan Harga — Dua Cerita, Satu Hari"
+    },
+    {
+      "path": "/world/makcikgpt/ytl-monopoli",
+      "title": "Satu Tangan Kuasa Semua — Air, Api, Rangkaian, AI",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Satu Tangan Kuasa Semua — Air, Api, Rangkaian, AI"
+    },
+    {
+      "path": "/world/makcikgpt/ilmu-bbb",
+      "title": "ILMU 'Sovereign AI' Konon — Tapi Bila DiAudit, Menangis",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: ILMU 'Sovereign AI' Konon — Tapi Bila DiAudit, Menangis"
+    },
+    {
+      "path": "/world/makcikgpt/searah-followup",
+      "title": "SEARAH Dah Beroperasi — Tapi Bocor Pun Dah Sampai Mahkamah",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: SEARAH Dah Beroperasi — Tapi Bocor Pun Dah Sampai Mahkamah"
+    },
+    {
+      "path": "/world/makcikgpt/petronas-dna",
+      "title": "PETRONAS DNA — Dulu Bulldog, Sekarang Anjing",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: PETRONAS DNA — Dulu Bulldog, Sekarang Anjing"
+    },
+    {
+      "path": "/world/makcikgpt/iran-hormuz",
+      "title": "Iran Hormuz dan Malaysia: Rightsizing Tak Habis-Habis",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Iran Hormuz dan Malaysia: Rightsizing Tak Habis-Habis"
+    },
+    {
+      "path": "/world/makcikgpt/cerita-makcik",
+      "title": "Kenapa Gas Sarawak Punya Dah Masuk Tangan Orang Italy?",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Kenapa Gas Sarawak Punya Dah Masuk Tangan Orang Italy?"
+    },
+    {
+      "path": "/world/makcikgpt/siasatan-harakah",
+      "title": "Persoalan RM70 Bilion",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": "0.3",
+      "changefreq": "yearly",
+      "description": "MakcikGPT article: Persoalan RM70 Bilion"
+    },
+    {
+      "path": "/words/papers/governed-cumulative-intelligence/",
+      "title": "governed cumulative intelligence",
+      "mission": "interpret",
+      "status": "live",
+      "type": "document",
+      "priority": 0.75,
+      "changefreq": "monthly",
+      "description": "Working paper at /words/papers/governed-cumulative-intelligence/"
     }
   ],
   "federation_subdomains": [
@@ -1399,5 +2160,85 @@
     "did": "did:web:arif-fazil.com"
   },
   "as_of": "2026-10-18T14:13:47Z",
-  "last_updated": "2026-11-28"
+  "last_updated": "2026-12-23",
+  "route_patterns": [
+    {
+      "path": "/economics/article/:slug",
+      "title": "WEALTH Article",
+      "mission": "interpret",
+      "status": "live",
+      "type": "pattern",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "description": "Individual WEALTH capital intelligence article",
+      "clickable": false
+    },
+    {
+      "path": "/world/makcikgpt/:slug",
+      "title": "MakcikGPT Article",
+      "mission": "interpret",
+      "status": "live",
+      "type": "pattern",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "description": "Individual MakcikGPT article in Bahasa Malaysia. Generated from essays.json.",
+      "clickable": false
+    },
+    {
+      "path": "/writing/:slug",
+      "title": "Essay",
+      "mission": "interpret",
+      "status": "live",
+      "type": "pattern",
+      "priority": 0.7,
+      "changefreq": "monthly",
+      "description": "Individual essay page",
+      "clickable": false
+    },
+    {
+      "path": "/wealth/article/:slug",
+      "redirects_to": "/economics/article/:slug",
+      "status": "redirect",
+      "code": 301,
+      "type": "pattern",
+      "description": "Legacy wealth article — canonical is /economics/article/:slug",
+      "clickable": false
+    },
+    {
+      "path": "/essays/:slug",
+      "redirects_to": "/writing/:slug",
+      "status": "redirect",
+      "code": 301,
+      "type": "pattern",
+      "description": "Legacy essay — canonical is /writing/:slug",
+      "clickable": false
+    },
+    {
+      "path": "/wealth/makcikgpt/:slug",
+      "redirects_to": "/world/makcikgpt/:slug",
+      "status": "redirect",
+      "code": 301,
+      "type": "pattern",
+      "description": "Legacy MakcikGPT article — canonical is /world/makcikgpt/:slug",
+      "clickable": false
+    },
+    {
+      "path": "/economics/makcikgpt/:slug",
+      "redirects_to": "/world/makcikgpt/:slug",
+      "status": "redirect",
+      "code": 301,
+      "type": "pattern",
+      "description": "Legacy MakcikGPT article — canonical is /world/makcikgpt/:slug",
+      "clickable": false
+    },
+    {
+      "path": "/makcikgpt/:slug",
+      "redirects_to": "/world/makcikgpt/:slug",
+      "status": "redirect",
+      "code": 301,
+      "type": "pattern",
+      "description": "Bare MakcikGPT article — canonical is /world/makcikgpt/:slug",
+      "clickable": false
+    }
+  ]
 }

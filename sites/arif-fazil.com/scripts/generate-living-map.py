@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 import json
 
-MAP_HTML_PATH = '/root/arif-fazil.com/sites/arif-fazil.com/public/map/index.html'
+from pathlib import Path
+
+MAP_HTML_PATH = str(Path(__file__).resolve().parents[1] / 'public' / 'map' / 'index.html')
 
 html_content = '''<!DOCTYPE html>
 <html lang="en" data-surface="map" class="dark">
@@ -893,11 +895,19 @@ function badgeLabel(s){
 function renderCard(s){
   const d = depth(s.path);
   const aid = anchorId(s.path);
+  const isTemplate = /[:<>{}]/.test(String(s.path || '')) || s.clickable === false;
   if(s.status==='gone'){
     return `<div class="surface-card" id="${aid}" style="opacity:0.5; border-style:dashed;">
       <div><span class="path" style="text-decoration:line-through; color:var(--red)">${s.path}</span> <span class="title">— ${s.description||s.title||'Deprecated'}</span></div>
       <div><span class="depth-chip">depth ${d}</span></div>
       <div class="meta"><span class="badge badge-gone">gone</span></div>
+    </div>`;
+  }
+  if(isTemplate){
+    return `<div class="surface-card" id="${aid}" style="opacity:0.75; border-style:dotted;">
+      <div><span class="path"><code>${s.path}</code></span> <span class="title">— ${s.title||s.description||'Route pattern (non-clickable template)'}</span></div>
+      <div><span class="depth-chip">pattern</span></div>
+      <div class="meta"><span class="badge badge-machine">pattern</span></div>
     </div>`;
   }
   return `<div class="surface-card" id="${aid}">
@@ -923,12 +933,13 @@ function setCount(id, n){
 }
 
 async function boot(){
-  let surfaces=[], subdomains=FEDERATION_SUBDOMAINS, version='?';
+  let data=null, surfaces=[], patterns=[], subdomains=FEDERATION_SUBDOMAINS, version='?';
   try {
     const res = await fetch('/surfaces.json', { cache: 'no-store' });
     if(!res.ok) throw new Error('surfaces_http_'+res.status);
-    const data = await res.json();
+    data = await res.json();
     surfaces = data.surfaces || [];
+    patterns = data.route_patterns || [];
     subdomains = data.federation_subdomains || FEDERATION_SUBDOMAINS;
     version = data.version || data.as_of || '?';
   } catch (e) {
@@ -955,10 +966,15 @@ async function boot(){
   const grid = document.getElementById('subdomain-grid');
   if(grid) grid.innerHTML = subdomains.map(renderSubdomain).join('');
 
+  let buildTag = '';
+  try {
+    const bres = await fetch('/build-info.json', { cache: 'no-store' });
+    if(bres.ok){ const b = await bres.json(); buildTag = ` · build ${(b.source_commit||'').slice(0,8)} (${b.built_at||''})`; }
+  } catch {}
   const gd = document.getElementById('gen-date');
-  if(gd) gd.textContent = `Catalog v${version} · ${data.last_updated || '2026-11-28'}`;
+  if(gd) gd.textContent = `Catalog v${version} · ${data.last_updated || 'UNKNOWN'}${buildTag}`;
   const hsub = document.getElementById('hud-surfaces-sub');
-  if(hsub) hsub.textContent = `${surfaces.length} Surfaces Berdaftar (${live.length} Live · ${redirects.length} Redirect · ${machines.length} Machine)`;
+  if(hsub) hsub.textContent = `${surfaces.length} Surfaces (${live.length} Live · ${redirects.length} Redirect · ${machines.length} Machine · ${gone.length} Retired · ${patterns.length} Patterns)`;
 }
 
 // Live Clock in MYT

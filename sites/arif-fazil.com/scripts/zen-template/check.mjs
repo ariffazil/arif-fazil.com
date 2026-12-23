@@ -274,6 +274,9 @@ function main() {
   const inspectedFiles = new Set();
   const missing = [];
   const passedFiles = new Set();
+  const requiredResolvedFiles = new Set();
+  const requiredPassedFiles = new Set();
+  const additionalPassedFiles = new Set();
   const failedItems = [];
   const unclassified = [];
 
@@ -300,6 +303,7 @@ function main() {
       missing.push(routePath);
       continue;
     }
+    requiredResolvedFiles.add(resolved);
     inspectedFiles.add(resolved);
     const html = fs.readFileSync(resolved, 'utf8');
     const isMarked = html.includes('data-template="orthogonal-zen"');
@@ -310,6 +314,7 @@ function main() {
         failedItems.push({ path: routePath, file: path.relative(primaryRoot, resolved), errors: errs });
       } else {
         passedFiles.add(resolved);
+        requiredPassedFiles.add(resolved);
       }
     } else if (isMarked) {
       const errs = validateZenMetadata(html, true);
@@ -317,6 +322,7 @@ function main() {
         failedItems.push({ path: routePath, file: path.relative(primaryRoot, resolved), errors: errs });
       } else {
         passedFiles.add(resolved);
+        requiredPassedFiles.add(resolved);
       }
     } else {
       // Non-strict mode (Release A before full Release B visual migration):
@@ -343,6 +349,9 @@ function main() {
       }
     } else {
       passedFiles.add(f);
+      if (!requiredPassedFiles.has(f) && !requiredResolvedFiles.has(f)) {
+        additionalPassedFiles.add(f);
+      }
     }
   }
 
@@ -350,6 +359,9 @@ function main() {
   const expected = required.length;
   const inspected = passedFiles.size + failedItems.length;
   const passed = passedFiles.size;
+  const requiredPassed = requiredPassedFiles.size;
+  const additionalPassed = additionalPassedFiles.size;
+  const additionalPaths = [...additionalPassedFiles].map((f) => path.relative(primaryRoot, f)).sort();
   const failed = failedItems.length;
 
   if (expected === 0) {
@@ -372,7 +384,7 @@ function main() {
   }
   const artifactHash = inspectedFiles.size ? h.digest('hex') : null;
 
-  const coverage = expected > 0 ? Number((passed / expected).toFixed(4)) : 0;
+  const coverage = expected > 0 ? Number(Math.min(1, requiredPassed / expected).toFixed(4)) : 0;
   const ok = errors.length === 0 && missing.length === 0 && failed === 0;
 
   const report = {
@@ -382,6 +394,9 @@ function main() {
     discovered: discoveredFiles.length,
     inspected,
     passed,
+    required_passed: requiredPassed,
+    additional_passed: additionalPassed,
+    additional_paths: additionalPaths,
     failed,
     marked: markedCount,
     exempt: exempt.length,
@@ -401,7 +416,7 @@ function main() {
     console.log(JSON.stringify(report, null, 2));
   } else if (ok) {
     console.log(
-      `zen-template gate: OK — ${passed}/${expected} required covered (${markedCount} marked, ${discoveredFiles.length} discovered, ${exempt.length} exempt), orthogonal-zen/${VERSION}, tokens sha256:${TOKENS_SHA.slice(0, 12)}`
+      `zen-template gate: OK — ${requiredPassed}/${expected} required covered (+${additionalPassed} additional compliant, ${markedCount} marked, ${discoveredFiles.length} discovered, ${exempt.length} exempt), orthogonal-zen/${VERSION}, tokens sha256:${TOKENS_SHA.slice(0, 12)}`
     );
   } else {
     for (const e of errors) console.error(`FAIL [gate]: ${e}`);

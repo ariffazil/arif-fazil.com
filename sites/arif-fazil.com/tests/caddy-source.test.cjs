@@ -14,17 +14,16 @@ function block(start, end) {
   return source.slice(from, to);
 }
 
-test("legacy MakcikGPT bot route serves generated HTML before browser redirect", () => {
+test("canonical MakcikGPT redirects are explicit", () => {
   const site = block("arif-fazil.com {", "arifos.arif-fazil.com {");
-  const handler = site.indexOf("@legacy_makcik_bot");
-  const redirect = site.indexOf("redir @wealth_makcik_browser_root");
-  assert.ok(handler >= 0 && redirect > handler);
-  assert.match(site, /root \* \/var\/www\/html\/arif\/makcikgpt-md/);
-  assert.match(site, /try_files \{path\} \{path\}\.html \/index\.html/);
-  assert.match(
-    site,
-    /@wealth_makcik_browser_root \{[\s\S]*not header_regexp User-Agent[\s\S]*\}/,
-  );
+  assert.match(site, /@wealth_makcik_browser_root \{[\s\S]*path \/wealth\/makcikgpt \/wealth\/makcikgpt\/[\s\S]*\}/);
+  assert.match(site, /redir @wealth_makcik_browser_root \/world\/makcikgpt\/ 301/);
+  assert.match(site, /redir \/economics\/makcikgpt \/world\/makcikgpt\/ 301/);
+  assert.match(site, /redir \/economics\/makcikgpt\/ \/world\/makcikgpt\/ 301/);
+  assert.match(site, /@wm path_regexp wm \^\/wealth\/makcikgpt\/\(\.\+\)\$/);
+  assert.match(site, /@em path_regexp em \^\/economics\/makcikgpt\/\(\.\+\)\$/);
+  assert.match(site, /redir https:\/\/arif-fazil\.com\/world\/makcikgpt\/\{http\.regexp\.wm\.1\} 301/);
+  assert.match(site, /redir https:\/\/arif-fazil\.com\/world\/makcikgpt\/\{http\.regexp\.em\.1\} 301/);
 });
 
 test("canonical redirects and wiki mapping are explicit", () => {

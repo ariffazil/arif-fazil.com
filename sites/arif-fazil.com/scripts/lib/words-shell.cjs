@@ -26,7 +26,7 @@ function essayShell(hubHtml, e, urlPath) {
     .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${ld}</script>`)
     .replace(/<main class="words-static">[\s\S]*?<\/main>/,
-      `<main class="words-static">\n<nav class="crumb"><a href="/">Home</a> › <a href="/words/">Words</a></nav>\n${e.html}\n</main>`);
+      `<main class="words-static">\n<nav class="crumb" aria-label="Primary"><a href="/earth/">Earth</a> · <a href="/world/">World</a> · <a href="/words/" aria-current="page">Words</a> · <a href="/work/">Work</a> · <a href="/about">About</a></nav>\n<nav class="fed-subnav" aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a> · <a href="/999/">Evidence</a> · <a href="/institution/">Institution</a> · <a href="/map/">Site Map</a> · <a href="/engage/">Engage</a></nav>\n${e.html}\n</main>`);
   for (const must of ["<title>", 'rel="canonical"', "application/ld+json", '<main class="words-static">'])
     if (!out.includes(must)) throw new Error("hub template lost anchor: " + must);
   return out;

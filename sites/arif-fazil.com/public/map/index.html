@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-surface="map" class="dark">
+<html lang="en" data-surface="map" class="dark" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -477,7 +477,16 @@ a:hover { color: var(--yellow); }
   font-size: 0.7rem;
   color: var(--fg-subtle);
 }
+html, body { max-width: 100%; overflow-x: hidden; }
+@media (max-width: 720px) {
+  .surface-card { grid-template-columns: 1fr !important; gap: 6px; }
+  .path, .path code, .title { overflow-wrap: anywhere; word-break: break-word; }
+  .triad-grid, .strata-grid { grid-template-columns: 1fr !important; }
+  .wrap, main { padding-left: 12px !important; padding-right: 12px !important; }
+}
 </style>
+<meta name="zen-tokens" content="sha256:5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
 </head>
 <body>
 
@@ -487,14 +496,8 @@ a:hover { color: var(--yellow); }
       <span class="brand-badge">Ψ</span>
       <span class="brand-name"><a href="/" style="color:#fff">ARIF FAZIL</a></span>
     </div>
-    <nav aria-label="Global Unified Navigation">
-      <a href="/">Home</a>
-      <a href="/earth">Earth</a>
-      <a href="/wealth">Wealth</a>
-      <a href="/world/petronas/shadow/">Shadow</a>
-      <a href="/map" class="active" aria-current="page">Map</a>
-      <a href="/llms.txt">llms.txt</a>
-    </nav>
+    <nav aria-label="Primary" style="display:flex;gap:14px;flex-wrap:wrap;"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav>
+    <nav aria-label="Secondary" style="display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#9AA0A8;"><a href="/world/makcikgpt/">MakcikGPT</a><a href="/999/">Evidence</a><a href="/institution/">Institution</a><a href="/map/">Site Map</a><a href="/engage/">Engage</a></nav>
     <div class="nav-tools">
       <a href="https://geox.arif-fazil.com" target="_blank" rel="noreferrer" style="color:var(--blue)">🪞 GEOX ↗</a>
       <div class="live-clock">
@@ -789,6 +792,17 @@ a:hover { color: var(--yellow); }
       </div>
     </div>
 
+    <!-- LIVE SEARCH & FILTER -->
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin:1rem 0 0.5rem;">
+      <input id="surface-search" type="search" placeholder="Filter routes by path, title, or description…" aria-label="Filter routes" style="flex:1;min-width:220px;padding:0.55rem 0.75rem;background:#0A0B0D;color:#E8E6DF;border:1px solid #30343B;border-radius:2px;font-family:var(--mono);font-size:0.8rem;" />
+      <select id="surface-status-filter" aria-label="Filter by status" style="padding:0.55rem 0.75rem;background:#0A0B0D;color:#E8E6DF;border:1px solid #30343B;border-radius:2px;font-family:var(--mono);font-size:0.8rem;">
+        <option value="all">All statuses</option>
+        <option value="live">Live</option>
+        <option value="redirect">Redirect</option>
+        <option value="machine">Machine</option>
+        <option value="gone">Retired (410)</option>
+      </select>
+    </div>
     <!-- LIVE PAGES -->
     <div style="margin-top:1.5rem;">
       <h3 style="font-family:var(--mono); font-size:0.85rem; color:var(--yellow); text-transform:uppercase; margin-bottom:0.75rem;">
@@ -959,6 +973,19 @@ async function boot(){
   const grid = document.getElementById('subdomain-grid');
   if(grid) grid.innerHTML = subdomains.map(renderSubdomain).join('');
 
+  const searchEl = document.getElementById('surface-search');
+  const statusEl = document.getElementById('surface-status-filter');
+  function applyFilter(){
+    const q = (searchEl && searchEl.value || '').trim().toLowerCase();
+    const st = (statusEl && statusEl.value) || 'all';
+    const match = s => (!q || ((s.path||'')+' '+(s.title||'')+' '+(s.description||'')).toLowerCase().includes(q));
+    document.getElementById('live-surfaces').innerHTML = (st==='all'||st==='live') ? (live.filter(match).map(renderCard).join('') || '<p class="muted">No matches</p>') : '';
+    document.getElementById('redirect-surfaces').innerHTML = (st==='all'||st==='redirect') ? (redirects.filter(match).map(renderCard).join('') || '<p class="muted">No matches</p>') : '';
+    document.getElementById('machine-surfaces').innerHTML = (st==='all'||st==='machine') ? (machines.filter(match).map(renderCard).join('') || '<p class="muted">No matches</p>') : '';
+    document.getElementById('gone-surfaces').innerHTML = (st==='all'||st==='gone') ? (gone.filter(match).map(renderCard).join('') || '<p class="muted">No matches</p>') : '';
+  }
+  if(searchEl) searchEl.addEventListener('input', applyFilter);
+  if(statusEl) statusEl.addEventListener('change', applyFilter);
   let buildTag = '';
   try {
     const bres = await fetch('/build-info.json', { cache: 'no-store' });

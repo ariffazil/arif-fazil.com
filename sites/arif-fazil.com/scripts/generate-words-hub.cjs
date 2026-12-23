@@ -46,7 +46,7 @@ const rows = essays
   .join("\n");
 
 const html = `<!doctype html>
-<html lang="en" data-ring="SOUL">
+<html lang="en" data-ring="SOUL" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -77,10 +77,13 @@ const html = `<!doctype html>
       .words-static li a:hover{color:#E4572E}
       .words-static .count{font-family:monospace;font-size:.75rem;color:#9AA0A8;text-transform:uppercase;letter-spacing:.08em}
     </style>
+    <meta name="zen-tokens" content="sha256:5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
   </head>
   <body>
     <div id="root"><main class="words-static">
-      <nav class="crumb"><a href="/">Home</a> › Words · <a href="/words/doctrine/">Doctrine</a> · <a href="/words/wiki/">Wiki</a></nav>
+      <nav class="crumb" aria-label="Primary"><a href="/earth/">Earth</a> · <a href="/world/">World</a> · <a href="/words/" aria-current="page">Words</a> · <a href="/work/">Work</a> · <a href="/about">About</a></nav>
+      <nav class="fed-subnav" aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a> · <a href="/999/">Evidence</a> · <a href="/institution/">Institution</a> · <a href="/map/">Site Map</a> · <a href="/engage/">Engage</a></nav>
       <h1>Words — Essays &amp; Doctrine</h1>
       <p>Essays on geology, risk, honesty in AI, and the North. Written to be read.</p>
       <a class="makcik-card" href="/world/makcikgpt/">

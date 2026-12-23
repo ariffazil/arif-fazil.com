@@ -1,84 +1,110 @@
-/* fed-nav.js — generated from canon/navigation.json (single source; regenerate via 333 session script 2026-11-04) */
-(function(){
+/* fed-nav.js — ORTHOGONAL ZEN unified federation header (FI-008 Release B)
+   Primary (5): Earth · World · Words · Work · About
+   Secondary (5): MakcikGPT · Evidence · Institution · Site Map · Engage */
+(function () {
   var ACTIVE = (document.currentScript && document.currentScript.getAttribute('data-active')) || '';
+  var p = location.pathname;
   if (!ACTIVE) {
-    var p = location.pathname;
-    var slotPairs = [['/makcikgpt','makcikgpt'],['/earth','earth'],['/words','words'],['/world','world'],['/work','work'],['/about','about']];
+    var slotPairs = [
+      ['/world/makcikgpt', 'makcikgpt'],
+      ['/earth', 'earth'],
+      ['/world', 'world'],
+      ['/words', 'words'],
+      ['/work', 'work'],
+      ['/about', 'about'],
+      ['/999', 'evidence'],
+      ['/institution', 'institution'],
+      ['/map', 'map'],
+      ['/engage', 'engage'],
+    ];
     for (var i = 0; i < slotPairs.length; i++) {
-      if (p.indexOf(slotPairs[i][0]) === 0) { ACTIVE = slotPairs[i][1]; break; }
+      if (p.indexOf(slotPairs[i][0]) === 0) {
+        ACTIVE = slotPairs[i][1];
+        break;
+      }
     }
   }
-  var HTML = `<header class="fed-navbar" aria-label="Federation primary navigation">
+  var HTML = `<header class="fed-navbar" aria-label="Site header">
   <a class="nav-brand" href="/">
-    <span class="psi-badge">Ψ</span>
+    <span class="psi-badge" aria-hidden="true">Ψ</span>
     <span>ARIF FAZIL</span>
   </a>
-
   <nav class="nav-links" aria-label="Primary">
-    <a href="/" data-slot="home">Home</a>
+    <a href="/earth/" data-slot="earth">Earth</a>
+    <a href="/world/" data-slot="world">World</a>
+    <a href="/words/" data-slot="words">Words</a>
+    <a href="/work/" data-slot="work">Work</a>
     <a href="/about" data-slot="about">About</a>
-    <a href="/earth" data-slot="earth">Earth</a>
-    <a href="/words" data-slot="words">Words</a>
-    <a href="/makcikgpt" data-slot="makcikgpt">MakcikGPT</a>
-    <a href="/world" data-slot="world">World</a>
-    <a href="/work" data-slot="work">Work</a>
   </nav>
-
   <div class="nav-right">
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="house-nav">Menu</button>
-    <a href="https://geox.arif-fazil.com" target="_blank" rel="noreferrer" class="agentic-link">
-      <span>🪞 GEOX</span>
-      <span style="font-size:9px;opacity:0.7">↗</span>
-    </a>
-    <div class="live-clock-badge">
-      <span class="pulse-dot"></span>
+    <div class="live-clock-badge" title="Device clock (MYT) — local browser time, no network">
+      <span class="pulse-dot" aria-hidden="true"></span>
       <span id="fedNavClock">--:--:-- MYT</span>
     </div>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="house-nav">Menu</button>
   </div>
-
 </header>
-<nav class="house-drawer" id="house-nav" hidden aria-label="Primary">
-  <a href="/" data-slot="home">Home</a>
+<nav class="fed-subnav" aria-label="Secondary">
+  <a href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
+  <a href="/999/" data-slot="evidence">Evidence</a>
+  <a href="/institution/" data-slot="institution">Institution</a>
+  <a href="/map/" data-slot="map">Site Map</a>
+  <a href="/engage/" data-slot="engage">Engage</a>
+</nav>
+<nav class="house-drawer" id="house-nav" hidden aria-label="Mobile menu">
+  <a href="/earth/" data-slot="earth">Earth</a>
+  <a href="/world/" data-slot="world">World</a>
+  <a href="/words/" data-slot="words">Words</a>
+  <a href="/work/" data-slot="work">Work</a>
   <a href="/about" data-slot="about">About</a>
-  <a href="/earth" data-slot="earth">Earth</a>
-  <a href="/words" data-slot="words">Words</a>
-  <a href="/makcikgpt" data-slot="makcikgpt">MakcikGPT</a>
-  <a href="/world" data-slot="world">World</a>
-  <a href="/work" data-slot="work">Work</a>
+  <a class="sec" href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
+  <a class="sec" href="/999/" data-slot="evidence">Evidence</a>
+  <a class="sec" href="/institution/" data-slot="institution">Institution</a>
+  <a class="sec" href="/map/" data-slot="map">Site Map</a>
+  <a class="sec" href="/engage/" data-slot="engage">Engage</a>
 </nav>`;
+
   var root = document.getElementById('fed-nav-root');
-  if (!root) { root = document.createElement('div'); }
-  document.body.insertBefore(root, document.body.firstChild);
+  if (!root) {
+    root = document.createElement('div');
+    document.body.insertBefore(root, document.body.firstChild);
+  }
   root.outerHTML = HTML;
+
   if (ACTIVE) {
-    document.querySelectorAll('a[data-slot="' + ACTIVE + '"]').forEach(function(a){ a.classList.add('active'); });
+    document.querySelectorAll('a[data-slot="' + ACTIVE + '"]').forEach(function (a) {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    });
   }
-  (function(){
-  var btn=document.querySelector(".nav-toggle");
-  var drawer=document.getElementById("house-nav");
-  if(!btn||!drawer) return;
-  btn.addEventListener("click",function(){
-    var open=drawer.hasAttribute("hidden");
-    if(open) drawer.removeAttribute("hidden");
-    else drawer.setAttribute("hidden","");
-    btn.setAttribute("aria-expanded", open?"true":"false");
-    btn.textContent=open?"Close":"Menu";
-  });
-})();
-  /* ── live navbar clock ── */
-(function(){
-  const clock = document.getElementById("fedNavClock");
-  if(!clock) return;
-  function updateClock(){
-    const now = new Date();
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    const myt = new Date(utc + (3600000 * 8));
-    const h = String(myt.getHours()).padStart(2, '0');
-    const m = String(myt.getMinutes()).padStart(2, '0');
-    const s = String(myt.getSeconds()).padStart(2, '0');
-    clock.textContent = `${h}:${m}:${s} MYT`;
+
+  var btn = document.querySelector('.nav-toggle');
+  var drawer = document.getElementById('house-nav');
+  if (btn && drawer) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if (open) {
+        drawer.setAttribute('hidden', '');
+        drawer.classList.remove('open');
+      } else {
+        drawer.removeAttribute('hidden');
+        drawer.classList.add('open');
+      }
+    });
   }
-  updateClock();
-  setInterval(updateClock, 1000);
-})();
+
+  var clockEl = document.getElementById('fedNavClock');
+  function tick() {
+    if (!clockEl) return;
+    try {
+      var now = new Date();
+      var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      var myt = new Date(utc + 3600000 * 8);
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      clockEl.textContent = pad(myt.getHours()) + ':' + pad(myt.getMinutes()) + ':' + pad(myt.getSeconds()) + ' MYT';
+    } catch (e) {}
+  }
+  tick();
+  setInterval(tick, 1000);
 })();

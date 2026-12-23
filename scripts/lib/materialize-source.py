@@ -162,6 +162,7 @@ def materialize(
     # Materialize sibling repo-level canon/ and surfaces.json from the exact same commit
     # so prebuild scripts (zen-template/check.mjs, generate-discovery.cjs) read committed SOT
     # inside isolated builds without touching the host checkout.
+    sibling_hashes: dict[str, str] = {}
     if source_rel == "sites/arif-fazil.com":
         sibling_paths = []
         for sib in ("canon", "surfaces.json"):
@@ -188,8 +189,19 @@ def materialize(
                         if os.path.isabs(member.linkname):
                             raise ValueError(f"absolute symlink inside sibling archive disallowed: {member.name}")
                 tf.extractall(dest_dir, filter="data" if sys.version_info >= (3, 12) else None)
+            for sib in sibling_paths:
+                sp = dest_dir / sib
+                if sp.is_file():
+                    sibling_hashes[sib] = _sha256_file(sp)
+                elif sp.is_dir():
+                    for f in sorted(sp.rglob("*")):
+                        if f.is_file():
+                            sibling_hashes[f.relative_to(dest_dir).as_posix()] = _sha256_file(f)
 
-    return verify_materialized_tree(repo_root, commit_sha, source_rel, materialized_source)
+    result = verify_materialized_tree(repo_root, commit_sha, source_rel, materialized_source)
+    if sibling_hashes:
+        result["sibling_hashes"] = sibling_hashes
+    return result
 
 
 def verify_materialized_tree(

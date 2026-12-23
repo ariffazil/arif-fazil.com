@@ -27,7 +27,7 @@ export function HeaderCanon({ ring }: HeaderCanonProps) {
         <span className="brand-dot">▞</span> {brand.label}
       </a>
       <nav className="atlas-nav" aria-label="Primary">
-        {primaryNav.map((item) => (
+        {primaryNav.filter((item) => item.href !== '/').map((item) => (
           <a key={item.href} href={item.href}>
             {item.label}
           </a>

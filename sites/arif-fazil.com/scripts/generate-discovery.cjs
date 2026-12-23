@@ -247,12 +247,12 @@ Primary hubs:
 - Do not infer private, confidential, or employer information.
 - Public POST /a2a is not offered on arif-fazil.com. Federation A2A routing sits at ${id.a2a.gateway_url} (POST, A2A-Version: ${id.a2a.protocol_version}, ${id.a2a.authority_ceiling}).
 
-## Contact
+## Contact & Public Identities
 - [Briefing](https://arif-fazil.com/institution/)
 - [Email](mailto:${id.contact.primary_email})
 - [Telegram](${id.contact.telegram})
-- [GitHub](https://github.com/ariffazil)
-- Three-link offer: [who](https://github.com/ariffazil) · [GEOX](https://github.com/ariffazil/GEOX) · [arifOS](https://github.com/ariffazil/arifOS)
+- [GitHub](https://github.com/ariffazil) — [arifOS](https://github.com/ariffazil/arifOS) · [GEOX](https://github.com/ariffazil/GEOX) · [FRAME](https://github.com/ariffazil/FRAME) · [CHRON](https://github.com/ariffazil/CHRON) · [A-FORGE](https://github.com/ariffazil/A-FORGE)
+- [Hugging Face](https://huggingface.co/ariffazil) — 8 public datasets (AAA, BBB, CCC, DDD, EEE, FFF, I-ARIF-CANON, a2b-eval-results) · [Nusantara Validator](https://huggingface.co/spaces/ariffazil/nusantara-validator) (static Space)
 
 ## Optional — Tulisan peribadi (editorial)
 Personal writing and civic commentary: [MakcikGPT](https://arif-fazil.com/world/makcikgpt/). Editorial, not the professional identity contract, and deliberately not weighted above the field record.
@@ -319,11 +319,14 @@ ${lanes}
 
 ## Verified Subsurface & Systems Proof
 
-- **BEKANTAN-1 (2024, Central Malay Basin):** Shallowest flowing oil discovery recorded in the Malay Basin.
-- **PUTERI BASEMENT-1 (2017, Malay Basin):** Fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands, charge/seal risk calibrated.
-- **LEBAH EMAS-1 (2025, Central Malay Basin):** 11 hydrocarbon-bearing intervals; opened a new hinge play fairway.
+Contributed to four Malay Basin exploration discoveries, including three in the Central Malay Basin:
+
+- **PUTERI BASEMENT-1 (2017, Malay Basin):** Fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands.
 - **BUNGA TASBIH-1 (2020, Central Malay Basin):** Commercial oil in post-rift sands; syn-rift risk recalibrated across the margin.
-- **arifOS & Federation:** Evidence-grounded AI governance kernel, GEOX earth computation, and tamper-evident receipts ([/orchestration](${SITE_BASE}/orchestration), [/work/](${SITE_BASE}/work/)).
+- **BEKANTAN-1 (2024, Central Malay Basin):** Shallowest flowing oil discovery recorded in the Malay Basin.
+- **LEBAH EMAS-1 (2025, Central Malay Basin):** 11 hydrocarbon-bearing intervals; opened a new hinge play fairway.
+- **arifOS & Federation:** [arifOS](https://github.com/ariffazil/arifOS) · [GEOX](https://github.com/ariffazil/GEOX) · [FRAME](https://github.com/ariffazil/FRAME) · [CHRON](https://github.com/ariffazil/CHRON) · [A-FORGE](https://github.com/ariffazil/A-FORGE) ([/orchestration](${SITE_BASE}/orchestration), [/work/](${SITE_BASE}/work/)).
+- **Research & Datasets:** [Hugging Face (ariffazil)](https://huggingface.co/ariffazil) — 8 public datasets (AAA, BBB, CCC, DDD, EEE, FFF, I-ARIF-CANON, a2b-eval-results) and [Nusantara Validator](https://huggingface.co/spaces/ariffazil/nusantara-validator) (static Space, observed 2026-12-23).
 
 *Personal professional contribution — not claims on behalf of PETRONAS. Withheld boundaries live on [/work/](${SITE_BASE}/work/).*
 

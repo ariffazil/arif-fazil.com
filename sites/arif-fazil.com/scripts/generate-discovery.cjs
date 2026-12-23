@@ -76,8 +76,25 @@ function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function loadExistingSitemapLastMod() {
+  const map = new Map();
+  const sitemapPath = path.join(SITE_ROOT, "public/sitemap.xml");
+  if (!fs.existsSync(sitemapPath)) return map;
+  const xml = fs.readFileSync(sitemapPath, "utf8");
+  const blocks = xml.matchAll(/<url>([\s\S]*?)<\/url>/g);
+  for (const m of blocks) {
+    const locMatch = m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/);
+    const lmMatch = m[1].match(/<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*<\/lastmod>/);
+    if (locMatch && lmMatch) {
+      map.set(locMatch[1], lmMatch[1]);
+    }
+  }
+  return map;
+}
+
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 function buildSitemap(pieces) {
+  const existingLastMod = loadExistingSitemapLastMod();
   let urls = loadRegistryUrls();
   // Personal essays under /words/writing/<slug>/ (discovered from public/words/writing/)
   const writingDir = path.join(SITE_ROOT, "public/words/writing");
@@ -148,6 +165,9 @@ function buildSitemap(pieces) {
         const lm = gitLastMod(cand);
         if (lm) { u.lastmod = lm; break; }
       }
+    }
+    if (!u.lastmod && existingLastMod.has(u.loc)) {
+      u.lastmod = existingLastMod.get(u.loc);
     }
   }
   urls = [...dedupMap.values()];

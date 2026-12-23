@@ -346,7 +346,7 @@ for (const piece of makcikPieces) {
   const html = renderContentFirstShell(`world/makcikgpt/${slug}`, {
     title: piece.title,
     description: (piece.claim_register && piece.claim_register[0] ? piece.claim_register[0].text : piece.title || '').slice(0, 160),
-    canonical: `https://arif-fazil.com/world/makcikgpt/${slug}/`,
+    canonical: `https://arif-fazil.com/world/makcikgpt/${slug}`,
     breadcrumbTrail: 'Arif Fazil / World / MakcikGPT / ' + slug,
     dateModified: (piece.version_lineage && piece.version_lineage.last_updated) || piece.date || '',
     bodyHtml,

@@ -11,6 +11,8 @@
  *   withholds mismatched comment text from being presented as local basin geology.
  * - Zero count != absence of bedrock.
  * - JMG 1:500k local POC asset is optional and gitignored while JMG redistribution rights remain HOLD.
+ * - Click contract earth-evidence-card.v1. Map ages stay on the source that stated them.
+ *   Coded JMG periods are not copied as Ma. Conflicting ages are not averaged.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -338,6 +340,383 @@
     return "DIFFERS_IN_UNIT";
   }
 
+  const EVIDENCE_CARD_VERSION = "earth-evidence-card.v1";
+  const PUBLIC_SCALAR_KEYS = {
+    status: 1, source: 1, source_id: 1, unit_name: 1, unit_name_display: 1, formation_original: 1,
+    age_display: 1, age_text: 1, age_original: 1, age_basis: 1, age_young_ma: 1, age_old_ma: 1,
+    lith: 1, lithology_display: 1, lithology_original: 1, description_original: 1, descrip: 1,
+    nominal_scale: 1, license: 1, retrieved_utc: 1, coverage_class: 1, feature_id: 1,
+    source_url: 1, jurisdiction: 1, ref_citation: 1, color: 1, map_count: 1, unit_count: 1,
+    message: 1, normalization_status: 1, geological_review_status: 1, endpoint: 1, data_version: 1,
+  };
+  const SECRET_KEY = /^(well_name|well_id|uwi|api_number)$/i;
+  const SECRET_TEXT = /\b(NN10|petronas)\b/i;
+
+  function finiteMa(v) {
+    if (typeof v === "boolean" || v == null) return null;
+    const n = typeof v === "number" ? v : (typeof v === "string" ? Number(v.trim()) : NaN);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function macrostratAgeFields(unit) {
+    const rec = unit || {};
+    const young = finiteMa(rec.t_int_age != null ? rec.t_int_age : rec.t_age);
+    const old = finiteMa(rec.b_int_age != null ? rec.b_int_age : rec.b_age);
+    const closed = young != null && old != null;
+    return {
+      age_young_ma: closed ? young : null,
+      age_old_ma: closed ? old : null,
+      age_basis: closed ? "numeric_ma" : "unmapped",
+    };
+  }
+
+  function jmgAgeFields(norm) {
+    if (!norm || norm.age_basis !== "numeric_ma") {
+      return { age_young_ma: null, age_old_ma: null };
+    }
+    const young = finiteMa(norm.age_young_ma);
+    const old = finiteMa(norm.age_old_ma);
+    if (young == null || old == null) return { age_young_ma: null, age_old_ma: null };
+    return { age_young_ma: young, age_old_ma: old };
+  }
+
+  function ageOverlap(aYoung, aOld, bYoung, bOld) {
+    const ay = finiteMa(aYoung);
+    const ao = finiteMa(aOld);
+    const by = finiteMa(bYoung);
+    const bo = finiteMa(bOld);
+    if (ay == null || ao == null || by == null || bo == null) {
+      return { overlaps: null, reason: "MISSING_BOUND", averaged: false };
+    }
+    const loA = Math.min(ay, ao);
+    const hiA = Math.max(ay, ao);
+    const loB = Math.min(by, bo);
+    const hiB = Math.max(by, bo);
+    return { overlaps: loA <= hiB && loB <= hiA, averaged: false };
+  }
+
+  function keepCompetingAges(entries) {
+    const ages = (entries || []).map((e) => ({
+      label: e && e.label ? e.label : null,
+      source: e && e.source ? e.source : null,
+      basis: e && e.basis ? e.basis : "UNKNOWN",
+      epistemic: e && e.epistemic ? e.epistemic : "UNKNOWN",
+      age_young_ma: finiteMa(e && e.age_young_ma),
+      age_old_ma: finiteMa(e && e.age_old_ma),
+    }));
+    return { ages, averaged: false, preferred: null };
+  }
+
+  function scientificGuards() {
+    return {
+      map_resolution_is_not_certainty: true,
+      map_unit_is_not_reservoir: true,
+      seismic_is_not_lithology: true,
+      amplitude_is_not_hydrocarbon: true,
+      age_range_is_not_event_date: true,
+      correlation_is_not_continuity: true,
+      reconstruction_is_not_observation: true,
+      no_data_is_not_absence: true,
+    };
+  }
+
+  function safeFlags(result) {
+    if (!result || !Array.isArray(result.flags)) return [];
+    return result.flags.filter((f) => typeof f === "string" && /^[A-Z0-9_]+$/.test(f));
+  }
+
+  function projectSource(result) {
+    const preserved = {};
+    let confidentialExcluded = false;
+    if (!result || typeof result !== "object") return { preserved, confidentialExcluded };
+    const keys = Object.keys(result);
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      if (SECRET_KEY.test(k)) { confidentialExcluded = true; continue; }
+      if (!PUBLIC_SCALAR_KEYS[k]) continue;
+      const v = result[k];
+      if (typeof v === "number") {
+        if (!Number.isFinite(v)) continue;
+        preserved[k] = v;
+      } else if (typeof v === "boolean" || v == null) {
+        preserved[k] = v;
+      } else if (typeof v === "string") {
+        if (SECRET_TEXT.test(v)) { confidentialExcluded = true; continue; }
+        preserved[k] = v;
+      }
+    }
+    return { preserved, confidentialExcluded };
+  }
+
+  function epistemicForSource(preserved) {
+    const status = preserved && preserved.status;
+    if (!preserved || status === "UNKNOWN" || status === "UNAVAILABLE" || status === "NO_FEATURE") return "UNKNOWN";
+    if (status === "RESOLVED") return "INTERPRETED";
+    return "UNKNOWN";
+  }
+
+  function institutionOf(preserved) {
+    const s = String(preserved && preserved.source || "");
+    if (/JMG/i.test(s) || preserved.coverage_class === "jmg_polygon") return "JMG";
+    if (/Macrostrat/i.test(s)) return "Macrostrat";
+    if (!s || preserved.status === "UNKNOWN") return "UNKNOWN";
+    return s;
+  }
+
+  function sourceCard(result) {
+    const projected = projectSource(result);
+    const p = projected.preserved;
+    const flags = safeFlags(result);
+    const basis = p.age_basis || null;
+    const ages = basis === "numeric_ma" ? jmgAgeFields({ age_basis: basis, age_young_ma: p.age_young_ma, age_old_ma: p.age_old_ma }) : { age_young_ma: null, age_old_ma: null };
+    let scale = p.nominal_scale || null;
+    if (!scale && flags.indexOf("COARSE_GLOBAL_SCALE") >= 0) {
+      scale = "coarse global compilation; source_id " + (p.source_id != null ? p.source_id : "UNKNOWN") + "; not a local mapping scale";
+    }
+    const missing = [];
+    if (!p.license) missing.push("licence");
+    if (!p.source_url && !p.endpoint) missing.push("source_url");
+    if (!p.retrieved_utc) missing.push("retrieved_at");
+    if (!scale) missing.push("scale");
+    return {
+      institution: institutionOf(p),
+      dataset: p.source || null,
+      status: p.status || "UNKNOWN",
+      unit_name: p.unit_name_display || p.unit_name || p.formation_original || null,
+      lithology: p.lithology_display || p.lith || p.lithology_original || p.description_original || p.descrip || null,
+      stratigraphic_designation: p.formation_original || null,
+      age_display: p.age_display || p.age_text || p.age_original || null,
+      age_basis: basis,
+      age_young_ma: ages.age_young_ma,
+      age_old_ma: ages.age_old_ma,
+      scale,
+      licence: p.license || null,
+      source_url: p.source_url || p.endpoint || null,
+      original_identifier: p.feature_id != null ? p.feature_id : (p.source_id != null ? p.source_id : null),
+      retrieved_at: p.retrieved_utc || null,
+      jurisdiction: p.jurisdiction || null,
+      citation: p.ref_citation || null,
+      epistemic: epistemicForSource(p),
+      coverage_class: p.coverage_class || null,
+      message: p.message || null,
+      flags,
+      missing_provenance: missing,
+      upstream_fields_preserved: p,
+      confidential_excluded: projected.confidentialExcluded,
+    };
+  }
+
+  function caseForPoint(lat, lng) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    if (Math.abs(lat - 6.0814) < 0.35 && Math.abs(lng - 116.7241) < 0.45) return "mount-kinabalu";
+    if (Math.abs(lat - 5.5) < 1.2 && Math.abs(lng - 105.5) < 1.5) return "malay-basin";
+    if (lat >= 5.2 && lat <= 8.2 && lng >= 112.5 && lng <= 118.2) return "layang-kinabalu-sabah-trough";
+    return null;
+  }
+
+  function hypothesesForCase(caseId) {
+    if (caseId === "mount-kinabalu") {
+      return [{
+        id: "kinabalu-map-age-vs-upb",
+        statement: "The clicked map unit is an interpreted polygon. Published U-Pb zircon ages of 7.85 to 7.22 Ma (Cottam et al. 2010 and 2013) date the onshore Mount Kinabalu pluton. That measurement is not the map-unit age, and it does not date any hypothesized offshore intrusion.",
+        epistemic: "INTERPRETED",
+        preferred: false,
+        confidence_score: null,
+        supporting_observations: ["Cottam et al. 2010 and 2013 report U-Pb zircon ages from 7.85±0.08 Ma to 7.22±0.07 Ma for the onshore pluton."],
+        contradictory_observations: ["Older K-Ar ages near 14 Ma are contested in that literature and are not averaged with the U-Pb interval."],
+        mechanism: "Emplacement and cooling are not computed from the map click.",
+        assumptions: ["The clicked polygon is the onshore Kinabalu intrusive discussed by those papers."],
+        falsification_test: "A U-Pb date from the same onshore pluton outside 7.22–7.85 Ma, or a map revision showing the clicked polygon is not that pluton.",
+        missing_evidence: ["No seismic or potential-field test of an offshore trough-axis intrusion is attached to this click."],
+      }];
+    }
+    if (caseId === "malay-basin") {
+      return [{
+        id: "malay-basin-rift-inversion",
+        statement: "Public literature describes the Malay Basin as a Cenozoic rift later inverted. This click does not identify a source, reservoir, or seal.",
+        epistemic: "INTERPRETED",
+        preferred: false,
+        confidence_score: null,
+        supporting_observations: ["The public basin note is at /earth/malay-basin/."],
+        contradictory_observations: [],
+        mechanism: "Rift then inversion is a published regional interpretation, not a measurement at this coordinate.",
+        assumptions: ["The coordinate is inside the public Malay Basin demonstration box."],
+        falsification_test: "A published section that places this coordinate outside the basin, or a succession that lacks rift-then-inversion.",
+        missing_evidence: ["No well coordinate, proprietary seismic, or reservoir call is used."],
+      }];
+    }
+    if (caseId === "layang-kinabalu-sabah-trough") {
+      return [{
+        id: "transect-continuity-unproven",
+        statement: "Continuity of a sequence boundary from Layang-Layang across Kinabalu to the Sabah Trough is a hypothesis. Correlation is not proven continuity.",
+        epistemic: "SPECULATIVE",
+        preferred: false,
+        confidence_score: null,
+        supporting_observations: [],
+        contradictory_observations: [],
+        mechanism: "UNKNOWN",
+        assumptions: ["A correlation would need seismic horizons, well constraints, or chronostratigraphy that this click does not carry."],
+        falsification_test: "Tied seismic horizons and age control that fail to correlate across the three domains, or that correlate only inside one domain.",
+        missing_evidence: ["No seismic, well, or chronostratigraphic tie is attached. State remains HYPOTHESIS / UNKNOWN."],
+      }];
+    }
+    return [];
+  }
+
+  function relationshipsFor(sources, hypotheses, caseId) {
+    const edges = [];
+    (sources || []).forEach((s) => {
+      const unit = s.unit_name || "UNKNOWN";
+      edges.push({ type: "UNIT_TO_SOURCE_MAP", from: unit, to: s.dataset || "UNKNOWN", evidence: s.source_url || "UNKNOWN", epistemic: s.epistemic });
+      edges.push({
+        type: "UNIT_TO_GEOLOGICAL_AGE", from: unit, to: s.age_display || "UNKNOWN",
+        evidence: s.age_basis === "numeric_ma" ? "closed numeric interval on this source" : "no numeric age copied",
+        epistemic: s.age_basis === "numeric_ma" ? "INTERPRETED" : "UNKNOWN",
+      });
+      edges.push({
+        type: "UNIT_TO_LITHOLOGY", from: unit, to: s.lithology || "UNKNOWN",
+        evidence: s.lithology ? "lithology text on this source" : "UNKNOWN",
+        epistemic: s.lithology ? "INTERPRETED" : "UNKNOWN",
+      });
+      edges.push({
+        type: "UNIT_TO_GEOLOGICAL_PROVINCE", from: unit, to: s.jurisdiction || "UNKNOWN",
+        evidence: s.jurisdiction ? "jurisdiction field on this source" : "UNKNOWN",
+        epistemic: s.jurisdiction ? "INTERPRETED" : "UNKNOWN",
+      });
+    });
+    if (caseId === "mount-kinabalu") {
+      edges.push({
+        type: "EVENT_TO_TIME_INTERVAL",
+        from: "Mount Kinabalu pluton U-Pb (Cottam et al. 2010 and 2013)",
+        to: "7.22–7.85 Ma",
+        evidence: "Published U-Pb interval. Not the map-unit age and not an offshore date.",
+        epistemic: "OBSERVED",
+      });
+    }
+    (hypotheses || []).forEach((h) => {
+      const support = h.supporting_observations && h.supporting_observations[0];
+      const contra = h.contradictory_observations && h.contradictory_observations[0];
+      edges.push({ type: "HYPOTHESIS_TO_SUPPORTING_EVIDENCE", from: h.id, to: support || "UNKNOWN", evidence: support ? "listed observation" : "UNKNOWN", epistemic: h.epistemic });
+      edges.push({ type: "HYPOTHESIS_TO_CONTRADICTORY_EVIDENCE", from: h.id, to: contra || "UNKNOWN", evidence: contra ? "listed observation" : "UNKNOWN", epistemic: h.epistemic });
+      edges.push({ type: "HYPOTHESIS_TO_FALSIFICATION_TEST", from: h.id, to: h.falsification_test || "UNKNOWN", evidence: h.falsification_test ? "stated test" : "UNKNOWN", epistemic: "SPECULATIVE" });
+    });
+    return edges;
+  }
+
+  function locationOf(lat, lng, crs) {
+    const requested = crs == null || crs === "" ? "EPSG:4326" : String(crs);
+    const latitude = finiteMa(lat);
+    const longitude = finiteMa(lng);
+    if (requested !== "EPSG:4326") {
+      return { latitude, longitude, crs: null, coordinate_error: "UNSUPPORTED_CRS" };
+    }
+    if (latitude == null || longitude == null || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+      return { latitude, longitude, crs: null, coordinate_error: "INVALID_COORDINATE" };
+    }
+    return { latitude, longitude, crs: "EPSG:4326", coordinate_error: null };
+  }
+
+  function buildEvidenceCard(input) {
+    const src = input || {};
+    const location = locationOf(src.lat, src.lng, src.crs);
+    const mode = String(src.mode || (src.resolution && src.resolution.mode) || "AUTO").toUpperCase();
+    const raw = [];
+    const resolution = src.resolution || {};
+    if (resolution.mode === "CONTRAST" || resolution.jmg || resolution.macrostrat) {
+      if (resolution.jmg) raw.push(resolution.jmg);
+      if (resolution.macrostrat) raw.push(resolution.macrostrat);
+    } else if (resolution.primary) {
+      raw.push(resolution.primary);
+    }
+    if (Array.isArray(src.sources)) raw.push.apply(raw, src.sources);
+    let confidentialExcluded = false;
+    const sources = raw.filter(Boolean).map((row) => {
+      const card = sourceCard(row);
+      if (card.confidential_excluded) confidentialExcluded = true;
+      return card;
+    });
+    const coordOk = location.coordinate_error == null;
+    const caseId = coordOk ? caseForPoint(location.latitude, location.longitude) : null;
+    const hypotheses = hypothesesForCase(caseId);
+    const ageRows = [];
+    sources.forEach((s) => {
+      ageRows.push({
+        label: s.unit_name || s.institution,
+        source: s.institution,
+        basis: s.age_basis || "UNKNOWN",
+        epistemic: s.epistemic,
+        age_young_ma: s.age_young_ma,
+        age_old_ma: s.age_old_ma,
+      });
+    });
+    if (caseId === "mount-kinabalu") {
+      ageRows.push({
+        label: "Mount Kinabalu pluton U-Pb",
+        source: "Cottam et al. 2010 and 2013",
+        basis: "published_upb",
+        epistemic: "OBSERVED",
+        age_young_ma: 7.22,
+        age_old_ma: 7.85,
+      });
+    }
+    const competing = keepCompetingAges(ageRows);
+    const numeric = sources.filter((s) => s.age_young_ma != null && s.age_old_ma != null);
+    let parkMa = null;
+    let parkLabel = "Age interval UNKNOWN — time bar not moved.";
+    if (numeric.length === 1) {
+      parkMa = Math.min(numeric[0].age_young_ma, numeric[0].age_old_ma);
+      parkLabel = "Younger bound of the " + numeric[0].institution + " map-unit interval. Not the geography of this bedrock polygon. Model ZAHIROVIC2022, mantle frame, DER.";
+    } else if (numeric.length > 1) {
+      parkLabel = "Competing numeric map ages were not averaged. Time bar not moved.";
+    }
+    const missing = [];
+    sources.forEach((s) => {
+      (s.missing_provenance || []).forEach((m) => {
+        if (missing.indexOf(m) < 0) missing.push(m);
+      });
+    });
+    const contrast = resolution.contrast_relation || null;
+    return {
+      contract: EVIDENCE_CARD_VERSION,
+      location,
+      mode,
+      sources,
+      contrast_relation: contrast,
+      crowned_source: null,
+      uncertainty: {
+        spatial_resolution: sources.map((s) => s.scale).filter(Boolean),
+        age_uncertainty: numeric.length > 1 ? "competing intervals kept; not averaged" : (numeric.length === 0 ? "no numeric age on the map unit" : "single map-unit interval; not an event date"),
+        classification_uncertainty: contrast,
+        source_disagreement: contrast,
+        missing_provenance: missing,
+      },
+      competing_ages: competing,
+      case_id: caseId,
+      hypotheses,
+      relationships: relationshipsFor(sources, hypotheses, caseId),
+      time_link: {
+        model: "ZAHIROVIC2022",
+        reference_frame: "mantle (anchor plate 0)",
+        reconstruction_age_ma: parkMa,
+        park_ma: parkMa,
+        published_event_park_ma: caseId === "mount-kinabalu" ? 7.22 : null,
+        paleogeography_of_polygon: false,
+        epistemic: "DERIVED",
+        label: parkLabel,
+      },
+      geox: {
+        runtime: "NOT_CALLED",
+        access: "NOT_INVOKED_FROM_BROWSER",
+        tools_named_not_invoked: ["geox_map", "geox_spatial", "geox_deep_time", "geox_basin", "geox_model", "geox_claim"],
+        computes: false,
+        adjudicates: false,
+      },
+      scientific_guards: scientificGuards(),
+      confidential_excluded: confidentialExcluded,
+    };
+  }
+
   function createResolver(options) {
     const opts = options || {};
     const fetchFn = opts.fetchFn || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
@@ -475,6 +854,7 @@
           age_basis: norm.age_basis,
           age_period: norm.period,
           age_display: ageDisplay,
+          ...jmgAgeFields(norm),
           lithology_display: a.GLS || "UNKNOWN",
           normalization_status: "LIVE_RAW_MYGEMS",
           geological_review_status: "LIVE_MYGEMS_UNREVIEWED",
@@ -650,7 +1030,9 @@
             lithology_original: p.lithology_original || null,
             description_original: p.description_original || null,
             unit_name_display: p.unit_name_display || p.formation_original || p.unit_name_original || "Unnamed JMG unit",
+            age_basis: p.age_basis || null,
             age_display: p.age_display || p.age_original || "UNKNOWN",
+            ...(p.age_basis === "numeric_ma" ? jmgAgeFields(p) : { age_young_ma: null, age_old_ma: null }),
             lithology_display: p.lithology_display || p.lithology_original || "UNKNOWN",
             normalization_status: p.normalization_status || "CANDIDATE_HOLD_PENDING_ARIF",
             geological_review_status: p.geological_review_status || "HOLD_PENDING_ARIF",
@@ -757,8 +1139,11 @@
         }
 
         const u = mapData[0];
-        const tAge = u.t_int_age != null ? u.t_int_age : u.t_age;
-        const bAge = u.b_int_age != null ? u.b_int_age : u.b_age;
+        const ages = macrostratAgeFields(u);
+        const intervalName = u.best_int_name || u.t_int_name || "";
+        const ageText = ages.age_basis === "numeric_ma"
+          ? `${ages.age_young_ma} – ${ages.age_old_ma} Ma${intervalName ? " · " + intervalName : ""}`
+          : (intervalName || "age interval incomplete — not stored as Ma");
         const refStr = refs[u.source_id] ? String(refs[u.source_id]) : "";
         const { flags, details } = evaluateMacrostratFlags(lat, lng, u);
         const commentWithheld = flags.includes("COMMENT_REGION_MISMATCH");
@@ -767,6 +1152,7 @@
           status: "RESOLVED",
           source: "Macrostrat",
           endpoint: mapUrl,
+          source_url: mapUrl,
           units_endpoint: unitsUrl,
           data_version: dataVersion,
           retrieved_utc: retrievedUtc,
@@ -780,7 +1166,10 @@
           flags,
           flag_details: details,
           unit_name: u.name || "Unnamed unit",
-          age_text: `${tAge} – ${bAge} Ma${u.best_int_name || u.t_int_name ? " · " + (u.best_int_name || u.t_int_name) : ""}`,
+          age_basis: ages.age_basis,
+          age_young_ma: ages.age_young_ma,
+          age_old_ma: ages.age_old_ma,
+          age_text: ageText,
           lith: u.lith || "lithology not recorded",
           descrip: u.descrip || "",
           // Never surface mismatched comment text as a local basin label
@@ -877,6 +1266,13 @@
       detectMalaysiaJurisdiction,
       evaluateMacrostratFlags,
       classifyContrast,
+      buildEvidenceCard,
+      ageOverlap,
+      keepCompetingAges,
+      scientificGuards,
+      caseForPoint,
+      macrostratAgeFields,
+      jmgAgeFields,
       clearCache: () => msCache.clear(),
     };
   }
@@ -897,5 +1293,13 @@
     evaluateMacrostratFlags,
     classifyContrast,
     pointInGeometry,
+    EVIDENCE_CARD_VERSION,
+    buildEvidenceCard,
+    ageOverlap,
+    keepCompetingAges,
+    scientificGuards,
+    caseForPoint,
+    macrostratAgeFields,
+    jmgAgeFields,
   };
 });

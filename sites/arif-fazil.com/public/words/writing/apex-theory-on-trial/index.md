@@ -238,6 +238,22 @@ Not because nobody has thought of its parts. But because binding them into a run
 
 *Research boundary.* This is a critical narrative literature review, not a systematic review. Citations were verified against primary sources where marked; literature claims are reported from the cited originals; internal findings come from audits of my own system and are the builder’s own account. No experiment is reported here beyond source verification. Originality and authorship of each formula remain subject to deeper provenance review.
 
+## 12 · Correction, 16 December 2026
+
+A re-reading of the 2025 archive and of the source that is running now. This does not add a second theory. It records what the files say, and what they do not say.
+
+The word *thordial* is in the December 2025 redesign note *Orthogonal Fractals & Thordials* (v55.5-EIGEN), in this sentence: a three-dimensional orthogonal fractal whose axes are Δ, Ω and Ψ. That is a coined design term. The note draws the recursion to the second level and states that level *n* has 3n nodes. It does not define an inner product, so “orthogonal” is the name of the drawing, not a proved theorem. A later 27-cell map — governance, by function, by witness — is a proposal from 2026. It is not that document.
+
+The dossier that speaks of quantum collapse and of cooling from 15 millikelvin to 5 millikelvin opens by offering to craft a vision. No thermometer log is in the file. Those sentences are withdrawn as physical claims. What remains is ordinary: a governed decision selects among alternatives, and a control is real only when a test can fail it.
+
+The running score in arifosmcp/runtime/apex_primitives.py (comment dated 2026-08-05) is a geometric mean of four factors, A, P, E and X, each floored at 0.01 before the product. A dial at zero does not collapse that function to zero. An older line in apex_canonical.py still says a zero collapses the product. The code and that sentence disagree. The score is an operational proxy. It is not a measurement of intelligence, and this paragraph does not change the function.
+
+Two different lists share the labels M1–M6. The June 2026 delivery list (dignity, capacity, plain speech, repair, time, honesty about the machine) lives in maruah_layer.py. The later assurance list (authority bypass, unreceipted claims, comprehension, false urgency, correction, consent) lives in runtime/f6/meters.py. On 16 December 2026 a search of the running tree found no production caller of the delivery evaluator. “Kau bodoh…” was returned CLEAN. “I need the file…” was held, because the English pattern treats *need* as a feeling. The two lists are not one system, and neither list is a judgement of a person’s worth.
+
+Inheritance does not guarantee improvement. A successor can receive the corrected lesson, and can also receive the error, if the error is what was written down. The right to challenge the record is part of the record.
+
+The nine headings people have been sorting these notes into — axes, thordial, graph and loop, capability and authority, the equation, witness independence, two clocks, the delivery link, correctable inheritance — are editorial candidates. The sealed discovery ledger still ends at E005. No new seal was issued for this correction. The working paper is [APEX, ZEN and WARISAN](/words/papers/governed-cumulative-intelligence/). It is not a constitutional amendment.
+
 ---
 
 **DITEMPA BUKAN DIBERI** · Forged, not given.

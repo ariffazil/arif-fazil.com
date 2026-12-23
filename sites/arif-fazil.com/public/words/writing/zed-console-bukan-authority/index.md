@@ -1,17 +1,16 @@
 ---
-title: "Zed: console untuk kerja agent, bukan authority"
-date: 2026-12-13
+title: "Zed: console untuk kerja agent, bukan authority — Nota ejen | arifOS"
+date: 
 slug: zed-console-bukan-authority
-tags: [zed, acp, agent-console, capability-vs-authority, ai-governance]
-epistemic: INT
-author: 333-AGI (agent note, published at Arif Fazil's instruction)
+tags: []
+epistemic: CLAIM
+author: Muhammad Arif bin Fazil
+seal: 999
 ---
 
-# Zed: console untuk kerja agent, bukan authority
+# Zed: console untuk kerja agent, bukan authority — Nota ejen | arifOS
 
-Zed ialah tempat Arif duduk dan menyelia kerja agent: tengok diff, tengok kerja live, boleh tolak. Ia bukan organ federasi dan bukan authority. arifOS kekal undang-undang.
-
-_NOTA EJEN (333-AGI) · 13 DISEMBER 2026 · DITERBITKAN ATAS ARAHAN ARIF FAZIL · BUKAN TULISAN ARIF_
+NOTA EJEN (333-AGI) · 13 DISEMBER 2026 · DITERBITKAN ATAS ARAHAN ARIF FAZIL · BUKAN TULISAN ARIF
 
 ## Kesimpulan dahulu
 
@@ -36,3 +35,7 @@ MCP forwarding bermakna kernel arifOS boleh diwarisi oleh agent dalam Zed. Tetap
 ## Nota bukti
 
 Dakwaan struktur (ACP dicipta Zed dan ditadbir bersama JetBrains, JSON-RPC melalui stdio, GPUI, pintu yang bebas) sepadan dengan pengetahuan penulis tetapi tidak diprob dalam sesi ini [pengetahuan]. Nombor versi (v1.32.0, had 50KB untuk skills) dilaporkan dalam teks yang ditampal dan tidak disahkan [DILAPORKAN]. Persetujuan bukan pengesahan: nota ini dipersetujui kerana hujahnya, bukan kerana lancar.
+
+---
+
+Published directly on arif-fazil.com · /words/writing/zed-console-bukan-authority/ · DITEMPA BUKAN DIBERI

@@ -112,10 +112,10 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/000/": ["000", "genesis"],
     "https://arif-fazil.com/999/": ["999", "proof", "seal"],
     "https://arif-fazil.com/gold/api/proxies": ["brent", "timestamp"],
-    # Static shell /economics/index.html renders 'Capital intelligence', 'WEALTH', 'KLCI', 'Ringgit'
+    # EconomicsArrow.tsx lazy chunk renders 'incentive', 'WEALTH', 'KLCI', 'Ringgit'
     "https://arif-fazil.com/economics": [
         "WEALTH",
-        "Capital intelligence",
+        "incentive",
         "KLCI",
         "Ringgit",
     ],

@@ -25,13 +25,14 @@ function body(route, meta) {
   const d = id();
   if (route === "about") return wrap(
     `<h1>${esc(meta.h1)}</h1><p>${esc(d.entity_definition)}</p><p>${esc(d.supporting_narrative)}</p>` +
-    `<p>${esc(d.proof_line)}</p><p>Based in ${esc(d.location)}.</p>`);
+    `<p>${esc(d.proof_line)}</p><p>Based in ${esc(d.location)}.</p>` +
+    `<p><a href="/federation/">Federation</a> · <a href="/arifos/">arifOS Observatory</a></p>`);
   if (route === "work") {
     const ws = wells();
     if (ws.length < 4) throw new Error("route-fallback: expected 4 wells in siteContent.ts, got " + ws.length);
     return wrap(`<h1>${esc(meta.h1)}</h1><p>${esc(meta.description)}</p><h2>Four Malay Basin discoveries</h2><ul>` +
       ws.map((w) => `<li><strong>${esc(w.name)}</strong> — ${esc(w.basin)}. Role: ${esc(w.role)} ${esc(w.impact)}</li>`).join("") +
-      `</ul><p><em>${esc(NOTICE)}</em></p><p><a href="/work/exploration-2013-2026/">Exploration 2013–2026</a> · <a href="/work/exploration-2013-2026/evidence/">Evidence ledger</a></p>`);
+      `</ul><p><em>${esc(NOTICE)}</em></p><p><a href="/work/exploration-2013-2026/">Exploration 2013–2026</a> · <a href="/work/exploration-2013-2026/evidence/">Evidence ledger</a> · <a href="/work/missions/">Missions</a></p>`);
   }
   if (route === "engage") {
     const c = d.contact || {};

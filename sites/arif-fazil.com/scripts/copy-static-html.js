@@ -206,6 +206,8 @@ function stampRouteShell(spaHtml, route) {
       `<p>${escapeHtml(meta.description)}</p>` +
       `<p><a href="/" style="color:#E4572E;">Home</a> · <a href="/work/" style="color:#E4572E;">Work</a> · <a href="/institution/" style="color:#E4572E;">Briefing</a></p>` +
       `</main>`;
+  // Strip homepage <noscript> fallback so stamped routes never expose two <h1> nodes when JS is disabled.
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
   html = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
   return html;
 }

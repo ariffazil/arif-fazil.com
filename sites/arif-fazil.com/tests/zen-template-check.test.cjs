@@ -143,12 +143,15 @@ test('6. valid scoped tree with --json passes and emits complete coverage schema
     const res = runCheck(['--registry', reg, '--strict-required', '--json', dir]);
     assert.equal(res.status, 0, `expected exit 0, got ${res.status}\nstdout: ${res.stdout}\nstderr: ${res.stderr}`);
     const payload = JSON.parse(res.stdout);
-    for (const key of ['expected', 'discovered', 'inspected', 'passed', 'failed', 'exempt', 'missing', 'unclassified', 'coverage', 'artifact_hash', 'source_commit']) {
+    for (const key of ['expected', 'discovered', 'inspected', 'passed', 'required_passed', 'additional_passed', 'failed', 'exempt', 'missing', 'unclassified', 'coverage', 'artifact_hash', 'source_commit']) {
       assert.ok(key in payload, `missing key ${key} in coverage JSON`);
     }
     assert.equal(payload.expected, 2);
+    assert.equal(payload.required_passed, 2);
+    assert.equal(payload.additional_passed, 0);
     assert.equal(payload.inspected, 2);
     assert.equal(payload.passed, 2);
+    assert.ok(payload.coverage <= 1, `coverage must not exceed 1, got ${payload.coverage}`);
     assert.equal(payload.failed, 0);
     assert.equal(payload.missing.length, 0);
     assert.ok(payload.artifact_hash && payload.artifact_hash.length === 64);

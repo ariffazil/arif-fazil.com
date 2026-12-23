@@ -83,7 +83,7 @@ TRUTH_MARKERS: dict[str, list[str]] = {
         "uncertain Earth data",
         # 2026-12-16 ORTHOGONAL ZEN homepage (F13 order; deployed zen-home.html)
         "Reality above",
-        "Civilization Clock",
+        "Physical time",
     ],
     "https://arif-fazil.com/human": [
         "does not grant authority",
@@ -112,11 +112,10 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/000/": ["000", "genesis"],
     "https://arif-fazil.com/999/": ["999", "proof", "seal"],
     "https://arif-fazil.com/gold/api/proxies": ["brent", "timestamp"],
-    # 2026-11-15: EconomicsArrow.tsx renders 'incentive' ('Everything is an incentive.'),
-    # 'PETRONAS', 'Brent', 'KLCI', and 'WEALTH' (not standalone 'capital').
+    # Static shell /economics/index.html renders 'Capital intelligence', 'WEALTH', 'KLCI', 'Ringgit'
     "https://arif-fazil.com/economics": [
         "WEALTH",
-        "incentive",
+        "Capital intelligence",
         "KLCI",
         "Ringgit",
     ],

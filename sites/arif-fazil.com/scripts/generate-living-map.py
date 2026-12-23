@@ -1,9 +1,44 @@
 #!/usr/bin/env python3
+import html
 import json
-
+import re
 from pathlib import Path
 
-MAP_HTML_PATH = str(Path(__file__).resolve().parents[1] / 'public' / 'map' / 'index.html')
+SITE_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[3]
+MAP_HTML_PATH = str(SITE_ROOT / 'public' / 'map' / 'index.html')
+
+_surfaces_candidates = [REPO_ROOT / 'surfaces.json', SITE_ROOT / 'public' / 'surfaces.json']
+_surfaces_path = next((p for p in _surfaces_candidates if p.exists()), None)
+_live_routes = []
+if _surfaces_path:
+    _data = json.loads(_surfaces_path.read_text(encoding='utf-8'))
+    _seen = set()
+    for _s in _data.get('surfaces', []):
+        _p = str(_s.get('path') or '').strip()
+        if not _p or _s.get('status') != 'live' or _s.get('clickable') is False:
+            continue
+        if re.search(r'[:<>{}]', _p):
+            continue
+        if _p in _seen:
+            continue
+        _seen.add(_p)
+        _title = str(_s.get('title') or _s.get('description') or '').strip()
+        _live_routes.append((_p, _title))
+    _live_routes.sort(key=lambda x: x[0])
+
+_static_links_html = '\n        '.join(
+    f'<li><a href="{html.escape(p, quote=True)}"><code>{html.escape(p)}</code></a>'
+    + (f' <span style="color:var(--fg-subtle)">— {html.escape(t[:64])}</span>' if t else '')
+    + '</li>'
+    for p, t in _live_routes
+)
+STATIC_INDEX_BLOCK = f'''<details class="static-index">
+      <summary>Static Crawlable Route Directory ({len(_live_routes)} live routes — no-JS index)</summary>
+      <ul>
+        {_static_links_html}
+      </ul>
+    </details>'''
 
 html_content = '''<!DOCTYPE html>
 <html lang="en" data-surface="map" class="dark" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
@@ -485,10 +520,15 @@ a:hover { color: var(--yellow); }
   color: var(--fg-subtle);
 }
 html, body { max-width: 100%; overflow-x: hidden; }
+.static-index { margin-top: 1rem; border: 1px solid var(--border); border-radius: 4px; padding: 0.75rem 1rem; background: var(--bg-panel); }
+.static-index summary { cursor: pointer; font-family: var(--mono); font-size: 0.75rem; color: var(--fg-muted); }
+.static-index ul { margin-top: 0.75rem; columns: 2; column-gap: 1.5rem; list-style: none; font-family: var(--mono); font-size: 0.72rem; line-height: 1.8; }
+.static-index li { break-inside: avoid; overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   .surface-card { grid-template-columns: 1fr !important; gap: 6px; }
   .path, .path code, .title { overflow-wrap: anywhere; word-break: break-word; }
   .triad-grid, .strata-grid { grid-template-columns: 1fr !important; }
+  .static-index ul { columns: 1; }
   .wrap, main { padding-left: 12px !important; padding-right: 12px !important; }
 }
 </style>
@@ -849,6 +889,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
       </h3>
       <div id="gone-surfaces"></div>
     </div>
+
+    <!-- STATIC CRAWLABLE ROUTE DIRECTORY (NO-JS INDEX) -->
+    ''' + STATIC_INDEX_BLOCK + '''
   </section>
 
 </main>

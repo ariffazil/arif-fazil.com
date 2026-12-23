@@ -157,8 +157,8 @@ async function main() {
   const results = [];
   const dtiResults = [];
   for (const s of surfaces) {
-    if (s.type === "dynamic_page") {
-      console.log(`  SKIP (dynamic): ${s.path} — needs real params`);
+    if (s.type === "dynamic_page" || s.type === "pattern" || s.type === "redirect_pattern" || s.clickable === false || /[:<>{}]/.test(String(s.path || ""))) {
+      console.log(`  SKIP (pattern/dynamic): ${s.path} — non-clickable template`);
       continue;
     }
     const url = buildTestUrl(s.path);

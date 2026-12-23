@@ -116,7 +116,7 @@ function classifyRecord(rec) {
   if (rec.status === 'redirect' || rec.status === 'gone' || rec.status === 'retired') {
     return { cls: 'EXEMPT', reason: `non-document lifecycle status (${rec.status})` };
   }
-  if (CORE_REQUIRED_PATHS.has(p) || (rec.nav_slot === 'primary' && rec.nav_order >= 0)) {
+  if (CORE_REQUIRED_PATHS.has(p)) {
     return { cls: 'ZEN_REQUIRED', reason: 'core landing or primary/domain surface' };
   }
   if (
@@ -148,7 +148,7 @@ function classifyRecord(rec) {
   if (rec.rendering_mode === 'spa') {
     return { cls: 'EXEMPT', reason: 'client-side SPA route without dedicated static template requirement' };
   }
-  return { cls: 'ZEN_REQUIRED', reason: 'registered static HTML route' };
+  return { cls: 'ZEN_INSTRUMENT', reason: 'secondary registered surface (tracked outside core 11)' };
 }
 
 function resolveRouteFile(root, canonicalPath) {

@@ -122,7 +122,7 @@ export default function Navbar() {
 
         {/* Desktop Primary Nav (8 canonical items) */}
         <nav className="hidden items-center gap-3.5 lg:gap-5 md:flex" aria-label="Primary">
-          {primaryNav.map((l) => (
+          {primaryNav.filter((l) => l.href !== '/').map((l) => (
             <NavItemLink key={l.href + l.label} item={l} />
           ))}
         </nav>
@@ -173,7 +173,7 @@ export default function Navbar() {
             </div>
 
             <nav className="mt-8 flex flex-col gap-4" aria-label="Primary mobile">
-              {primaryNav.map((l, i) => (
+              {primaryNav.filter((l) => l.href !== '/').map((l, i) => (
                 <motion.div
                   key={l.href + l.label}
                   initial={{ opacity: 0, y: 10 }}

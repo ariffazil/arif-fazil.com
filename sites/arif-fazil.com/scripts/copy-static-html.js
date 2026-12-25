@@ -86,13 +86,13 @@ const ROUTE_META = {
   },
   "work/exploration-2013-2026": {
     title: "Exploration 2013–2026 — Arif Fazil",
-    description: "Thirteen years of exploration geoscience on Malaysian basins, evidence-tagged. Malay Basin and Sabah — flagged work, uncertainty discipline, and what was proven.",
+    description: "Lebah Emas-1 (2025): wildcat discovery, Block PM6/12, offshore Peninsular Malaysia. Source: PETRONAS Activity Outlook 2026-2028, page 35. Role and interval count are labeled personal record.",
     path: "/work/exploration-2013-2026/",
     h1: "Arif Fazil — Subsurface · Systems · Intelligence",
   },
   "work/exploration-2013-2026/evidence": {
     title: "Exploration Portfolio — Evidence Ledger",
-    description: "Every claim in the exploration portfolio, tagged by truth class and publication class. Includes what was deliberately withheld, and why.",
+    description: "Claims for Lebah Emas-1 split public record (PETRONAS Activity Outlook 2026-2028, page 35) from personal record. Commercial farm-out completion is withheld as unknown.",
     path: "/work/exploration-2013-2026/evidence/",
     h1: "Evidence Ledger",
   },

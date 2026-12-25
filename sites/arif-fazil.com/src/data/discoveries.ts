@@ -56,16 +56,16 @@ export const discoveries: Discovery[] = [
     title: 'LEBAH EMAS‑1',
     category: 'wells',
     categoryLabel: 'Discoveries & Exploration Wells',
-    role: 'Prospect Framing & Discovery Evaluation',
+    role: 'Prospect-to-well lead · personal record',
     year: '2025',
-    location: 'Central Malay Basin',
-    summary: 'Frontier wildcat exploration well targeting Group H, I, and J sandstone reservoirs in the structurally complex central Malay Basin. Successfully proved a working petroleum system in the margin play, encountering 11 hydrocarbon-bearing intervals and opening a new hinge play fairway.',
+    location: 'Block PM6/12 · offshore Peninsular Malaysia',
+    summary: 'PUBLIC RECORD. Wildcat discovery, Block PM6/12, offshore Peninsular Malaysia, drilled May-June 2025. PETRONAS Activity Outlook 2026-2028, page 35, records a new geological play near the mature Duyong field and a comparison with structures in Vietnam. It publishes no reservoir count. PERSONAL RECORD. Working count of eleven hydrocarbon-bearing intervals, not upgraded here to verified reservoirs. Commerciality and any farm-out completion are unknown.',
     evidence: [
-      '11 hydrocarbon-bearing intervals logged across Group H, I, and J sandstone targets (gas and oil)',
-      'Opened a new hinge fault play fairway in the central Malay Basin',
-      'Acreage subsequently included in commercial farm-out arrangements'
+      'PETRONAS Activity Outlook 2026-2028, printed page 35: wildcat, Block PM6/12, May-June 2025, new play near Duyong, Vietnam analogue',
+      'Personal record: eleven hydrocarbon-bearing intervals. Not in the PETRONAS page. Not upgraded to verified reservoirs',
+      'Proposed 2026 participation in the PM6/12 PSC: completion unknown. Not claimed as a completed farm-out'
     ],
-    limits: 'Full technical pack and internal ranking withheld.',
+    limits: 'No seismic, coordinates, volumes, or internal ranking. Role is a personal record.',
     link: 'https://geox.arif-fazil.com',
     linkLabel: 'Explore GEOX →'
   },

@@ -39,8 +39,8 @@ const FACTS: Fact[] = [
   {
     id: 'F-03',
     claim:
-      'LEBAH EMAS-1, 2025, logged 11 hydrocarbon-bearing intervals and opened a new hinge-play fairway in the Central Malay Basin. The record tags the decision lineage, the evidence, and the uncertainty that remained at the time of the call.',
-    number: '11 intervals',
+      'LEBAH EMAS-1 (2025) is a wildcat discovery in Block PM6/12, offshore Peninsular Malaysia, drilled May-June 2025. PETRONAS Activity Outlook 2026-2028, page 35, records a new geological play near the mature Duyong field and a comparison with structures in Vietnam. Role and the working interval count are a personal record, not in that publication.',
+    number: '1 discovery',
     date: '2025',
     source: '/work',
     sourceLabel: 'wells & evidence',

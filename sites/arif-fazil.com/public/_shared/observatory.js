@@ -33,6 +33,12 @@
   // instead of displaying a stale public-state. 300 s = 5 min matches arifFlow
   // TTL per AAA-ZEN-ALIGNMENT §E.
   const OBSERVATORY_FRESHNESS_WINDOW_MS = 300000;
+  // 2026-12-16 FI-002: the publisher cron is */30 (crontab emit_observatory_snapshot), not 5 min.
+  // Stale banner = 30 min cadence + 5 min grace. At 360 s, on-schedule signed data was labelled
+  // STALE ~80% of the time. The 300 s public-state window above is deliberately left alone: the
+  // renderer maps the signed observatory.v1 snapshot with fewer gaps (7 vs 23 'unavailable').
+  // Guard: forge_work/proposals/claude-code-kvm8/zen-revamp-20261216/observatory-ttl-fix/
+  const SNAPSHOT_STALE_AFTER_MS = 2100000;
   const UNAVAILABLE = 'unavailable';
   // Stable canonical organ IDs — used to normalize any alias passed in by
   // upstream schemas or renderers, so DOM data-organ attributes never drift.
@@ -1471,8 +1477,8 @@
     if (!data || !data.observed_at) return 'unknown';
     const timestamp = new Date(data.observed_at).getTime();
     if (!Number.isFinite(timestamp)) return 'unknown';
-    // Cron publishes every 5m (300s); 360s TTL = 5m cadence + 60s grace, still fails closed if cron misses.
-    return Date.now() - timestamp < 360000 ? 'fresh' : 'stale';
+    // Cron publishes every 30m; see SNAPSHOT_STALE_AFTER_MS. Still fails closed if cron misses a run.
+    return Date.now() - timestamp < SNAPSHOT_STALE_AFTER_MS ? 'fresh' : 'stale';
   };
   function renderSelfCheck(data) {
     const measured = Boolean(data);

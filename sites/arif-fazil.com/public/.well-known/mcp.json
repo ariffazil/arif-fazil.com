@@ -1,12 +1,21 @@
 {
-  "$schema": "https://modelcontextprotocol.io/schemas/mcp-manifest.json",
-  "name": "arif-fazil.com MCP",
-  "description": "Canonical MCP gateway for the arifOS federation. Public callers remain OBSERVE_ONLY; tool definitions are retrieved dynamically from the live server.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.arif-fazil/arifos-mcp",
+  "version": "2026.12.27",
+  "title": "arifOS Canonical Governance MCP Gateway",
+  "description": "Canonical MCP gateway for the arifOS federation. Public callers remain OBSERVE_ONLY; tool definitions are retrieved dynamically from the live server via tools/list.",
+  "websiteUrl": "https://arif-fazil.com/arifos/",
   "homepage": "https://arif-fazil.com",
   "author": {
     "name": "Muhammad Arif bin Fazil",
     "url": "https://arif-fazil.com"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.arif-fazil.com/mcp"
+    }
+  ],
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://mcp.arif-fazil.com/mcp"
@@ -22,7 +31,7 @@
   "canonical_endpoint": "https://mcp.arif-fazil.com/mcp",
   "discovery_chain": [
     "https://arif-fazil.com/.well-known/mcp/server.json -> 301 -> https://mcp.arif-fazil.com/.well-known/mcp/server.json -> 200",
-    "Per MCP 2025-11-25, .well-known/mcp/server.json is the canonical server discovery path."
+    "SEP-2127 server card at /.well-known/mcp.json; canonical server card at /.well-known/mcp/server.json."
   ],
   "protocol_version": "2025-11-25",
   "supported_protocols": [
@@ -30,5 +39,5 @@
     "2025-06-18",
     "2025-03-26"
   ],
-  "note": "Do not cache a fixed tool count; query MCP tools/list or https://mcp.arif-fazil.com/tools.json for current runtime tools."
+  "note": "Per SEP-2127, static cards do not cache fixed tool counts; query MCP tools/list or https://mcp.arif-fazil.com/tools.json for current runtime tools."
 }

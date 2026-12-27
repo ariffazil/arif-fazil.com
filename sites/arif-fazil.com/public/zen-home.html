@@ -25,6 +25,11 @@
 <link rel="alternate" type="application/rss+xml" title="Tulisan peribadi — Arif Fazil" href="/feed.xml">
 <link rel="ard" type="application/json" href="/.well-known/ard.json">
 <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json">
+<link rel="agent-card" type="application/json" href="/.well-known/agent-card.json">
+<link rel="mcp" type="application/json" href="/.well-known/mcp.json">
+<link rel="a2ui" type="application/json" href="/.well-known/a2ui.json">
+<link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
+<link rel="describedby" type="application/did+json" href="/.well-known/did.json">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='34' y='8' width='32' height='84' rx='3' fill='%23E63946'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,7 +380,6 @@
         <div class="platforms" aria-label="External profiles">
           <a href="https://github.com/ariffazil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://huggingface.co/ariffazil" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
-          <a href="/engage/">Engage →</a>
         </div>
       </div>
 
@@ -955,5 +959,20 @@
 })();
 </script>
 <script src="/_shared/webmcp/arifos-webmcp-adapter.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.arifosWebMCP || typeof window.arifosWebMCP.registerTools !== 'function') return;
+  var fetchJson = function (url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); };
+  var fetchText = function (url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); };
+  window.arifosWebMCP.registerTools([
+    { name: 'verify_did', description: 'W3C DID document for did:web:arif-fazil.com', readonly: true, execute: function () { return fetchJson('/.well-known/did.json'); } },
+    { name: 'get_floors', description: 'arifOS constitutional floor definitions (F1-F13)', readonly: true, execute: function () { return fetchJson('/floors.json'); } },
+    { name: 'get_missions', description: 'Six-mission human cockpit catalog', readonly: true, execute: function () { return fetchJson('/missions.json'); } },
+    { name: 'get_llms_overview', description: 'Curated site map for AI agents (llms.txt)', readonly: true, execute: function () { return fetchText('/llms.txt'); } },
+    { name: 'get_vault_verify', description: 'VAULT999 live chain proof', readonly: true, execute: function () { return fetchJson('/999/verify'); } },
+    { name: 'get_a2ui_catalogs', description: 'Declarative A2UI v1 component catalog discovery index', readonly: true, execute: function () { return fetchJson('/.well-known/a2ui.json'); } }
+  ]);
+});
+</script>
 </body>
 </html>

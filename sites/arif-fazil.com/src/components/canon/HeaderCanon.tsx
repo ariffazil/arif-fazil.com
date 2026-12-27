@@ -5,7 +5,7 @@
  * never hand-edit nav lists).
  */
 import { brand, machineNav, primaryNav } from '@/data/navCanon';
-import { RING_ACCENTS, type ShellRing } from '@/shells/ringTokens';
+import { type ShellRing } from '@/shells/ringTokens';
 
 export interface HeaderCanonProps {
   ring?: ShellRing;
@@ -19,12 +19,11 @@ function mytClock(): string {
   return `${t} MYT`;
 }
 
-export function HeaderCanon({ ring }: HeaderCanonProps) {
-  const ra = ring ? RING_ACCENTS[ring] : undefined;
+export function HeaderCanon({ ring: _ring }: HeaderCanonProps) {
   return (
     <header className="atlas-header">
       <a className="atlas-brand" href={brand.href}>
-        <span className="brand-dot">▞</span> {brand.label}
+        <span className="brand-dot">Ψ</span> {brand.label}
       </a>
       <nav className="atlas-nav" aria-label="Primary">
         {primaryNav.filter((item) => item.href !== '/').map((item) => (
@@ -33,17 +32,12 @@ export function HeaderCanon({ ring }: HeaderCanonProps) {
           </a>
         ))}
       </nav>
-      {ra && (
-        <span className="atlas-ringpill">
-          <span className="pill-dot" /> {ra.label}
-        </span>
-      )}
       {/* M2 federation switcher — human cross-domain movement. Data:
           navCanon.machineNav (generated, external organ hosts only). Native
           <details>: keyboard/screen-reader operable, zero JS, no hover-only. */}
       <details className="atlas-fed">
-        <summary aria-label="Federation domain switcher">
-          <span className="fed-dot" /> FED
+        <summary aria-label="More sites and organs">
+          MORE ▾
         </summary>
         <div className="atlas-fed-menu">
           {machineNav

@@ -204,13 +204,14 @@ Ditempa Bukan Diberi — forged, not given.
 
 ## Human Navigation
 Brand: ARIF FAZIL
-Primary hubs:
+Primary hubs (5-slot canonical nav):
 - Earth: https://arif-fazil.com/earth/
-- Work: https://arif-fazil.com/work/
-- Orchestration: https://arif-fazil.com/orchestration
-- Words: https://arif-fazil.com/words/
 - World: https://arif-fazil.com/world/
+- Words: https://arif-fazil.com/words/
+- Work: https://arif-fazil.com/work/
 - About: https://arif-fazil.com/about
+Secondary CTA:
+- Engage: https://arif-fazil.com/engage/
 
 ## Start Here
 - [About](https://arif-fazil.com/about): Who Arif Fazil is — 13 years of exploration geoscience on Malaysian basins and governed AI systems.
@@ -233,10 +234,18 @@ Primary hubs:
 - [Identity](https://arif-fazil.com/.well-known/identity.json): Person record + DID (${id.did}).
 
 ## Agent connection
+- [Markdown negotiation](https://arif-fazil.com/): Send \`Accept: text/markdown\` on \`/\` for \`/index.md\`
 - [MCP endpoint](${id.mcp.endpoint}) (Streamable HTTP, MCP protocol ${id.mcp.protocol_version})
 - [MCP server card](${id.mcp.server_card})
 - [MCP tool schema](${id.mcp.tools_schema}) (authoritative live tool list; do not cache fixed counts)
-- [MCP declaration](https://arif-fazil.com/.well-known/mcp.json)
+- [MCP SEP-2127 card](https://arif-fazil.com/.well-known/mcp.json)
+- [A2A v1.0 agent card](https://arif-fazil.com/.well-known/agent-card.json) (gateway: ${id.a2a.gateway_agent_card})
+- [A2UI v1 catalogs](https://arif-fazil.com/.well-known/a2ui.json) (declarative JSON only; zero executable code)
+- [WebMCP manifest](https://arif-fazil.com/.well-known/webmcp.json) (read-only; \`document.modelContext\` / polyfill)
+- [W3C DID](https://arif-fazil.com/.well-known/did.json) (\`${id.did}\`)
+- [RFC 9727 API catalog](https://arif-fazil.com/.well-known/api-catalog)
+- [Agent skills index](https://arif-fazil.com/.well-known/agent-skills/index.json)
+- [ARD v0.91 / AI catalog](https://arif-fazil.com/.well-known/ard.json)
 - [Agent contract JSON](https://arif-fazil.com/.well-known/agent.json)
 - [Public capability membrane](https://arif-fazil.com/.well-known/public-capabilities.json) (read-only & sandbox demonstration schema)
 

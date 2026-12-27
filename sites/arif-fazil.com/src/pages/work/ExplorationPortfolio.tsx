@@ -20,6 +20,8 @@ import {
 /**
  * /work/exploration-2013-2026/ — web-native career artifact.
  * Content source: ARIF_FAZIL_PETRONAS_PORTFOLIO_2026.pdf (18p, first-party extraction).
+ * Lebah Emas-1 public facts cite PETRONAS Activity Outlook 2026-2028, printed page 35.
+ * That portfolio PDF is not the Activity Outlook.
  * Design language: warm off-white, graphite, deep teal, restrained mineral gold —
  * geological, quiet, precise, editorial, human. Existing tokens respected.
  *
@@ -54,7 +56,7 @@ export function ExplorationPortfolio() {
       </a>
       <PageMeta
         title="Exploration 2013–2026"
-        description="Thirteen years of exploration geoscience on Malaysian basins, evidence-tagged. Malay Basin and Sabah — flagged work, uncertainty discipline, and what was proven."
+        description="Lebah Emas-1 (2025): wildcat discovery, Block PM6/12, offshore Peninsular Malaysia. Source: PETRONAS Activity Outlook 2026-2028, page 35. Role and interval count are labeled personal record."
         path="/work/exploration-2013-2026/"
       />
 
@@ -456,6 +458,9 @@ function FlagshipCase({ index, c }: { index: number; c: (typeof flagshipCases)[n
             <h3 id={`case-${c.id}`} className="mt-1 font-display text-xl md:text-2xl font-bold text-[#EDEAE2]">
               {c.project}
             </h3>
+            {c.kicker && (
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#EDEAE2]">{c.kicker}</p>
+            )}
           </div>
           <div className="text-right">
             <p className="font-mono text-xs tracking-widest uppercase text-[#E4572E]">{c.year} · {c.basin}</p>
@@ -476,14 +481,19 @@ function FlagshipCase({ index, c }: { index: number; c: (typeof flagshipCases)[n
         <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#E4572E] mb-2">What was proven</p>
         <p className="text-sm md:text-base leading-relaxed text-[#EDEAE2]">{c.what_was_proven}</p>
       </div>
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1F2733] px-6 py-4 md:px-8">
-        <p className="font-mono text-[10px] tracking-widest uppercase text-[#9AA0A8]">
-          {c.publication_class.replace(/_/g, ' ')} · claims: {c.claim_ids.join(', ')}
-        </p>
-        {c.geox_link && (
-          <a href={c.geox_link} className="font-mono text-[10px] tracking-widest uppercase text-[#E4572E] hover:text-[#E4572E] transition-colors">
-            Geological context ↗
-          </a>
+      <footer className="border-t border-[#1F2733] px-6 py-4 md:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-mono text-[10px] tracking-widest uppercase text-[#9AA0A8]">
+            {c.publication_class.replace(/_/g, ' ')} · claims: {c.claim_ids.join(', ')}
+          </p>
+          {c.geox_link && (
+            <a href={c.geox_link} className="font-mono text-[10px] tracking-widest uppercase text-[#E4572E] hover:text-[#E4572E] transition-colors">
+              Geological context ↗
+            </a>
+          )}
+        </div>
+        {c.citation && (
+          <p className="mt-3 font-mono text-[11px] leading-relaxed text-[#9AA0A8]">{c.citation}</p>
         )}
       </footer>
     </article>

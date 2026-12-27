@@ -20,8 +20,8 @@ const featuredCases = [
   },
   {
     id: 'lebah-emas-1',
-    decision: 'Test a frontier wildcat in the central Malay Basin, Group H–J sands.',
-    outcome: '11 hydrocarbon-bearing intervals; opened a new hinge play fairway. Acreage subsequently entered commercial farm-out arrangements.',
+    decision: 'Recommend a wildcat in Block PM6/12. Personal record. Authorisation documents are not published.',
+    outcome: 'PUBLIC RECORD: landmark discovery, new play near Duyong, May-June 2025. PETRONAS Activity Outlook 2026-2028, p.35. Farm-out completion is unknown.',
   },
   {
     id: 'bunga-tasbih-1',

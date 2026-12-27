@@ -7,6 +7,9 @@
  * Every claim carries truth_class + publication_class.
  * No reserve/resource volumes, NPV/IRR/EMV, internal seismic, maps, coordinates, or well logs.
  * Reality > Everything.
+ *
+ * Lebah Emas-1 public facts are cited to PETRONAS Activity Outlook 2026-2028,
+ * printed page 35. The portfolio PDF above is a first-party compilation, not that publication.
  */
 
 export type TruthClass =
@@ -47,6 +50,8 @@ export interface FlagshipCase {
   claim_ids: string[]
   publication_class: PublicationClass
   geox_link?: string
+  kicker?: string
+  citation?: string
 }
 
 export interface CareerMilestone {
@@ -130,7 +135,7 @@ export const careerArc: CareerMilestone[] = [
   { date: '2020', label: 'Bunga Tasbih-1 — post-drill play assessment & close-out (PM328; supported 2024 MBR+ award)', evidence_ref: 'CV v2; LinkedIn; ExxonMobil CV', truth_class: 'DOCUMENTED' },
   { date: '2024–Present', label: 'GEOX — Earth-reasoning computational stack', evidence_ref: 'GitHub ariffazil/GEOX', truth_class: 'DOCUMENTED' },
   { date: '2024–Present', label: 'arifOS — constitutional governance kernel (F1–F13)', evidence_ref: 'GitHub ariffazil/arifOS; PyPI', truth_class: 'DOCUMENTED' },
-  { date: '2025', label: 'Lebah Emas-1 — 11 hydrocarbon-bearing intervals', evidence_ref: 'CV v2', truth_class: 'DOCUMENTED' },
+  { date: '2025', label: 'Lebah Emas-1 — wildcat discovery, Block PM6/12', evidence_ref: 'PETRONAS Activity Outlook 2026-2028, p.35', truth_class: 'DOCUMENTED' },
   { date: '2026-06', label: 'KL2 time-depth review — independent biostratigraphic correction', evidence_ref: 'GEOX KL2 eureka notes', truth_class: 'DOCUMENTED' },
   { date: '2026-09', label: 'Career form v2 — Executive Geoscientist; Principal = target', evidence_ref: 'Career form (29 Sept 2026)', truth_class: 'DOCUMENTED' },
 ]
@@ -165,15 +170,17 @@ export const flagshipCases: FlagshipCase[] = [
     project: 'LEBAH EMAS-1',
     year: '2025',
     basin: 'Malay Basin',
-    block: 'Central Malay Basin',
-    role: 'Senior Exploration Geoscientist · Prospect-to-Well Lead',
-    problem: 'Mature Malay Basin acreage where the standing view had already mapped the productive fairway. The question was whether a stacked-sand architecture — the kind modelled on the Gulf of Thailand play — could be demonstrated at the prospect location.',
-    earth_signal: 'Seismic amplitude and motif analysis combined with well-tie calibration pointed to a multi-storey clastic system with more hydrocarbon-bearing intervals than the initial model had allowed for.',
-    role_and_decision: 'Led the integrated interpretation — seismic, petrophysics, structural — and retained authorship across the evaluation cycle. Recommended the well; supported the regulatory and authorisation path to spud.',
-    what_followed: 'The well carried eleven hydrocarbon-bearing reservoirs, confirming the stacked-sand architecture and adding a new reference case for the play going forward.',
-    what_was_proven: 'Multi-reservoir prospect maturation, and the ability to hold an interpretation all the way to a live decision.',
+    block: 'Block PM6/12 · offshore Peninsular Malaysia',
+    role: 'Prospect-to-Well Lead · personal record',
+    kicker: 'What a Mature Basin Still Concealed',
+    problem: 'A mature basin can be extensively explored and still conceal a play the standing interpretation has not tested. Around the Duyong field, in Block PM6/12, that was the open question. What the earlier model had already closed is not in the public document.',
+    earth_signal: 'PUBLIC RECORD. PETRONAS Activity Outlook 2026-2028, printed page 35, states that Lebah Emas-1 is a wildcat in Block PM6/12, offshore Peninsular Malaysia, drilled between May and June 2025. It revealed a new geological play near the mature Duyong field. The same page says the geological characteristics mirror similar structures in Vietnam. No seismic, coordinates, or volumes are reproduced here.',
+    role_and_decision: 'PERSONAL RECORD. Prospect-to-well lead: integrated interpretation, and a recommendation to drill. Authorisation documents are not published. PETRONAS confirms the well and the discovery. The publication names the well, not the person.',
+    what_followed: 'PUBLIC RECORD. PETRONAS calls the result a landmark discovery of a new geological play. It publishes no reservoir count, no development decision, and no commerciality. PERSONAL RECORD. The working count is eleven hydrocarbon-bearing intervals. Those intervals are not upgraded here to verified reservoirs, and Group H, I, and J picks are not published. INTERPRETATION. A Gulf of Thailand stacked-sand comparison belongs to the working model. It is Arif Fazil\'s comparison, not the PETRONAS text, and it is not treated as exclusive of the published Vietnam comparison. UNKNOWN. Whether a proposed 2026 participation in the PM6/12 PSC has completed.',
+    what_was_proven: 'An outsider can check the discovery: a wildcat beside the mature Duyong field, a new play, and a published comparison with structures in Vietnam. Commerciality, development, and the internal recommendation trail remain unknown in public. The discipline of holding an unsettled interpretation until a decision later shaped the design of arifOS. arifOS was not used to make this discovery.',
     claim_ids: ['C05', 'C06'],
     publication_class: 'PUBLICATION_SAFE',
+    citation: 'PETRONAS Activity Outlook 2026-2028, printed page 35 (PDF viewer page 36). PDF created 31 January 2026. https://www.petronas.com/mpm/sites/default/files/uploads/content/2026/PETRONAS%20Activity%20Outlook%202026-2028.pdf',
     geox_link: 'https://geox.arif-fazil.com',
   },
   {
@@ -342,8 +349,8 @@ export const claims: Claim[] = [
   { id: 'C02', statement: '2 basin theatres — Malay Basin & Sabah', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },
   { id: 'C03', statement: '4+ wells named in the public record', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2; well names are published identifiers' },
   { id: 'C04', statement: '1 independent kernel — published, live (arifOS)', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'GitHub ariffazil/arifOS; PyPI published' },
-  { id: 'C05', statement: 'Lebah Emas-1: eleven hydrocarbon-bearing reservoirs across Group H, I, J sandstone targets', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },
-  { id: 'C06', statement: 'Lebah Emas-1: opened new hinge play fairway; acreage subsequently entered commercial farm-out', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2; farm-out is public record' },
+  { id: 'C05', statement: 'PERSONAL RECORD. Lebah Emas-1 working count: eleven hydrocarbon-bearing intervals. PETRONAS Activity Outlook 2026-2028, printed page 35, publishes no count and no Group H, I, or J picks. Intervals are not upgraded here to verified reservoirs.', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'Personal professional record (CV v2, first party). Not corroborated by the PETRONAS Activity Outlook.' },
+  { id: 'C06', statement: 'PUBLIC RECORD. Lebah Emas-1 is a wildcat discovery in Block PM6/12, offshore Peninsular Malaysia, drilled May-June 2025. It revealed a new geological play near the mature Duyong field. The published comparison is with similar structures in Vietnam.', truth_class: 'DOCUMENTED', publication_class: 'PUBLIC_SOURCE', source: 'PETRONAS Activity Outlook 2026-2028, printed page 35 (PDF viewer page 36). Created 31 January 2026 +08. https://www.petronas.com/mpm/sites/default/files/uploads/content/2026/PETRONAS%20Activity%20Outlook%202026-2028.pdf' },
   { id: 'C07', statement: 'Bekantan-1: shallowest oil accumulation tested in the Malay Basin', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2 selected exploration record' },
   { id: 'C08', statement: 'Kinabalu Basin IBS: 88-well database compiled into one defensible model', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2; GEOX KL2 eureka notes (Jun 2026)' },
   { id: 'C09', statement: 'Puteri Basement-1: originated play concept targeting fractured basement reservoir', truth_class: 'DOCUMENTED', publication_class: 'PUBLICATION_SAFE', source: 'CV v2; ExxonMobil CV (Apr 2026)' },
@@ -363,4 +370,5 @@ export const claimsWithheld = [
   { id: 'W05', considered: 'Internal maps, seismic, well logs, coordinates', disposition: 'NEVER REPRODUCED', reason: 'Confidential by default.' },
   { id: 'W06', considered: 'Title: Principal Geoscientist', disposition: 'FRAMED AS TARGET', reason: 'Documented title is Executive Geoscientist. Principal is the named next-ladder target only.' },
   { id: 'W07', considered: 'Institutional matters (restructuring, exit process)', disposition: 'PRIVATE', reason: 'Technical career record. Employment-process detail excluded by design.' },
+  { id: 'W08', considered: 'Completed commercial farm-out of Lebah Emas acreage', disposition: 'NOT CLAIMED', reason: 'June 2026 reporting describes a proposed EnQuest 30% non-operated participating interest in the PM6/12 PSC (Package 3), still conditional on PETRONAS farm-out approval and shareholder approval in the 24 July 2026 prospectus. Completion is unknown. No consideration or reserve figure is published here.' },
 ]

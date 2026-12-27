@@ -140,7 +140,7 @@ const PROOF_CASES = [
   },
   {
     id: 'lebah-emas-1',
-    outcome: '11 hydrocarbon-bearing intervals; opened a new hinge play fairway.',
+    outcome: 'Wildcat discovery, Block PM6/12. New play near Duyong. PETRONAS Activity Outlook 2026-2028, p.35. Role and interval count are a personal record.',
     trail: 'Decision lineage → Evidence → Uncertainty',
   },
   {

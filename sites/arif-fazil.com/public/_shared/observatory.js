@@ -43,6 +43,7 @@
   // Stable canonical organ IDs — used to normalize any alias passed in by
   // upstream schemas or renderers, so DOM data-organ attributes never drift.
   const CANONICAL_ORGANS = ['arifos', 'geox', 'wealth', 'well', 'aforge', 'aaa'];
+  const KNOWN_SURFACES = [...CANONICAL_ORGANS, 'mcpgateway', 'arifflow', 'aaamcp'];
   const ORGAN_ALIASES = {
     arifos_kernel: 'arifos', kernel: 'arifos', arifoss: 'arifos', 'arif-os': 'arifos',
     geoxorgan: 'geox', geoxorgane: 'geox',
@@ -50,15 +51,23 @@
     wellorgan: 'well',
     aaafederation: 'aaa', aaacontrol: 'aaa',
     aforgeorgan: 'aforge', 'a-forge': 'aforge', 'a_forge': 'aforge',
+    mcp_gateway: 'mcpgateway', mcpgateway: 'mcpgateway',
+    'arifos-federation-gateway': 'mcpgateway', federation_gateway: 'mcpgateway',
+    arifflow: 'arifflow', arif_flow: 'arifflow', 'ariflow-mcp': 'arifflow', ariflow_mcp: 'arifflow',
+    aaa_mcp: 'aaamcp', aaamcp: 'aaamcp',
   };
   const stableOrganId = (value) => {
     if (value == null) return 'unknown';
-    const compact = String(value).toLowerCase().replace(/[\s_-]+/g, '');
-    for (const canonical of CANONICAL_ORGANS) {
-      if (compact === canonical) return canonical;
+    const lower = String(value).toLowerCase();
+    const compact = lower.replace(/[\s_-]+/g, '');
+    for (const surface of KNOWN_SURFACES) {
+      if (compact === surface) return surface;
     }
-    if (Object.prototype.hasOwnProperty.call(ORGAN_ALIASES, String(value).toLowerCase())) {
-      return ORGAN_ALIASES[String(value).toLowerCase()];
+    if (Object.prototype.hasOwnProperty.call(ORGAN_ALIASES, lower)) {
+      return ORGAN_ALIASES[lower];
+    }
+    if (Object.prototype.hasOwnProperty.call(ORGAN_ALIASES, compact)) {
+      return ORGAN_ALIASES[compact];
     }
     return 'unknown';
   };
@@ -274,17 +283,42 @@
   // receipts.seal_chain_seq is a sealer-panel alias that can report the canonical ENTRY count
   // (78) as a sequence; never use it as the head. F3: show the hash-bound head, and scope
   // historical gaps separately from canonical gaps.
+  const extractSignature = (data) => {
+    const raw = data && data.signature;
+    if (!isRecord(raw)) return { present: false, algorithm: null, key_id: null, signed_at: null, payload_hash: null };
+    const sigVal = raw.value || raw.signature || null;
+    const alg = raw.algorithm && raw.algorithm !== 'unsigned' ? raw.algorithm : null;
+    const present = Boolean(sigVal && alg);
+    return {
+      present,
+      algorithm: alg,
+      key_id: raw.key_id || null,
+      signed_at: raw.signed_at || raw.observed_at || null,
+      payload_hash: raw.payload_hash || raw.payload_hash_sha256 || null,
+    };
+  };
   const vaultSummary = (data) => {
     const ci = (data && data.chain_integrity) || {};
     const rc = (data && data.receipt) || {};
+    const r = (data && data.receipts) || {};
     const head = firstPresent(ci.head_seq_canonical, ci.head_seq, rc.head_sequence);
     const entries = firstPresent(ci.canonical_entries, rc.canonical_entry_count);
     const canonicalGaps = firstPresent(ci.gap_count_canonical, 0);
     const historicalGaps = firstPresent(ci.gap_count_historical, ci.gap_count);
     const hash = firstPresent(ci.head_hash, rc.head_hash);
-    const verified = firstPresent(ci.verified_canonical, rc.chain_verified, canonicalGaps === 0);
-    const text = `head_seq ${hash ? compactValue(head) : `${compactValue(head)} UNCONFIRMED (hash null)`} · canonical ${verified ? 'verified' : 'FAILED'} (${compactValue(canonicalGaps)} gaps) · entries ${compactValue(entries)} · historical gaps ${compactValue(historicalGaps)}`;
-    return { head, entries, canonicalGaps, historicalGaps, hash, verified, text };
+    const legacyHead = unwrap(r.head_seq);
+    const legacyStatus = unwrap(r.chain_status);
+    const legacyUnlinked = unwrap(r.unlinked_seal_entries);
+    const legacyLedgerRows = unwrap(r.seal_ledger_rows);
+    if (head != null) {
+      const verified = firstPresent(ci.verified_canonical, rc.chain_verified, canonicalGaps === 0);
+      const text = `canonical head_seq ${hash ? compactValue(head) : `${compactValue(head)} UNCONFIRMED (hash null)`} · canonical ${verified ? 'verified' : 'FAILED'} (${compactValue(canonicalGaps)} gaps) · entries ${compactValue(entries)}`;
+      return { head, entries, canonicalGaps, historicalGaps, hash, verified, legacyHead, legacyStatus, legacyUnlinked, legacyLedgerRows, text };
+    }
+    const legacyPart = legacyHead != null ? ` · legacy seal_chain.jsonl head_seq ${compactValue(legacyHead)}` : '';
+    const statusPart = legacyStatus ? ` (${legacyStatus})` : '';
+    const text = `canonical head_seq unavailable (not emitted in snapshot)${legacyPart}${statusPart}`;
+    return { head: null, entries, canonicalGaps, historicalGaps, hash, verified: false, legacyHead, legacyStatus, legacyUnlinked, legacyLedgerRows, text };
   };
 
   /* ── governance normalization ────────────────────────────── */
@@ -504,16 +538,15 @@
     setText('#footer-snap-id', compactValue(data.snapshot_id));
     setText('#footer-obs-at', data.observed_at && Number.isFinite(new Date(data.observed_at).getTime()) ? new Date(data.observed_at).toISOString() : UNAVAILABLE);
 
-    const signature = unwrap(data.signature) || {};
+    const sig = extractSignature(data);
     const sigVer = unwrap(data.signature_verification) || {};
-    const algorithm = compactValue(signature.algorithm, 'unsigned');
-    const keyId = compactValue(signature.key_id);
-    const payloadHash = compactValue(signature.payload_hash);
-    const signedAt = compactValue(signature.signed_at);
+    const sigPresentText = sigVer.signature_present || (sig.present ? `YES (${sig.algorithm} · ${compactValue(sig.signed_at)})` : 'NO (unsigned)');
+    const keyId = sigVer.key_resolution || compactValue(sig.key_id);
+    const payloadHash = compactValue(sig.payload_hash);
     setText(
       '#footer-signature',
-      `SIGNATURE PRESENT: ${sigVer.signature_present || `YES (${algorithm} · ${signedAt})`} · ` +
-      `KEY RESOLUTION: ${sigVer.key_resolution || keyId} · ` +
+      `SIGNATURE PRESENT: ${sigPresentText} · ` +
+      `KEY RESOLUTION: ${keyId} · ` +
       `CRYPTOGRAPHIC VERIFICATION: ${sigVer.cryptographic_verification || 'NOT_ATTEMPTED_IN_BROWSER'} · ` +
       `AUTHORIZED ISSUER BINDING: ${sigVer.authorized_issuer_binding || 'OBSERVE_ONLY_EMITTER'} · ` +
       `payload_hash=${payloadHash}`
@@ -1036,8 +1069,8 @@
     aaa: { label: 'AAA', ring: 'BODY', port: ':3001', role: 'A2A reachable' },
     aaamcp: { label: 'AAA MCP', ring: 'BODY', port: ':3002', role: 'FastMCP · 4 tools · read-only' },
     aforge: { label: 'A-FORGE', ring: 'MIND', port: ':7071/:7072', role: 'Execution Shell' },
-    mcpgateway: { label: 'MCP Gateway', ring: 'MIND', port: '', role: 'Canonical Routing' },
-    arifflow: { label: 'arifFLOW', ring: 'MIND', port: ':7073', role: 'Receipt Flow Plane' },
+    mcpgateway: { label: 'Federation Gateway', ring: 'MIND', port: ':3003', role: 'arifos-federation-gateway · Aggregator' },
+    arifflow: { label: 'arifFLOW', ring: 'MIND', port: ':7073/:7075', role: 'Receipt Flow Plane + MCP' },
   };
   const signalRecord = (organKey, data, signal) => {
     const mappings = {
@@ -1386,36 +1419,37 @@
     const vault = vaultSummary(data);
     const rns = isRecord(data.receipt_namespaces) ? data.receipt_namespaces : {};
     const sigVer = isRecord(data.signature_verification) ? data.signature_verification : {};
-    const sig = unwrap(data.signature) || {};
+    const sig = extractSignature(data);
     const flowRec = flowSnapshot(data).value || {};
     const flowCacheCnt = firstPresent(
       rns.flow_receipt_cache_count && rns.flow_receipt_cache_count.value,
       unwrap(flowRec.receipts),
-      1000
+      UNAVAILABLE
     );
     const unlinkedCnt = firstPresent(
       rns.legacy_unlinked_count && rns.legacy_unlinked_count.value,
       unwrap(receipts.unlinked_seal_entries),
-      959
+      UNAVAILABLE
     );
     const ledgerTotal = firstPresent(
       rns.legacy_vault_loaded_count && rns.legacy_vault_loaded_count.total,
       unwrap(receipts.seal_ledger_rows),
-      1357
+      UNAVAILABLE
     );
     const snapSeq = firstPresent(
       rns.snapshot_receipt_seq && rns.snapshot_receipt_seq.value,
       unwrap(receipts.last_receipt_tier),
-      'seq 1'
+      unwrap(receipts.head_seq),
+      UNAVAILABLE
     );
     const fields = [
-      ['flow_receipt_cache_count', `${compactValue(flowCacheCnt)} (arifFlow :7073 sliding cache)`, 'measured'],
-      ['canonical_receipt_entry_count', `${compactValue(vault.entries)} entries (seal_chain.jsonl)`, vault.verified ? 'measured' : 'degraded'],
-      ['canonical_chain_head_seq', `${compactValue(vault.head)} (${vault.hash ? 'hash-bound ' + String(vault.hash).replace(/^sha256:/, '').slice(0, 12) + '…' : 'hash unconfirmed'})`, vault.hash ? 'measured' : 'unknown'],
-      ['snapshot_receipt_seq', `${compactValue(snapSeq)} (tail record epoch label)`, 'observed'],
-      ['legacy_unlinked_count', `${compactValue(unlinkedCnt)} rows (SEALED_EVENTS_v2.jsonl)`, (typeof unlinkedCnt === 'number' && unlinkedCnt > 0) ? 'degraded' : 'measured'],
-      ['legacy_vault_loaded_count', `${compactValue(unlinkedCnt)} unlinked of ${compactValue(ledgerTotal)} rows`, 'degraded'],
-      ['SIGNATURE PRESENT', sigVer.signature_present || (sig.algorithm ? `YES (${compactValue(sig.algorithm)})` : 'NO'), sig.algorithm ? 'measured' : 'unknown'],
+      ['flow_receipt_cache_count', `${compactValue(flowCacheCnt)} (arifFlow :7073 sliding cache)`, flowCacheCnt !== UNAVAILABLE ? 'measured' : 'unknown'],
+      ['canonical_receipt_entry_count', `${compactValue(vault.entries)} (attested canonical)`, (vault.entries != null && vault.verified) ? 'measured' : 'unknown'],
+      ['canonical_chain_head_seq', `${compactValue(vault.head)} (${vault.hash ? 'hash-bound ' + String(vault.hash).replace(/^sha256:/, '').slice(0, 12) + '…' : 'not emitted / hash unconfirmed'})`, vault.hash ? 'measured' : 'unknown'],
+      ['legacy_seal_chain_head_seq', `${compactValue(snapSeq)} (seal_chain.jsonl tail — legacy)`, snapSeq !== UNAVAILABLE ? 'degraded' : 'unknown'],
+      ['legacy_unlinked_count', `${compactValue(unlinkedCnt)} rows (SEALED_EVENTS_v2.jsonl)`, (typeof unlinkedCnt === 'number' && unlinkedCnt > 0) ? 'degraded' : (unlinkedCnt !== UNAVAILABLE ? 'measured' : 'unknown')],
+      ['legacy_vault_loaded_count', `${compactValue(unlinkedCnt)} unlinked of ${compactValue(ledgerTotal)} rows (SEALED_EVENTS_v2.jsonl)`, (unlinkedCnt !== UNAVAILABLE || ledgerTotal !== UNAVAILABLE) ? 'degraded' : 'unknown'],
+      ['SIGNATURE PRESENT', sigVer.signature_present || (sig.present ? `YES (${sig.algorithm})` : 'NO (unsigned)'), sig.present ? 'measured' : 'unknown'],
       ['KEY RESOLUTION', sigVer.key_resolution || compactValue(sig.key_id, UNAVAILABLE), sig.key_id ? 'measured' : 'unknown'],
       ['CRYPTOGRAPHIC VERIFICATION', sigVer.cryptographic_verification || 'NOT_ATTEMPTED_IN_BROWSER (public projection)', 'degraded'],
       ['AUTHORIZED ISSUER BINDING', sigVer.authorized_issuer_binding || 'OBSERVE_ONLY_EMITTER (not F13 action consent)', 'held'],
@@ -1710,20 +1744,39 @@
         };
       })(),
       verify:  loopField(flow.fq_verdict),
-      // 2026-11-22 C3 fix: use typed canonical_chain_head_seq (62) and
-      // canonical_receipt_entry_count (79), never conflating entry count with seq.
+      // Scope-label canonical vs legacy seal_chain counters; never hardcode fallback seq/entries.
       seal: (function () {
         const ci = d.chain_integrity || {};
         const rc = d.receipt || {};
-        const headSeq = loopScalar(ci.head_seq_canonical != null ? ci.head_seq_canonical : (rc.head_sequence != null ? rc.head_sequence : 62));
-        const entriesCnt = loopScalar(ci.canonical_entries != null ? ci.canonical_entries : (rc.canonical_entry_count != null ? rc.canonical_entry_count : 79));
-        const hasHash = Boolean(ci.head_hash || rc.head_hash);
-        const qual = hasHash ? ('head_seq=' + headSeq + ' hash-bound') : 'head UNVERIFIED (no head hash)';
+        const rLegacy = d.receipts || {};
+        const rawHeadSeq = firstPresent(ci.head_seq_canonical, ci.head_seq, rc.head_sequence);
+        const rawEntries = firstPresent(ci.canonical_entries, rc.canonical_entry_count);
+        if (rawHeadSeq != null) {
+          const headSeq = loopScalar(rawHeadSeq);
+          const entriesCnt = rawEntries != null ? loopScalar(rawEntries) : null;
+          const hasHash = Boolean(ci.head_hash || rc.head_hash);
+          const qual = hasHash ? ('head_seq=' + headSeq + ' hash-bound') : 'head UNVERIFIED (no head hash)';
+          return {
+            value: 'canonical head_seq=' + headSeq + (entriesCnt != null ? ' · entries=' + entriesCnt : ''),
+            state: hasHash ? 'observed' : 'unmeasured',
+            src: 'chain_integrity',
+            note: qual,
+          };
+        }
+        const rawLegacySeq = unwrap(rLegacy.head_seq);
+        if (rawLegacySeq != null) {
+          return {
+            value: 'legacy seal_chain seq=' + loopScalar(rawLegacySeq),
+            state: 'degraded',
+            src: 'receipts.head_seq (legacy)',
+            note: 'canonical head_seq not emitted in snapshot',
+          };
+        }
         return {
-          value: 'head_seq=' + headSeq + ' · entries=' + entriesCnt,
-          state: hasHash ? 'observed' : 'unmeasured',
-          src: 'chain_integrity',
-          note: qual,
+          value: UNAVAILABLE,
+          state: 'unmeasured',
+          src: 'missing',
+          note: 'no seal head emitted in snapshot',
         };
       })(),
       // 2026-11-22 (FI-008): "ALIGNED" alone is how a page can say ALIGNED while

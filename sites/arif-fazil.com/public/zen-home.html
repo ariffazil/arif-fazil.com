@@ -121,7 +121,7 @@
     flex-direction:column;
   }
   a{color:var(--bone);text-decoration:none}
-  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--humanity);outline-offset:2px}
+  a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--humanity);outline-offset:2px}
   h1,h2,h3{text-wrap:balance;margin:0}
   p{text-wrap:pretty;margin:0}
   img{max-width:100%;display:block}
@@ -232,7 +232,7 @@
   .door[data-domain="about"]{--accent:var(--muted)}
   .door .mark svg{width:22px;height:22px;display:block}
   .door .id{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-  .door h3{font-family:var(--serif);font-weight:500;font-size:19px}
+  .door .door-title{font-family:var(--serif);font-weight:500;font-size:19px;display:block;color:var(--bone)}
   .door p{font-size:14px;color:var(--muted);line-height:1.45}
 
   /* ── Sections ── */
@@ -360,7 +360,7 @@
   /* ── 4-Column Human-Intent Footer ── */
   footer.site{border-top:1px solid var(--structure);margin-top:72px;padding:38px 0 42px;background:#07080A}
   .foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:28px}
-  .foot-col h4{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+  .foot-col .foot-h{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
   .foot-col a{display:block;font-family:var(--mono);font-size:13px;color:var(--bone);padding:5px 0}
   .foot-col a:hover{color:var(--humanity)}
   .foot-bottom{border-top:1px solid var(--structure);padding-top:20px;display:flex;flex-direction:column;gap:10px}
@@ -515,23 +515,23 @@
     <nav class="doors" aria-label="Domains">
       <a class="door" data-domain="earth" href="/earth/">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="#326BFF" stroke-width="1.5"><circle cx="14" cy="14" r="10"/><ellipse cx="14" cy="14" rx="10" ry="4"/><line x1="14" y1="4" x2="14" y2="24"/></svg></span>
-        <span class="id">01 · Earth</span><h3>Physical reality</h3><p>Basins, cross-sections, geological uncertainty.</p>
+        <span class="id">01 · Earth</span><span class="door-title">Physical reality</span><p>Basins, cross-sections, geological uncertainty.</p>
       </a>
       <a class="door" data-domain="world" href="/world/">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="#E63946" stroke-width="1.5"><rect x="4" y="4" width="20" height="20"/><line x1="11" y1="4" x2="11" y2="24"/><line x1="17" y1="4" x2="17" y2="24"/><line x1="4" y1="11" x2="24" y2="11"/><line x1="4" y1="17" x2="24" y2="17"/></svg></span>
-        <span class="id">02 · World</span><h3>Civilization</h3><p>Institutions, economics, public policy.</p>
+        <span class="id">02 · World</span><span class="door-title">Civilization</span><p>Institutions, economics, public policy.</p>
       </a>
       <a class="door" data-domain="words" href="/words/">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="#ECEAE3" stroke-width="1.5"><path d="M14 14m-2 0a2 2 0 1 0 4 0a4 4 0 1 0 -8 0a6 6 0 1 0 12 0a8 8 0 1 0 -16 0a10 10 0 1 0 20 0"/></svg></span>
-        <span class="id">03 · Words</span><h3>Meaning</h3><p>Essays, papers, doctrine, wiki &amp; archive.</p>
+        <span class="id">03 · Words</span><span class="door-title">Meaning</span><p>Essays, papers, doctrine, wiki &amp; archive.</p>
       </a>
       <a class="door" data-domain="work" href="/work/">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="#FFD600" stroke-width="1.5"><line x1="3" y1="7" x2="25" y2="7"/><line x1="3" y1="13" x2="25" y2="11"/><line x1="3" y1="19" x2="25" y2="17"/><line x1="3" y1="24" x2="25" y2="22"/></svg></span>
-        <span class="id">04 · Work</span><h3>Contribution</h3><p>Portfolio, evidence ledger, collaborations.</p>
+        <span class="id">04 · Work</span><span class="door-title">Contribution</span><p>Portfolio, evidence ledger, collaborations.</p>
       </a>
       <a class="door" data-domain="about" href="/about">
         <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="#A8B0BA" stroke-width="1.5"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="6"/><circle cx="14" cy="14" r="2" fill="#A8B0BA"/></svg></span>
-        <span class="id">05 · About</span><h3>The human</h3><p>Background, journey, why arifOS exists.</p>
+        <span class="id">05 · About</span><span class="door-title">The human</span><p>Background, journey, why arifOS exists.</p>
       </a>
     </nav>
 
@@ -918,7 +918,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-col">
-        <h4>Explore</h4>
+        <p class="foot-h">Explore</p>
         <a href="/earth/">Earth</a>
         <a href="/world/">World</a>
         <a href="/words/">Words</a>
@@ -926,7 +926,7 @@
         <a href="/about">About</a>
       </div>
       <div class="foot-col">
-        <h4>Build</h4>
+        <p class="foot-h">Build</p>
         <a href="https://github.com/ariffazil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://github.com/ariffazil/arifOS" target="_blank" rel="noopener noreferrer">arifOS ↗</a>
         <a href="https://github.com/ariffazil/GEOX" target="_blank" rel="noopener noreferrer">GEOX ↗</a>
@@ -934,7 +934,7 @@
         <a href="https://aaa.arif-fazil.com/">AAA ↗</a>
       </div>
       <div class="foot-col">
-        <h4>Research</h4>
+        <p class="foot-h">Research</p>
         <a href="https://huggingface.co/ariffazil" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
         <a href="https://huggingface.co/datasets/ariffazil/AAA" target="_blank" rel="noopener noreferrer">Datasets ↗</a>
         <a href="https://huggingface.co/spaces/ariffazil/nusantara-validator" target="_blank" rel="noopener noreferrer">Validator ↗</a>
@@ -942,7 +942,7 @@
         <a href="/world/makcikgpt/">MakcikGPT</a>
       </div>
       <div class="foot-col">
-        <h4>Verify</h4>
+        <p class="foot-h">Verify</p>
         <a href="/999/">Evidence</a>
         <a href="/999/verify">Receipts</a>
         <a href="/arifos/">Observatory</a>

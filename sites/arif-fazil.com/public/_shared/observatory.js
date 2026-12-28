@@ -329,12 +329,12 @@
     { id: 'F4', aliases: ['F4'], name: 'CLARITY' },
     { id: 'F5', aliases: ['F5'], name: 'PEACE²' },
     { id: 'F6', aliases: ['F6'], name: 'MARUAH' },
-    { id: 'F7', aliases: ['F7'], name: 'HUMILITY' },
+    { id: 'F7', aliases: ['F7'], name: 'HUMILITY (0.03–0.05)' },
     { id: 'F8', aliases: ['F8'], name: 'GENIUS' },
-    { id: 'F9', aliases: ['F9'], name: 'ANTI-HANTU' },
+    { id: 'F9', aliases: ['F9'], name: 'ANTI-HANTU (≤0.30, low=good)' },
     { id: 'F10', aliases: ['F10', 'L10'], name: 'ONTOLOGY' },
     { id: 'F11', aliases: ['F11', 'L11'], name: 'AUDIT' },
-    { id: 'F12', aliases: ['F12', 'L12'], name: 'INJECTION' },
+    { id: 'F12', aliases: ['F12', 'L12'], name: 'INJECTION (low=good)' },
     { id: 'F13', aliases: ['F13', 'L13'], name: 'SOVEREIGN' },
   ];
   const normalizedFloors = (governance) => {
@@ -597,7 +597,7 @@
     set('mode', identity.deployment_mode, compactValue, 'deployment mode metadata unavailable');
     set('started', identity.process_started_at, (value) => {
       const time = new Date(value).getTime();
-      return Number.isFinite(time) ? new Date(time).toLocaleString() : compactValue(value);
+      return Number.isFinite(time) ? new Date(time).toISOString().replace('T', ' ').slice(0, 19) + ' UTC' : compactValue(value);
     }, 'process start metadata unavailable');
     set('platform', identity.platform, compactValue, 'platform metadata unavailable');
     set('epoch', identity.kernel_epoch, compactValue, 'kernel epoch metadata unavailable');
@@ -898,8 +898,8 @@
     const held = fl.held;
     const actors = Array.isArray(fl.held_actors) ? fl.held_actors : [];
     const parts = [];
-    parts.push(total ? `${live}/${total} disahkan${unverified ? ` \u00b7 ${unverified} UNVERIFIED (bajet probe habis, bukan mati)` : ''}` : 'organ UNKNOWN');
-    parts.push(held == null ? 'tertahan UNKNOWN' : `${held} tertahan`);
+    parts.push(total ? `${live}/${total} verified${unverified ? ` \u00b7 ${unverified} UNVERIFIED (probe budget exhausted, not down)` : ''}` : 'organ UNKNOWN');
+    parts.push(held == null ? 'held UNKNOWN' : `${held} held`);
     if (held > 0 && actors.length) parts.push(`(${actors.join(', ')})`);
     return {
       value: parts.join(' · '),

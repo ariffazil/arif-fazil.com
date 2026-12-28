@@ -67,7 +67,7 @@ const allow = fs.existsSync(allowFile)
   : { removed: [], added: [] };
 
 const mustKeep = [
-  'Contributed to four Malay Basin exploration discoveries, including three in the Central Malay Basin.',
+  'Contributed to four Malay Basin exploration discoveries, including two in the Central Malay Basin.',
   'Personal professional record — not institutional claims on behalf of PETRONAS.',
   'Hypothetical decision illustration',
   'Real drilling decisions are not executed by arifOS.',

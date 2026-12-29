@@ -46,7 +46,7 @@
 	}
 }
 (shared_assets) {
-	@shared_mutable path /_shared/*.css /_shared/*.js /_shared/*.html /_shared/*.json
+	@shared_mutable path_regexp shared_mutable ^/_shared/.*\.(css|js|html|json)$
 	handle /_shared/* {
 		header @shared_mutable Cache-Control "public, max-age=60, must-revalidate"
 		header @shared_mutable CDN-Cache-Control "public, max-age=60, must-revalidate"

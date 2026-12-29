@@ -1,73 +1,181 @@
-<!-- Unified Header — sovereign human chrome (root + product pages) -->
+<!-- Unified Header — ORTHOGONAL ZEN sovereign chrome (backward-compatible IDs) -->
 <style>
   :root {
-    --uh-bg: #0a0a0a;
-    --uh-border: #1a1a1a;
-    --uh-text: #888;
-    --uh-text-dim: #555;
-    --uh-text-bright: #fff;
+    --uh-bg: var(--carbon, #0A0B0D);
+    --uh-surface: var(--carbon-2, #11141A);
+    --uh-border: var(--structure, #30343B);
+    --uh-text: var(--bone-dim, #B8B6AE);
+    --uh-text-dim: var(--muted, #9AA0A8);
+    --uh-text-bright: var(--bone, #E8E6DF);
+    --uh-sovereign: var(--sovereign, #E63946);
+    --uh-humanity: var(--humanity, #FFD600);
     --uh-mind: #00D4AA;
     --uh-body: #D4A853;
-    --uh-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+    --uh-mono: var(--mono, "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
   }
-  .uh { box-sizing: border-box; width: 100%; max-width: 100vw; overflow: visible; flex: 0 0 auto; font-family: var(--uh-mono); background: var(--uh-bg); color: var(--uh-text); position: relative; z-index: 100; }
+  .uh {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100vw;
+    overflow: visible;
+    flex: 0 0 auto;
+    font-family: var(--uh-mono);
+    background: var(--uh-bg);
+    color: var(--uh-text);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--uh-border);
+  }
   body.has-federation-header { flex-direction: column; }
+  /* Hide duplicate bare inline primary navs when unified header is active (no-JS/crawlers keep raw HTML) */
+  body.has-federation-header > nav.nav-links[aria-label="Primary"],
+  body.has-federation-header main > nav.nav-links[aria-label="Primary"],
+  body.has-federation-header .site-frame > nav.nav-links[aria-label="Primary"] {
+    display: none;
+  }
   .uh a { color: var(--uh-text); text-decoration: none; transition: color 0.15s; }
   .uh a:hover { color: var(--uh-text-bright); }
+  .uh a:focus-visible,
+  .uh button:focus-visible {
+    outline: 2px solid var(--uh-humanity);
+    outline-offset: 2px;
+  }
 
-  .uh-status { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; padding: 0.35rem 1.5rem; font-size: 0.65rem; letter-spacing: 0.06em; border-bottom: 1px solid var(--uh-border); color: var(--uh-text-dim); }
-  .uh-status .live { color: var(--uh-mind); }
-  .uh-status-full { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; }
-  #uh-epoch, #uh-date, #uh-timer { display: none; }
-  .uh-status-compact { display: none; }
+  .uh-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 60px;
+    padding: 0 1.25rem;
+  }
+  .uh-identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--uh-text-bright);
+    white-space: nowrap;
+  }
+  .uh-logo {
+    color: var(--uh-sovereign);
+    font-weight: 700;
+  }
+  .uh-name { color: var(--uh-text-bright); }
+  .uh-role { display: none; }
+
+  .uh-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    margin-left: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .uh-nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.25rem 0;
+    color: var(--uh-text);
+    white-space: nowrap;
+  }
+  .uh-nav > a:hover {
+    color: var(--uh-text-bright);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .uh-nav > a.here,
+  .uh-nav > a[aria-current="page"] {
+    color: var(--uh-humanity);
+  }
+
+  .uh-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+  .uh-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--uh-text-dim);
+    white-space: nowrap;
+  }
+  .uh-status .live { color: var(--uh-mind); font-size: 0.6rem; }
+  .uh-status-full { display: inline-flex; gap: 0.5rem; align-items: center; }
+  .uh-status-compact { display: none; color: var(--uh-text-dim); }
+  #uh-epoch, #uh-date, #uh-timer, .uh-canon { display: none; }
 
   html[data-header="product"] .uh-status-full,
   body[data-header="product"] .uh-status-full { display: none; }
   html[data-header="product"] .uh-status-compact,
-  body[data-header="product"] .uh-status-compact { display: inline; color: var(--uh-text); }
-  html[data-header="product"] .uh-canon,
-  body[data-header="product"] .uh-canon { display: none; }
-  html[data-header="product"] .uh-identity,
-  body[data-header="product"] .uh-identity { padding: 0.65rem 1.5rem; }
+  body[data-header="product"] .uh-status-compact { display: inline; }
 
-  .uh-canon { display: none; }
-  .uh-canon .day { color: var(--uh-body); font-weight: 600; }
-  .uh-canon .quote { color: var(--uh-text-dim); font-style: italic; }
-
-  .uh-identity { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--uh-border); }
-  .uh-logo { width: 48px; height: 48px; border: 1.5px solid var(--uh-text); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em; flex-shrink: 0; }
-  .uh-name { font-size: 1.5rem; font-weight: 700; color: var(--uh-text-bright); letter-spacing: 0.05em; line-height: 1.2; }
-  .uh-role { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--uh-text-dim); }
-
-  .uh-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0; padding: 0.65rem 1.5rem; font-size: 0.8rem; letter-spacing: 0.05em; border-bottom: 1px solid var(--uh-border); }
-  .uh-nav > a {
-    padding: 0.35rem 1rem; border-radius: 3px; list-style: none; cursor: pointer; color: var(--uh-text); text-transform: uppercase; font-weight: 500;
+  .uh-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--uh-border);
+    border-radius: var(--radius, 2px);
+    color: var(--uh-text-bright);
+    font-family: var(--uh-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
   }
-  .uh-nav > a:hover { color: var(--uh-text-bright); }
-  .uh-nav > a.here { color: var(--uh-body); }
-  .uh-nav .uh-nav-spacer { flex: 1; }
+  .uh-drawer {
+    display: none;
+    flex-direction: column;
+    background: var(--uh-surface);
+    border-top: 1px solid var(--uh-border);
+    padding: 0.5rem 1.25rem 0.85rem;
+  }
+  .uh-drawer[hidden] { display: none !important; }
+  .uh-drawer.open { display: flex; }
+  .uh-drawer a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--uh-text-bright);
+    border-bottom: 1px solid rgba(48, 52, 59, 0.5);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .uh-drawer a.here,
+  .uh-drawer a[aria-current="page"] { color: var(--uh-humanity); }
 
-  @media (max-width: 768px) {
-    .uh-status { gap: 0.6rem; font-size: 0.58rem; padding: 0.3rem 0.75rem; }
-    .uh-canon { padding: 0.3rem 0.75rem; flex-direction: column; gap: 0.2rem; align-items: flex-start; }
-    .uh-identity { padding: 0.75rem; gap: 0.75rem; }
-    .uh-logo { width: 36px; height: 36px; font-size: 0.85rem; }
-    .uh-name { font-size: 1.1rem; }
-    .uh-nav { padding: 0.4rem 0.75rem; font-size: 0.72rem; }
-    .uh-nav > a { padding: 0.3rem 0.65rem; }
+  @media (max-width: 760px) {
+    .uh-nav,
+    .uh-status { display: none; }
+    .uh-toggle { display: inline-flex; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .uh *, .uh-drawer * { transition: none !important; animation: none !important; }
   }
 </style>
 
-<header class="uh">
-  <div class="uh-identity">
-    <a href="https://arif-fazil.com/" class="uh-logo" style="color:inherit">AF</a>
-    <div>
-      <div class="uh-name">ARIF FAZIL</div>
-      <div class="uh-role">EXPLORATION GEOSCIENTIST · KUALA LUMPUR</div>
-    </div>
-  </div>
+<header class="uh" aria-label="Site header">
+  <div class="uh-bar">
+    <a href="https://arif-fazil.com/" class="uh-identity">
+      <span class="uh-logo" aria-hidden="true">Ψ</span>
+      <span class="uh-name">ARIF FAZIL</span>
+      <span class="uh-role">EXPLORATION GEOSCIENTIST · KUALA LUMPUR</span>
+    </a>
 
-  <nav class="uh-nav" aria-label="Primary">
+    <nav class="uh-nav" aria-label="Primary">
       <a href="/earth/">Earth</a>
       <a href="/world/">World</a>
       <a href="/words/">Words</a>
@@ -75,24 +183,35 @@
       <a href="/about">About</a>
     </nav>
 
-  <div class="uh-status">
-    <span class="live" aria-hidden="true">●</span>
-    <span class="uh-status-compact" id="uh-compact">—</span>
-    <span class="uh-status-full">
-      <span id="uh-utc">UTC --:--:--</span>
-      <span id="uh-myt">MYT --:--:--</span>
-      <span id="uh-date">DATE ----/--/--</span>
-      <span id="uh-epoch">EPOCH ----------</span>
-      <span style="margin-left:auto" id="uh-timer">t ———————— --.--%</span>
-    </span>
+    <div class="uh-right">
+      <div class="uh-status">
+        <span class="live" aria-hidden="true">●</span>
+        <span class="uh-status-compact" id="uh-compact">—</span>
+        <span class="uh-status-full">
+          <span id="uh-myt">MYT --:--:--</span>
+          <span id="uh-utc">UTC --:--:--</span>
+          <span id="uh-date">DATE ----/--/--</span>
+          <span id="uh-epoch">EPOCH ----------</span>
+          <span id="uh-timer">t ———————— --.--%</span>
+        </span>
+      </div>
+      <button type="button" class="uh-toggle" aria-expanded="false" aria-controls="uh-drawer" aria-label="Open menu">Menu</button>
+    </div>
   </div>
+
+  <nav class="uh-drawer" id="uh-drawer" hidden aria-label="Mobile menu">
+    <a href="/earth/">Earth</a>
+    <a href="/world/">World</a>
+    <a href="/words/">Words</a>
+    <a href="/work/">Work</a>
+    <a href="/about">About</a>
+  </nav>
 
   <div class="uh-canon">
     <div><span id="uh-day-label" class="day">CANON Day --</span> <span id="uh-y1">--% Y1</span></div>
     <div class="quote">"Intelligence is what time looks like"</div>
-    <div id="uh-fdate" style="color:#666">---- --th ------ ---- --:-- -- MYT</div>
+    <div id="uh-fdate">---- --th ------ ---- --:-- -- MYT</div>
   </div>
-
 </header>
 
 <script>
@@ -115,38 +234,76 @@
     const utcEl = document.getElementById('uh-utc');
     if (utcEl) {
       utcEl.textContent='UTC '+utc.slice(11);
-      document.getElementById('uh-myt').textContent='MYT '+mytStr;
-      document.getElementById('uh-date').textContent='DATE '+utc.slice(0,10);
-      document.getElementById('uh-epoch').textContent='EPOCH '+epoch;
-      document.getElementById('uh-timer').textContent='t ———————— '+dayPct+'%';
-      document.getElementById('uh-day-label').textContent='CANON Day '+day;
-      document.getElementById('uh-y1').textContent=y1Pct.toFixed(0)+'% Y1';
-      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      const d = myt.getUTCDate();
-      const suffix = d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
-      document.getElementById('uh-fdate').textContent=
-        days[myt.getUTCDay()]+' '+d+suffix+' '+months[myt.getUTCMonth()]+' '+myt.getUTCFullYear()+' '+mytStr+' MYT';
+      const mytEl = document.getElementById('uh-myt');
+      if (mytEl) mytEl.textContent='MYT '+mytStr;
+      const dateEl = document.getElementById('uh-date');
+      if (dateEl) dateEl.textContent='DATE '+utc.slice(0,10);
+      const epEl = document.getElementById('uh-epoch');
+      if (epEl) epEl.textContent='EPOCH '+epoch;
+      const tmEl = document.getElementById('uh-timer');
+      if (tmEl) tmEl.textContent='t ———————— '+dayPct+'%';
+      const dayEl = document.getElementById('uh-day-label');
+      if (dayEl) dayEl.textContent='CANON Day '+day;
+      const y1El = document.getElementById('uh-y1');
+      if (y1El) y1El.textContent=y1Pct.toFixed(0)+'% Y1';
+      const fdEl = document.getElementById('uh-fdate');
+      if (fdEl) {
+        const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        const d = myt.getUTCDate();
+        const suffix = d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
+        fdEl.textContent=days[myt.getUTCDay()]+' '+d+suffix+' '+months[myt.getUTCMonth()]+' '+myt.getUTCFullYear()+' '+mytStr+' MYT';
+      }
     }
     const compact = document.getElementById('uh-compact');
     if (compact) {
       compact.textContent =
         pad(myt.getUTCDate()) + ' ' + MONTHS_SHORT[myt.getUTCMonth()] + ' ' + myt.getUTCFullYear() +
-        ' · ' + mytStr.slice(0,5) + ' MYT · EPOCH ' + myt.getUTCFullYear() + '-' + pad(myt.getUTCMonth()+1);
+        ' · ' + mytStr.slice(0,5) + ' MYT';
     }
   }
   update(); setInterval(update,1000);
 
-  // Active-state detection: highlight current lane in the 5-lanes nav
-  var path = location.pathname.toLowerCase();
-  var laneMap = { earth: '/earth', words: '/words', makcikgpt: '/makcikgpt', world: '/world', work: '/work' };
-  var navLinks = document.querySelectorAll('.uh-nav[data-page-context="6-lanes"] a[data-lane]');
-  navLinks.forEach(function(a){
-    var lane = a.getAttribute('data-lane');
-    var prefix = laneMap[lane];
-    if (prefix && (path === prefix + '/' || path === prefix || path.indexOf(prefix + '/') === 0)) {
+  // Active-state detection across desktop nav & mobile drawer
+  var path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  document.querySelectorAll('.uh-nav a[href], .uh-drawer a[href]').forEach(function(a){
+    var href = (a.getAttribute('href') || '').toLowerCase().replace(/\/+$/, '') || '/';
+    if (href === '/' ? path === '/' : (path === href || path.indexOf(href + '/') === 0)) {
       a.classList.add('here');
+      a.setAttribute('aria-current', 'page');
     }
   });
+
+  // Mobile drawer toggle + Escape close + click-outside
+  var btn = document.querySelector('.uh-toggle');
+  var drawer = document.getElementById('uh-drawer');
+  if (btn && drawer) {
+    function setDrawer(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) {
+        drawer.removeAttribute('hidden');
+        drawer.classList.add('open');
+      } else {
+        drawer.setAttribute('hidden', '');
+        drawer.classList.remove('open');
+      }
+    }
+    btn.addEventListener('click', function(){
+      setDrawer(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setDrawer(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', function(e){
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      var header = btn.closest('.uh');
+      if (drawer.contains(e.target) || (header && header.contains(e.target))) return;
+      setDrawer(false);
+    });
+  }
 })();
 </script>

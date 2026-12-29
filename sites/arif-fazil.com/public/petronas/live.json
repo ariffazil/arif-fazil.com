@@ -1,0 +1,60 @@
+{
+  "schema_version": "petronas.live.v1",
+  "clock": "fast-30m",
+  "observed_at": "2026-12-30T00:45:00+08:00",
+  "freshness": "FRESH",
+  "market": {
+    "brent_usd": 87.66,
+    "brent_change_pct": -0.41,
+    "brent_source": "/oil/api/snapshot",
+    "usd_myr": 4.165,
+    "usd_myr_source": "/data/wealth/latest.json",
+    "mof_brent_2027_usd": 78.0,
+    "brent_vs_mof_delta_usd": 9.66,
+    "estimated_cffo_delta_rm_b": 5.8,
+    "sensitivity_note": "DER: linear band ±RM6B CFFO per $10/bbl Brent vs MOF $78 anchor (illustrative only)"
+  },
+  "next_gate": {
+    "id": "gate-enquest-freeze",
+    "date": "2026-12-31",
+    "title": "EnQuest 4-PSC farm-out & tamat beku rightsizing",
+    "days_remaining": 1
+  },
+  "chron_predictions": [
+    {
+      "id": "pred-5decd9a9a1c8",
+      "prob": 0.46,
+      "status": "UNBOUND",
+      "due": "2027-06-30",
+      "claim": "Federal Court substantive ruling on PETRONAS v Sarawak petitions by 2027-06-30"
+    },
+    {
+      "id": "pred-32db6d5f96ce",
+      "prob": 0.48,
+      "status": "UNBOUND",
+      "due": "2027-03-31",
+      "claim": "PETRONAS & PETROS announce commercial settlement by 2027-03-31"
+    },
+    {
+      "id": "pred-f33bcd8785bc",
+      "prob": 0.47,
+      "status": "UNBOUND",
+      "due": "2027-02-28",
+      "claim": "FY2026 declared dividend >= RM32B (matching Budget 2027 assumption)"
+    },
+    {
+      "id": "pred-f3ba6368f7b5",
+      "prob": 0.49,
+      "status": "UNBOUND",
+      "due": "2027-06-30",
+      "claim": "Tengku Muhammad Taufik remains President & Group CEO on 2027-06-30"
+    },
+    {
+      "id": "pred-748f889ea86c",
+      "prob": 0.63,
+      "status": "ACTIVE_SET_DEFECT_OPEN",
+      "due": "2027-03-31",
+      "claim": "3Y 1P RRR < 0.8 on 2027-01-01 (see chron_events.json:6706 monotonicity audit note)"
+    }
+  ]
+}

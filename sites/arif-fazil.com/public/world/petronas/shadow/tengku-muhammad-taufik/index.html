@@ -9,7 +9,7 @@
 
 <!-- Open Graph / Meta -->
 <meta property="og:title" content="33 Bayang Tengku Muhammad Taufik — Siri Penjaga Menara (2020–2026)">
-<meta property="og:description" content="Kepatuhan: Penjaga Lampu, Dompet dan Tangki Negara. Hipotesis TERHAKIS · Kes Terbuka. 33 bayang dengan hujah balas dan pintu falsifikasi.">
+<meta property="og:description" content="Kepatuhan: Penjaga Lampu, Dompet dan Tangki Negara. PENJAWAT KINI · TIADA VERDIK (Kerusi Dalam Semakan · Semakan Realiti 30 Dis 2026). 33 bayang dengan hujah balas dan pintu falsifikasi.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/">
 <meta name="author" content="Muhammad Arif bin Fazil">
@@ -212,6 +212,8 @@ body {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-title { font-size: 32px; }
   .hero-subtitle { font-size: 18px; }
+  .top-nav { flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+  .nav-links { flex-wrap: wrap; gap: 8px 12px; font-size: 11px; }
 }
 
 .portrait-box {
@@ -226,7 +228,9 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(20%) contrast(105%);
+  object-position: top center;
+  display: block;
+  filter: grayscale(15%) contrast(105%);
 }
 .portrait-caption {
   position: absolute;
@@ -702,79 +706,187 @@ footer {
   color: var(--text-muted);
 }
 
-/* PORTRAIT-FREE PLATE (2026-11-22 kimi-code/FI-008): no human photographs on the public site. */
+/* Clean Breadcrumb Bar */
+.breadcrumb {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 24px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.breadcrumb a:hover { color: var(--petronas-teal); }
+.breadcrumb .sep { color: var(--text-muted); }
+.breadcrumb [aria-current="page"] { color: var(--gold); }
+
+/* Semakan Realiti Audit Box */
+.semakan-realiti {
+  max-width: 960px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+}
+.semakan-realiti-inner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 18px 22px;
+}
+.semakan-realiti-inner .panel-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.semakan-realiti-inner h2 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.semakan-realiti-inner ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.semakan-realiti-inner li strong { color: var(--text-primary); }
+
+/* Portrait-Free Monogram Plate (Option 2B · 30 Dec 2026: focus on chair & mandate) */
 .portrait-box .plate-note{
   width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:var(--dim);font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--text-muted);font-family:var(--font-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;
   text-align:center;padding:1rem;gap:.4rem;
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 8px,transparent 8px 16px);
 }
-.portrait-box .plate-note span{font-size:2.8rem;opacity:.28;letter-spacing:.06em;color:var(--ink)}
+.portrait-box .plate-note span{font-size:2.8rem;opacity:.34;letter-spacing:.08em;color:var(--text-primary);font-weight:700}
+
+/* Economic Loop & Hartwick-Acemoglu Blocks */
+.econ-chain-box, .hartwick-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+}
+.econ-chain-box { border-left: 3px solid var(--petronas-teal); }
+.hartwick-panel { border-left: 3px solid var(--gold); margin-top: 28px; }
+.econ-chain-box svg { width: 100%; height: auto; display: block; margin-top: 12px; }
+.hartwick-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.hartwick-table th, .hartwick-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+.hartwick-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+}
+.hartwick-table td { color: var(--text-secondary); line-height: 1.55; }
+.hartwick-table td:first-child { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.prefchem-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.pt-step {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.pt-step strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--petronas-teal);
+  margin-bottom: 4px;
+}
+@media (max-width: 700px) {
+  .hartwick-table-wrap { overflow-x: auto; }
+}
 
 </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "33 Bayang Tengku Muhammad Taufik — Kepatuhan: Penjaga Lampu, Dompet dan Tangki Negara",
-    "description": "Psikologi Bayang & Audit Kepimpinan Tan Sri Tengku Muhammad Taufik (CEO PETRONAS 2020–2026). Siri Penjaga Menara.",
+    "@type": "Article",
+    "headline": "33 Bayang Tengku Muhammad Taufik — Kepatuhan: Penjaga Lampu, Dompet dan Tangki Negara",
+    "description": "Psikologi Bayang & Audit Kepimpinan Tan Sri Tengku Muhammad Taufik (CEO PETRONAS 2020–2026). Siri Penjaga Menara. Penjawat kini · tiada verdik. Semakan realiti 30 Dis 2026.",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Arif bin Fazil",
+      "url": "https://arif-fazil.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "arifOS Federation",
+      "url": "https://arif-fazil.com"
+    },
+    "about": {
+      "@type": "Person",
+      "name": "Tengku Muhammad Taufik",
+      "jobTitle": "President and Group Chief Executive Officer, PETRONAS"
+    },
+    "mainEntityOfPage": "https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/",
     "url": "https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/",
     "inLanguage": "ms",
-    "dateModified": "2026-11-22"
+    "datePublished": "2026-11-22",
+    "dateModified": "2026-12-30"
   }
   </script>
 <style id="token-guard">/* 2026-12-29 design-tokens merge: keep these names undefined on this page, as before */:root{--mono:initial}</style>
 </head>
 <body>
-  <!-- Breadcrumb Navigation Bar -->
-  <div style="background:#080A0F;border-bottom:1px solid #1C2333;padding:10px 1.5rem;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#94A3B8;">
-    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <div>
-        <a href="/" style="color:#94A3B8;text-decoration:none;">L0 Utama</a> › 
-        <a href="/wealth/" style="color:#94A3B8;text-decoration:none;">L1 Wealth</a> › 
-        <a href="/world/petronas/shadow/" style="color:#00D4AA;text-decoration:none;">L2 Kerusi Bayang</a> › 
-        <span style="color:#D4AF37;">L3 33 Bayang Tengku Muhammad Taufik</span>
-      </div>
-      <div>
-        <a href="/map/" style="color:#38BDF8;text-decoration:none;">🗺 Peta Sistem /map/</a> · 
-        <a href="/llms.txt" style="color:#F59E0B;text-decoration:none;font-weight:600;">🤖 /llms.txt</a>
-      </div>
-    </div>
-  </div>
-
   <div id="progress-bar"></div>
 
-  <!-- Top Bar -->
+  <!-- Top Bar (Unified Primary Nav) -->
   <header class="top-nav">
     <a href="/" class="brand">
       <span class="brand-dot"></span>
       <span>arifOS · EKOSISTEM BAYANG</span>
     </a>
-    <nav class="nav-links">
-      <a href="/world/petronas/shadow/">Kerusi Bayang</a>
-      <a href="/world/politics/shadow/anwar-ibrahim/">33 Bayang Anwar</a>
-      <a href="/world/politics/shadow/mahathir-mohamad/">13 Bayang Mahathir</a>
-      <a href="/wealth/petronas/">KLCC</a>
-    </nav>
-  </header>
     <nav class="nav-links" aria-label="Primary">
       <a href="/earth/">Earth</a>
       <a href="/world/">World</a>
       <a href="/words/">Words</a>
       <a href="/work/">Work</a>
       <a href="/about">About</a>
+      <a href="/world/petronas/shadow/">Kerusi Bayang</a>
     </nav>
-    <div class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span class="sep" aria-hidden="true">›</span>
-      <a href="/">Home</a>
-      <span class="sep" aria-hidden="true">›</span>
-      <a href="/words/">Words</a>
-      <span class="sep" aria-hidden="true">›</span>
-      <a href="/world/petronas/shadow/">Every PETRONAS Chairman & Chief Executive 1974–2026 — Sovereign Intelligence Dos</a>
-      <span class="sep" aria-hidden="true">›</span>
-      <span aria-current="page">/world/petronas/shadow/tengku-muhammad-taufik/</span>
-    </div>
+  </header>
+
+  <div class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a href="/world/">World</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a href="/world/petronas/shadow/">Kerusi Bayang PETRONAS</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <span aria-current="page">33 Bayang Tengku Muhammad Taufik</span>
+  </div>
 
   <!-- Hero Section -->
   <header class="hero">
@@ -785,8 +897,8 @@ footer {
 
     <div class="hero-pills">
       <span class="badge-pill teal">33 Bayang Terperinci</span>
-      <span class="badge-pill gold">3 Paksi Strategik</span>
-      <span class="badge-pill alert">Hipotesis: TERHAKIS · Kes Terbuka</span>
+      <span class="badge-pill gold">PENJAWAT KINI · TIADA VERDIK</span>
+      <span class="badge-pill">Semakan Realiti 30 Dis 2026</span>
       <span class="badge-pill">F6 Maruah Dijaga</span>
       <span class="badge-pill">Falsifikasi Terkunci 2027</span>
     </div>
@@ -794,8 +906,8 @@ footer {
     <!-- Portrait + 4 Summary Quad -->
     <div class="hero-grid">
       <div class="portrait-box">
-        <div class="plate-note" role="img" aria-label="Potret tidak dipaparkan untuk Tan Sri Tengku Muhammad Taufik. Rekod: nama, kerusi, tempoh dan verdict sahaja."><span>TMT</span>Potret tidak dipaparkan</div>
-        <div class="portrait-caption">YM Tan Sri Tengku Muhammad Taufik · WEF Davos</div>
+        <div class="plate-note" role="img" aria-label="Monogram TMT — potret tidak dipaparkan. Fokus kajian ialah kerusi, mandat dan bukti institusi PETRONAS."><span>TMT</span>Fokus Kerusi &amp; Mandat</div>
+        <div class="portrait-caption">Kerusi Presiden &amp; CEO Kumpulan PETRONAS · 1 Julai 2020 – Kini</div>
       </div>
 
       <div class="summary-quad">
@@ -813,7 +925,7 @@ footer {
         </div>
         <div class="quad-card">
           <div class="quad-label">Status Legasi</div>
-          <div class="quad-text"><strong style="color:var(--red);">TERHAKIS (Hipotesis Sementara)</strong> · Penghakiman legasi muktamad ditahan kerana penyandang masih memegang jawatan aktif.</div>
+          <div class="quad-text"><strong style="color:var(--gold);">PENJAWAT KINI · TIADA VERDIK</strong> · Penghakiman legasi muktamad ditahan mengikut doktrin kerusi aktif (<em>office &ne; man</em>) dan kawalan etika orang dalam; semakan tertakluk kepada pintu falsifikasi 2027.</div>
         </div>
       </div>
     </div>
@@ -823,20 +935,35 @@ footer {
       <div class="metric-item">
         <div class="metric-val red">7.92B boe</div>
         <div class="metric-lbl">Rizab 2P Bersih (1 Jan 2026)</div>
-        <div class="metric-src">Menyusut 15% dari 9.35B boe (2024) · Integrated Report 2025</div>
+        <div class="metric-src">Menyusut 8% YoY (dari 8.64B) · &minus;15.3% dalam 2 tahun (dari 9.35B, 2024) · IR2025</div>
       </div>
       <div class="metric-item">
         <div class="metric-val red">0.3 RRR</div>
         <div class="metric-lbl">1P Reserve Replacement Ratio (3Y Avg)</div>
-        <div class="metric-src">Runtuh dari 1.6 (2023) → 0.8 (2024) → 0.3 (2025) · IR2025</div>
+        <div class="metric-src">Runtuh dari 1.6 (2023) &rarr; 0.8 (2024) &rarr; 0.3 (2025) · IR2025</div>
       </div>
       <div class="metric-item">
-        <div class="metric-val gold">RM20B vs RM27B</div>
-        <div class="metric-lbl">Jurang Dividen Lembaga vs Belanjawan 2026</div>
-        <div class="metric-src">Resolusi Lembaga RM20B · Unjuran Belanjawan MoF RM27B/RM32B</div>
+        <div class="metric-val gold">RM20B vs RM27B/32B</div>
+        <div class="metric-lbl">Dividen Lembaga vs Unjuran Belanjawan</div>
+        <div class="metric-src">FY2026 Lembaga RM20B vs Semakan MoF RM27B &middot; Belanjawan 2027 RM32B (8.4% hasil)</div>
       </div>
     </div>
   </header>
+
+  <!-- Semakan Realiti 30 Disember 2026 -->
+  <section class="semakan-realiti" id="semakan-realiti">
+    <div class="semakan-realiti-inner">
+      <div class="panel-kicker">Semakan Realiti &middot; 30 Disember 2026</div>
+      <h2>Kemas Kini Fakta Utama Sebelum Pintu 2027</h2>
+      <ul>
+        <li><strong>PRefChem (Selesai 2 Sep 2026 &mdash; Saudi Aramco Q3 2026 Note 16(a), hlm. 42) [OBS]:</strong> Perjanjian jualan 50% pegangan Aramco diumumkan 25 Mei 2026, diklasifikasikan <em>held for sale</em> pada 30 Jun 2026 (aset SAR 29.5B, liabiliti SAR 41.6B), dan <strong>selesai pada 2 September 2026</strong>. Pada 3 Sep 2026, SAR 5.777B daripada jumlah <em>trade receivables</em> SAR 27.523B diterima Aramco; baki <strong>SAR 21.746B diselesaikan sepanjang 6 tahun</strong> (jangan tambah berganda dengan suntikan modal PETRONAS). Di sebelah PETRONAS (1H26, Nota Kaki 6), RM14.8B ialah <strong>kesan bersih item bukan tunai</strong> (pengiktirafan kerugian JV terkumpul, diimbangi sebahagiannya oleh keuntungan pelupusan &amp; pencairan).</li>
+        <li><strong>Sarawak / PETROS (Dis 2026) [OBS]:</strong> 2 daripada 3 isu perundangan/dasar diselesaikan (pengiktirafan DGO 2016 + peruntukan gas domestik; kenyataan Datuk Ibrahim Baki, 20 Dis 2026). Terma komersial masih belum muktamad. Perbicaraan 5 hari Mahkamah Persekutuan ditetapkan <strong>25&ndash;29 Jan 2027</strong> (<em>BELUM MUKTAMAD</em>).</li>
+        <li><strong>Kes Seksyen 203A (Kad 27 &middot; Sub Judice) [OBS]:</strong> Pada April 2025, bekas pengurus PETRONAS didakwa atas cubaan mendedahkan laporan prestasi operasi dan kewangan hulu suku pertama 2024 melalui e-mel (bukan data telaga/seismik). Tertuduh mengaku tidak bersalah; saksi forensik Nov 2026 menerangkan kegagalan penghantaran akibat saiz fail. PETROS menyatakan ia tidak mengetahui tentang dakwaan kebocoran tersebut. <strong>Status: PROSIDING &mdash; KEPUTUSAN AKHIR BELUM DISAHKAN.</strong></li>
+        <li><strong>Tetingkap Hidup 31 Dis 2026 [UNKNOWN]:</strong> Tarikh tamat pembekuan pengambilan/kenaikan pangkat <em>rightsizing</em> (~5,000 peranan) dan tarikh sasaran muktamad <em>farm-out</em> EnQuest Malaysia (4 PSC, sehingga AS$833 juta). Status pasca-31 Dis 2026 masih belum muktamad sehingga pengesahan rasmi.</li>
+        <li><strong>Mandat &amp; Penarafan Kredit 2026 [OBS]:</strong> Sambungan kontrak kali ke-2 dilaporkan Ogos 2026 (~2&ndash;3 tahun) dan pelantikan Mohd Jukris Abdul Wahab sebagai COO/EVP Upstream (Feb 2026). Moody&rsquo;s mengekalkan A2 (stabil) + penarafan sulung A3 (stabil) kepada PICL (Okt 2026); Fitch BBB+ positif / kendiri <em>aa&minus;</em> (Dis 2026).</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- Sticky Filter & Search Bar -->
   <nav class="sticky-controls">
@@ -845,7 +972,8 @@ footer {
         <button class="filter-pill active" onclick="setAxis('all', this)">Semua (33)</button>
         <button class="filter-pill" onclick="setAxis('mandat', this)">I. Mandat (11)</button>
         <button class="filter-pill" onclick="setAxis('dompet', this)">II. Dompet (11)</button>
-        <button class="filter-pill" onclick="setAxis('budaya', this)">III. Budaya (11)</button>
+        <button class="filter-pill" onclick="setAxis('budaya', this)">III. Budaya (10)</button>
+        <button class="filter-pill" onclick="setAxis('teras', this)">IV. Teras (1)</button>
       </div>
 
       <div class="filter-group">
@@ -885,7 +1013,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Lahir pada 6 Februari 1974 — tahun yang sama Akta Kemajuan Petroleum (PDA 1974) digubal untuk memusatkan hasil bumi negara. Monopoli dan kedaulatan statutori akta tersebut kini dicabar secara terbuka di mahkamah dalam tempoh kepimpinannya.</p>
+          <p>Lahir pada 6 Februari 1974 — tahun yang sama Akta Kemajuan Petroleum (PDA 1974) digubal untuk memusatkan hasil bumi negara. Dilantik Presiden &amp; CEO Kumpulan pada 1 Julai 2020 (graduan BA Hons Finance &amp; Accounting, University of Strathclyde; Fellow ICAEW &amp; ahli MIA). Pada 2026, kontrak beliau dilaporkan disambung kali kedua (~2&ndash;3 tahun, Ogos 2026) bersama pelantikan Mohd Jukris Abdul Wahab sebagai COO/EVP Upstream (Feb 2026) sebagai bangku penggantian. Monopoli dan kedaulatan statutori akta 1974 tersebut kini dicabar secara terbuka di mahkamah dalam tempoh kepimpinannya.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1033,7 +1161,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Konsesi komersial dan bekalan gas diberikan secara berperingkat kepada PETROS di daratan Sarawak. Namun, pada 12 Jan 2026 PETRONAS memfailkan permohonan Mahkamah Persekutuan mencabar DGO 2016 dan memperoleh kebenaran (leave) pada Mac 2026. Naratif bahawa PETRONAS tidak pernah bertarung di mahkamah adalah tidak tepat.</p>
+          <p>Konsesi komersial dan bekalan gas diberikan secara berperingkat kepada PETROS di daratan Sarawak. Pada 12 Jan 2026 PETRONAS memfailkan rujukan Mahkamah Persekutuan mencabar DGO 2016 dan memperoleh kebenaran pada Mac 2026; pada 1 Okt 2026 Mahkamah Persekutuan menetapkan pendengaran 5 hari pada <strong>25&ndash;29 Jan 2027</strong>. Pada Nov 2026, <em>farm-out</em> kluster gas Lang Lebah &amp; B14 (&gt;6.5 TCF) dimeterai (TotalEnergies 30% pengendali, PTTEP 25%, KUFPEC 25%, PETRONAS Carigali 20%). Pada 20 Dis 2026, Datuk Ibrahim Baki melaporkan <strong>2 daripada 3 isu perundangan/dasar telah selesai</strong> (pengiktirafan DGO 2016 bagi pengedaran gas tengah/hiliran &amp; peruntukan domestik), manakala terma komersial belum muktamad (potensi penangguhan bersama). Status akhir: <em>BELUM MUKTAMAD (UNKNOWN)</em>.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1053,7 +1181,7 @@ footer {
               <p>Prosiding penuh pendengaran Mahkamah Persekutuan 25–29 Januari 2027 membatalkan status pengagregat gas tunggal PETROS.</p>
             </div>
             <div class="sources-box">
-              Sumber: Kenyataan Media PETRONAS (12 Jan 2026) · <a href="https://theedgemalaysia.com" target="_blank" rel="noopener">The Edge (Mac 2026)</a> · Senarai Kausa Mahkamah Persekutuan.
+              Sumber: Kenyataan Media PETRONAS (12 Jan 2026) · <a href="https://theedgemalaysia.com" target="_blank" rel="noopener">The Edge (Mac&ndash;Dis 2026)</a> · Senarai Kausa Mahkamah Persekutuan (1 Okt 2026) · Kenyataan Datuk Ibrahim Baki (20 Dis 2026).
             </div>
           </div>
         </details>
@@ -1218,7 +1346,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Tiga daripada lapan pengarah kini adalah eksekutif (PGCEO, COO merangkap EVP Upstream, dan CFO), mewakili nisbah eksekutif tertinggi dalam sejarah lembaga moden.</p>
+          <p>Lembaga Pengarah PETRONAS dipengerusikan oleh Tan Sri Dato&rsquo; Seri Mohd Bakke Salleh, manakala tiga daripada lapan pengarah ialah eksekutif (PGCEO, COO merangkap EVP Upstream Mohd Jukris Abdul Wahab, dan CFO) &mdash; mewakili nisbah eksekutif tertinggi dalam sejarah lembaga moden.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1250,12 +1378,12 @@ footer {
           <span class="card-num">11 / 33 · MANDAT & KUASA</span>
           <div class="card-badges"><span class="tag-badge obs">OBS</span></div>
         </div>
-        <h3 class="card-title">Empat Topi Bertindih: Kepekatan Kuasa Eksekutif</h3>
+        <h3 class="card-title">Pelbagai Topi Strategik: Kepekatan Kuasa Eksekutif</h3>
         <div class="card-quote">"Penyelarasan menyeluruh memastikan pelaksanaan strategi berjalan pantas."</div>
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Memegang jawatan Pengerusi Gentari, Pengerusi KLCC (Holdings), Pengerusi PETRONAS Carigali, dan Pro-Canselor UTP serentak dengan jawatan PGCEO kumpulan.</p>
+          <p>Peranan aktif yang disahkan pada 2026 merangkumi Presiden &amp; CEO Kumpulan / Pengarah Eksekutif PETRONAS, Pengerusi Lembaga Gentari Sdn Bhd, serta Pro-Canselor Universiti Teknologi PETRONAS (UTP). Peranan terdahulu dalam ekosistem KLCC Property Holdings (Pengurus Besar / CFO) merupakan rekod sejarah kerjaya sebelum kembali ke kepimpinan teras kumpulan.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1288,8 +1416,59 @@ footer {
     <!-- ===================================================================== -->
     <section class="axis-section" id="sec-dompet" data-axis="dompet">
       <div class="axis-header">
-        <div class="axis-tag">Paksi II · Dompet & Tangki</div>
-        <h2 class="axis-title">Dompet Hari Ini, Tangki Masa Depan: Tekanan Aliran Tunai & Rizab</h2>
+        <div class="axis-tag">Paksi II · Dompet &amp; Tangki</div>
+        <h2 class="axis-title">Dompet Hari Ini, Tangki Masa Depan: Tekanan Aliran Tunai &amp; Rizab</h2>
+      </div>
+
+      <!-- Economic Feedback Chain (Cards 14–23) -->
+      <div class="econ-chain-box" id="rangkaian-ekonomi">
+        <div class="panel-kicker">Rangkaian Ekonomi Boleh Uji &middot; Kad 14&ndash;23</div>
+        <h3 style="font-family:var(--font-serif);font-size:17px;color:var(--text-primary);margin-bottom:6px;">Bagaimana Rizab, Modal, Dividen dan Modal Insan Saling Berkait</h3>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.55;">Hipotesis mekanisme (bukan kesimpulan sebab-akibat muktamad): setiap keputusan pada satu simpul mempengaruhi ruang gerak simpul seterusnya merentas kitaran kewangan dan teknikal.</p>
+        <svg viewBox="0 0 920 195" role="img" aria-label="Rangkaian ekonomi boleh uji antara Kad 14 hingga Kad 23">
+          <defs>
+            <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D4AA"/>
+            </marker>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#D4AF37"/>
+            </marker>
+          </defs>
+          <!-- Top flow boxes -->
+          <rect x="10" y="18" width="142" height="58" rx="6" fill="#0E1117" stroke="#00D4AA" stroke-width="1.2"/>
+          <text x="81" y="42" fill="#00D4AA" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">14 · RIZAB 2P</text>
+          <text x="81" y="59" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">Penggantian sumber</text>
+
+          <line x1="152" y1="47" x2="180" y2="47" stroke="#00D4AA" stroke-width="1.4" marker-end="url(#arrT)"/>
+
+          <rect x="184" y="18" width="142" height="58" rx="6" fill="#0E1117" stroke="#2A364F" stroke-width="1.2"/>
+          <text x="255" y="42" fill="#F0F4FC" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">15 · MODAL 1H26</text>
+          <text x="255" y="59" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">Peruntukan CAPEX</text>
+
+          <line x1="326" y1="47" x2="354" y2="47" stroke="#00D4AA" stroke-width="1.4" marker-end="url(#arrT)"/>
+
+          <rect x="358" y="8" width="166" height="78" rx="6" fill="#0E1117" stroke="#D4AF37" stroke-width="1.2"/>
+          <text x="441" y="30" fill="#D4AF37" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">16 · FARM-DOWN</text>
+          <text x="441" y="49" fill="#D4AF37" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">17 · JV SEARAH</text>
+          <text x="441" y="68" fill="#D4AF37" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">18 · PREFCHEM (6 THN)</text>
+
+          <line x1="524" y1="47" x2="552" y2="47" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arrG)"/>
+
+          <rect x="556" y="18" width="160" height="58" rx="6" fill="#0E1117" stroke="#2A364F" stroke-width="1.2"/>
+          <text x="636" y="42" fill="#F0F4FC" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">21 · DIVIDEN</text>
+          <text x="636" y="59" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">Tunai &amp; fiskal (4 nilai)</text>
+
+          <line x1="716" y1="47" x2="744" y2="47" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arrG)"/>
+
+          <rect x="748" y="18" width="162" height="58" rx="6" fill="#0E1117" stroke="#00D4AA" stroke-width="1.2"/>
+          <text x="829" y="42" fill="#00D4AA" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" font-weight="600">23 · RIGHTSIZING</text>
+          <text x="829" y="59" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="10" text-anchor="middle">Modal insan &amp; tacit</text>
+
+          <!-- Feedback loop back to Card 14 -->
+          <path d="M 829 76 L 829 148 L 81 148 L 81 80" fill="none" stroke="#00D4AA" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#arrT)"/>
+          <rect x="216" y="132" width="488" height="32" rx="16" fill="#07080B" stroke="#1C2333" stroke-width="1"/>
+          <text x="460" y="152" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle">Ujian gelung balik: keupayaan menggantikan sumber &amp; hasil eksplorasi</text>
+        </svg>
       </div>
 
       <!-- Card 12 -->
@@ -1377,7 +1556,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Rizab 2P bersih merosot daripada 9.35 bilion boe (2024) kepada 8.64 (2025) dan 7.92 (2026). Nisbah penggantian rizab terbukti (1P RRR purata 3 tahun) jatuh kepada 0.3.</p>
+          <p>Rizab 2P bersih (<em>net entitlement</em>) pada tarikh pengukuran rasmi: <strong>1 Jan 2024: 9.35 Bboe</strong> &middot; <strong>1 Jan 2025: 8.64 Bboe</strong> &middot; <strong>1 Jan 2026: 7.92 Bboe</strong>. Penurunan setahun ialah sekitar <strong>&minus;8.3%</strong> (dibundarkan PETRONAS kepada 8%); penurunan kumulatif dua tahun ialah <strong>&minus;15.3%</strong>. Nisbah penggantian rizab terbukti (1P RRR purata 3 tahun) ialah <strong>0.3</strong> dan hayat rizab (RLI) <strong>9.9 tahun</strong> pada 1 Jan 2026 (RRR tahunan tunggal tidak diterbitkan &mdash; <em>UNKNOWN by design</em>). PETRONAS turut mengaitkan sebahagian perubahan tersebut dengan <strong>rasionalisasi portfolio</strong>; angka ini tidak boleh digunakan sendirian untuk menyimpulkan kegagalan eksplorasi.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1394,7 +1573,7 @@ footer {
             </div>
             <div class="block-section block-falsify">
               <div class="block-title">Pintu Falsifikasi</div>
-              <p>Integrated Report 2026 (terbitan Mac 2027) mencetak angka purata 3 tahun 1P RRR $\ge 0.8$.</p>
+              <p>Integrated Report 2026 (terbitan Mac 2027) mencetak angka purata 3 tahun 1P RRR &ge; 0.8.</p>
             </div>
             <div class="sources-box">
               Sumber: PETRONAS Integrated Report 2024 & 2025 · Operasi Hulu MPM.
@@ -1414,7 +1593,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Bagi 1H 2026, CFFO dilaporkan RM47.5 bilion berbanding pelaburan modal (capital investment) RM41.4 bilion dan dividen dibayar RM8.0 bilion (jumlah komitmen RM49.4 bilion). Nisbah komitmen terhadap CFFO adalah 104%.</p>
+          <p>Bagi 1H 2026 (hasil RM152.4 bilion, PAT RM27.2 bilion, EBITDA RM56.8 bilion), CFFO dilaporkan RM47.5 bilion berbanding pelaburan modal (<em>capital investment</em>) RM41.4 bilion dan dividen dibayar RM8.0 bilion (jumlah komitmen RM49.4 bilion; nisbah 104%). Lonjakan pelaburan modal ini dipacu antara lain oleh suntikan modal ke atas PRefChem susulan perjanjian pengambilalihan pegangan Saudi Aramco (25 Mei 2026; transaksi selesai <strong>2 Sep 2026</strong>), dengan unjuran <em>gearing</em> meningkat daripada 21.2% kepada 25.5% pasca-transaksi.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1451,7 +1630,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Melepaskan 74% kepentingan dalam Engen Afrika Selatan, mengurangkan pendedahan gas Montney di Kanada, dan memuktamadkan penjualan medan matang PM8/Seligi kepada EnQuest.</p>
+          <p>Melepaskan 74% kepentingan dalam Engen Afrika Selatan, menyusun semula pendedahan Montney (namun mengekalkan projek LNG Canada dan tidak keluar dari Kanada), serta memeterai perjanjian <em>farm-out</em> 4 PSC luar pesisir Malaysia kepada <strong>EnQuest PLC</strong> (sehingga AS$833 juta / AS$554 juta ketika selesai; &minus;138 MMboe 2P). Semua syarat terdahulu telah dipenuhi dengan penyempurnaan <strong>DIJANGKA (EXPECTED) pada 31 Dis 2026</strong> (kuat kuasa ekonomi 1 Jan 2027) &mdash; kekal bersyarat sehingga pengumuman muktamad.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1488,7 +1667,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Perjanjian Usahasama SEARAH bersama syarikat minyak antarabangsa distrukturkan di bawah bidang kuasa undang-undang Inggeris (English law).</p>
+          <p><strong>JV Searah</strong> (usahasama satelit 50:50 PETRONAS&ndash;Eni, dilancarkan <strong>8 Jun 2026</strong>) menggabungkan 19 aset (14 Indonesia, 5 Malaysia; &gt;300k boe/d) dengan kemudahan kredit pusingan AS$6 bilion dan keuntungan pelupusan RM5.0 bilion (1H 2026). Bidang kuasa undang-undang Inggeris (<em>English law</em>) terpakai khusus kepada <strong>perjanjian induk dan pembiayaan rentas sempadan</strong>, manakala kontrak perkongsian pengeluaran (PSC) tempatan kekal tertakluk kepada undang-undang Malaysia dan Indonesia.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1520,12 +1699,13 @@ footer {
           <span class="card-num">18 / 33 · DOMPET & TANGKI</span>
           <div class="card-badges"><span class="tag-badge obs">OBS</span></div>
         </div>
-        <h3 class="card-title">Kerugian Terkumpul PRefChem RM14.8 Bilion</h3>
+        <h3 class="card-title">PRefChem &mdash; Pemilikan Penuh (2 Sep 2026) &amp; Komitmen Enam Tahun</h3>
         <div class="card-quote">"Pengerang merupakan aset hiliran integrasi strategik masa depan."</div>
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Kompleks PRefChem usahasama bersama Saudi Aramco merekodkan kerugian bersih kumulatif RM14.8 bilion sejak mula beroperasi.</p>
+          <p><strong>Kronologi rasmi (Saudi Aramco Q3 2026 Interim Report, Note 16(a), hlm. 42):</strong> <strong>25 Mei 2026</strong> perjanjian penjualan 50% pegangan Aramco diumumkan &rarr; <strong>30 Jun 2026</strong> aset (SAR 29.5B) &amp; liabiliti (SAR 41.6B) diklasifikasikan <em>held for sale</em> di sebelah Aramco (laporan interim 1H26 PETRONAS masih memperlakukan PRefChem sebagai JV) &rarr; <strong>2 September 2026 transaksi selesai</strong> (PRefChem milik penuh 100% PETRONAS) &rarr; <strong>3 September 2026</strong> SAR 5.777B hutang perdagangan diterima Aramco daripada jumlah keseluruhan <strong>SAR 27.523B</strong>; baki <strong>SAR 21.746B diselesaikan sepanjang 6 tahun</strong>. Di sebelah Aramco, transaksi mencatat keuntungan pelupusan perakaunan SAR 25.902B (nyahiktiraf liabiliti bersih SAR 12.141B + tambahan <em>trade receivables</em> SAR 13.761B). <em>Amaran rekonsiliasi: jangan tambah baki SAR 21.746B secara automatik kepada suntikan modal PETRONAS sebelum rekonsiliasi perakaunan penuh.</em></p>
+          <p style="margin-top:8px;"><strong>Klasifikasi RM14.8 bilion (PETRONAS 1H 2026, Nota Kaki 6):</strong> Angka ini ialah <strong>kesan bersih item bukan tunai</strong> yang merangkumi pengiktirafan kerugian JV terkumpul PRefChem susulan suntikan modal, <strong>diimbangi sebahagiannya oleh keuntungan pelupusan dan pencairan</strong> (<em>divestments &amp; dilutions</em>) termasuk penubuhan JV hulu baharu.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1545,7 +1725,7 @@ footer {
               <p>Laporan Kewangan PRefChem FY2026 mencatatkan keuntungan operasi bersih pertama selepas pemulihan pasaran petrokimia.</p>
             </div>
             <div class="sources-box">
-              Sumber: PETRONAS IR2025 (Penyata Kewangan Syarikat Bersekutu) · Laporan Aramco.
+              Sumber: Saudi Aramco Q3 2026 Interim Report (Note 16(a), hlm. 42) &middot; PETRONAS 1H 2026 Interim Financial Report (Nota Kaki 6) &middot; Reuters (25 Mei 2026).
             </div>
           </div>
         </details>
@@ -1636,7 +1816,7 @@ footer {
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Lembaga PETRONAS meluluskan dividen RM20 bilion untuk 2026, tetapi unjuran Kementerian Kewangan meletakkan jangkaan RM27 bilion dan RM32 bilion bagi 2027.</p>
+          <p>Dividen <strong>FY2025 yang dibayar ialah RM32 bilion</strong> (nisbah pembayaran 44.1% berbanding purata 5 tahun 70.5%; turun 37.5% daripada FY2022/23). Bagi <strong>FY2026</strong>, Lembaga meluluskan <strong>RM20 bilion</strong> (<em>&ldquo;guided by affordability&rdquo;</em>) berbanding andaian fiskal semakan Kementerian Kewangan <strong>RM27 bilion</strong>. Seterusnya, <strong>Belanjawan 2027</strong> (dibentang Okt 2026) mengandaikan <strong>RM32 bilion</strong> (8.4% daripada hasil persekutuan RM380.8 bilion) &mdash; unjuran fiskal, bukan resolusi Lembaga.</p>
         </div>
 
         <div class="block-section block-int">
@@ -1716,12 +1896,12 @@ footer {
           <span class="card-num">23 / 33 · BUDAYA & JIWA</span>
           <div class="card-badges"><span class="tag-badge obs">OBS</span></div>
         </div>
-        <h3 class="card-title">"Rightsizing" ~5,000 Warga Atas Tunai RM100 Bilion</h3>
+        <h3 class="card-title">Rightsizing dan Kos Kehilangan Kepakaran Teknikal</h3>
         <div class="card-quote">"Penyelarasan organisasi adalah langkah struktur, bukan sekadar penjimatan."</div>
         
         <div class="block-section block-obs">
           <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Mengumumkan pemotongan kira-kira 10% tenaga kerja (~5,000 peranan) dan pembekuan kenaikan pangkat sehingga Disember 2026, walaupun memegang tunai lebih RM190 bilion.</p>
+          <p>Mengumumkan pemotongan berfasa kira-kira 10% tenaga kerja (~5,000 peranan) serta pembekuan pengambilan dan kenaikan pangkat sehingga <strong>31 Disember 2026</strong> (tetingkap tamat esok; status pasca-31 Dis 2026 ialah <em>BELUM MUKTAMAD / UNKNOWN</em>). Konteks tunai (30 Jun 2026): <strong>Tunai Kasar RM193.6 bilion</strong> dan <strong>Tunai Bersih RM66.8 bilion</strong> (selepas hutang). <strong>Lima soalan prestasi yang belum terjawab (jangan anggap kehilangan keupayaan sudah terbukti tanpa bukti outcome):</strong> (1) Berapa banyak peranan teknikal kritikal terjejas? (2) Berapa banyak kepakaran berjaya dipindahkan? (3) Apakah kos menggantikan pengetahuan <em>tacit</em>? (4) Adakah produktiviti meningkat selepas kos <em>outsourcing</em>? (5) Apakah kesan terhadap penyampaian eksplorasi?</p>
         </div>
 
         <div class="block-section block-int">
@@ -1864,17 +2044,17 @@ footer {
           <span class="card-num">27 / 33 · BUDAYA & JIWA</span>
           <div class="card-badges"><span class="tag-badge obs">OBS</span></div>
         </div>
-        <h3 class="card-title">Kes Kebocoran Maklumat Data: Prosiding Mahkamah</h3>
+        <h3 class="card-title">Kerahsiaan Korporat dan Tadbir Urus Maklumat (Sub Judice)</h3>
         <div class="card-quote">"Syarikat menegakkan dasar sifar toleransi terhadap pelanggaran integriti."</div>
         
         <div class="block-section block-obs">
-          <div class="block-title">Pemerhatian [OBS]</div>
-          <p>Prosiding undang-undang dan pertuduhan difailkan di mahkamah berhubung dakwaan kebocoran maklumat telaga dan data seismik sulit kepada pihak luar termasuk syarikat berkaitan PETROS.</p>
+          <div class="block-title">Pemerhatian [OBS] &middot; PROSIDING &mdash; KEPUTUSAN AKHIR BELUM DISAHKAN</div>
+          <p>Pada April 2025, seorang bekas pengurus PETRONAS (Mohd Khairul Akmal Mohd Jasni) didakwa di Mahkamah Sesyen Kuala Lumpur di bawah Seksyen 203A(1) dibaca bersama Seksyen 511 Kanun Keseksaan atas cubaan mendedahkan laporan prestasi operasi dan kewangan hulu bagi suku pertama 2024 melalui e-mel. Beliau mengaku tidak bersalah. Pada November 2026, mahkamah mendengar keterangan forensik CyberSecurity Malaysia berhubung percubaan penghantaran dokumen tersebut, termasuk kegagalan penghantaran beberapa e-mel akibat saiz fail. PETROS menyatakan bahawa pihaknya tidak mengetahui tentang dakwaan kebocoran berkenaan.</p>
         </div>
 
         <div class="block-section block-int">
-          <div class="block-title">Tafsiran Editorial [INT]</div>
-          <p>Isu integriti data mendedahkan kelemahan sempadan keselamatan dalaman apabila persaingan wilayah mula meresap ke dalam operasi harian.</p>
+          <div class="block-title">Skop Penilaian [INT] &amp; Batas Kesimpulan</div>
+          <p>Persoalan institusi yang relevan ialah kecukupan kawalan akses, pengurusan dokumen sensitif dan perlindungan maklumat komersial dalam persekitaran operasi merentas bidang kuasa. <strong>Batas kesimpulan:</strong> Prosiding terhadap seseorang individu tidak membuktikan penglibatan institusi atau tanggungjawab peribadi Presiden dan CEO Kumpulan PETRONAS. Sebarang kesimpulan mengenai pertuduhan hendaklah tertakluk kepada keputusan mahkamah.</p>
         </div>
 
         <details class="deep-details">
@@ -1889,7 +2069,7 @@ footer {
               <p>Keputusan penghakiman mahkamah mengesahkan tiada pembabitan dasar sistematik atau konspirasi institusi dalam kes kebocoran tersebut.</p>
             </div>
             <div class="sources-box">
-              Sumber: Laporan Prosiding Mahkamah (FMT / Bernama 2025/2026) · Rekod Pendakwaan.
+              Sumber: Laporan Prosiding Mahkamah Sesyen KL (The Star 18 Apr 2025 &middot; Bernama / The Edge / FMT 19&ndash;20 Nov 2026) &middot; Penafian Rasmi PETROS.
             </div>
           </div>
         </details>
@@ -2067,7 +2247,7 @@ footer {
           <div class="deep-body">
             <div class="block-section block-counter">
               <div class="block-title">Hujah Balas</div>
-              <p>Anugerah industri mencerminkan kejayaan mempertahankan penarafan kredit antarabangsa PETRONAS pada paras kukuh (A- oleh S&P / A2 oleh Moody's).</p>
+              <p>Anugerah industri (termasuk Ijazah Kehormat Doktor Universiti / <strong>DUniv</strong> Heriot-Watt University Malaysia, Jan 2026) seiring dengan ketahanan penarafan kredit antarabangsa: <strong>Moody&rsquo;s A2 (stabil)</strong> bagi PETRONAS (1 takuk atas penarafan kedaulatan Malaysia A3) serta penarafan sulung <strong>A3 (stabil) bagi PICL</strong> (Okt 2026), dan <strong>Fitch BBB+ (prospek positif, Dis 2026)</strong> dengan profil kredit kendiri <strong><em>aa&minus;</em></strong>.</p>
             </div>
             <div class="block-section block-falsify">
               <div class="block-title">Pintu Falsifikasi</div>
@@ -2080,6 +2260,64 @@ footer {
         </details>
       </article>
 
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LAPISAN HARTWICK × ACEMOGLU (SEBELUM KAD 33) -->
+    <!-- ===================================================================== -->
+    <section class="hartwick-panel" id="hartwick-acemoglu">
+      <div class="panel-kicker">Lapisan Analisis Institusi &middot; Hartwick &times; Acemoglu</div>
+      <h2 class="panel-title" style="font-size:22px;margin-bottom:8px;">Apakah Yang Diwariskan Selepas Petroleum?</h2>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.6;">
+        Rangka ini memisahkan penyusutan sumber, pelaburan produktif, ekstraksi institusi dan tanggungjawab peribadi. <strong>Batas metodologi:</strong> Tiada dakwaan pelanggaran Peraturan Hartwick boleh dibuat tanpa rekonsiliasi pelaburan bersih nasional (<em>net investment</em>) dan sewa sumber (<em>resource rent</em>). Tiga ujian terakhir turut bergantung kepada kerajaan, lembaga dan institusi lain.
+      </p>
+      <div class="hartwick-table-wrap">
+        <table class="hartwick-table">
+          <thead>
+            <tr>
+              <th>Ujian</th>
+              <th>Soalan Teras</th>
+              <th>Bukti Diperlukan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Geologi</td>
+              <td>Adakah sumber yang dikeluarkan diganti?</td>
+              <td>Organic RRR, penemuan baharu, isipadu komersial</td>
+            </tr>
+            <tr>
+              <td>Kewangan</td>
+              <td>Adakah pelaburan menghasilkan pulangan mampan?</td>
+              <td>Incremental FCF, ROIC, rosot nilai (impairment)</td>
+            </tr>
+            <tr>
+              <td>Institusi</td>
+              <td>Adakah keputusan boleh dicabar dan diperbetulkan?</td>
+              <td>Tadbir urus, ruang perbezaan pendapat, semak bebas</td>
+            </tr>
+            <tr>
+              <td>Modal Insan</td>
+              <td>Adakah kepakaran diwariskan?</td>
+              <td>Pengekalan teknikal, penggantian, pemindahan ilmu</td>
+            </tr>
+            <tr>
+              <td>Negara</td>
+              <td>Adakah kekayaan petroleum ditukar kepada modal produktif?</td>
+              <td>KWAN, pelaburan bersih nasional, kekayaan benar per kapita</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--petronas-teal);">Ujian Prestasi 6 Tahun PRefChem (2026&ndash;2032)</div>
+      <div class="prefchem-timeline">
+        <div class="pt-step"><strong>FY2026</strong>Pengiktirafan penuh transaksi 2 Sep &amp; liabiliti</div>
+        <div class="pt-step"><strong>FY2027</strong>Prestasi operasi setahun penuh milik 100%</div>
+        <div class="pt-step"><strong>2028&ndash;2030</strong>Kadar guna, margin &amp; aliran tunai tambahan</div>
+        <div class="pt-step"><strong>Sekitar 2032</strong>Penyelesaian baki SAR 21.746B (6 tahun)</div>
+        <div class="pt-step"><strong>Selepas Itu</strong>Nilai ekonomi sebenar yang diwariskan</div>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -2119,7 +2357,7 @@ footer {
       <div class="panel-kicker">Pintu Falsifikasi 2027 · arifOS Lejar CHRON</div>
       <h2 class="panel-title">Tiga Titik Ujian: Bagaimana Hipotesis Ini Boleh Ditumbangkan</h2>
       <p style="font-size:14px; color:var(--text-secondary); line-height:1.6;">
-        Hipotesis <em>TERHAKIS</em> bukanlah hukuman muktamad. Di bawah sistem <code>arifOS</code>, setiap dakwaan kepimpinan wajib mempunyai syarat pembatalan yang jelas. Tahun 2027 mengandungi tiga peristiwa pembuktian bebas yang akan menentukan status akhir rekod ini:
+        Status semasa ialah <strong>PENJAWAT KINI &middot; TIADA VERDIK</strong> (kerusi dalam semakan, <em>office &ne; man</em>). Di bawah sistem <code>arifOS</code>, setiap dakwaan kepimpinan wajib mempunyai syarat pembatalan yang jelas. Tahun 2027 mengandungi tiga peristiwa pembuktian bebas yang akan menentukan hala tuju rekod ini:
       </p>
 
       <div class="gates-grid">
@@ -2127,7 +2365,7 @@ footer {
           <div class="gate-date">25–29 JANUARI 2027</div>
           <div class="gate-name">Mahkamah Persekutuan: DGO 2016 vs PDA 1974</div>
           <div class="gate-desc">
-            Jadual pendengaran rujukan perlembagaan. Falsifikasi: Sekiranya Mahkamah Persekutuan mengisytiharkan Akta Kemajuan Petroleum 1974 mengatasi sepenuhnya undang-undang pengedaran gas negeri Sarawak, status hakisan perundangan syarikat terbatal.
+            Jadual pendengaran 5 hari rujukan perlembagaan (penangguhan bersama mungkin berlaku jika penyelesaian komersial dimuktamadkan terlebih dahulu). Falsifikasi: Sekiranya Mahkamah Persekutuan mengisytiharkan Akta Kemajuan Petroleum 1974 mengatasi sepenuhnya undang-undang pengedaran gas negeri Sarawak, andaian hakisan statutori terbatal.
           </div>
         </div>
 
@@ -2149,9 +2387,9 @@ footer {
       </div>
 
       <div class="chron-strip" style="margin-top:1.4rem;padding:.9rem 1.1rem;border:1px dashed rgba(0,212,170,.45);border-radius:8px;background:rgba(0,212,170,.05);">
-        <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;color:var(--teal-glow);text-transform:uppercase;margin-bottom:.45rem;">Ramalan Aktif Lejar CHRON &middot; BELUM DISAHKAN</div>
-        <p style="font-size:13px;line-height:1.65;color:var(--text-secondary);margin:0;">Petronas&ndash;Sarawak petroleum law ruling (PDA 1974 vs OMO 1958) &mdash; keyakinan dalaman instrumen <strong>0.46</strong>, tarikh semak <strong>30 Jun 2027</strong>. Angka keyakinan ini ialah anggaran dalaman sistem ramalan, bukan fakta dan bukan keputusan; ia hanya bermakna sebagai janji yang akan diuji apabila tarikh semak tiba.</p>
-        <p style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-dim);margin:.55rem 0 0;">Sumber: CHRON (organ ramalan arifOS) &mdash; probe langsung 22 November 2026. Tiada ramalan lain berkaitan PETRONAS dalam lejar aktif setakat tarikh probe.</p>
+        <div style="font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;color:var(--petronas-teal);text-transform:uppercase;margin-bottom:.45rem;">Ramalan Aktif Lejar CHRON &middot; BELUM DISAHKAN (UNBOUND)</div>
+        <p style="font-size:13px;line-height:1.65;color:var(--text-secondary);margin:0;"><code>pred-5decd9a9a1c8</code>: Keputusan substantif Mahkamah Persekutuan PETRONAS v Sarawak sebelum <strong>30 Jun 2027</strong> &mdash; keyakinan instrumen <strong>0.46</strong>. Rekod berkaitan lain (semua <em>UNBOUND</em>): <code>pred-32db6d5f96ce</code> penyelesaian komersial menjelang 31 Mac 2027 (<strong>0.48</strong>); <code>pred-f33bcd8785bc</code> dividen FY2026 &ge; RM32B pada Feb 2027 (<strong>0.47</strong>); <code>pred-f3ba6368f7b5</code> TMT masih Presiden &amp; CEO pada 30 Jun 2027 (<strong>0.49</strong>). Angka ini anggaran dalaman sistem ramalan, bukan fakta dan bukan keputusan.</p>
+        <p style="font-family:var(--font-mono);font-size:.62rem;color:var(--text-muted);margin:.55rem 0 0;">Sumber: CHRON (organ ramalan arifOS) &mdash; probe langsung <code>predictions.jsonl</code> pada 30 Disember 2026.</p>
       </div>
     </section>
 
@@ -2163,6 +2401,7 @@ footer {
         <div><strong>v1.0 &middot; 22 Nov 2026</strong> &mdash; terbitan pertama: 33 bayang, 3 paksi, struktur Pemerhatian/Tafsiran/Hujah Balas/Pintu Falsifikasi per kad, penapis paksi &amp; label epistemik.</div>
         <div><strong>v1.1 &middot; 22 Nov 2026</strong> &mdash; pembetulan audit silang: naratif bayang 05 dihadkan kepada tempoh konsesi 2020&ndash;2024 (cabaran mahkamah persekutuan Jan 2026 diakui); nisbah CFFO 1H 2026 dinilai sebagai penunjuk tekanan litupan tunai, bukan aliran tunai bebas muktamad; ulasan Glassdoor dilabel sampel terbuka sukarela; kes pendakwaan data dilabel prosiding yang belum diputuskan; status TERHAKIS dijadikan hipotesis sementara selaras dengan arkib Kerusi Bayang.</div>
         <div><strong>v1.2 &middot; 22 Nov 2026</strong> &mdash; panel ramalan CHRON ditambah (ditanda belum disahkan, diambil dari probe langsung lejar); log pembetulan dibuka.</div>
+        <div><strong>v1.3 &middot; 30 Dis 2026</strong> &mdash; semakan realiti penuh &amp; audit balas (HOLD_888 menunggu kelulusan penerbitan F13): (1) <strong>PRefChem (Saudi Aramco Q3 2026, Note 16(a), hlm. 42)</strong>: kronologi tepat &mdash; 25 Mei perjanjian, 30 Jun <em>held for sale</em>, <strong>2 Sep 2026 transaksi selesai</strong>, 3 Sep SAR 5.777B diterima, baki SAR 21.746B (daripada SAR 27.523B) diselesaikan sepanjang 6 tahun; <strong>RM14.8B (PETRONAS 1H26, Nota Kaki 6)</strong> dinyatakan sebagai kesan bersih item bukan tunai (kerugian JV terkumpul diimbangi sebahagian oleh keuntungan pelupusan &amp; pencairan); (2) <strong>Kad 27 (Sub Judice)</strong> ditulis semula sebagai <em>Kerahsiaan Korporat dan Tadbir Urus Maklumat</em> tanpa sebarang inferens konspirasi/wilayah; (3) <strong>Kad 14</strong> (tarikh ukuran 1 Jan 2024/2025/2026, &minus;8.3% YoY, nota rasionalisasi portfolio), <strong>Kad 16</strong> (EnQuest DIJANGKA 31 Dis), <strong>Kad 21</strong> (4 kategori dividen berasingan), <strong>Kad 23</strong> (tajuk modal insan + 5 soalan prestasi); (4) ditambah <strong>Rangkaian Ekonomi Kad 14&ndash;23</strong> (SVG) &amp; lapisan <strong>Hartwick &times; Acemoglu</strong> + garis ujian 6 tahun PRefChem; (5) keputusan editorial <strong>1A + 2B</strong>: <strong>PENJAWAT KINI &middot; TIADA VERDIK</strong> &amp; monogram <strong>TMT</strong> dikekalkan; (6) pembersihan navigasi tunggal, breadcrumb, CSS, LaTeX (<code>&ge; 0.8</code>), penapis <code>Budaya (10)</code> + <code>Teras (1)</code>, dan JSON-LD <code>Article</code>.</div>
       </div>
     </section>
 
@@ -2211,7 +2450,7 @@ footer {
 <a href="/map/" style="color:#38BDF8;text-decoration:none;">🗺 Peta Sistem /map/</a> · 
 <a href="/llms.txt" style="color:#E2E8F0;text-decoration:none;">🤖 /llms.txt</a>
 </div>
-<p>arifOS · Siri Penjaga Menara · Diterbitkan 22 November 2026 · Bukti awam terverifikasi · Hak Cipta Terpelihara</p>
+<p>arifOS · Siri Penjaga Menara · Diterbitkan 22 Nov 2026 · Semakan Realiti 30 Dis 2026 · Bukti awam terverifikasi · Hak Cipta Terpelihara</p>
     <p style="margin-top:6px; color:rgba(255,255,255,0.2);">Doktrin Epistemik: OBS outranks DER outranks INT outranks SPEC · F6 Maruah Terpelihara</p>
   </footer>
 
@@ -2263,6 +2502,11 @@ footer {
         } else {
           card.style.display = 'none';
         }
+      });
+
+      document.querySelectorAll('.axis-section').forEach(section => {
+        const hasVisible = Array.from(section.querySelectorAll('.shadow-card')).some(c => c.style.display !== 'none');
+        section.style.display = hasVisible ? 'block' : 'none';
       });
     }
 

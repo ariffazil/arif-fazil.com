@@ -59,7 +59,7 @@ export function CompassLexigramCodex() {
         }}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ background: 'transparent', border: 'none', margin: 0 }}>
         {/* Left: The Astrolabe / Lexigram Codex Dial */}
         <div 
           className="lg:col-span-7 flex justify-center items-center relative py-4"

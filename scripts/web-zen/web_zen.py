@@ -81,7 +81,10 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/missions.json": ['"schema"', "investigate", "Six missions"],
     "https://arif-fazil.com/": [
         "uncertain Earth data",
-        "Request a briefing",
+        # 2026-12-29 ORTHOGONAL ZEN homepage redesign (F13 ratified; ccfba73)
+        "two in the Central Malay Basin",
+        "Lebah Emas-1",
+        "arifOS",
     ],
     "https://arif-fazil.com/human": [
         "does not grant authority",
@@ -110,8 +113,7 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/000/": ["000", "genesis"],
     "https://arif-fazil.com/999/": ["999", "proof", "seal"],
     "https://arif-fazil.com/gold/api/proxies": ["brent", "timestamp"],
-    # 2026-11-15: EconomicsArrow.tsx renders 'incentive' ('Everything is an incentive.'),
-    # 'PETRONAS', 'Brent', 'KLCI', and 'WEALTH' (not standalone 'capital').
+    # EconomicsArrow.tsx lazy chunk renders 'incentive', 'WEALTH', 'KLCI', 'Ringgit'
     "https://arif-fazil.com/economics": [
         "WEALTH",
         "incentive",
@@ -772,11 +774,29 @@ def _normalized_sha256(data: bytes) -> str:
     return hashlib.sha256(cleaned).hexdigest()
 
 
+def _home_disk_path() -> Path:
+    """Resolve the file Caddy actually serves for `/`.
+
+    2026-12-16: /etc/caddy/vhosts/arif-fazil.com.conf rewrites `/` -> /zen-home.html
+    (F13 order 2026-12-16). Comparing origin `/` against index.html then fails on a
+    correct deploy. Read the Caddy rewrite rather than assuming index.html.
+    """
+    zen = Path("/var/www/html/arif/zen-home.html")
+    caddy = Path("/etc/caddy/vhosts/arif-fazil.com.conf")
+    if zen.is_file() and caddy.is_file():
+        try:
+            if "rewrite * /zen-home.html" in caddy.read_text(errors="ignore"):
+                return zen
+        except OSError:
+            pass
+    return Path("/var/www/html/arif/index.html")
+
+
 def cmd_parity(args: argparse.Namespace) -> Report:
     """Origin SHA-256 parity (--resolve 127.0.0.1), split-root mirror parity, and organ contracts."""
     r = Report(mode="parity", ts=utc_now(), ok=True)
     origin_targets = [
-        ("arif-fazil.com", "https://arif-fazil.com/", Path("/var/www/html/arif/index.html")),
+        ("arif-fazil.com", "https://arif-fazil.com/", _home_disk_path()),
         ("arif-fazil.com", "https://arif-fazil.com/human/", Path("/var/www/html/human/index.html")),
         ("arif-fazil.com", "https://arif-fazil.com/institution/", Path("/var/www/html/institution/index.html")),
         ("arif-fazil.com", "https://arif-fazil.com/llms.txt", Path("/var/www/html/llms.txt")),

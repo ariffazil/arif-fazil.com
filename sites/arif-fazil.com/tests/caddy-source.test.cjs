@@ -14,17 +14,16 @@ function block(start, end) {
   return source.slice(from, to);
 }
 
-test("legacy MakcikGPT bot route serves generated HTML before browser redirect", () => {
+test("canonical MakcikGPT redirects are explicit", () => {
   const site = block("arif-fazil.com {", "arifos.arif-fazil.com {");
-  const handler = site.indexOf("@legacy_makcik_bot");
-  const redirect = site.indexOf("redir @wealth_makcik_browser_root");
-  assert.ok(handler >= 0 && redirect > handler);
-  assert.match(site, /root \* \/var\/www\/html\/arif\/makcikgpt-md/);
-  assert.match(site, /try_files \{path\} \{path\}\.html \/index\.html/);
-  assert.match(
-    site,
-    /@wealth_makcik_browser_root \{[\s\S]*not header_regexp User-Agent[\s\S]*\}/,
-  );
+  assert.match(site, /@wealth_makcik_browser_root \{[\s\S]*path \/wealth\/makcikgpt \/wealth\/makcikgpt\/[\s\S]*\}/);
+  assert.match(site, /redir @wealth_makcik_browser_root \/world\/makcikgpt\/ 301/);
+  assert.match(site, /redir \/economics\/makcikgpt \/world\/makcikgpt\/ 301/);
+  assert.match(site, /redir \/economics\/makcikgpt\/ \/world\/makcikgpt\/ 301/);
+  assert.match(site, /@wm path_regexp wm \^\/wealth\/makcikgpt\/\(\.\+\)\$/);
+  assert.match(site, /@em path_regexp em \^\/economics\/makcikgpt\/\(\.\+\)\$/);
+  assert.match(site, /redir https:\/\/arif-fazil\.com\/world\/makcikgpt\/\{http\.regexp\.wm\.1\} 301/);
+  assert.match(site, /redir https:\/\/arif-fazil\.com\/world\/makcikgpt\/\{http\.regexp\.em\.1\} 301/);
 });
 
 test("canonical redirects and wiki mapping are explicit", () => {
@@ -74,4 +73,22 @@ test("static matcher and vhost truth stay source-backed", () => {
 test("main-site fallback retains a real 404", () => {
   const site = block("arif-fazil.com {", "arifos.arif-fazil.com {");
   assert.match(site, /respond "404 — Not Found" 404/);
+});
+
+test("shared_assets enforces 60s revalidation for mutable CSS/JS/HTML/JSON and deduplicates forge", () => {
+  const snippet = block("(shared_assets) {", "(cors_public) {");
+  assert.match(
+    snippet,
+    /@shared_mutable path_regexp shared_mutable \^\/_shared\/\.\*\\\.\(css\|js\|html\|json\)\$/
+  );
+  for (const header of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) {
+    assert.match(
+      snippet,
+      new RegExp(`header @shared_mutable ${header} "public, max-age=60, must-revalidate"`)
+    );
+  }
+  const sharedHandlers = [...source.matchAll(/handle \/_shared\/\*/g)];
+  assert.equal(sharedHandlers.length, 1, "expected exactly one handle /_shared/* block");
+  const forgeBlock = block("forge.arif-fazil.com {", "a-forge.arif-fazil.com {");
+  assert.match(forgeBlock, /import shared_assets/);
 });

@@ -55,7 +55,7 @@ export const machineLinks: LinkItem[] = machineNav.map(({ label, href, external 
 
 // Plain — no scores, no stats, no framing
 export const trustStrip = [
-  '13 years exploration geoscience, offshore Malaysia',
+  '13 years exploration geoscience, Malaysian basins',
   'Geology, geophysics, and a bit of economics',
   'I build things when the work calls for it',
 ];
@@ -93,14 +93,14 @@ export const wellsPortfolio: WellItem[] = [
   },
   {
     name: 'LEBAH EMAS-1',
-    playType: 'Western Hinge Margin Wildcat',
-    basin: 'Offshore Terengganu · Block PM6/12',
-    summary: 'Frontier wildcat targeting Group H, I, and J sandstone reservoirs along the western hinge fault zone.',
-    role: 'Prospect Framing & Discovery Evaluation.',
-    impact: 'Logged 11 hydrocarbon-bearing intervals (oil and gas), confirming a working petroleum system and opening a new hinge play fairway along the basin margin. Block later included in commercial farm-out.',
-    publicStatus: 'public record — scar documented',
-    sourceLabel: 'GitHub',
-    sourceHref: 'https://github.com/ariffazil',
+    playType: 'Wildcat · new geological play',
+    basin: 'Block PM6/12 · offshore Peninsular Malaysia',
+    summary: 'Wildcat in Block PM6/12, offshore Peninsular Malaysia. PETRONAS Activity Outlook 2026-2028, page 35, records a new geological play near the mature Duyong field.',
+    role: 'Prospect-to-well lead. Personal record. The publication names the well, not the person.',
+    impact: 'PUBLIC RECORD: wildcat discovery, May-June 2025, new play near Duyong, published comparison with structures in Vietnam. No reservoir count is published. PERSONAL RECORD: working count of eleven hydrocarbon-bearing intervals, not upgraded to verified reservoirs. Commerciality and farm-out completion are unknown.',
+    publicStatus: 'public record — PETRONAS Activity Outlook 2026-2028, p.35',
+    sourceLabel: 'PETRONAS',
+    sourceHref: 'https://www.petronas.com/mpm/sites/default/files/uploads/content/2026/PETRONAS%20Activity%20Outlook%202026-2028.pdf',
     placeholderLabel: 'Full technical pack and internal ranking withheld',
   },
   {

@@ -1,67 +1,134 @@
 {
   "service": "arif-fazil.com",
   "purpose": "Live runtime state, organ endpoints & floor compliance (per AGENTS.md discovery contract)",
-  "generated_at_utc": "2026-11-18T16:48:00Z",
+  "generated_at_utc": "2026-12-28T14:15:02Z",
   "build": {
-    "commit": "97ad7bb",
-    "branch": "main",
-    "deployed_by": "333-AGI — SOT-alignment pass 2026-11-19 (re-probed all statuses live; prior probe 2026-09-24 ad21ad4)",
-    "generator": "hand-regenerated per gen-status.sh contract (values below are probe-truth, not aspirations)"
+    "commit": null,
+    "branch": null,
+    "deployed_by": "arif-status-refresh.timer (KVM8 localhost organ probes)",
+    "generator": "scripts/gen-status.py (systemd timer arif-status-refresh.timer, every 15m; live localhost organ probes)",
+    "prior_generated_at_utc": "2026-12-28T14:14:40Z"
   },
   "federation": {
     "arifos": {
       "role": "constitutional kernel",
       "endpoint": "https://mcp.arif-fazil.com/mcp",
       "local_health": "http://127.0.0.1:8088/health",
+      "measured_at_utc": "2026-12-28T14:15:02Z",
       "status": "degraded",
-      "kernel_version": "kanon-2026.11.18+97ad7bb",
-      "floors": "13/13 measured pass (F6 MARUAH first measured 2026-11-18)",
-      "kernel_thermodynamic_verdict": "HOLD",
-      "verdict_note": "Kernel HOLD = constitutional gates active (session G 0.52/0.80, W3 0.46/0.75 sub-threshold). Degraded/HOLD are truth states, not outages. See /floors.json F7/F8."
+      "degraded_reason": "deployed stamp unreachable; 1 floor(s) UNMEASURED — scoped to their own domain(s) {'human': ['F6']}; federation not held. Measured failures: none. (W1-B, F13 2026-12-16); layer self-reported degraded — see layer_health.runtime fields for the measured cause",
+      "floors_unmeasured": [
+        "F6"
+      ],
+      "floors": "12/13 measured; F6 UNMEASURED — not passed, not violated"
     },
     "aaa": {
       "role": "control plane",
       "local_health": "http://127.0.0.1:3001/health",
-      "status": "healthy"
+      "measured_at_utc": "2026-12-28T14:15:02Z",
+      "status": "healthy",
+      "deployed_commit": "928a950",
+      "source_commit": "928a950",
+      "deployment_drift": false
     },
     "aforge": {
       "role": "execution shell",
       "local_health": "http://127.0.0.1:7072/health",
+      "measured_at_utc": "2026-12-28T14:15:02Z",
       "status": "healthy",
-      "note": "MCP door :7072 healthy (v2026.09.30-fix fd95e144, 9 tools listed); sense door :7071 reports degraded — sense lane, not the MCP surface"
+      "version": "v2026.12.6",
+      "commit": "e90d117",
+      "tools_listed": 99
     },
     "arifflow": {
       "role": "metabolic nerve",
       "local_health": "http://127.0.0.1:7073/health",
+      "measured_at_utc": "2026-12-28T14:15:02Z",
       "status": "flowing",
-      "fq": 1.33,
-      "verdict_note": "legacy verdict OPTIMAL; vector verdict COHERENCE_FRACTURE (per-actor spread, 100-receipt window 2026-11-18) — reported, not adjudicated"
+      "diagnosis": "NONE",
+      "quotient": 1.3077,
+      "execute_count": 26,
+      "verify_count": 34
     },
     "geox": {
       "role": "earth intelligence",
       "url": "https://arif-fazil.com/geox/",
       "local_health": "http://127.0.0.1:8081/health",
+      "measured_at_utc": "2026-12-28T14:15:02Z",
       "status": "degraded",
-      "degradation_note": "kernel_verdict HOLD observed on /health 2026-11-19 — truth state, service live (27 tools)"
+      "kernel_state": "degraded",
+      "kernel_verdict": "HOLD",
+      "cause": "DEPENDENCY",
+      "kernel_floors_unmeasured": [
+        "F6"
+      ],
+      "degradation_note": "kernel_verdict HOLD — truth state; service is live."
     },
     "wealth": {
       "role": "capital intelligence",
       "local_health": "http://127.0.0.1:18082/health",
-      "status": "healthy"
+      "measured_at_utc": "2026-12-28T14:15:02Z",
+      "status": "healthy",
+      "git_commit": "1399ba6",
+      "code_drift": false
     },
     "well": {
       "role": "vitality mirror",
       "local_health": "http://127.0.0.1:18083/health",
-      "status": "degraded",
-      "degradation_class": "DEGRADED (service live, 10 public tools; reason not attributed this pass)",
-      "rca_2026_09_24": "has_verified_telemetry=false, source_type=OPERATOR_REPORTED — WELL honestly refuses to claim sensor-verified vitality. Historical RCA retained for context.",
-      "known_quirk": "freshness.status='fresh' while age > stale_after 14400s — WELL-internal logic ticket S2.1"
+      "measured_at_utc": "2026-12-28T14:15:02Z",
+      "status": "healthy",
+      "deployed_commit": "54f7f13",
+      "drift": false,
+      "tool_count": 10
     },
     "frame": {
       "role": "independent observer",
       "local_health": "http://127.0.0.1:18085/health",
-      "status": "ok"
+      "measured_at_utc": "2026-12-28T14:15:02Z",
+      "status": "ok",
+      "version": "1.0.0",
+      "baseline_organs": 10
+    },
+    "chron": {
+      "role": "temporal ledger",
+      "local_health": "http://127.0.0.1:18102/health",
+      "measured_at_utc": "2026-12-28T14:15:02Z",
+      "status": "ok",
+      "episodes": 430057
     }
+  },
+  "vault": {
+    "of_record": "UNDECLARED",
+    "ledgers": {
+      "seal_chain": {
+        "path": "/root/.local/share/arifos/vault999/seal_chain.jsonl",
+        "lines": 360,
+        "head_seq": 79,
+        "breaks": 4,
+        "verifier": "/api/seal-chain/head",
+        "seq_monotonic": false,
+        "distinct_int_seqs": 116,
+        "no_seq_rows": 36,
+        "legacy_gt1000_rows": 24,
+        "string_seq_labels": 18
+      },
+      "outcomes": {
+        "path": "/root/VAULT999/outcomes.jsonl",
+        "lines": 5822,
+        "breaks": 0,
+        "verifier": "/root/scripts/chain_walk.py",
+        "sha_bearing": 1793,
+        "non_sha": 4029
+      }
+    },
+    "contradiction_resolved": "breaks 4 vs 0 = two different files under one label 'the chain', not a disagreement about one object",
+    "seq_allocator": {
+      "next_seq": 63,
+      "updated": "2026-11-17",
+      "stale_vs_tip_79": true
+    },
+    "note": "SINGLE_LINEAGE not enforced: 4 artifacts call themselves 'the chain' (seal_chain, outcomes, vault999.jsonl, A-FORGE data-ledger); none is declared of record. Anti-pattern: a seal count is not integrity; a verifier must name its source file.",
+    "measured_at_utc": "2026-12-01T00:25:00Z"
   },
   "discovery_files": {
     "llms_txt": "/llms.txt",
@@ -90,5 +157,5 @@
     "canonical": "/floors.json",
     "compliance_note": "Floors enforced by arifOS kernel; this file reports, never adjudicates."
   },
-  "truth_class": "OBSERVED — all statuses probed live at generation time (2026-11-19 00:48 MYT); TTL = deploy cycle"
+  "truth_class": "OBSERVED — federation block auto-probed from live KVM8 localhost /health endpoints every 15m; vault block preserves prior audited snapshot timestamp."
 }

@@ -20,8 +20,8 @@ const featuredCases = [
   },
   {
     id: 'lebah-emas-1',
-    decision: 'Test a frontier wildcat in the central Malay Basin, Group H–J sands.',
-    outcome: '11 hydrocarbon-bearing intervals; opened a new hinge play fairway. Acreage subsequently entered commercial farm-out arrangements.',
+    decision: 'Recommend a wildcat in Block PM6/12. Personal record. Authorisation documents are not published.',
+    outcome: 'PUBLIC RECORD: landmark discovery, new play near Duyong, May-June 2025. PETRONAS Activity Outlook 2026-2028, p.35. Farm-out completion is unknown.',
   },
   {
     id: 'bunga-tasbih-1',
@@ -150,7 +150,7 @@ export function Work() {
     <div className="min-h-screen bg-[#07090E] text-[#EDEAE2] py-16 md:py-24">
       <PageMeta
         title="Selected Work & Evidence Ledger"
-        description="Thirteen years of offshore decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
+        description="Thirteen years of exploration decisions under incomplete data, and the governed AI systems built so machines cannot pretend certainty."
         path="/work/"
       />
       <div className="mx-auto max-w-[1280px] px-6">
@@ -159,7 +159,7 @@ export function Work() {
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#31C48D] uppercase tracking-widest mb-3">
             <span>EXPLORATION GEOSCIENCE</span>
             <span>·</span>
-            <span>OFFSHORE WELLS</span>
+            <span>WELLS</span>
             <span>·</span>
             <span>GOVERNED SYSTEMS</span>
           </div>
@@ -167,7 +167,7 @@ export function Work() {
             The Work & The Record
           </h1>
           <p className="font-sans text-lg text-[#9AA0A8] max-w-3xl leading-relaxed mb-6">
-            Thirteen years of offshore decisions under incomplete data, and the systems built so machines cannot pretend certainty.
+            Thirteen years of exploration decisions under incomplete data, and the systems built so machines cannot pretend certainty.
             Each record follows the same discipline: context, uncertainty, evidence, role, outcome, and what remains withheld.
           </p>
 

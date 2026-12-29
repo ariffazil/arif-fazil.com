@@ -153,6 +153,8 @@ verify-design:
 	@python3 sites/arif-fazil.com/scripts/check-design-tokens.py
 	@echo "[verify-design] Token artifact freshness..."
 	@python3 sites/arif-fazil.com/scripts/compile-design-tokens.py --check
+	@echo "[verify-design] ORTHOGONAL ZEN template gate..."
+	@node sites/arif-fazil.com/scripts/zen-template/check.mjs
 	@echo "[verify-design] JSON-LD contract (DOM-shaped)..."
 	@node sites/arif-fazil.com/scripts/validate-jsonld.mjs
 	@echo ""

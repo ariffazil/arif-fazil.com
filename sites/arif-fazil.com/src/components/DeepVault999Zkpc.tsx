@@ -48,7 +48,7 @@ const MERKLE_LEAVES: MerkleLeaf[] = [
     hash: '0x5f917cb03194aa82c0918731be773901ca394f11',
     parent: 'branch-subsurface',
     category: 'SUBSURFACE',
-    claimText: '2013–2026: 13 years exploration geoscience, Basin Analysis, Offshore Peninsular Malaysia & Sabah/Sarawak.',
+    claimText: '2013–2026: 13 years exploration geoscience, Basin Analysis, Peninsular Malaysia & Sabah/Sarawak.',
     status: 'VERIFIED',
     timestamp: '2026-08-11T12:00:00Z',
   },

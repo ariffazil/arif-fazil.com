@@ -26,19 +26,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-secondary: #111113;
-            --bg-tertiary: #1a1a1f;
-            --border: #2a2a30;
-            --border-hover: #3a3a40;
-            --text: #e5e5e5;
-            --text-secondary: #888;
-            --text-muted: #555;
-            --gold: #D4A853;
-            --gold-dim: #a08040;
-            --cyan: #00D4AA;
-            --red: #ef4444;
-            --green: #22c55e;
+            --bg: #0A0B0D;
+            --bg-secondary: #11141A;
+            --bg-tertiary: #171B22;
+            --border: #30343B;
+            --border-hover: #3F454F;
+            --text: #E8E6DF;
+            --text-secondary: #B8B6AE;
+            --text-muted: #9AA0A8;
+            --gold: #326BFF;
+            --gold-dim: #234DB8;
+            --cyan: #FFD600;
+            --red: #E63946;
+            --green: #E8E6DF;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -50,7 +50,7 @@
         }
         a { color: var(--gold); text-decoration: none; }
         a:hover { text-decoration: underline; }
-        .mono { font-family: 'JetBrains Mono', monospace; }
+        .mono { font-family: 'IBM Plex Mono', monospace; }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
         .section { padding: 64px 0; border-bottom: 1px solid var(--border); }
         .section:last-child { border-bottom: none; }
@@ -61,7 +61,7 @@
             background: var(--bg-tertiary);
             padding: 2px 8px;
             border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'IBM Plex Mono', monospace;
             font-size: 13px;
             color: var(--gold);
         }
@@ -167,7 +167,7 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 16px;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'IBM Plex Mono', monospace;
             font-size: 13px;
         }
         .example-json .key { color: var(--cyan); }
@@ -212,8 +212,18 @@
         }
     </style>
   <script src="/_shared/unified-header-loader.js" defer></script>
+<style id="triad-constellation">
+.constellation{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 24px;border-bottom:1px solid #30343B;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9AA0A8;background:#0A0B0D;position:relative;z-index:60}
+.constellation a{color:#9AA0A8;text-decoration:none}
+.constellation a:hover{color:#E8E6DF;text-decoration:none}
+.constellation a[aria-current="true"]{color:#326BFF}
+@media (max-width:640px){.constellation{padding:8px 16px;gap:10px}}
+</style>
 </head>
 <body>
+<!-- 2026-12-16 TRIAD constellation switcher -->
+<div class="constellation" aria-label="arifOS federation"><a href="https://arif-fazil.com/">ARIF FAZIL</a><span>·</span><a href="https://aaa.arif-fazil.com/">ATTENTION</a><span>·</span><a href="https://mcp.arif-fazil.com/" aria-current="true">CONNECT</a><span>·</span><a href="https://arif-fazil.com/arifos/">EVIDENCE</a></div>
+
 
     <!-- Header -->
     <header style="border-bottom: 1px solid var(--border);">
@@ -1022,7 +1032,7 @@ arif_report</code></pre>
                         <h3>MCP door</h3>
                         <p style="font-size: 14px;">Live JSON-RPC endpoint. Public HTML console is not exposed.</p>
                     </a>
-                    <a href="https://aaa.arif-fazil.com" class="card" style="display: block;">
+                    <a href="https://aaa.arif-fazil.com/cockpit/" class="card" style="display: block;">
                         <h3>AAA Cockpit</h3>
                         <p style="font-size: 14px;">DISPLAY_ONLY. Shows state, queues A2A. Never judges. Never executes.</p>
                     </a>
@@ -1050,7 +1060,8 @@ arif_report</code></pre>
                 <div style="display: flex; gap: 16px; font-size: 14px;">
                     <a href="https://arif-fazil.com" style="color: var(--text-secondary);">Ψ SOUL</a>
                     <a href="https://apex.arif-fazil.com" style="color: var(--text-secondary);">Ω MIND</a>
-                    <a href="https://aaa.arif-fazil.com" style="color: var(--text-secondary);">Δ BODY</a>
+                    <a href="https://aaa.arif-fazil.com/cockpit/" style="color: var(--text-secondary);">Δ BODY</a>
+                    <a href="https://arif-fazil.com/arifos/" style="color: var(--text-secondary);">◎ Observatory</a>
                     <a href="https://geox.arif-fazil.com" style="color: var(--text-secondary);">Φ GEOX</a>
                     <a href="https://mcp.arif-fazil.com/llms.txt" style="color: var(--cyan);">📋 Full SOT</a>
                 </div>
@@ -1515,7 +1526,7 @@ arif_report</code></pre>
 
 <!-- CanonFooter (WEB_ATLAS shell invariant I4) -->
 <footer class="canon-footer" style="margin-top:3rem;padding:1.2rem 1.5rem;border-top:1px solid #1e293b;font-size:0.8rem;color:#94a3b8;text-align:center;">
-  <div><strong>arifOS · Federation Intelligence</strong> — governed by <a href="/words/doctrine/atlas.yaml" style="color:#60a5fa">WEB_ATLAS</a> · <a href="/words/doctrine/file-authority.yaml" style="color:#60a5fa">file authority</a></div>
+  <div><strong>arifOS · Federation Intelligence</strong> — governed by <a href="https://arif-fazil.com/words/doctrine/atlas.yaml" style="color:#60a5fa">WEB_ATLAS</a> · <a href="https://arif-fazil.com/words/doctrine/file-authority.yaml" style="color:#60a5fa">file authority</a></div>
   <div style="margin-top:0.3rem;font-style:italic;">DITEMPA BUKAN DIBERI — Yang benar dikarang, bukan diberi.</div>
 </footer>
 <script>

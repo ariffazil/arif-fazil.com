@@ -1,4 +1,4 @@
-<!-- Trinity Navigation Shell — Ψ SOUL | Ω MIND | Δ BODY -->
+<!-- Trinity Navigation Shell — Ψ SOUL | Ω MIND | Δ BODY (ORTHOGONAL ZEN) -->
 <!-- Include this in every arifOS Federation site. One change propagates everywhere. -->
 <!-- Usage: <!--#include virtual="/_shared/trinity-nav.html" --> (SSI) or fetch inject -->
 <style>
@@ -7,43 +7,51 @@
     gap: 0;
     justify-content: center;
     align-items: center;
-    padding: 0.75rem 1rem;
-    background: #0a0a0a;
-    border-bottom: 2px solid #1a1a1a;
-    font-family: 'JetBrains Mono', 'SF Mono', monospace;
-    font-size: 0.8rem;
+    padding: 0.6rem 1rem;
+    background: var(--carbon, #0A0B0D);
+    border-bottom: 1px solid var(--structure, #30343B);
+    font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+    font-size: 0.78rem;
     letter-spacing: 0.05em;
+    flex-wrap: wrap;
   }
   .trinity-nav a {
-    color: #888;
+    color: var(--bone-dim, #B8B6AE);
     text-decoration: none;
-    padding: 0.35rem 1rem;
-    border-radius: 3px;
-    transition: all 0.15s ease;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius, 2px);
+    transition: color 0.15s ease, background-color 0.15s ease;
   }
   .trinity-nav a:hover {
-    color: #fff;
-    background: rgba(255,255,255,0.05);
+    color: var(--bone, #E8E6DF);
+    background: rgba(232, 230, 223, 0.06);
   }
-  .trinity-nav a.soul { color: #FF3333; }
-  .trinity-nav a.soul:hover { background: rgba(255,51,51,0.1); }
+  .trinity-nav a:focus-visible {
+    outline: 2px solid var(--humanity, #FFD600);
+    outline-offset: 2px;
+  }
+  .trinity-nav a.soul { color: var(--sovereign, #E63946); }
+  .trinity-nav a.soul:hover { background: rgba(230, 57, 70, 0.12); }
   .trinity-nav a.mind { color: #00D4AA; }
-  .trinity-nav a.mind:hover { background: rgba(0,212,170,0.1); }
+  .trinity-nav a.mind:hover { background: rgba(0, 212, 170, 0.12); }
   .trinity-nav a.body { color: #D4A853; }
-  .trinity-nav a.body:hover { background: rgba(212,168,83,0.1); }
+  .trinity-nav a.body:hover { background: rgba(212, 168, 83, 0.12); }
   .trinity-nav .sep {
-    color: #333;
+    color: var(--structure, #30343B);
     margin: 0 0.25rem;
     user-select: none;
   }
   .trinity-nav .motto {
-    color: #444;
+    color: var(--muted, #9AA0A8);
     font-size: 0.65rem;
     margin-left: auto;
     font-style: italic;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .trinity-nav a { transition: none !important; }
+  }
 </style>
-<nav class="trinity-nav">
+<nav class="trinity-nav" aria-label="Federation Navigation">
   <a href="https://arif-fazil.com" class="soul">Ψ SOUL</a>
   <span class="sep">|</span>
   <a href="https://arifos.arif-fazil.com" class="mind">Ω MIND</a>

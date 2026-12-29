@@ -183,10 +183,14 @@ try {
 
 const manifest = {
   name: 'arif-fazil.com WebMCP Surface',
-  version: '1.2',
+  version: '1.3',
   description:
-    'Browser-native agent tool surface for arif-fazil.com. tools[] = LIVE only (F2). deferred[] = names without endpoints.',
+    'Browser-native agent tool surface for arif-fazil.com. tools[] = LIVE only (F2). deferred[] = names without endpoints or timed-out endpoints.',
   sovereign: 'did:web:arif-fazil.com',
+  browser_api: 'document.modelContext',
+  polyfill_fallback: 'navigator.modelContext',
+  origin_trial_active: false,
+  write_tools_enabled: false,
   constitutional_kernel: 'https://arifos.arif-fazil.com',
   mcp_endpoint: 'https://mcp.arif-fazil.com/mcp',
   adapter_script: '/_shared/webmcp/arifos-webmcp-adapter.js',

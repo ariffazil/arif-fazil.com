@@ -124,13 +124,8 @@
         "question": "Where do I land? (cockpit — principal ↔ agents)"
       },
       {
-        "label": "About",
-        "href": "/about",
-        "mode": "spa"
-      },
-      {
         "label": "Earth",
-        "href": "/earth",
+        "href": "/earth/",
         "role": "primary",
         "mode": "spa",
         "domain": "earth",
@@ -138,37 +133,8 @@
         "question": "What's under our feet?"
       },
       {
-        "label": "Words",
-        "href": "/words",
-        "role": "primary",
-        "mode": "spa",
-        "domain": "voice",
-        "organ": "arifOS",
-        "question": "What do I think? (constitution, doctrine, law)",
-        "aliases": [
-          "/read",
-          "/essays",
-          "/doctrine",
-          "/law"
-        ]
-      },
-      {
-        "label": "MakcikGPT",
-        "href": "/makcikgpt",
-        "role": "primary",
-        "mode": "spa",
-        "domain": "voice",
-        "organ": "HERMES",
-        "question": "Apa yang dapur cakap? (civic intelligence, Bahasa Makcik)",
-        "aliases": [
-          "/world/makcikgpt",
-          "/hermes/makcikgpt",
-          "/economics/makcikgpt"
-        ]
-      },
-      {
         "label": "World",
-        "href": "/world",
+        "href": "/world/",
         "role": "primary",
         "mode": "static",
         "domain": "world",
@@ -187,8 +153,23 @@
         ]
       },
       {
+        "label": "Words",
+        "href": "/words/",
+        "role": "primary",
+        "mode": "spa",
+        "domain": "voice",
+        "organ": "arifOS",
+        "question": "What do I think? (constitution, doctrine, law)",
+        "aliases": [
+          "/read",
+          "/essays",
+          "/doctrine",
+          "/law"
+        ]
+      },
+      {
         "label": "Work",
-        "href": "/work",
+        "href": "/work/",
         "role": "primary",
         "mode": "spa",
         "domain": "work",
@@ -200,6 +181,11 @@
           "/999",
           "/proof"
         ]
+      },
+      {
+        "label": "About",
+        "href": "/about",
+        "mode": "spa"
       }
     ]
   },
@@ -207,55 +193,15 @@
     "description": "Footer + hidden nav. Organs are agent-owned surfaces — present, not promoted.",
     "items": [
       {
-        "label": "Pilot",
-        "href": "/pilot/",
+        "label": "MakcikGPT",
+        "href": "/world/makcikgpt/",
+        "mode": "spa"
+      },
+      {
+        "label": "Evidence",
+        "href": "/999/",
         "mode": "static",
-        "note": "Commercial offer surface — 4-week design-partner pilot."
-      },
-      {
-        "label": "Origin",
-        "href": "/000/",
-        "mode": "static"
-      },
-      {
-        "label": "Map",
-        "href": "/map/",
-        "mode": "static"
-      },
-      {
-        "label": "World",
-        "href": "/world/",
-        "mode": "spa",
-        "note": "Frontier AI, geopolitics & civic intelligence (parent of /world/makcikgpt, /world/politics). F13 binary 2026-10-06: surface World parent in footer nav, not in primary 5-slot journey (preserves Explore·Read·Build·Evidence·About)."
-      },
-      {
-        "label": "PETRONAS",
-        "href": "/propa/",
-        "mode": "static",
-        "agent_organ": true
-      },
-      {
-        "label": "Malaysia",
-        "href": "/malaysia/",
-        "mode": "static",
-        "agent_organ": true
-      },
-      {
-        "label": "Politics",
-        "href": "/politics/",
-        "mode": "static"
-      },
-      {
-        "label": "Signal",
-        "href": "/connect/",
-        "mode": "static"
-      },
-      {
-        "label": "Organs",
-        "href": "/organs/",
-        "mode": "static",
-        "organ": "federation",
-        "question": "Where are the organs? (one system)"
+        "note": "Evidence snapshots — /999 proof"
       },
       {
         "label": "Institution",
@@ -264,16 +210,14 @@
         "note": "Briefing — live human engagement door"
       },
       {
-        "label": "Vitals",
-        "href": "/vitals/",
-        "mode": "static",
-        "note": "PETRONAS in public numbers"
+        "label": "Site Map",
+        "href": "/map/",
+        "mode": "static"
       },
       {
-        "label": "Proof",
-        "href": "/999/",
-        "mode": "static",
-        "note": "Evidence snapshots — /999 proof"
+        "label": "Connect",
+        "href": "/engage/",
+        "mode": "spa"
       }
     ]
   },
@@ -281,68 +225,8 @@
     "description": "Agent doors — organs live HERE, not in human nav. Pages are for humans; contexts are for agents.",
     "items": [
       {
-        "label": "llms.txt",
-        "href": "/llms.txt"
-      },
-      {
-        "label": "missions.json",
-        "href": "/missions.json"
-      },
-      {
-        "label": "surfaces.json",
-        "href": "/surfaces.json"
-      },
-      {
-        "label": "webmcp",
-        "href": "/.well-known/webmcp.json"
-      },
-      {
-        "label": "mcp",
-        "href": "https://mcp.arif-fazil.com/mcp"
-      },
-      {
-        "label": "did",
-        "href": "/.well-known/did.json"
-      },
-      {
-        "label": "arifOS",
-        "href": "https://arifos.arif-fazil.com/",
-        "agent_organ": true
-      },
-      {
-        "label": "A-FORGE",
-        "href": "https://a-forge.arif-fazil.com/",
-        "agent_organ": true
-      },
-      {
-        "label": "AAA",
-        "href": "https://aaa.arif-fazil.com/",
-        "agent_organ": true
-      },
-      {
-        "label": "GEOX",
-        "href": "https://geox.arif-fazil.com",
-        "agent_organ": true
-      },
-      {
-        "label": "WEALTH",
-        "href": "https://wealth.arif-fazil.com",
-        "agent_organ": true
-      },
-      {
-        "label": "WELL",
-        "href": "https://well.arif-fazil.com",
-        "agent_organ": true
-      },
-      {
-        "label": "arifFlow",
-        "href": "https://arifflow.arif-fazil.com/health",
-        "agent_organ": true,
-        "note": "Serves aggregate JSON (diagnosis/fq/vector); per_actor and risk_class are redacted on the public host. Full per-actor stays internal :7073. Added 2026-10-07."
-      },
-      {
         "label": "Agent contract",
-        "href": "/human",
+        "href": "/human/",
         "mode": "static",
         "note": "Start here for agents"
       }
@@ -512,5 +396,5 @@
       }
     ]
   },
-  "derives_from": "world-model.yaml v1.0.0 — vocabulary overlay on Trinity sites.yaml v3.0.0 (999_SEAL)"
+  "derives_from": "route-registry.yaml (canon/route-registry/v1) — link lists generated by generate-nav-view.py"
 }

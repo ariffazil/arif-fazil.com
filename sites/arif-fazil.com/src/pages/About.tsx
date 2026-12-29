@@ -24,16 +24,16 @@ export function About() {
             ARIF FAZIL
           </h1>
           <p className="font-mono text-xs md:text-sm uppercase tracking-[0.18em] text-[#E4572E] mb-5">
-            Exploration geoscientist (13 years, offshore Malaysia) · AI governance architect · Kuala Lumpur
+            Exploration geoscientist (13 years, Malaysian basins) · AI governance architect · Kuala Lumpur
           </p>
           <p className="font-display text-xl md:text-2xl text-[#EDEAE2] leading-relaxed max-w-2xl">
-            Arif Fazil is an exploration geoscientist (13 years, offshore Malaysia) and the
+            Arif Fazil is an exploration geoscientist (13 years, Malaysian basins) and the
             builder of arifOS, a governed federation of AI agents with judges, verifiers and sealed
             receipts.
           </p>
           <p className="mt-4 font-sans text-lg md:text-xl text-[#E4572E] leading-relaxed max-w-2xl">
             Thirteen years reading incomplete Earth data. Four Malay Basin exploration discoveries.
-            Seven AI systems with a judge that is allowed to say no.
+            AI systems with a judge that is allowed to say no.
           </p>
         </div>
       </section>
@@ -46,8 +46,7 @@ export function About() {
           </h2>
           <div className="space-y-6 font-sans text-base md:text-lg text-[#9AA0A8] leading-relaxed">
             <p>
-              For thirteen years, I worked as an exploration geoscientist across offshore
-              Malaysia with PETRONAS Carigali, specialising in basin analysis, seismic
+              For thirteen years, I worked as an exploration geoscientist across Malaysian basins with PETRONAS Carigali, specialising in basin analysis, seismic
               interpretation, and deepwater prospect evaluation across the Malay Basin,
               Sarawak Basin, and Sabah frontiers. Alongside subsurface geoscience, I architect governed AI systems.
             </p>

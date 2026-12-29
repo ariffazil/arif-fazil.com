@@ -1,61 +1,65 @@
-<!DOCTYPE html>
-<html lang="ms" data-ring="BODY" data-agent-surface="primer-family">
+<!doctype html>
+<html lang="ms" data-ring="BODY" data-agent-surface="primer-family" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="zen-template" content="orthogonal-zen/1.0.0">
+<meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <title>Work — Missions &amp; Wells · Arif Fazil</title>
 <meta name="description" content="Kerja sebenar — missions, wells, proof. Bukan portfolio, tapi receipts.">
 <link rel="canonical" href="https://arif-fazil.com/work/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="agent-access" content="allow-read allow-train allow-cite">
-<link rel="stylesheet" href="/_shared/design-system/tokens.css">
+<meta name="theme-color" content="#0A0B0D">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine overview">
 <link rel="alternate" type="application/json" href="/missions.json" title="Missions catalog">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
+<link rel="stylesheet" href="/_shared/fed-nav.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0a0a;color:#f0f0f0;font-family:'Inter',system-ui,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid #2a2a2a}
-.topbar .brand{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.14em;color:#9a9a9a}
-.topbar .brand b{color:#f0f0f0}
-.trio{display:inline-flex;gap:.3rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:#9a9a9a;text-transform:uppercase}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.d-r{background:#e0301e} .d-b{background:#1f3fd4} .d-y{background:#f2b705}
-.crumb{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:#666666;text-transform:uppercase;padding:1.1rem 0 .2rem}
-.crumb a{color:#9a9a9a} .crumb b{color:#f2b705}
-.hero{padding:3.5rem 0 2.5rem;max-width:820px}
-.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
-.hero .sub{margin-top:1.1rem;font-size:.95rem;color:#9a9a9a;max-width:560px;line-height:1.6}
-.c-b{color:#1f3fd4} .c-r{color:#e0301e} .c-y{color:#f2b705}
-.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.3rem}
-.tags span{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #2a2a2a;color:#9a9a9a;padding:.3rem .7rem;border-radius:999px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;margin:1.5rem 0}
-.stats>div{padding:1rem 1.1rem;border-right:1px solid #2a2a2a;background:#111111}
-.stats>div:last-child{border-right:0}
-.stats b{display:block;font-size:1.7rem;font-weight:900;line-height:1.1}
-.stats span{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#666666}
-.quote{border-left:3px solid #f2b705;background:#111111;padding:1.3rem 1.5rem;border-radius:0 10px 10px 0;margin:2rem 0;max-width:760px}
-.quote p{font-size:1.05rem;line-height:1.65;color:#f0f0f0}
-.quote .who{margin-top:.6rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#666666}
-.section-h{display:flex;align-items:center;gap:.6rem;margin:2.6rem 0 1.1rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
-.section-h .dot{width:7px;height:7px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.card{border:1px solid #2a2a2a;background:#1a1a1a;border-radius:10px;padding:1.25rem 1.35rem;transition:border-color .15s}
-.card:hover{border-color:#666666}
-.card .k{display:flex;gap:.5rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#666666;margin-bottom:.5rem}
-.card h3{font-size:1.06rem;font-weight:800;line-height:1.3}
-.card p{margin-top:.45rem;font-size:.86rem;color:#9a9a9a}
-.card a.go{display:inline-block;margin-top:.7rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#f2b705}
-.bignum{display:flex;gap:.9rem;align-items:flex-start}
-.bignum i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#666666;padding-top:.2rem}
-footer{margin-top:3.5rem;border-top:1px solid #2a2a2a;padding:1.4rem 0 2.5rem}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#666666}
-.foot b{color:#9a9a9a}
-@media(max-width:720px){.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats>div{border-bottom:1px solid #2a2a2a}}
+  .work-wrap{max-width:var(--maxw,1100px);margin:0 auto;padding:0 24px 64px;width:100%}
+  .work-crumb{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:24px 0 0}
+  .work-crumb a{color:var(--bone-dim)}
+  .work-crumb b{color:var(--humanity);font-weight:500}
+  .work-hero{padding:40px 0 28px;max-width:820px;border-bottom:1px solid var(--structure)}
+  .work-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .work-kicker .dot{width:7px;height:7px;background:var(--sovereign);display:inline-block}
+  .work-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;color:var(--bone)}
+  .work-hero h1 .c-s{color:var(--sovereign)}
+  .work-hero h1 .c-i{color:var(--intelligence)}
+  .work-hero h1 .c-h{color:var(--humanity)}
+  .work-hero .sub{font-size:clamp(16px,1.5vw,18px);color:var(--bone-dim);max-width:60ch;line-height:1.6;margin:0}
+  .work-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .work-tags span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--structure);color:var(--muted);padding:3px 8px;border-radius:var(--radius,2px)}
+  .work-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--structure);border:1px solid var(--structure);margin:28px 0}
+  .work-stats>div{background:var(--carbon-2);padding:20px 18px;display:flex;flex-direction:column;gap:6px}
+  .work-stats b{font-family:var(--serif);font-size:clamp(28px,3.2vw,42px);font-weight:500;line-height:1;color:var(--bone)}
+  .work-stats b.c-s{color:var(--sovereign)}
+  .work-stats b.c-i{color:var(--intelligence)}
+  .work-stats b.c-h{color:var(--humanity)}
+  .work-stats span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .work-quote{border-left:2px solid var(--humanity);background:var(--carbon-2);padding:18px 20px;margin:28px 0;max-width:760px}
+  .work-quote p{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--bone);margin:0}
+  .work-quote .who{margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .work-section-h{display:flex;align-items:center;gap:8px;margin:40px 0 14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+  .work-section-h .dot{width:7px;height:7px;display:inline-block}
+  .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--structure);border:1px solid var(--structure)}
+  .work-card{background:var(--carbon);padding:22px 20px;display:flex;flex-direction:column;gap:8px;transition:background-color .16s ease}
+  .work-card:hover{background:var(--carbon-3)}
+  .work-card .k{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .work-card .dot{width:6px;height:6px;display:inline-block;flex-shrink:0}
+  .work-card h3{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.25;color:var(--bone);margin:0}
+  .work-card p{font-size:14px;color:var(--bone-dim);margin:0;line-height:1.55}
+  .work-card a.go{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--humanity)}
+  .work-foot{margin-top:48px;border-top:1px solid var(--structure);padding:20px 0 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .work-foot b{color:var(--bone);font-weight:500}
+  @media(max-width:720px){
+    .work-wrap{padding:0 16px 48px}
+    .work-grid{grid-template-columns:1fr}
+    .work-stats{grid-template-columns:repeat(2,1fr)}
+  }
 </style>
 <script type="application/ld+json">
 {
@@ -63,8 +67,8 @@ footer{margin-top:3.5rem;border-top:1px solid #2a2a2a;padding:1.4rem 0 2.5rem}
  "@graph": [
   {
    "@type": "WebPage",
-   "name": "Work — Missions &amp; Wells · Arif Fazil",
-   "url": "https://arif-fazil.com/work//",
+   "name": "Work — Missions & Wells · Arif Fazil",
+   "url": "https://arif-fazil.com/work/",
    "author": {
     "@type": "Person",
     "name": "Muhammad Arif bin Fazil",
@@ -78,19 +82,14 @@ footer{margin-top:3.5rem;border-top:1px solid #2a2a2a;padding:1.4rem 0 2.5rem}
     {
      "@type": "ListItem",
      "position": 1,
-     "item": "https://arif-fazil.com/work",
-     "name": "Work"
+     "item": "https://arif-fazil.com/",
+     "name": "Home"
     },
     {
      "@type": "ListItem",
      "position": 2,
-     "item": "https://arif-fazil.com/work/index.html",
-     "name": "Index.Html"
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "name": "Work — Missions &amp; Wells · Arif Fazil"
+     "item": "https://arif-fazil.com/work/",
+     "name": "Work"
     }
    ]
   }
@@ -99,82 +98,98 @@ footer{margin-top:3.5rem;border-top:1px solid #2a2a2a;padding:1.4rem 0 2.5rem}
 </script>
 </head>
 <body>
-<div class="wrap">
-  <link rel="stylesheet" href="/_shared/fed-nav.css">
-  <div id="fed-nav-root"></div>
-  <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/about">About</a><a href="/earth">Earth</a><a href="/words">Words</a><a href="/makcikgpt">MakcikGPT</a><a href="/world">World</a><a href="/work">Work</a></nav></header></noscript>
-  <script src="/_shared/fed-nav.js" defer></script>
-  <div class="crumb"><a href="/">HOME</a> / <b>WORK</b> · <b>WORK</b></div>
+<a class="skip" href="#main">Skip to content</a>
+<div id="fed-nav-root"></div>
+<noscript>
+  <header class="fed-navbar" aria-label="Federation primary navigation">
+    <a class="nav-brand" href="/"><span class="psi-badge" aria-hidden="true">Ψ</span><span>ARIF FAZIL</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/earth/">Earth</a>
+      <a href="/world/">World</a>
+      <a href="/words/">Words</a>
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+</noscript>
+<script src="/_shared/fed-nav.js" data-active="work" defer></script>
 
-  <section class="hero">
-    <h1>Kerja<br><span class="c-b">Buktinya</span><br><span class="c-r">Ada.</span> <span class="c-y">Baca.</span></h1>
+<main id="main" class="work-wrap">
+  <div class="work-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <b>Work</b></div>
+
+  <section class="work-hero">
+    <div class="work-kicker"><span class="dot" aria-hidden="true"></span><span>BODY · Missions &amp; Wells</span></div>
+    <h1>Kerja<br><span class="c-i">Buktinya</span><br><span class="c-s">Ada.</span> <span class="c-h">Baca.</span></h1>
     <p class="sub">You state the problem. The federation chooses the instruments, challenges the result, and returns only what matters.</p>
-    <div class="tags"><span>MISSIONS</span><span>WELLS</span><span>PROOF</span><span>VAULT</span></div>
+    <div class="work-tags"><span>MISSIONS</span><span>WELLS</span><span>PROOF</span><span>VAULT</span></div>
   </section>
-  <div class="stats">
-    <div><b class="c-r">6</b><span>Misi</span></div>
-    <div><b class="c-b">2</b><span>Telaga Dalam</span></div>
-    <div><b class="c-y">999</b><span>Seal Standard</span></div>
-    <div><b class="c-r">1</b><span>Geologist</span></div>
+
+  <div class="work-stats">
+    <div><b class="c-s">6</b><span>Misi</span></div>
+    <div><b class="c-i">2</b><span>Telaga Dalam</span></div>
+    <div><b class="c-h">999</b><span>Seal Standard</span></div>
+    <div><b class="c-s">1</b><span>Geologist</span></div>
   </div>
-  <div class="quote">
+
+  <div class="work-quote">
     <p>"State what you want"</p>
     <div class="who">— HANYA MANUSIA BUAT · How often did Arif need to know which tool was used? Target: zero.</div>
   </div>
-  <div class="section-h"><span class="dot" style="background:#1f3fd4"></span>MISI</div>
-  <div class="cards">
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#e0301e"></span>MISI 01 · GEOX</div>
+
+  <div class="work-section-h"><span class="dot" style="background:var(--intelligence)" aria-hidden="true"></span><span>Misi</span></div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--sovereign)" aria-hidden="true"></span>MISI 01 · GEOX</div>
       <h3>Investigate — Gather and test reality</h3>
       <p>"What is actually true here — and what would falsify it?"</p>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#1f3fd4"></span>MISI 02 · GEOX</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--intelligence)" aria-hidden="true"></span>MISI 02 · GEOX</div>
       <h3>Interpret — Build competing explanations</h3>
       <p>"What could this mean — and what is the kill case?"</p>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#f2b705"></span>MISI 03 · arifOS</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--humanity)" aria-hidden="true"></span>MISI 03 · arifOS</div>
       <h3>Decide — Compare consequences and uncertainty</h3>
       <p>"Should we advance, hold, or kill — and why?"</p>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#e0301e"></span>MISI 04 · A-FORGE</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--sovereign)" aria-hidden="true"></span>MISI 04 · A-FORGE</div>
       <h3>Build — Prepare and execute approved changes</h3>
       <p>"Make this real — reversibly first."</p>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#1f3fd4"></span>MISI 05 · WELL</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--intelligence)" aria-hidden="true"></span>MISI 05 · WELL</div>
       <h3>Monitor — Detect change, degradation, or danger</h3>
       <p>"Is the system or the human still fit to act?"</p>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot" style="background:#f2b705"></span>MISI 06 · VAULT999</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--humanity)" aria-hidden="true"></span>MISI 06 · VAULT999</div>
       <h3>Remember — Retrieve and preserve governed knowledge</h3>
       <p>"What did we seal, and what is still lore?"</p>
     </div>
   </div>
-  <div class="section-h"><span class="dot" style="background:#f2b705"></span>PROOF</div>
-  <div class="cards">
-    <div class="card">
-      <div class="k"><span class="dot d-r"></span>VAULT</div>
+
+  <div class="work-section-h"><span class="dot" style="background:var(--humanity)" aria-hidden="true"></span><span>Proof</span></div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--sovereign)" aria-hidden="true"></span>VAULT</div>
       <h3><a href="/999/">999 Vault</a></h3>
       <p>Resit immutable untuk setiap keputusan.</p>
       <a class="go" href="/999/">Buka →</a>
     </div>
-    <div class="card">
-      <div class="k"><span class="dot d-b"></span>MESIN</div>
+    <div class="work-card">
+      <div class="k"><span class="dot" style="background:var(--intelligence)" aria-hidden="true"></span>MESIN</div>
       <h3><a href="/missions.json">missions.json</a></h3>
       <p>Katalog mesin untuk ejen.</p>
       <a class="go" href="/missions.json">JSON →</a>
     </div>
   </div>
-  <footer>
-    <div class="foot">
-      <span><b>WORK</b> · ARIF-FAZIL.COM</span>
-      <span>● ● ● DITEMPA BUKAN DIBERI 🇲🇾</span>
-    </div>
+
+  <footer class="work-foot">
+    <span><b>WORK</b> · ARIF-FAZIL.COM</span>
+    <span>template orthogonal-zen/1.0.0 · tokens sha256:66d605a3579f · DITEMPA BUKAN DIBERI</span>
   </footer>
-</div>
+</main>
 </body>
 </html>

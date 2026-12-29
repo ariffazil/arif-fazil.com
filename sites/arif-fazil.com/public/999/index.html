@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +55,7 @@ html[data-organ="arifos"] body{
 .obs-nav a:hover,.obs-nav a[aria-current]{color:var(--obs-accent);border-bottom-color:var(--obs-accent)}
 .obs-ringpill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono,'IBM Plex Mono',monospace);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--obs-accent);border:1px solid color-mix(in srgb,var(--obs-accent) 40%,transparent);background:var(--obs-accent-bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .obs-ringpill .obs-pill-dot{width:6px;height:6px;border-radius:999px;background:var(--obs-accent)}
-@media (max-width:900px){.obs-nav{display:none}}
+@media (max-width:900px){.obs-nav,.obs-ringpill{display:none}.obs-canon-header{flex-wrap:wrap;max-width:100%;overflow-x:hidden;gap:8px 12px}.obs-canon-header .fed-subnav{flex-wrap:wrap;max-width:100%;white-space:normal}}
 html[data-organ="arifos"] h1,html[data-organ="arifos"] h2{
   font-family:var(--font-display,'Fraunces',Georgia,serif);font-weight:600;letter-spacing:-.01em;
 }
@@ -120,15 +120,15 @@ h1,h2,h3{font-family:'Fraunces',serif}
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
+<style id="token-guard">/* 2026-12-29 design-tokens merge: keep these names undefined on this page, as before */:root{--accent-blue:initial;--accent-blue-bg:initial;--font-mono:initial;--text-muted:initial}</style>
 </head>
 <body>
 <header class="obs-canon-header" aria-label="Canon header">
   <a class="obs-brand" href="/"><span class="obs-brand-dot">▞</span> ARIF FAZIL</a>
-  <nav class="obs-nav" aria-label="Primary">
-    <a href="/">Home</a><a href="/about/">About</a><a href="/earth/">Earth</a>
-    <a href="/words/">Words</a><a href="/world/makcikgpt/">MakcikGPT</a>
-    <a href="/world/">World</a><a href="/work/">Work</a>
-  </nav>
+  <nav class="obs-nav" aria-label="Primary"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav>
+<nav class="fed-subnav" aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a><a href="/999/">Evidence</a><a href="/institution/">Institution</a><a href="/map/">Site Map</a><a href="/engage/">Engage</a></nav>
   <span class="obs-ringpill"><span class="obs-pill-dot"></span> Ω MIND</span>
 </header>
     <section class="hero">
@@ -189,10 +189,10 @@ h1,h2,h3{font-family:'Fraunces',serif}
             </div>
             <p style="max-width: 62ch; margin-bottom: 32px; color: #9AA0A8;">Each claim carries a fact tag — <span class="font-mono">[OBS]</span> observed, <span class="font-mono">[SPEC]</span> speculative — and a status.</p>
             <div>
-                <div class="claim-row"><p class="claim-text">13 years offshore exploration geoscience (2013–2026), Malay &amp; Sabah basins</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><span style="font-size: 12px; color: #9AA0A8;">Public record</span></div>
+                <div class="claim-row"><p class="claim-text">13 years of exploration geoscience on Malaysian basins (2013–2026), Malay &amp; Sabah basins</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><span style="font-size: 12px; color: #9AA0A8;">Public record</span></div>
                 <div class="claim-row"><p class="claim-text">BEKANTAN-1 (2024) — shallowest flowing oil discovery in the Malay Basin</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/work#case-bekantan-1" style="font-size: 12px;">Work ledger ↗</a></div>
                 <div class="claim-row"><p class="claim-text">PUTERI BASEMENT-1 (2017) — fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands &amp; charge/seal risk calibrated</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/earth/malay-basin/" style="font-size: 12px;">Malay Basin map ↗</a></div>
-                <div class="claim-row"><p class="claim-text">LEBAH EMAS-1 (2025) — 11 hydrocarbon-bearing intervals; opened Western Hinge play fairway</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/work#case-lebah-emas-1" style="font-size: 12px;">Work ledger ↗</a></div>
+                <div class="claim-row"><p class="claim-text">LEBAH EMAS-1 (2025) — wildcat discovery, Block PM6/12, new play near Duyong. PETRONAS Activity Outlook 2026-2028, p.35</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/work#case-lebah-emas-1" style="font-size: 12px;">Work ledger ↗</a></div>
                 <div class="claim-row"><p class="claim-text">BUNGA TASBIH-1 (2020) — commercial oil in post-rift Group I/J sands; syn-rift risk recalibrated (MBR+ 2024)</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/work#case-bunga-tasbih-1" style="font-size: 12px;">Work ledger ↗</a></div>
                 <div class="claim-row"><p class="claim-text">Every exploration well led has flowed</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="/earth" style="font-size: 12px;">Well ledger ↗</a></div>
                 <div class="claim-row"><p class="claim-text">arifOS — 13 Constitutional Floors, dynamic tool registry</p><span class="font-mono" style="color: #9AA0A8; font-size: 11px;">[OBS]</span><span class="status status-sealed">SEALED</span><a href="https://pypi.org/project/arifos/" style="font-size: 12px;">PyPI ↗</a></div>

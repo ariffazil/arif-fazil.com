@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- page: earth v3 · arif-fazil.com/earth · zen-clarity-audit 2026-07-30 · claim-discipline 2026-08-25
      content-marker: dynamic-earth-Φ wells-Φ studies-Φ · unhidden deep-time · sticky-toc -->
-<html lang="en" data-ring="ORGAN" data-organ="geox">
+<html lang="en" data-ring="ORGAN" data-organ="geox" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,7 +53,7 @@
 .pipes .wait{color:var(--accent-gold)}
 
 /* unit panel (click-to-query popup) */
-#unitPanel{position:absolute;right:2rem;bottom:1.2rem;z-index:11;width:320px;background:rgba(16,16,24,.92);border:1px solid var(--border-dim);
+#unitPanel{position:absolute;right:2rem;bottom:1.2rem;z-index:11;width:320px;max-height:min(70vh,520px);overflow:auto;background:rgba(16,16,24,.92);border:1px solid var(--border-dim);
   border-radius:var(--radius-md);padding:1rem 1.2rem;backdrop-filter:blur(10px);display:none}
 #unitPanel.show{display:block;animation:rise .35s ease}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -70,6 +70,10 @@
 #unitPanel .kv{display:flex;gap:.5rem;font-size:.76rem;padding:.12rem 0}
 #unitPanel .kv b{font-family:var(--mono);font-size:.6rem;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;min-width:74px;padding-top:.15rem}
 #unitPanel .withheld{margin-top:.55rem;font-family:var(--mono);font-size:.6rem;letter-spacing:1px;color:var(--accent-gold);border:1px dashed rgba(212,175,55,.45);border-radius:var(--radius-sm);padding:.35rem .5rem}
+details.ev{margin-top:.55rem;border-top:1px solid rgba(255,255,255,.12);padding-top:.35rem}
+details.ev summary{cursor:pointer;font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--accent-gold);min-height:44px;display:flex;align-items:center}
+.ev-btn{display:block;width:100%;min-height:44px;margin:.35rem 0;background:transparent;border:1px solid rgba(212,175,55,.45);color:inherit;border-radius:var(--radius-sm);font-size:.72rem;text-align:left;padding:.4rem .55rem;cursor:pointer}
+.ev-btn:disabled{opacity:.55;cursor:default}
 
 /* loading veil — first paint must look intentional, not broken (MAKRUH load-race fix) */
 #veil{position:absolute;inset:0;z-index:40;background:var(--bg-deep);
@@ -350,6 +354,8 @@ details.collapsible .body { padding: 0 0 18px; }
 .layer-legend td.t { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
 .layer-legend .rule { margin: .5rem 0 0; font-size: 12.5px; color: var(--earth-ink-soft); }
 </style>
+<meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -360,12 +366,13 @@ details.collapsible .body { padding: 0 0 18px; }
   <header class="fed-navbar" aria-label="Federation primary navigation">
     <a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="/earth/" aria-current="page">Earth</a>
+      <a href="/world/">World</a>
+      <a href="/words/">Words</a>
+      <a href="/work/">Work</a>
       <a href="/about">About</a>
-      <a href="/work">Work</a>
-      <a href="/earth" aria-current="page">Earth</a>
-      <a href="/words">Writing</a>
-      <a href="/world">World</a>
     </nav>
+<nav class="fed-subnav" aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a><a href="/999/">Evidence</a><a href="/institution/">Institution</a><a href="/map/">Site Map</a><a href="/engage/">Engage</a></nav>
   </header>
 </noscript>
 
@@ -387,9 +394,6 @@ details.collapsible .body { padding: 0 0 18px; }
     <li><a href="/earth/carbonate-provinces/">Carbonates</a></li>
     <li><a href="/earth/lifecycle/">What GEOX covers</a></li>
   </ul>
-</nav>
-<nav class="earth-sibling-nav" aria-label="Page navigation">
-  <a class="earth-back" href="/earth/">Back to Earth</a>
 </nav>
 <script>(function(){var n=document.getElementById("earthNav"),t=n&&n.querySelector(".earth-nav-toggle");if(!n||!t)return;n.classList.add("js");t.addEventListener("click",function(){var o=n.classList.toggle("is-open");t.setAttribute("aria-expanded",o?"true":"false");});n.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("is-open")){n.classList.remove("is-open");t.setAttribute("aria-expanded","false");t.focus();}});})();</script>
 
@@ -576,7 +580,7 @@ details.collapsible .body { padding: 0 0 18px; }
     <h2>Every Earth page, one click away</h2>
     <p class="lede">Nine of these ten pages sit in the rail at the top of every Earth page. The tenth is the survey-map reference.</p>
     <div class="page-grid">
-      <a class="page-card" href="/earth/malay-basin/"><span class="verb">Read the dossier</span><h3>Malay Basin</h3><p>The founder's home waters — 13+ years reading rocks offshore Peninsular Malaysia. Mature gas province with significant oil in Groups H and I.</p></a>
+      <a class="page-card" href="/earth/malay-basin/"><span class="verb">Read the dossier</span><h3>Malay Basin</h3><p>The founder's home waters — 13+ years reading the rocks of the Peninsular Malaysia basins. Mature gas province with significant oil in Groups H and I.</p></a>
       <a class="page-card" href="/earth/malay-basin-cross-section.html"><span class="verb">Open the section</span><h3>Malay section</h3><p>SRTM topography over the Group A–M stratigraphy, a Cenozoic failed rift with Miocene inversion, and the four founder wells.</p></a>
       <a class="page-card" href="/earth/kinabalu-basin/"><span class="verb">Read the dossier</span><h3>Kinabalu Basin</h3><p>The Kinabalu Basin sits on the NW Sabah shelf, a fold-thrust belt that took ~55 million years to fold, fault, fill, and forget.</p></a>
       <a class="page-card" href="/earth/kinabalu-cross-section.html"><span class="verb">Open the section</span><h3>Sabah section</h3><p>Regional 833 km geological cross-section across Northwest Borneo: Dangerous Grounds microcontinent, deepwater Sabah Trough, fold-thrust belt, Crocker Range, Mount Kinabalu, and Sulu Sea.</p></a>
@@ -980,7 +984,7 @@ details.collapsible .body { padding: 0 0 18px; }
 
 <!-- ══ GLOBE ENGINE + ALL LIVE PIPES (unchanged — this is the living heart) ══ -->
 <script src="/earth/_shared/globe.gl.min.js?v=2ab6767f"></script>
-<script src="/earth/_shared/earth-geology-resolver.js?v=7141578d"></script>
+<script src="/earth/_shared/earth-geology-resolver.js?v=c9eade08"></script>
 <script>
 (function(){
 "use strict";
@@ -1760,6 +1764,7 @@ async function onRockClick({lat,lng}){
       panel.innerHTML=`<button class="close" aria-label="close">✕</button>${renderSingleResult(res.primary,lat,lng,res.fallback_notice)}`;
     }
     wireClose();
+    appendEvidenceCard(res,lat,lng);
   }catch(e){
     panel.innerHTML=`<button class="close" aria-label="close">✕</button>
     <div class="src" style="color:#e05a5a">UNKNOWN · pipe unreachable</div>
@@ -1768,6 +1773,51 @@ async function onRockClick({lat,lng}){
   }finally{lock=false;}
 }
 function wireClose(){const b=panel.querySelector(".close");if(b)b.addEventListener("click",()=>panel.classList.remove("show"));}
+function showText(v){return (v==null||v==="")?"—":esc(v);}
+function renderEvidenceCard(card){
+  if(!card)return "";
+  const sources=Array.isArray(card.sources)?card.sources:[];
+  const head=sources.map(s=>`<div class="kv"><b>${showText(s.institution)}</b><span>${showText(s.unit_name)} · ${showText(s.age_display||"age UNKNOWN")} · ${showText(s.scale||"scale UNKNOWN")} · ${showText(s.epistemic)}</span></div>`).join("");
+  const contrast=card.contrast_relation?`<div class="kv"><b>CONTRAST</b><span>${showText(card.contrast_relation)} · neither source crowned</span></div>`:"";
+  const unc=card.uncertainty||{};
+  const tl=card.time_link||{};
+  const park=tl.park_ma;
+  const parkBtn=park==null
+    ? `<button type="button" class="ev-btn" disabled>Age interval UNKNOWN — time bar not moved.</button>`
+    : `<button type="button" class="ev-btn" data-park-time="${Number(park)}">${esc(tl.label||"Park the time bar at the younger map-unit bound.")}</button>`;
+  const upb=tl.published_event_park_ma;
+  const upbBtn=upb==null?"":`<button type="button" class="ev-btn" data-park-time="${Number(upb)}">Park ${Number(upb)} Ma · published U-Pb younger bound (Cottam et al.). Not the geography of this bedrock polygon.</button>`;
+  const hyps=(card.hypotheses||[]).map(h=>`<p class="lith">${showText(h.statement)}</p><div class="kv"><b>TEST</b><span>${showText(h.epistemic)} · ${showText(h.falsification_test)}</span></div>`).join("");
+  const geox=card.geox||{};
+  return `<details class="ev"><summary>Evidence · age, source, scale, uncertainty</summary>
+    ${head}${contrast}
+    <div class="kv"><b>WHEN</b><span>${showText(unc.age_uncertainty)}</span></div>
+    <div class="kv"><b>TIME</b><span>${showText(tl.model)} · ${showText(tl.reference_frame)} · this polygon is not a paleomap</span></div>
+    ${parkBtn}${upbBtn}
+    ${hyps}
+    <div class="kv"><b>GEOX</b><span>${showText(geox.runtime)} · the page does not call GEOX</span></div>
+    <div class="coords">Map detail is not geological certainty. No data is not absence. ${showText(card.contract)}</div>
+  </details>`;
+}
+function parkTimeFromCard(btn){
+  const t=Number(btn.getAttribute("data-park-time"));
+  if(!Number.isFinite(t))return;
+  const clamped=Math.max(0,Math.min(250,Math.round(t)));
+  dtTime=clamped;
+  const lyrBox=$("lyrDeepTime");
+  if(lyrBox&&!lyrBox.checked){lyrBox.checked=true;lyrBox.dispatchEvent(new Event("change"));}
+  const slider=$("dtSlider");
+  if(slider)slider.value=String(clamped);
+  const ma=$("dtMa");if(ma)ma.textContent=clamped+" Ma";
+  runDeepTime(clamped,false);
+}
+function appendEvidenceCard(res,lat,lng){
+  const R=window.EarthGeologyResolver;
+  if(!R||typeof R.buildEvidenceCard!=="function")return;
+  const card=R.buildEvidenceCard({lat,lng,mode:res.mode,resolution:res});
+  panel.insertAdjacentHTML("beforeend",renderEvidenceCard(card));
+  panel.querySelectorAll("[data-park-time]").forEach(btn=>btn.addEventListener("click",()=>parkTimeFromCard(btn)));
+}
 
 /* veil dismiss is owned by boot tracker (setVeilStep / soft+hard timers) — no jump-cut on window.load */
 

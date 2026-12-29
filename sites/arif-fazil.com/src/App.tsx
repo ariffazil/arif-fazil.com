@@ -92,7 +92,7 @@ function FederationChrome() {
     <div className="flex min-h-screen flex-col bg-[#0A0B0D] text-[#EDEAE2]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-[#0A0B0D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#D4A853] focus:ring-2 focus:ring-[#D4A853]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-sm focus:bg-[#0A0B0D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#FFD600] focus:ring-2 focus:ring-[#FFD600]"
       >
         Skip to main content
       </a>

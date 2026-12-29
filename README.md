@@ -11,9 +11,26 @@ doctrine: Satu domain. Satu web surface. Banyak organ, tetap bersempadan.
 
 # 🌐 arif-fazil.com — Unified Federation Web Surface
 
-[![Site Integrity](https://github.com/ariffazil/arif-fazil.com/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/ariffazil/arif-fazil.com/actions)
-[![Build](https://github.com/ariffazil/arif-fazil.com/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/ariffazil/arif-fazil.com/actions)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](./LICENSE)
+**Declared** [![License: AGPL-3.0](https://img.shields.io/github/license/ariffazil/arif-fazil.com?style=flat-square)](./LICENSE)
+
+**Checked by machines** [![deploy](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/deploy.yml?branch=main&label=deploy&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/deploy.yml) [![governance gate](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/governance-gate.yml?branch=main&label=governance%20gate&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/governance-gate.yml) [![sites CI](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/sites-ci.yml?branch=main&label=sites%20CI&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/sites-ci.yml) [![playwright audit](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/playwright-audit.yml?branch=main&label=playwright%20audit&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/playwright-audit.yml) [![routing](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/repo-routing-validation.yml?branch=main&label=routing&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/repo-routing-validation.yml) [![repo hygiene](https://img.shields.io/github/actions/workflow/status/ariffazil/arif-fazil.com/repo-hygiene-weekly.yml?branch=main&label=repo%20hygiene&style=flat-square)](https://github.com/ariffazil/arif-fazil.com/actions/workflows/repo-hygiene-weekly.yml) [![Site](https://img.shields.io/website?url=https%3A%2F%2Farif-fazil.com&label=arif-fazil.com&style=flat-square)](https://arif-fazil.com)
+
+**Repository activity** [![Issues](https://img.shields.io/github/issues/ariffazil/arif-fazil.com?style=flat-square)](https://github.com/ariffazil/arif-fazil.com/issues) [![Pull requests](https://img.shields.io/github/issues-pr/ariffazil/arif-fazil.com?style=flat-square)](https://github.com/ariffazil/arif-fazil.com/pulls) [![Last commit](https://img.shields.io/github/last-commit/ariffazil/arif-fazil.com/main?style=flat-square)](https://github.com/ariffazil/arif-fazil.com/commits/main) [![Commits per month](https://img.shields.io/github/commit-activity/m/ariffazil/arif-fazil.com?style=flat-square)](https://github.com/ariffazil/arif-fazil.com/commits/main) [![Top language](https://img.shields.io/github/languages/top/ariffazil/arif-fazil.com?style=flat-square)](https://github.com/ariffazil/arif-fazil.com) [![Repo size](https://img.shields.io/github/repo-size/ariffazil/arif-fazil.com?style=flat-square)](https://github.com/ariffazil/arif-fazil.com)
+
+<sub>All badges except the licence are read live. Red stays visible on purpose: the routing check is failing at the time of writing. A passing build says the files were deployed, not that every page is true.</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **What this is** | The source of the public website for the arifOS federation: one domain, one front door for humans, agents and scrapers. |
+| **Who decides** | The human author. The organs behind the site judge, compute or execute; the site only represents them. |
+| **Try it** | Open [arif-fazil.com](https://arif-fazil.com). Organ endpoints (`geox.`, `chron.`, `mcp.` and others) are doors for agents, not rival home pages. |
+| **What is not proven yet** | That every page matches the live organs behind it. A deploy that succeeds proves delivery, not accuracy. |
+
+## Where the site sits in the loop
+
+The federation loop is: human purpose, [arifOS](https://github.com/ariffazil/arifOS#how-the-federation-works) judges, [A-FORGE](https://github.com/ariffazil/A-FORGE#the-loop-with-arifos) executes, [FRAME](https://github.com/ariffazil/FRAME#where-frame-sits-in-the-loop) and [CHRON](https://github.com/ariffazil/CHRON#where-chron-sits-in-the-loop) check what happened. This repository is the last step: what the public is told. Source on GitHub, the running copy on the server and the page a visitor sees are three different things, and each must be checked on its own. Observed 2026-12-13: `https://arif-fazil.com` and `/arifos/` answered `200 text/html`.
 
 > **arif-fazil.com is the surface. One domain. Many organs. One truth.**
 > **DITEMPA BUKAN DIBERI — Forged, Not Given.**

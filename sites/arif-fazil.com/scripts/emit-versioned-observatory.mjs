@@ -29,6 +29,6 @@ if (!fs.existsSync(PAGE)) {
 }
 let page = fs.readFileSync(PAGE, "utf8");
 // point the page at the content-addressed copy; replace either bare observatory.js or prior observatory-<hash>.js
-page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js(\?v=[a-z0-9-]+)?/g, `/_shared/${versionedName}`);
+page = page.replace(/\/_shared\/observatory(?:-[a-f0-9]{10})?\.js(?:[?#][^"'\s>]*|[A-Za-z0-9_-]+)?/g, `/_shared/${versionedName}`);
 fs.writeFileSync(PAGE, page);
 console.log(`emit-versioned-observatory: ${versionedName} (sha256-10 ${hash}) → /arifos/ reference updated`);

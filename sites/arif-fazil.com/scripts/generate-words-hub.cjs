@@ -46,7 +46,7 @@ const rows = essays
   .join("\n");
 
 const html = `<!doctype html>
-<html lang="en" data-ring="SOUL">
+<html lang="en" data-ring="SOUL" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -77,12 +77,16 @@ const html = `<!doctype html>
       .words-static li a:hover{color:#E4572E}
       .words-static .count{font-family:monospace;font-size:.75rem;color:#9AA0A8;text-transform:uppercase;letter-spacing:.08em}
     </style>
+    <meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
   </head>
   <body>
     <div id="root"><main class="words-static">
-      <nav class="crumb"><a href="/">Home</a> › Words · <a href="/words/doctrine/">Doctrine</a> · <a href="/words/wiki/">Wiki</a></nav>
+      <nav class="crumb" aria-label="Primary"><a href="/earth/">Earth</a> · <a href="/world/">World</a> · <a href="/words/" aria-current="page">Words</a> · <a href="/work/">Work</a> · <a href="/about">About</a></nav>
+      <nav class="fed-subnav" aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a> · <a href="/999/">Evidence</a> · <a href="/institution/">Institution</a> · <a href="/map/">Site Map</a> · <a href="/engage/">Engage</a></nav>
       <h1>Words — Essays &amp; Doctrine</h1>
       <p>Essays on geology, risk, honesty in AI, and the North. Written to be read.</p>
+      <p>Subpages: <a href="/words/doctrine/">Doctrine</a> · <a href="/words/wiki/">Wiki &amp; Knowledge</a></p>
       <a class="makcik-card" href="/world/makcikgpt/">
         <span class="k">🌍 MakcikGPT · Civic Column</span><br />
         <span class="d">Kewartawanan sivik dalam Bahasa Makcik — the full archive lives at its own home: /world/makcikgpt/ →</span>
@@ -99,3 +103,43 @@ ${rows}
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, html);
 console.log(`✓ words hub shell: ${essays.length} essays (essays-only, makcik cross-linked), dateModified ${latest}`);
+
+// 2026-12-16 FI-002: the same list as markdown, for agents (Accept: text/markdown / direct fetch).
+// Same data, same writer — no second generator. Before this, /words/index.md fell through to the SPA.
+const md = [
+  "# Words — Essays · Arif Fazil",
+  "",
+  "Essays on geology, risk, honesty in AI, and the North. Written to be read.",
+  "",
+  `${essays.length} essays · newest first · updated ${latest}. Civic column: [/world/makcikgpt/](https://arif-fazil.com/world/makcikgpt/).`,
+  "",
+  ...essays.map((e) => {
+    const onsite = e.dest && e.dest.type === "onsite" && e.dest.path;
+    const href = onsite ? `https://arif-fazil.com${e.dest.path}` : (e.dest && (e.dest.url || e.dest.path)) || "#";
+    const series = e.series && e.series.id ? ` · ${e.series.id}` : "";
+    return `- ${e.date}${series} — [${String(e.title).replace(/[\[\]]/g, "")}](${href})${onsite ? "" : " ↗"}`;
+  }),
+  "",
+  "Doctrine: https://arif-fazil.com/words/doctrine/ · Wiki: https://arif-fazil.com/words/wiki/",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(path.dirname(OUT), "index.md"), md);
+
+// Direct-publication essays that live as React routes under /words/<slug> get a static shell too,
+// built from the hub shell above (scripts/lib/words-shell.cjs). Same writer, same data.
+const { readEssay, essayShell } = require("./lib/words-shell.cjs");
+const ESSAY_DIR = path.join(SITE_ROOT, "src/data/essays");
+for (const e of essays) {
+  const p = e.dest && e.dest.type === "onsite" && e.dest.path;
+  if (!p || !/^\/words\/[a-z0-9-]+\/?$/.test(p)) continue;
+  const slug = p.replace(/^\/words\//, "").replace(/\/$/, "");
+  const src = path.join(ESSAY_DIR, slug + ".ts");
+  if (!fs.existsSync(src)) continue;
+  const essay = readEssay(src);
+  if (!essay.html || !essay.title) continue;
+  const dir = path.join(path.dirname(OUT), slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), essayShell(html, essay, "/words/" + slug));
+  console.log(`✓ words essay shell: /words/${slug}/ (${essay.html.length} chars of essay text)`);
+}
+console.log(`✓ words hub markdown: ${essays.length} entries -> public/words/index.md`);

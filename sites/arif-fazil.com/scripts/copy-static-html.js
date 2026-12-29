@@ -2,6 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url); // for lib/route-fallback.cjs (CJS)
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -78,19 +80,19 @@ const ROUTE_META = {
   },
   work: {
     title: "Selected Work — Arif Fazil",
-    description: "Selected offshore exploration work, public evidence, roles, outcomes, and governed AI systems by Arif Fazil.",
+    description: "Selected exploration work, public evidence, roles, outcomes, and governed AI systems by Arif Fazil.",
     path: "/work/",
     h1: "The Work & the Record",
   },
   "work/exploration-2013-2026": {
     title: "Exploration 2013–2026 — Arif Fazil",
-    description: "Thirteen years of offshore exploration geoscience, evidence-tagged. Malay Basin and offshore Sabah — flagged work, uncertainty discipline, and what was proven.",
+    description: "Lebah Emas-1 (2025): wildcat discovery, Block PM6/12, offshore Peninsular Malaysia. Source: PETRONAS Activity Outlook 2026-2028, page 35. Role and interval count are labeled personal record.",
     path: "/work/exploration-2013-2026/",
     h1: "Arif Fazil — Subsurface · Systems · Intelligence",
   },
   "work/exploration-2013-2026/evidence": {
     title: "Exploration Portfolio — Evidence Ledger",
-    description: "Every claim in the exploration portfolio, tagged by truth class and publication class. Includes what was deliberately withheld, and why.",
+    description: "Claims for Lebah Emas-1 split public record (PETRONAS Activity Outlook 2026-2028, page 35) from personal record. Commercial farm-out completion is withheld as unknown.",
     path: "/work/exploration-2013-2026/evidence/",
     h1: "Evidence Ledger",
   },
@@ -175,12 +177,37 @@ function stampRouteShell(spaHtml, route) {
   html = html.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`);
   html = html.replace(/<meta name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
-  const fallback =
-    `<main style="padding:2rem;max-width:48rem;margin:0 auto;font-family:sans-serif;">` +
-    `<h1>${escapeHtml(meta.h1)}</h1>` +
-    `<p>${escapeHtml(meta.description)}</p>` +
-    `<p><a href="/" style="color:#E4572E;">Home</a> · <a href="/work/" style="color:#E4572E;">Work</a> · <a href="/institution/" style="color:#E4572E;">Briefing</a></p>` +
-    `</main>`;
+  const ZEN_SHA = "66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d";
+  if (route === "about" || route === "work") {
+    html = html.replace(
+      /<html([^>]*)>/i,
+      (m, attrs) =>
+        `<html${attrs.replace(/\s+data-(?:template|template-version|tokens)="[^"]*"/g, "")} data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="${ZEN_SHA}">`
+    );
+    if (!html.includes('name="zen-tokens"')) {
+      html = html.replace(
+        "</head>",
+        `  <meta name="zen-tokens" content="sha256:${ZEN_SHA}" />\n  <link rel="stylesheet" href="/_shared/design-system/zen-tokens.css" />\n</head>`
+      );
+    }
+  }
+  // 2026-12-16 FI-002: rich no-JS body from published data where available (lib/route-fallback.cjs)
+  const rich = require("./lib/route-fallback.cjs").body(route, meta);
+  const navFallback =
+    route === "about" || route === "work"
+      ? `<nav aria-label="Primary"><a href="/earth/">Earth</a> · <a href="/world/">World</a> · <a href="/words/">Words</a> · <a href="/work/">Work</a> · <a href="/about">About</a></nav>` +
+        `<nav aria-label="Secondary"><a href="/world/makcikgpt/">MakcikGPT</a> · <a href="/999/">Evidence</a> · <a href="/institution/">Institution</a> · <a href="/map/">Site Map</a> · <a href="/engage/">Engage</a></nav>`
+      : "";
+  const fallback = rich
+    ? `${navFallback}${rich}`
+    : `<main style="padding:2rem;max-width:48rem;margin:0 auto;font-family:sans-serif;">` +
+      `${navFallback}` +
+      `<h1>${escapeHtml(meta.h1)}</h1>` +
+      `<p>${escapeHtml(meta.description)}</p>` +
+      `<p><a href="/" style="color:#E4572E;">Home</a> · <a href="/work/" style="color:#E4572E;">Work</a> · <a href="/institution/" style="color:#E4572E;">Briefing</a></p>` +
+      `</main>`;
+  // Strip homepage <noscript> fallback so stamped routes never expose two <h1> nodes when JS is disabled.
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
   html = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
   return html;
 }

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent.parent.parent  # sites/arif-fazil.com -> repo
-SOT = Path(__file__).resolve().parent.parent / "tokens/design-tokens.json"
+SOT = Path(__file__).resolve().parent.parent.parent.parent / "canon" / "design-tokens.json"
 HEX = re.compile(r"^\s*(--[a-z0-9-]+)\s*:\s*(#[0-9A-Fa-f]{6})\s*;", re.M)
 ALIAS = re.compile(r"^\s*(--[a-z0-9-]+)\s*:\s*var\(\s*(--[a-z0-9-]+)\s*\)\s*;", re.M)
 
@@ -53,12 +53,31 @@ def effective_values(css_text: str) -> dict:
     return out
 
 
+def one_meaning_per_name(sot) -> list:
+    """F13 ruling A (2026-12-16): one meaning per token name per tree."""
+    problems = []
+    f = sot.get("tokens") or sot.get("functional") or {}
+    for tname, tree in (sot.get("trees") or {}).items():
+        for n in ("state-void", "state-breach"):
+            if n in (tree.get("overrides") or {}):
+                problems.append(f"{tname}: override of {n} violates one-meaning (ruling A)")
+    arifos = f.get("arifos") or {}
+    for k in arifos:
+        spec = f.get(k)
+        if isinstance(spec, dict) and "value" in spec:
+            problems.append(f"functional.arifos.{k} shadows functional.{k}")
+    if "needs sovereign ruling" in json.dumps(sot.get("notes", {})):
+        problems.append("collision note still unrated")
+    return problems
+
+
 def main() -> int:
     args = sys.argv[1:]
     repo = Path(args[args.index("--repo-root") + 1]) if "--repo-root" in args else REPO
     sot = json.loads(SOT.read_text())
-    tokens, bgs = sot["tokens"], sot["backgrounds"]
+    tokens, bgs = sot.get("tokens") or sot.get("functional"), sot["backgrounds"]
     failures = []
+    failures += [f"[one-meaning] {p_}" for p_ in one_meaning_per_name(sot)]
 
     # 1 + 2: parity and contrast
     for tree_name, tree in sot["trees"].items():

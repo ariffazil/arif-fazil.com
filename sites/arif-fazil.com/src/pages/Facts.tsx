@@ -21,7 +21,7 @@ const FACTS: Fact[] = [
   {
     id: 'F-01',
     claim:
-      'Arif Fazil has worked 13 years in offshore exploration geoscience, from 2013 to 2026, inside PETRONAS Carigali in Kuala Lumpur. The career record is published as a web artifact with every milestone tied to a document, not a CV summary.',
+      'Arif Fazil has worked 13 years in exploration geoscience on Malaysian basins, from 2013 to 2026, inside PETRONAS Carigali in Kuala Lumpur. The career record is published as a web artifact with every milestone tied to a document, not a CV summary.',
     number: '13 years',
     date: '2013–2026',
     source: '/work/exploration-2013-2026/',
@@ -39,8 +39,8 @@ const FACTS: Fact[] = [
   {
     id: 'F-03',
     claim:
-      'LEBAH EMAS-1, 2025, logged 11 hydrocarbon-bearing intervals and opened a new hinge-play fairway in the Central Malay Basin. The record tags the decision lineage, the evidence, and the uncertainty that remained at the time of the call.',
-    number: '11 intervals',
+      'LEBAH EMAS-1 (2025) is a wildcat discovery in Block PM6/12, offshore Peninsular Malaysia, drilled May-June 2025. PETRONAS Activity Outlook 2026-2028, page 35, records a new geological play near the mature Duyong field and a comparison with structures in Vietnam. Role and the working interval count are a personal record, not in that publication.',
+    number: '1 discovery',
     date: '2025',
     source: '/work',
     sourceLabel: 'wells & evidence',
@@ -48,9 +48,11 @@ const FACTS: Fact[] = [
   {
     id: 'F-04',
     claim:
-      'BUNGA TASBIH-1, 2009, found commercial oil in post-rift sands and forced a recalibration of syn-rift risk across the margin. It is published as a learning case, not a triumph: what changed in the model matters more than the result.',
+      'BUNGA TASBIH-1 found commercial oil in post-rift sands and forced a recalibration of syn-rift risk across the margin. It is published as a learning case, not a triumph: what changed in the model matters more than the result.',
     number: '1 recalibration',
-    date: '2009',
+    // 2026-12-16: 2009 had no source; site data says 2020 (discoveries.ts) and 2024 (portfolio.ts,
+    // likely the MBR+ award year). Year withheld until a primary record confirms it.
+    date: 'year unconfirmed',
     source: '/work',
     sourceLabel: 'wells & evidence',
   },

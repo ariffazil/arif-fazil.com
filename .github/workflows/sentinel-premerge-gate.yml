@@ -69,6 +69,8 @@ jobs:
           npm run build
         env:
           CI: "false"
+      - name: ZEN template gate (CI)
+        run: node sites/arif-fazil.com/scripts/zen-template/check.mjs
       - name: Dist present
         run: test -f sites/arif-fazil.com/dist/index.html && echo "✅ Q3 PASS"
 

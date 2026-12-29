@@ -79,7 +79,7 @@ test("shared_assets enforces 60s revalidation for mutable CSS/JS/HTML/JSON and d
   const snippet = block("(shared_assets) {", "(cors_public) {");
   assert.match(
     snippet,
-    /@shared_mutable path \/_shared\/\*\.css \/_shared\/\*\.js \/_shared\/\*\.html \/_shared\/\*\.json/
+    /@shared_mutable path_regexp shared_mutable \^\/_shared\/\.\*\\\.\(css\|js\|html\|json\)\$/
   );
   for (const header of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) {
     assert.match(

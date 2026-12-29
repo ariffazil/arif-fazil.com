@@ -177,7 +177,7 @@ function stampRouteShell(spaHtml, route) {
   html = html.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = html.replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`);
   html = html.replace(/<meta name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
-  const ZEN_SHA = "5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47";
+  const ZEN_SHA = "66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d";
   if (route === "about" || route === "work") {
     html = html.replace(
       /<html([^>]*)>/i,

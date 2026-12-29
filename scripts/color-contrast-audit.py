@@ -11,13 +11,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 FILES = {
-    "shared": REPO / "sites/shared/design-system/tokens.css",
-    "site": REPO / "sites/arif-fazil.com/public/_shared/design-system/tokens.css",
+    "shared": REPO / "sites/shared/design-system/design-tokens.css",
+    "site": REPO / "sites/arif-fazil.com/public/_shared/design-system/design-tokens.css",
     "organ": REPO / "sites/arif-fazil.com/public/arifos/_shared/design-system/tokens.css",
 }
 BACKGROUNDS = {"#0A0B0D": "homepage/site", "#1A0A0A": "soul", "#12121A": "organ"}
 TEXT_TOKENS = {
-    "shared": ["--state-danger", "--state-pending", "--state-hold",
+    "shared": ["--state-breach", "--state-pending", "--state-hold",
                "--state-operational", "--state-info", "--state-void"],
     "organ": ["--color-verdict-seal", "--color-verdict-partial",
               "--color-verdict-hold", "--color-verdict-void",
@@ -74,7 +74,7 @@ def main() -> int:
         ratios = [contrast(hexv, b) for b in BACKGROUNDS]
         rows.append((f"shared:{name}", hexv, "all", f"min {min(ratios):.2f}", "REPORT", "REPORT"))
     # Badge pairs: colored background + foreground text (from tokens.css badge rules)
-    danger = toks["shared"].get("--state-danger", "#D50000")
+    danger = toks["shared"].get("--state-breach", "#D50000")
     void = toks["shared"].get("--state-void", "#616161")
     badges = [("#00C853", "#000", "badge-seal"), ("#FFD600", "#000", "badge-sabar"),
               ("#FF9500", "#000", "badge-hold"), (void, "#000", "badge-void"),

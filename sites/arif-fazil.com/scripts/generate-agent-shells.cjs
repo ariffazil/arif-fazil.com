@@ -46,7 +46,7 @@ function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = '
   }, null, 2);
 
   return `<!DOCTYPE html>
-<html lang="en" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
+<html lang="en" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,7 +70,7 @@ ${jsonLd}
   <link rel="stylesheet" href="/_shared/design-system/tokens.css" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine overview" />
   <link rel="alternate" type="application/json" href="/missions.json" title="Missions catalog" />
-  <meta name="zen-tokens" content="sha256:5379458488618958872604f0d7f850a81c56403c68143aaf21dc359241032e47">
+  <meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
   <link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
   <link rel="stylesheet" href="/_shared/fed-nav.css">
   <style>

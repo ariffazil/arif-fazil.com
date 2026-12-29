@@ -350,6 +350,22 @@
   .validator-banner{margin-top:22px;border:1px solid var(--intelligence);background:linear-gradient(135deg, rgba(50,107,255,.10), rgba(15,18,23,.94));padding:26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
   .validator-banner h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,30px);margin-top:8px}
   .validator-banner p{font-size:15px;color:var(--muted);margin-top:8px;max-width:60ch}
+  .status-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--structure);border:1px solid var(--structure);margin-bottom:18px}
+  .status-col{background:var(--carbon);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+  .status-col.live{border-top:2px solid var(--intelligence)}
+  .status-col.design{border-top:2px solid var(--humanity)}
+  .status-col .status-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--bone)}
+  .status-col.live .status-k{color:#6E9BFF}
+  .status-col.design .status-k{color:var(--humanity)}
+  .status-col p{font-size:14px;color:var(--muted);line-height:1.54}
+  .card-links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px 16px}
+  .card-links .go{margin-top:0;padding-top:0}
+  .disclosure-note{margin-top:16px;border:1px solid var(--structure);background:var(--carbon);padding:12px 16px}
+  .disclosure-note summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .disclosure-note summary::-webkit-details-marker{display:none}
+  .disclosure-note summary:hover{color:var(--bone)}
+  .disclosure-note .disclosure-body{margin-top:10px;padding-top:10px;border-top:1px solid var(--structure);font-size:13px;color:var(--muted);line-height:1.56;display:flex;flex-direction:column;gap:6px}
+  @media (max-width:760px){.status-split{grid-template-columns:1fr}}
 
   /* ── 07 · Unified Engage / Invitation ── */
   .invite-box{border:1px solid var(--structure-hi);background:linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);padding:32px;margin-top:8px}
@@ -546,7 +562,7 @@
           <a class="sec-aside" href="/work/exploration-2013-2026/">Full exploration record →</a>
         </div>
       </div>
-      <p class="sec-note">Contributed to four Malay Basin exploration discoveries, including two in the Central Malay Basin. Personal professional record — not institutional claims on behalf of PETRONAS.</p>
+      <p class="sec-note">Contributed to four Malay Basin exploration discoveries, including two in the Central Malay Basin. Personal professional record — not institutional claims on behalf of PETRONAS. Technical role: exploration geoscientist contributing subsurface interpretation, play risking, and prospect evaluation within team-led exploration campaigns (2013–2026).</p>
 
       <div class="stats">
         <a class="stat" href="/work/exploration-2013-2026/">
@@ -718,21 +734,21 @@
         <article class="inv earth">
           <span class="meta">Earth · NW Sabah Margin</span>
           <h3>NW Sabah Margin</h3>
-          <p><strong>Finding:</strong> Public geological synthesis mapping deepwater structural uncertainty across the Borneo margin.</p>
+          <p><strong>Focus:</strong> Public geological synthesis mapping deepwater structural uncertainty across the Borneo margin.</p>
           <p class="q">Open question: Which stratigraphic traps remain viable once pore-pressure and charge risk are separated?</p>
           <a class="go" href="/earth/sabah-margin/">Explore →</a>
         </article>
         <article class="inv econ">
           <span class="meta">Economics · Public numbers</span>
           <h3>Malaysia's Fiscal Resilience</h3>
-          <p><strong>Finding:</strong> Capital and commodity trackers separating spot movements, fiscal balances, and resource dependency.</p>
+          <p><strong>Focus:</strong> Capital and commodity trackers separating spot movements, fiscal balances, and resource dependency.</p>
           <p class="q">Open question: How sensitive is national fiscal headroom to oil price bands and dividend assumptions?</p>
           <a class="go" href="/economics/">Explore →</a>
         </article>
         <article class="inv inst">
           <span class="meta">Institutions · Corporate record</span>
           <h3>PETRONAS Institutional Analysis</h3>
-          <p><strong>Finding:</strong> Public-record review keeping corporate and national fiscal periods explicitly distinct — never forced equivalent.</p>
+          <p><strong>Focus:</strong> Public-record review keeping corporate and national fiscal periods explicitly distinct — never forced equivalent.</p>
           <p class="q">Open question: How are transition commitments reconciled with core reserve replacement obligations?</p>
           <a class="go" href="/petronas/">Explore →</a>
         </article>
@@ -747,6 +763,17 @@
           <h2 class="sec-title" id="system-heading">arifOS — How a decision earns permission.</h2>
         </div>
         <span class="tag">13 Floors · 1 Judge allowed to say no</span>
+      </div>
+      <p class="sec-note">arifOS is an independent research and software architecture for making AI decisions inspectable, testing their evidence, and keeping execution subject to explicit human authority.</p>
+      <div class="status-split" role="region" aria-label="Implemented capabilities versus architectural design">
+        <div class="status-col live">
+          <span class="status-k">Implemented &amp; running today</span>
+          <p>Policy kernel (F1–F13, 12 of 13 floors instrumented; 1 unmeasured and reported as degraded), MCP/A2A tool gates, live GEOX/WEALTH/CHRON data surfaces, public Observatory (/arifos/), and hash-chained audit receipts (/999/).</p>
+        </div>
+        <div class="status-col design">
+          <span class="status-k">Architectural design &amp; boundaries</span>
+          <p>Human-in-the-loop authorization remains mandatory for external or irreversible actions; real drilling and industrial operations are never executed by arifOS; full cross-organ autonomous loops remain active research.</p>
+        </div>
       </div>
 
       <figure class="system-plate" style="margin-left:0;margin-right:0">
@@ -844,7 +871,7 @@
           <a class="sec-aside" href="https://huggingface.co/ariffazil" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
         </div>
       </div>
-      <p class="sec-note">Public datasets, evaluation harnesses, and experiments in governed AI. Observed 2026-12-23: 8 public datasets · 1 static Space · 0 published models on personal profile.</p>
+      <p class="sec-note">Open datasets, evaluation harnesses, and a Bahasa Melayu governance testing Space — published for independent inspection.</p>
 
       <div class="research-grid">
         <article class="card">
@@ -862,8 +889,11 @@
         <article class="card">
           <span class="tag gold">Datasets · EEE &amp; FFF</span>
           <h3>Health Harness &amp; Routing Gates</h3>
-          <p>Kernel regression harnesses (<a href="https://huggingface.co/datasets/ariffazil/EEE" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">EEE</a>) and model admission / routing gate records (<a href="https://huggingface.co/datasets/ariffazil/FFF" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FFF</a>).</p>
-          <a class="go" href="https://huggingface.co/datasets/ariffazil/EEE" target="_blank" rel="noopener noreferrer">Inspect EEE ↗</a>
+          <p>Kernel regression harnesses and model admission / routing gate records published as separate datasets.</p>
+          <div class="card-links">
+            <a class="go" href="https://huggingface.co/datasets/ariffazil/EEE" target="_blank" rel="noopener noreferrer">Inspect EEE ↗</a>
+            <a class="go" href="https://huggingface.co/datasets/ariffazil/FFF" target="_blank" rel="noopener noreferrer">Inspect FFF ↗</a>
+          </div>
         </article>
       </div>
       <div class="dataset-strip" role="group" aria-label="Additional Hugging Face datasets">
@@ -878,10 +908,18 @@
         <div>
           <span class="tag blue">Interactive Space · Bahasa Melayu &amp; Nusantara</span>
           <h3>Can an AI system recognize the limits of its authority?</h3>
-          <p>Explore a Bahasa Melayu and Nusantara-oriented evaluation environment for AI responses and governance boundaries. Hosted as a public static Space on Hugging Face (no benchmark score claims fabricated here).</p>
+          <p>Explore a Bahasa Melayu and Nusantara-oriented evaluation Space for AI responses and authority limits, hosted publicly on Hugging Face.</p>
         </div>
         <a class="btn gold" href="https://huggingface.co/spaces/ariffazil/nusantara-validator" target="_blank" rel="noopener noreferrer">Launch Nusantara Validator ↗</a>
       </div>
+
+      <details class="disclosure-note">
+        <summary><span>Source &amp; verification disclosure</span><span aria-hidden="true">+</span></summary>
+        <div class="disclosure-body">
+          <p>Public datasets, evaluation harnesses, and experiments in governed AI. Observed 2026-12-23: 8 public datasets · 1 static Space · 0 published models on personal profile.</p>
+          <p>Nusantara Validator is hosted as a public static Space on Hugging Face (no benchmark score claims fabricated here).</p>
+        </div>
+      </details>
     </section>
 
     <!-- 07 · UNIFIED ENGAGE / THE INVITATION -->

@@ -81,9 +81,10 @@ TRUTH_MARKERS: dict[str, list[str]] = {
     "https://arif-fazil.com/missions.json": ['"schema"', "investigate", "Six missions"],
     "https://arif-fazil.com/": [
         "uncertain Earth data",
-        # 2026-12-16 ORTHOGONAL ZEN homepage (F13 order; deployed zen-home.html)
-        "Reality above",
-        "Physical time",
+        # 2026-12-29 ORTHOGONAL ZEN homepage redesign (F13 ratified; ccfba73)
+        "two in the Central Malay Basin",
+        "Lebah Emas-1",
+        "arifOS",
     ],
     "https://arif-fazil.com/human": [
         "does not grant authority",

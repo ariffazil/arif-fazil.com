@@ -8,6 +8,8 @@
 2. **NEVER run `rsync --delete`** without running `python3 scripts/web-zen/web_zen.py orphan --src ... --dest ...` first (`scripts/sync-serving-roots.sh` is safe-additive by default unless `--allow-delete` is passed).
 3. **NEVER write receipts, `.env`, or internal scratch files inside `/root/arif-fazil.com`** — write Lane B receipts under `/root/forge_work/receipts/`.
 4. **Canonical repo:** `/root/arif-fazil.com` (NOT `/var/www/html`, NOT `/root/arif-sites`).
+   - Source of truth = `github.com/ariffazil/arif-fazil.com` branch `main`. On hosts where `/root/arif-fazil.com` is not a git checkout (OBS 2026-12-29: no `.git`), build only from a worktree of `origin/main`.
+5. **Drift gate:** run `scripts/live-drift-check.sh` before and after every deploy. Silent + exit 0 = live matches main. Any `DRIFT:` line = live is behind repo or served config is not from `deploy/Caddyfile`.
 
 ---
 

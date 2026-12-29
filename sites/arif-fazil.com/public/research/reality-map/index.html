@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PETRONAS, Malaysia, Kuasa &amp; Manusia | Arif Fazil</title>
+<meta name="description" content="A bounded public context map for PETRONAS, Malaysia, power and human consequences, with a reusable AAA agent handoff.">
+<link rel="canonical" href="https://arif-fazil.com/research/reality-map/">
+<meta name="last-modified" content="2026-12-29">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
+<link rel="stylesheet" href="/_shared/fed-nav.css">
+<style>
+/* Page layer over the ORTHOGONAL ZEN tokens. Colours come from zen-tokens.css; nothing here declares a palette. */
+html{scroll-padding-top:96px}
+.wrap{max-width:980px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:clamp(42px,5.6vw,68px);line-height:1.02;letter-spacing:-.015em;font-variation-settings:"opsz" 144;margin:14px 0 18px;max-width:900px}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(24px,2.6vw,32px);font-variation-settings:"opsz" 60}
+h3{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:20px;margin:28px 0 8px}
+.lede{font-family:"Newsreader",Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--bone);max-width:720px;margin-bottom:14px}
+main p,main li,main td,main th{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.65}
+main ul,main ol{padding-left:22px}
+main li{margin:0 0 8px}
+.meta,.small,.crumb,.toc{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.55;font-weight:400}
+.meta{margin:0 0 28px}
+.crumb{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 30px}
+.crumb a,.toc a{color:var(--muted)}
+.crumb a:hover,.toc a:hover{color:var(--bone)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--structure);border-bottom:1px solid var(--structure);padding:12px 0;margin:0 0 40px;max-width:860px;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.notice{border-left:2px solid var(--humanity);padding:4px 0 4px 18px;margin:0 0 48px;max-width:760px}
+.notice{font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.62;color:var(--bone)}
+.notice strong{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--humanity);display:block;margin-bottom:6px}
+section{margin:0 0 56px}
+blockquote{border-left:2px solid var(--sovereign);margin:22px 0;padding:2px 0 2px 20px;font-family:"Newsreader",Georgia,serif;font-size:22px;font-style:italic;line-height:1.45;color:var(--bone);max-width:720px}
+.flow{border-top:1px solid var(--structure);border-bottom:1px solid var(--structure);padding:26px 0;margin:0 0 14px;text-align:left;max-width:860px}
+.flow p{font-family:"Newsreader",Georgia,serif;font-size:19px;margin:0}
+.arrow{color:var(--intelligence);font-family:var(--mono);font-size:20px;line-height:1.1;margin:6px 0}
+.grid{margin-top:28px;max-width:860px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card .tag{align-self:flex-start;margin-bottom:10px}
+.card h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:21px;line-height:1.2;font-variation-settings:"opsz" 36;margin:0 0 8px}
+.card p{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;line-height:1.55}
+.scroll{overflow-x:auto;margin:8px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--structure)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid var(--bone-dim)}
+td:first-child{font-family:var(--mono);font-size:13px;color:var(--bone-dim)}
+caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:12px;color:var(--muted);padding:0 0 10px}
+strong{font-weight:600;color:var(--bone)}
+main p a,main li a,.note a{text-decoration:underline;text-decoration-color:var(--structure);text-decoration-thickness:1px;text-underline-offset:3px}
+main p a:hover,main li a:hover{color:var(--humanity);text-decoration-color:var(--humanity)}
+code{font-size:13px}
+.machine textarea{width:100%;min-height:320px;resize:vertical;background:var(--carbon-2);color:var(--bone-dim);border:1px solid var(--structure);padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.5;margin-top:12px}
+.machine summary{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-dim);cursor:pointer;padding:12px 0;border-top:1px solid var(--structure);border-bottom:1px solid var(--structure);margin-bottom:12px}
+.related{border-top:1px solid var(--structure);padding-top:28px}
+.related ul{list-style:none;padding:0;margin:12px 0 0}
+.related li{font-size:17px;margin:0 0 10px}
+footer.site{margin-top:8px}
+footer.site h2{font-size:20px;margin:26px 0 8px}
+footer.site p,footer.site li{font-family:"Newsreader",Georgia,serif;font-size:16px;line-height:1.55;color:var(--bone-dim);margin:0 0 6px}
+footer.site ul{padding-left:20px}
+footer.site .small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+footer.site .creed{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 0}
+@media(max-width:640px){html{scroll-padding-top:64px}.grid{grid-template-columns:1fr}main p,main li,main td,main th{font-size:17px}.flow{padding:18px 0}th,td{padding:10px 10px 10px 0}.crumb{margin-bottom:22px}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "PETRONAS, Malaysia, Kuasa &amp; Manusia | Arif Fazil",
+   "url": "https://arif-fazil.com/research/reality-map//",
+   "author": {
+    "@type": "Person",
+    "name": "Muhammad Arif bin Fazil",
+    "url": "https://arif-fazil.com/"
+   },
+   "description": "A bounded public context map for PETRONAS, Malaysia, power and human consequences, with a reusable AAA agent handoff."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": "https://arif-fazil.com/research",
+     "name": "Research"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": "https://arif-fazil.com/research/reality-map",
+     "name": "Reality Map"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": "https://arif-fazil.com/research/reality-map/index.html",
+     "name": "Index.Html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "PETRONAS, Malaysia, Kuasa &amp; Manusia | Arif Fazil"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="fed-nav-root"></div>
+<main id="main"><div class="wrap">
+<header>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Arif Fazil</a> / <a href="/world/">World</a> / Reality map</nav>
+<p class="kicker">Public context · PETRONAS · Malaysia · published 29 December 2026 (ordered 28 December)</p><h1>PETRONAS. Malaysia.<br>Kuasa. Manusia.</h1>
+<p class="lede">A reality map to carry the context forward—without turning uncertainty into certainty, or care into an obligation to follow every headline.</p>
+<p class="meta">Prepared 28 December 2026, 22:35 MYT · Version 1.2 · provenance boundary added 28 Dec 2026 · publication under the author’s name ordered by him, 28 Dec 2026 · Status: PARTIAL · Not a live intelligence feed</p>
+</header><nav class="toc" aria-label="Page sections"><a href="#purpose">Purpose</a><a href="#map">The map</a><a href="#boundaries">Evidence boundaries</a><a href="#agents">AAA handoff</a><a href="#machine">Structured context</a></nav>
+<aside class="notice"><strong>Read this first.</strong> This is a public discussion framework, published on the author’s order; he has not recorded a full read of the sources. It does not establish current financial figures, contract terms, political motives or institutional failure. No monitoring, agent activation or deployment is created by opening this page.</aside>
+<section id="purpose"><h2>1. Why this page exists</h2><p>Arif has stated that he still cares about PETRONAS and wants to avoid repeatedly explaining the same background to other AAA agents. This page preserves the questions and the rules of analysis—not a demand that another agent agree.</p>
+<blockquote>Care about the institution. Test the conclusions. Keep human agency intact.</blockquote>
+<p>“AAA” is retained as Arif’s label for his agents. This page does not claim to define their architecture or authority.</p></section>
+<section id="map"><h2>2. The map, in human language</h2><div class="flow" aria-label="Analytical system map"><p>Resources · technical knowledge · people · time · capital</p><p class="arrow">↓</p><p>Productive capacity and operating delivery</p><p class="arrow">↓</p><p>Energy, cash and obligations</p><p class="arrow">↓</p><p>Reinvestment ↔ public contribution ↔ commercial commitments</p><p class="arrow">↓</p><p>Who benefits? Who pays? Who decides? Who can correct it?</p></div>
+<p class="small">Framework only: this diagram identifies relationships to investigate. It is not a verified description of any particular transaction.</p>
+<div class="grid"><article class="card"><div class="tag">PETRONAS · Framework</div><h3>Preserve the ability to produce tomorrow</h3><p>Assess operations, technical renewal, capital returns and enforceable obligations together. Neither reassuring communication nor a difficult year settles the whole question.</p></article>
+<article class="card"><div class="tag">Malaysia · Framework</div><h3>Distinguish institutions and legal roles</h3><p>Separate federal policy, Sarawak policy, company governance and contracts. Check the applicable legal text and executed terms before claiming who controls what.</p></article>
+<article class="card"><div class="tag">Kuasa · Framework</div><h3>Trace authority to consequences</h3><p>For each material decision, identify the decision-maker, beneficiary, risk-bearer and correction mechanism. Do not substitute assumed motives for evidence.</p></article>
+<article class="card"><div class="tag">Manusia · User preference</div><h3>Protect attention and personal agency</h3><p>Arif wants clarity without repeated reconstruction. An update should explain what changed and whether any action is required—not generate an endless stream of alarm.</p></article></div></section>
+<section id="boundaries"><h2>3. What is known—and what is not</h2><div class="scroll"><table><caption class="small">Epistemic boundaries for this public snapshot</caption><thead><tr><th scope="col">Status</th><th scope="col">Content</th></tr></thead><tbody>
+<tr><td>User-stated</td><td>Arif cares about PETRONAS and wants a reusable, bounded explanation for other agents.</td></tr>
+<tr><td>Hypothesis A</td><td>Financial strength could coexist with weakening productive capacity. This is a possibility, not a diagnosis.</td></tr>
+<tr><td>Hypothesis B</td><td>Restructuring or negotiated arrangements could improve resilience. This alternative also requires evidence.</td></tr>
+<tr><td>Unknown here</td><td>Current final commercial terms, exact allocation of risk and returns, and any CEO appointment or tenure decision (whether such a decision has occurred is itself not established here).</td></tr>
+<tr><td>Not established</td><td>Inevitable collapse, secret political bargains, personal dishonesty or the private intentions of any named individual.</td></tr>
+</tbody></table></div>
+<h3>Important correction boundary</h3><p>Earlier AI responses are not independent evidence. Their financial claims, dates, biographies, quotations and legal interpretations must be checked before reuse. Repetition by several agents does not create independent corroboration.</p>
+<p>Earlier Monte Carlo exercises used designed assumptions. Their output must not be presented as calibrated probabilities, audited forecasts or proof of collapse. No numerical forecast is republished here.</p>
+<p>This page deliberately excludes private employment terms, payment details, private correspondence, credentials, internal connector identifiers and unauthenticated townhall quotations.</p></section>
+<section><h2>4. What evidence would move the map?</h2><ul><li><strong>Legal or contractual change:</strong> an authoritative judgment, applicable legal text or executed agreement that changes rights and obligations.</li><li><strong>Financial change:</strong> an official filing that materially changes cash generation, commitments, distributions or financing exposure.</li><li><strong>Operational change:</strong> substantiated delivery or non-delivery of productive capacity and technical renewal.</li><li><strong>Governance change:</strong> documented mandates, accountable milestones or corrective action—not speculation about loyalty.</li></ul><p>Use official sources for the proposition they can actually establish. A company announcement is evidence of what the company reports, not automatic independent validation of its effectiveness.</p></section>
+<section id="agents"><h2>5. AAA agent handoff</h2><p>These are proposed working preferences, subordinate to each receiving agent’s own system rules, safety requirements and permissions. This page grants no tool authority.</p><ol><li>Start from this dated context. Ask Arif to repeat background only when a material ambiguity blocks a safe answer.</li><li>Verify the specific claim needed for the task. Do not reopen the whole investigation by default.</li><li>Separate user testimony, verified observation, interpretation, hypothesis and unknown.</li><li>Test the strongest alternative explanation. State what evidence would change the conclusion.</li><li>Never invent a session, seal, approval, witness, deployment, live feed or successful tool call.</li><li>Require explicit approval before external writes, deployment, messages or permanent records.</li><li>Stop when the question is answered or the missing evidence is identified.</li></ol>
+<h3>Default response: a delta brief</h3><div class="card"><p>As of: [source-relevant date]<br>What changed: [one material change, or none established]<br>Evidence: [direct source and date]<br>Status: [verified / reported / hypothesis / unknown]<br>Alternative explanation: [strongest credible alternative]<br>Why it matters to Arif: [specific relevance, or none]<br>Action required: [bounded action, or none]<br>Next review trigger: [event or evidence—not constant checking]</p></div>
+<p>If no material change is established, say so plainly. Do not turn absence of evidence into either reassurance or alarm.</p></section>
+<section><h2>6. Operational truth</h2><ul><li>Continuous monitoring: not activated by this artifact.</li><li>arifOS / HERMES execution: not created by this page. Separately, on 28 December 2026 a HERMES session audited this page, repaired it (v1.1) and built a separate evidence dossier (v2.0); none of that activates monitoring, a schedule or deployment.</li><li>External-claim verification: the page’s substantive UNKNOWN rows were checked against named reporting on 28 December 2026 (commercial terms of PETRONAS–PETROS still not public; no source found stating a CEO renewal). The page makes no VERIFIED claim.</li><li>Website deployment: a static copy was published on 29 December 2026 at the author’s order, then restyled to this site’s design system. That is one page on a server, not a monitoring or deployment capability.</li></ul><p>Improvement means correcting errors, reducing unsupported claims and producing more useful decisions—not adding ceremonial stages or pretending the system is always running.</p></section>
+<section id="machine" class="machine"><h2>7. Machine-readable handoff</h2><p>The structured record is embedded below as inert JSON. The record itself carries no JavaScript and no automated transfer. Agents can parse the element <code>aaa-context-json</code>; readers can select and copy its contents manually.</p><details><summary>Open structured context</summary><textarea id="aaa-context-json" aria-label="Read-only JSON context for AAA agents" readonly spellcheck="false">{
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;revision&quot;: &quot;1.2 — 2026-12-28: N02 repaired; operational status updated; provenance boundary added&quot;,
+  &quot;provenance&quot;: {&quot;AGENT_PRODUCED&quot;: true, &quot;HUMAN_RECEIVED&quot;: true, &quot;HUMAN_REVIEWED&quot;: &quot;not recorded&quot;, &quot;HUMAN_ENDORSED&quot;: &quot;publication under his name ordered 2026-12-28; no other conclusion endorsed&quot;},
+  &quot;document_id&quot;: &quot;arif-reality-map-public-2026-12-28&quot;,
+  &quot;title&quot;: &quot;PETRONAS, Malaysia, Kuasa &amp; Manusia — Public Reality Map&quot;,
+  &quot;prepared_at&quot;: &quot;2026-12-28T22:35:00+08:00&quot;,
+  &quot;review_status&quot;: &quot;PARTIAL — public discussion framework; substantive external claims require fresh verification&quot;,
+  &quot;publication_status&quot;: &quot;Published at arif-fazil.com/research/reality-map on 29 December 2026 on the author’s order; its conclusions remain framework and labelled unknowns&quot;,
+  &quot;author_context&quot;: {
+    &quot;name&quot;: &quot;Arif Fazil&quot;,
+    &quot;intended_site&quot;: &quot;arif-fazil.com&quot;,
+    &quot;relationship&quot;: &quot;User states that he still cares about PETRONAS.&quot;,
+    &quot;purpose&quot;: &quot;Reduce repeated explanation and overthinking by preserving a bounded, reusable context for AAA agents.&quot;
+  },
+  &quot;scope&quot;: [
+    &quot;PETRONAS institutional resilience&quot;,
+    &quot;Malaysia federal-state institutional arrangements&quot;,
+    &quot;Kuasa: authority, benefits, risk and accountability&quot;,
+    &quot;Manusia: human consequences and personal agency&quot;
+  ],
+  &quot;epistemic_labels&quot;: {
+    &quot;USER_STATED&quot;: &quot;Statement supplied by the user; not independently verified.&quot;,
+    &quot;FRAMEWORK&quot;: &quot;Analytical question or proposed method, not a finding.&quot;,
+    &quot;HYPOTHESIS&quot;: &quot;Possible explanation requiring discriminating evidence.&quot;,
+    &quot;UNKNOWN&quot;: &quot;Not established in this artifact.&quot;,
+    &quot;VERIFIED&quot;: &quot;Reserved for claims checked against an accessible source; no substantive external finding is assigned this label here.&quot;
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;id&quot;: &quot;U01&quot;,
+      &quot;label&quot;: &quot;USER_STATED&quot;,
+      &quot;text&quot;: &quot;Arif still cares about PETRONAS and wants a clear, reusable reality map.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;U02&quot;,
+      &quot;label&quot;: &quot;USER_STATED&quot;,
+      &quot;text&quot;: &quot;Arif wants to avoid repeatedly reconstructing this subject for other AAA agents.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;F01&quot;,
+      &quot;label&quot;: &quot;FRAMEWORK&quot;,
+      &quot;text&quot;: &quot;Assess institutional resilience through productive capacity, capital allocation, enforceable obligations and accountability, not communication alone.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;H01&quot;,
+      &quot;label&quot;: &quot;HYPOTHESIS&quot;,
+      &quot;text&quot;: &quot;Financial strength and weakening productive capability could coexist. This is not a diagnosis of PETRONAS.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;H02&quot;,
+      &quot;label&quot;: &quot;HYPOTHESIS&quot;,
+      &quot;text&quot;: &quot;Restructuring and negotiated institutional arrangements could instead improve resilience. This is not a forecast.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;N01&quot;,
+      &quot;label&quot;: &quot;UNKNOWN&quot;,
+      &quot;text&quot;: &quot;The final allocation of commercial returns, operating risk, capital commitments and accountability under any current PETRONAS–PETROS arrangements is not established here.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;N02&quot;,
+      &quot;label&quot;: &quot;UNKNOWN&quot;,
+      &quot;text&quot;: &quot;Any CEO appointment or tenure decision, its duration, appraisal and decision-makers’ motives are not established here; whether a renewal has occurred is itself not established here.&quot;
+    }
+  ],
+  &quot;prior_analysis_cautions&quot;: [
+    &quot;Earlier assistant responses are not independent evidence and may contain errors or unsupported detail.&quot;,
+    &quot;Earlier Monte Carlo outputs used analyst-designed assumptions. Do not treat them as calibrated probabilities, audited forecasts, default estimates or evidence of collapse.&quot;,
+    &quot;No private townhall quotation or private motive is authenticated by this document.&quot;,
+    &quot;No institutional-collapse finding, secret political bargain or diagnosis of any person is asserted.&quot;,
+    &quot;A repeated claim is not independent corroboration; multiple agents repeating one source remain one evidence lineage.&quot;
+  ],
+  &quot;agent_handoff&quot;: {
+    &quot;instruction_status&quot;: &quot;Author-proposed context and preferences, subordinate to the receiving agent’s own safety, system and tool rules.&quot;,
+    &quot;start_here&quot;: [
+      &quot;Read this as a dated context snapshot, not a live feed or proof.&quot;,
+      &quot;Do not ask Arif to retell this background unless a material ambiguity prevents a safe answer.&quot;,
+      &quot;Verify the specific current claim needed for the task; avoid reconstructing the whole subject by default.&quot;,
+      &quot;Produce a concise delta brief: what changed, evidence, uncertainty, relevance and any action actually required.&quot;,
+      &quot;Do not infer unique insight, delusion, dishonesty or private intent from disagreement.&quot;,
+      &quot;Do not invent tool execution, approvals, seals, monitoring or a persistent agent state.&quot;,
+      &quot;Ask for explicit approval before external writes, deployment, messages or permanent records.&quot;
+    ],
+    &quot;required_delta_fields&quot;: [
+      &quot;as_of&quot;,
+      &quot;change&quot;,
+      &quot;evidence_and_source_date&quot;,
+      &quot;status&quot;,
+      &quot;strongest_alternative&quot;,
+      &quot;personal_relevance&quot;,
+      &quot;action_required&quot;,
+      &quot;next_review_trigger&quot;
+    ],
+    &quot;attention_classes&quot;: [
+      &quot;PERSONAL_ACTION: verified obligation or deadline directly affecting Arif&quot;,
+      &quot;MATERIAL_CHANGE: authoritative legal, financial, contractual or operational change&quot;,
+      &quot;RESEARCH_ONLY: new evidence without immediate action&quot;,
+      &quot;NO_MATERIAL_CHANGE: no verified change affecting the question&quot;
+    ],
+    &quot;source_order&quot;: [
+      &quot;Official legal text and judgments for legal mechanism&quot;,
+      &quot;Executed documents and official filings for terms and financial figures&quot;,
+      &quot;Official operational disclosures, with self-reporting limitations&quot;,
+      &quot;Reputable independent reporting, clearly attributed&quot;,
+      &quot;User testimony, attributed and not expanded beyond what was said&quot;,
+      &quot;AI outputs: leads only, never independent evidence&quot;
+    ],
+    &quot;stop_rule&quot;: &quot;Stop when the question is answered or the missing fact is identified. Do not recursively expand the investigation merely because more material exists.&quot;
+  },
+  &quot;operational_status&quot;: {
+    &quot;continuous_monitoring&quot;: &quot;NOT ACTIVATED by this artifact&quot;,
+    &quot;arifos_session&quot;: &quot;No successful session activation established in this handoff&quot;,
+    &quot;hermes_execution&quot;: &quot;No successful HERMES analytical execution established in this handoff&quot;,
+    &quot;deployment&quot;: &quot;Not performed; user or an approved publisher must deploy&quot;,
+    &quot;external_claim_verification&quot;: &quot;Not performed for this artifact&quot;
+  },
+  &quot;privacy&quot;: {
+    &quot;public_version&quot;: true,
+    &quot;excluded&quot;: [
+      &quot;Private employment and separation terms&quot;,
+      &quot;Payment amounts and dates&quot;,
+      &quot;Private correspondence and townhall transcripts&quot;,
+      &quot;Credentials, session identifiers and internal connector identifiers&quot;,
+      &quot;Personal health inferences&quot;,
+      &quot;Unverified misconduct allegations&quot;
+    ]
+  },
+  &quot;update_policy&quot;: &quot;Publish a new dated revision when a material claim changes. Preserve corrections. Do not silently relabel old assertions as verified.&quot;
+}</textarea></details></section>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">On this site</h2>
+<ul>
+<li><a href="/petronas/">PETRONAS</a> — the site’s PETRONAS pages, including <a href="/petronas/tengku-taufik/">Tengku Taufik</a>.</li>
+<li><a href="/malaysia/">Malaysia</a> and <a href="/world/politics/shadow/">Politics</a> — the wider context this map sits in.</li>
+<li>Companion research notes: <a href="/research/agentic-kernel-modularity/">Why no agentic kernel exists</a> · <a href="/research/arifos-vs-agent-ecosystem/">arifOS vs the Agent Ecosystem</a> · <a href="/research/sea-upstream-deal-tracker/">SEA upstream deal tracker</a>.</li>
+</ul></section>
+</div>
+</main>
+<footer class="site"><div class="wrap"><p>Public context page, published on the author’s order · Not an official PETRONAS, PETROS or Malaysian government publication. Not legal, financial or investment advice. No professional approval is implied.</p><p class="small">Revision policy: date material changes and preserve corrections. Do not silently relabel old assertions as verified.</p><h2>Provenance</h2><p>This page was produced by HERMES (AI) at Arif Fazil’s request from a draft he supplied. It is not Arif’s personal understanding, agreement or decision unless a status below says so.</p><p lang="ms">Analisis ini disediakan oleh HERMES. Ia bukan pemahaman, persetujuan atau keputusan peribadi Arif. Sebarang keputusan perlu disemak terhadap dokumen asal.</p><ul><li>AGENT_PRODUCED: yes — an AI agent read, audited and repaired this page.</li><li>HUMAN_RECEIVED: yes — Arif received the draft on 28 December 2026.</li><li>HUMAN_REVIEWED: not recorded.</li><li>HUMAN_ENDORSED: publication under Arif’s name — ordered by him on 28 December 2026. No other conclusion on this page is endorsed.</li></ul>
+<p class="creed">Forged, not given · DITEMPA BUKAN DIBERI</p>
+<p class="small">Machines: <a href="/llms.txt">/llms.txt</a> · <a href="/surfaces.json">/surfaces.json</a> · <a href="/sitemap.xml">/sitemap.xml</a> · People: <a href="/map/">site map</a> · <a href="/institution/">how to engage</a></p>
+</div></footer>
+<script src="/_shared/fed-nav.js" data-active="world" defer></script>
+</body></html>

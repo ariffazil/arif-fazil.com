@@ -277,7 +277,9 @@ Index: https://arif-fazil.com/feed.xml (RSS) and https://arif-fazil.com/llms-ful
 - [Economics](https://arif-fazil.com/economics/): The one door for the Economics domain — Bursa, Ringgit, oil macro intelligence, Malaysia economic briefing, and the PETRONAS dossier.
 - [Daily briefing](https://arif-fazil.com/economics/briefing/): Live daily briefing — markets, policy, and the Malaysian economy in public numbers.
 - [Boards index](https://arif-fazil.com/world/economics/): Brent, gas, gold, FBM KLCI, USD/MYR — each board on its own URL.
-- [PETRONAS dossier](https://arif-fazil.com/petronas/): Dompet hari ini, tangki masa depan — the wallet and the tank, in audited public numbers.
+- [PETRONAS dossier (3-Clock Twin)](https://arif-fazil.com/petronas/): Dompet hari ini, tangki masa depan — live Brent/FX/CHRON fast clock (live.json), RSS event signals (signals.json), gate tracker (gates.json), and audited primary filings (canon-facts.json, state.json v3).
+- [Kerusi Bayang — PETRONAS Leadership 1974–2026](https://arif-fazil.com/world/petronas/shadow/): Institutional shadow gallery of every PETRONAS Chairman & CEO (1974–2026).
+- [Tengku Muhammad Taufik — 33 Bayang](https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/): Three-axis institutional shadow audit (Mandat / Dompet / Budaya), incumbent no-verdict discipline, reality-checked 30 Dec 2026.
 - [WEALTH cockpit](https://wealth.arif-fazil.com/): The live organ — sovereign capital & market synthesis.
 
 ## World — AI Agents 2027 dossier (forged 2026-09-18)
@@ -420,11 +422,13 @@ function buildLlmsJson(pieces) {
     "/economics/": "The Economics door — Bursa, Ringgit, oil macro intelligence, Malaysia economic briefing",
     "/economics/briefing/": "WEALTH daily briefing — markets, policy, and the Malaysian economy in public numbers",
     "/world/economics/": "Economics boards index — Brent, gas, gold, FBM KLCI, USD/MYR",
-    "/petronas/": "PETRONAS dossier — dompet hari ini, tangki masa depan; audited public numbers",
+    "/petronas/": "PETRONAS 3-clock reality twin — live Brent/FX/CHRON fast clock (live.json), gate tracker (gates.json), signals (signals.json), and audited filings (canon-facts.json, state.json v3)",
+    "/world/petronas/shadow/": "Kerusi Bayang — institutional shadow gallery of every PETRONAS Chairman & CEO (1974–2026)",
+    "/world/petronas/shadow/tengku-muhammad-taufik/": "33 Bayang Tengku Muhammad Taufik — three-axis institutional shadow audit (Mandat / Dompet / Budaya), incumbent no-verdict discipline, reality-checked 30 Dec 2026",
     "/world/makcikgpt/":
       "MakcikGPT civic intelligence — BM articles on sovereignty, governance, technology accountability (canonical landing)",
     "/world/politics/shadow/": "PM Bayang — Jungian shadow analysis of all 9 Malaysian Prime Ministers (Persona / Bayang / Tragedi / Legasi)",
-    "/world/politics/shadow/anwar-ibrahim/": "33 Bayang Anwar Ibrahim — three-axis deep-dive (Sosiopolitik / Ekonomi / Peribadi), 322 public sources, editorial psychology analysis",
+    "/world/politics/shadow/anwar-ibrahim/": "33 Bayang Anwar Ibrahim — three-axis deep-dive (Sosiopolitik / Ekonomi / Peribadi), per-shadow cited public sources, reality-checked 29 Dec 2026, editorial psychology analysis",
     "/world/ai/shadow/": "AI Labs Bayang — institutional shadow atlas of major AI model labs (OpenAI, Anthropic, Google DeepMind, xAI, Meta, Microsoft, Mistral, Cohere, DeepSeek, Alibaba) — promises, ownership, compute, model reflection, and displaced consequences",
   };
   for (const p of pieces) {

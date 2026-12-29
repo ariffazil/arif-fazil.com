@@ -1,17 +1,26 @@
 {
   "$schema": "https://arif-fazil.com/schemas/arifos-vitals-v2.json",
-  "schema_version": "arifos.vitals.v2",
+  "schema_version": "arifos.vitals.v3",
   "entity": {
     "id": "petronas",
     "name": "Petroliam Nasional Berhad (PETRONAS)",
     "mirror_entity": "malaysia-federal",
     "mirror_url": "https://arif-fazil.com/wealth/malaysia/state.json",
+    "shadow_url": "https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/",
     "hero_motif": "KLCC",
-    "canonical_url": "https://arif-fazil.com/wealth/petronas/"
+    "canonical_url": "https://arif-fazil.com/petronas/"
+  },
+  "endpoints": {
+    "canon_url": "https://arif-fazil.com/petronas/canon-facts.json",
+    "live_url": "https://arif-fazil.com/petronas/live.json",
+    "gates_url": "https://arif-fazil.com/petronas/gates.json",
+    "signals_url": "https://arif-fazil.com/petronas/signals.json",
+    "brief_url": "https://arif-fazil.com/petronas/brief.md",
+    "llms_url": "https://arif-fazil.com/petronas/llms.txt"
   },
   "epistemic_meta": {
-    "sealed_at": "2026-11-22",
-    "baseline_event": "1H2026 Financial Accounts & 2026 Reserve Print",
+    "sealed_at": "2026-12-30",
+    "baseline_event": "1H2026 Accounts, 2026 Reserve Print, Saudi Aramco Q3 2026 Note 16(a), Sarawak 20 Dec 2026 Update",
     "next_audit": "2027-02-28",
     "overall_tag": "[OBS]",
     "language": "bilingual-en-ms"
@@ -25,7 +34,8 @@
           "2025-01-01": 8.64,
           "2026-01-01": 7.92
         },
-        "delta_pct": -15.3,
+        "delta_yoy_pct": -8.3,
+        "delta_2yr_pct": -15.3,
         "tag": "[OBS]"
       },
       {
@@ -35,93 +45,55 @@
           "2025-01-01": 0.8,
           "2026-01-01": 0.3
         },
-        "delta_pct": -81.25,
+        "rli_years": 9.9,
         "tag": "[OBS]"
       },
       {
         "metric_id": "daily_production_kboe_d",
         "series": {
-          "2023": 2451,
-          "2024": 2423,
-          "2025": 2341
+          "2024": 2451,
+          "2025": 2423,
+          "1H2026": 2341
         },
         "tag": "[OBS]"
       }
     ],
     "present": {
-      "gross_cash_rm_b": {
-        "value": 193.6,
-        "as_of": "2026-06-30",
-        "tag": "[OBS]"
-      },
-      "net_cash_rm_b": {
-        "value": 66.8,
-        "as_of": "2026-06-30",
-        "tag": "[OBS]"
-      },
-      "cffo_1h26_rm_b": {
-        "value": 47.5,
-        "tag": "[OBS]"
-      },
-      "outflows_1h26_capex_plus_div_rm_b": {
-        "value": 49.4,
-        "cffo_coverage_ratio_pct": 104.0,
-        "tag": "[OBS]"
-      },
-      "gearing_ratio_pct": {
-        "value": 21.2,
-        "post_prefchem_projected_pct": 25.5,
-        "tag": "[DER]"
-      },
-      "prefchem_non_cash_adjustment_rm_b": {
-        "value": 14.8,
-        "tag": "[OBS]"
-      }
+      "gross_cash_rm_b": { "value": 193.6, "as_of": "2026-06-30", "tag": "[OBS]" },
+      "net_cash_rm_b": { "value": 66.8, "as_of": "2026-06-30", "tag": "[OBS]" },
+      "cffo_1h26_rm_b": { "value": 47.5, "tag": "[OBS]" },
+      "outflows_1h26_capex_plus_div_rm_b": { "value": 49.4, "cffo_coverage_ratio_pct": 104.0, "tag": "[OBS]" },
+      "gearing_ratio_pct": { "value": 21.2, "post_prefchem_projected_pct": 25.5, "tag": "[DER]" },
+      "prefchem_closed_date": { "value": "2026-09-02", "source": "Saudi Aramco Q3 2026 Note 16(a), p. 42", "tag": "[OBS]" },
+      "prefchem_6yr_receivable_sar_b": { "value": 21.746, "total_sar_b": 27.523, "paid_sep3_sar_b": 5.777, "tag": "[OBS]" },
+      "prefchem_1h26_net_non_cash_rm_b": { "value": 14.8, "source": "PETRONAS 1H26 Footnote 6", "tag": "[OBS]" },
+      "brent_live_usd": { "value": 87.66, "mof_2027_usd": 78.0, "delta_usd": 9.66, "tag": "[OBS]" },
+      "usd_myr": { "value": 4.165, "tag": "[OBS]" }
     },
     "future_gates": [
-      {
-        "date": "2026-12-31",
-        "event": "EnQuest farm-out completion",
-        "impact": "-138 MMboe 2P; ~55-60 kboe/d"
-      },
-      {
-        "date": "2027-01-25",
-        "event": "Federal Court panel: PDA 1974 vs Sarawak DGO 2016",
-        "impact": "Constitutional mandate & gas aggregation"
-      },
-      {
-        "date": "2027-02-28",
-        "event": "FY2026 Audited Accounts publication",
-        "impact": "PRefChem non-cash adjustment finalization & CFFO test"
-      },
-      {
-        "date": "2027-03-31",
-        "event": "1 Jan 2027 Reserves Print + Megah-2 Seismic + Suriname Sloanea FID",
-        "impact": "Tests CHRON RRR prediction (pred-748f889ea86c)"
-      }
+      { "date": "2026-12-31", "event": "EnQuest 4-PSC farm-out (EXPECTED) & rightsizing freeze expiry", "status": "DUE_IMMINENT" },
+      { "date": "2027-01-25", "event": "Federal Court 5-day hearing: PDA 1974 vs Sarawak DGO 2016", "status": "UPCOMING" },
+      { "date": "2027-02-28", "event": "FY2026 Audited Accounts & post-Sep 2 PRefChem consolidation", "status": "UPCOMING" },
+      { "date": "2027-03-31", "event": "1 Jan 2027 Reserves Print (IR2026) & 1P RRR test", "status": "UPCOMING" },
+      { "date": "2032-09-02", "event": "PRefChem 6-year Aramco trade receivable settlement (SAR 21.746B)", "status": "CONDITIONAL" }
     ]
   },
   "couplings": [
     {
       "target_entity": "malaysia-federal",
-      "target_metric": "fiscal_deficit_gdp",
+      "target_metric": "fiscal_revenue_dividend",
       "channel": "dividend_extraction",
-      "current_value": "RM20B declared vs RM32B MoF projection",
-      "brent_floor_usd": 67.34
+      "fy2025_paid_rm_b": 32.0,
+      "fy2026_board_declared_rm_b": 20.0,
+      "fy2026_mof_revised_rm_b": 27.0,
+      "fy2027_mof_budget_rm_b": 32.0
     }
   ],
   "chron_predictions": [
-    {
-      "id": "pred-748f889ea86c",
-      "prob": 0.63,
-      "claim": "3Y 1P RRR < 0.8 on 2027-01-01",
-      "resolves": "2027-03-31"
-    },
-    {
-      "id": "pred-0fd054b36ad4",
-      "prob": 0.61,
-      "claim": "FY2026 CAPEX + Div > CFFO",
-      "resolves": "2027-03-31"
-    }
+    { "id": "pred-5decd9a9a1c8", "prob": 0.46, "status": "UNBOUND", "resolves": "2027-06-30", "claim": "Federal Court substantive ruling on PETRONAS v Sarawak by 2027-06-30" },
+    { "id": "pred-32db6d5f96ce", "prob": 0.48, "status": "UNBOUND", "resolves": "2027-03-31", "claim": "PETRONAS-PETROS commercial settlement by 2027-03-31" },
+    { "id": "pred-f33bcd8785bc", "prob": 0.47, "status": "UNBOUND", "resolves": "2027-02-28", "claim": "FY2026 dividend >= RM32B" },
+    { "id": "pred-f3ba6368f7b5", "prob": 0.49, "status": "UNBOUND", "resolves": "2027-06-30", "claim": "Tengku Muhammad Taufik still PGCEO on 2027-06-30" },
+    { "id": "pred-748f889ea86c", "prob": 0.63, "status": "ACTIVE_SET_DEFECT_OPEN", "resolves": "2027-03-31", "claim": "3Y 1P RRR < 0.8 on 2027-01-01 (monotonicity audit open: chron_events.json:6706)" }
   ]
 }

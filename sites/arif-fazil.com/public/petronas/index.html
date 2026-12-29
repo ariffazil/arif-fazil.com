@@ -15,8 +15,12 @@
 <meta property="og:site_name" content="arifOS · Federation Intelligence" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://arif-fazil.com/petronas/" />
-<link rel="alternate" type="application/json" href="https://arif-fazil.com/petronas/state.json" title="PETRONAS corporate state JSON" />
+<link rel="alternate" type="application/json" href="https://arif-fazil.com/petronas/state.json" title="PETRONAS corporate state JSON v3" />
+<link rel="alternate" type="application/json" href="https://arif-fazil.com/petronas/live.json" title="PETRONAS live fast-clock snapshot JSON" />
+<link rel="alternate" type="application/json" href="https://arif-fazil.com/petronas/gates.json" title="PETRONAS living gate registry JSON" />
+<link rel="alternate" type="application/json" href="https://arif-fazil.com/petronas/signals.json" title="PETRONAS medium-clock RSS signals JSON" />
 <link rel="alternate" type="text/markdown" href="https://arif-fazil.com/petronas/brief.md" title="PETRONAS brief Markdown" />
+<link rel="alternate" type="text/plain" href="https://arif-fazil.com/petronas/llms.txt" title="PETRONAS 3-clock agentic index" />
 <link rel="alternate" type="application/json" href="https://arif-fazil.com/world/petronas/shadow/index.json" title="Kerusi Bayang index JSON" />
 <link rel="alternate" type="text/plain" href="https://arif-fazil.com/llms.txt" title="arifOS master agentic index" />
 <link rel="alternate" type="text/markdown" href="https://arif-fazil.com/wealth/malaysia/brief.md" title="Coupled pair — Putrajaya federal brief Markdown" />
@@ -28,7 +32,7 @@
   /* Palette derived from this surface's own system (vitals/_shell + canon tokens.css):
      paper #0a0c10 · hairline #1f2733 · ink #edeae2 · dim #9aa0a8 · accent #c9a227.
      Contrast vs paper: ink ≈15.0:1 · dim ≈7.5:1 · accent ≈8.1:1 (AA pass, incl. small text). */
-  :root{ --paper:#0a0c10; --ink:#edeae2; --dim:#9aa0a8; --hair:#1f2733; --accent:#c9a227; }
+  :root{ --paper:#0a0c10; --ink:#edeae2; --dim:#9aa0a8; --hair:#1f2733; --accent:#c9a227; --mono:'IBM Plex Mono',ui-monospace,monospace; --display:'Fraunces',Georgia,serif; --sans:'Newsreader',Georgia,serif; }
   *{margin:0;padding:0;box-sizing:border-box}
   html{background:var(--paper)}
   body{ background:var(--paper); color:var(--ink);
@@ -74,7 +78,7 @@
 
   /* ── TEMPORAL BANDS — Past · Present · Future (labels only; no number changed) ── */
   .band{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.16em;
-    text-transform:uppercase;padding:.16rem .5rem;border-radius:3px;margin-left:.75rem;vertical-align:.3em;
+    text-transform:uppercase;padding:.16rem .5rem;border-radius:3px;margin:0 .65rem 0 .25rem;vertical-align:.28em;
     border:1px solid var(--hair);color:var(--dim);background:rgba(255,255,255,.03);white-space:nowrap}
   .band-past{color:var(--dim);border-color:var(--hair)}
   .band-present{color:var(--accent);border-color:rgba(201,162,39,.42);background:rgba(201,162,39,.08)}
@@ -264,6 +268,70 @@
   .loop-links a { color: var(--dim); }
   .loop-links a:hover { color: var(--accent); }
 
+  /* ── 3-CLOCK AGENTIC UPGRADES (2026-12-30) ── */
+  .fed-subnav {
+    max-width: 64rem; margin: 0 auto; padding: 0.5rem 1.4rem;
+    display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; align-items: center;
+    border-bottom: 1px solid var(--hair); font-family: var(--mono);
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .fed-subnav a { color: var(--dim); border-bottom: none; }
+  .fed-subnav a:hover, .fed-subnav a.cur { color: var(--accent); }
+  .live-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem;
+    margin-top: 1rem; padding: 0.7rem 0.9rem; border: 1px solid rgba(52, 211, 153, 0.28);
+    background: rgba(16, 185, 129, 0.05); border-radius: 6px;
+    font-family: var(--mono); font-size: 0.7rem;
+  }
+  .ls-cell .ls-k { display: block; font-size: 0.58rem; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+  .ls-cell .ls-v { font-size: 0.92rem; font-weight: 600; color: #fff; }
+  .ls-cell .ls-v.ok { color: #34d399; }
+  .ls-cell .ls-v.warn { color: var(--accent); }
+  .gate-grid { display: grid; gap: 0.75rem; margin-top: 1.4rem; }
+  .gate-row {
+    background: rgba(15, 20, 30, 0.7); border: 1px solid var(--hair); border-left: 3px solid var(--hair);
+    border-radius: 6px; padding: 0.95rem 1.1rem; display: grid; grid-template-columns: 120px 1fr auto;
+    gap: 0.5rem 1rem; align-items: start;
+  }
+  .gate-row.COMPLETED { border-left-color: #34d399; }
+  .gate-row.DUE_IMMINENT { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+  .gate-row.UPCOMING { border-left-color: var(--accent); }
+  .gate-row.CONDITIONAL { border-left-color: #38bdf8; }
+  .gate-dt { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); font-weight: 600; }
+  .gate-body strong { display: block; font-family: var(--display); font-size: 1.05rem; color: var(--ink); font-weight: 400; margin-bottom: 0.2rem; }
+  .gate-body span { font-size: 0.88rem; color: var(--dim); line-height: 1.5; }
+  .gate-pill {
+    font-family: var(--mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.2rem 0.48rem; border-radius: 3px; border: 1px solid var(--hair); color: var(--dim); white-space: nowrap;
+  }
+  .gate-pill.COMPLETED { color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+  .gate-pill.DUE_IMMINENT { color: #fbbf24; border-color: rgba(245, 158, 11, 0.5); }
+  .gate-pill.UPCOMING { color: var(--accent); border-color: rgba(201, 162, 39, 0.4); }
+  .gate-pill.CONDITIONAL { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); }
+  .sim-box {
+    border: 1px solid var(--hair); border-top: 3px solid var(--accent); border-radius: 8px;
+    background: rgba(15, 20, 30, 0.8); padding: 1.4rem 1.5rem; margin: 2rem 0;
+  }
+  .sim-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.6rem; margin: 1rem 0 1.2rem; }
+  .sim-sliders label { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-bottom: 0.35rem; }
+  .sim-sliders label b { color: var(--accent); float: right; }
+  .sim-sliders input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .sim-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; border-top: 1px solid var(--hair); padding-top: 1rem; }
+  .sim-metric .sm-k { font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; color: var(--dim); display: block; }
+  .sim-metric .sm-v { font-family: var(--mono); font-size: 1.15rem; font-weight: 700; color: #fff; }
+  .sim-metric .sm-v.neg { color: #f87171; }
+  .sim-metric .sm-v.pos { color: #34d399; }
+  .clock-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.88rem; }
+  .clock-table th, .clock-table td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  .clock-table th { font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .clock-table td { color: var(--dim); }
+  .clock-table td:first-child { color: var(--ink); font-family: var(--mono); font-size: 0.76rem; white-space: nowrap; }
+  @media (max-width: 680px) {
+    .gate-row { grid-template-columns: 1fr; }
+    .global-nav-wrap { padding: 0 1rem; }
+    .fed-subnav { padding: 0.5rem 1rem; }
+  }
+
 </style>
 <meta name="zen-tokens" content="sha256:66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <link rel="stylesheet" href="/_shared/design-system/zen-tokens.css">
@@ -289,27 +357,38 @@
     </div>
   </div>
 </header>
-    <nav class="fed-subnav" aria-label="Secondary">
-  <a href="/world/makcikgpt/">MakcikGPT</a>
-  <a href="/999/">Evidence</a>
-  <a href="/institution/">Institution</a>
-  <a href="/map/">Site Map</a>
-  <a href="/engage/">Engage</a>
+    <nav class="fed-subnav" aria-label="PETRONAS Constellation">
+  <a href="/petronas/" class="cur">Dompet &amp; Tangki</a>
+  <a href="/world/petronas/shadow/">Kerusi Bayang</a>
+  <a href="/world/petronas/shadow/tengku-muhammad-taufik/">33 Bayang TMT</a>
+  <a href="/wealth/malaysia/">Putrajaya Twin</a>
+  <a href="/oil/">Oil Live</a>
+  <a href="/gas/">Gas Live</a>
+  <a href="/petronas/state.json">state.json</a>
 </nav>
 
 <div class="l2-banner">
   <div class="wide">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">L0 Home</a>
+      <a href="/">Home</a>
       <span class="breadcrumb-sep">›</span>
-      <a href="/economics/">L1 Economics</a>
+      <a href="/world/">World</a>
       <span class="breadcrumb-sep">›</span>
-      <span style="color:#fff">L2 KLCC Hydrocarbon Engine</span>
+      <span style="color:#fff">PETRONAS — Dompet &amp; Tangki</span>
     </nav>
     <h1 class="l2-title">PETRONAS (KLCC) — Dompet Hari Ini, Tangki Masa Depan</h1>
     <div class="l2-sub">
-      <span class="epistemic-badge">[OBS] Telemetri Rasmi</span>
-      <span>Kunci Kira-Kira Korporat 1H2026 · Digandingkan ke Belanjawan Persekutuan Putrajaya</span>
+      <span class="epistemic-badge">[OBS] 3-Clock Reality Twin</span>
+      <span>1H2026 &middot; Aramco Q3 Note 16(a) &middot; Sarawak 20 Dis 2026 &middot; Gelung Automatik KVM8</span>
+    </div>
+
+    <!-- Live Fast-Clock Strip (hydrated dynamically from /petronas/live.json) -->
+    <div class="live-strip" id="live-strip" aria-label="Live market and gate telemetry">
+      <div class="ls-cell"><span class="ls-k">Brent Live</span><span class="ls-v" id="ls-brent">US$87.66</span></div>
+      <div class="ls-cell"><span class="ls-k">vs MoF 2027 ($78)</span><span class="ls-v ok" id="ls-delta">+US$9.66</span></div>
+      <div class="ls-cell"><span class="ls-k">USD / MYR</span><span class="ls-v" id="ls-fx">4.1650</span></div>
+      <div class="ls-cell"><span class="ls-k">Gerbang Seterusnya</span><span class="ls-v warn" id="ls-gate">31 Dis (T-1 hari)</span></div>
+      <div class="ls-cell"><span class="ls-k">Suapan Jam-1</span><span class="ls-v ok" id="ls-fresh">FRESH &middot; 30 Dis</span></div>
     </div>
 
     <!-- Top strip: live boards this page couples to. Navigation only. -->
@@ -330,38 +409,38 @@
     <div class="hud-container">
       <div class="hud-card">
         <div class="hud-meta">
-          <span>Rizab Tunai 1H2026</span>
+          <span>Tunai Kasar / Bersih 1H26</span>
           <span style="color:var(--accent)">[OBS]</span>
         </div>
         <div class="hud-val">RM193.6B</div>
-        <div class="hud-caption">Tunai 30 Jun 2026 (31 Dis 2025: RM204.4B)</div>
+        <div class="hud-caption">Bersih RM66.8B &middot; Hutang RM126.8B &middot; Gearing 21.2% &rarr; 25.5%</div>
       </div>
 
       <div class="hud-card">
         <div class="hud-meta">
-          <span>Dividen 2026</span>
+          <span>Dividen (4 Kategori)</span>
           <span style="color:var(--accent)">[OBS]</span>
         </div>
-        <div class="hud-val">RM20.0B</div>
-        <div class="hud-caption">Diumum 26 Feb 2026 · MoF unjuran RM27B</div>
+        <div class="hud-val">RM20B / RM32B</div>
+        <div class="hud-caption">FY25: RM32B &middot; FY26 Lembaga: RM20B vs MoF RM27B &middot; Bajet 2027: RM32B</div>
       </div>
 
       <div class="hud-card">
         <div class="hud-meta">
-          <span>Baki Tong 2P</span>
-          <span style="color:#f87171">[DER]</span>
+          <span>Baki Tong 2P (1 Jan 2026)</span>
+          <span style="color:#34d399">[OBS]</span>
         </div>
-        <div class="hud-val">7.92B tong</div>
-        <div class="hud-caption">Menyusut 2 tahun berturut-turut</div>
+        <div class="hud-val">7.92B boe</div>
+        <div class="hud-caption">&minus;8.3% YoY &middot; &minus;15.3% (2 thn) &middot; 1P RRR 0.3 &middot; RLI 9.9 thn</div>
       </div>
 
       <div class="hud-card">
         <div class="hud-meta">
-          <span>Gandingan Fiskal</span>
-          <span style="color:#34d399">[INT]</span>
+          <span>PRefChem (Selesai 2 Sep)</span>
+          <span style="color:var(--accent)">[OBS]</span>
         </div>
-        <div class="hud-val">RM40.0B</div>
-        <div class="hud-caption">Subsidi Bahan Api Putrajaya</div>
+        <div class="hud-val">100% + SAR 21.7B</div>
+        <div class="hud-caption">Aramco Q3 Note 16(a) &middot; Baki 6 thn &middot; RM14.8B bersih bukan tunai</div>
       </div>
     </div>
   </div>
@@ -421,7 +500,8 @@
     <h2 class="display"><span class="no">II.</span><span class="band band-past">Past</span>Apa yang berubah 9 Oktober, dan apa yang tidak</h2>
     <p>Belanjawan 2027 dibentang 9 Oktober. Kertas Kementerian Kewangan menaikkan dividen PETRONAS untuk 2026 daripada RM20 bilion kepada RM27 bilion, dan meletakkan RM32 bilion untuk 2027. The Edge menulis yang sama: RM32 bilion itu RM5 bilion, atau 18.5 peratus, lebih tinggi daripada RM27 bilion untuk 2026. Ia 8.4 peratus daripada hasil persekutuan yang diunjur RM380.8 bilion.</p>
     <p>Kertas yang sama andaikan minyak mentah 2027 pada US$78 setong, turun daripada US$85 untuk 2026. Hasil berkaitan petroleum 2027: RM61.2 bilion, 16.1 peratus daripada jumlah, naik sedikit daripada 15.1 peratus.</p>
-    <p>Harga sekarang jauh di atas andaian itu. Brent pada 19 Oktober sekitar US$108 setong; penutup Jumaat 109.86, tertinggi sejak 19 Mei. Aliran minyak mentah Teluk yang dipantau Kpler sekitar 8.5 juta tong sehari minggu itu, turun daripada lebih 20 juta. Sebahagian tunai tambahan itu ialah harga perang, bukan hasil kerja baru.</p>
+    <p>Harga Brent pernah melonjak sekitar US$108 pada pertengahan Oktober 2026 akibat gangguan laluan Teluk, namun menjelang akhir Disember 2026 ia kembali sekitar <strong id="prose-brent">US$87.66</strong> setong &mdash; masih melebihi andaian Belanjawan 2027 Kementerian Kewangan (US$78). Pergerakan harian harga kini ditarik terus oleh jalur langsung di atas (<code>/petronas/live.json</code>).</p>
+    <p><strong>Kemas kini PRefChem (Saudi Aramco Q3 2026 Interim Report, Note 16(a), hlm. 42):</strong> Perjanjian pengambilalihan 50% pegangan Aramco diumumkan 25 Mei 2026, diklasifikasikan <em>held for sale</em> pada 30 Jun 2026, dan <strong>selesai pada 2 September 2026</strong>. Pada 3 September 2026, SAR 5.777 bilion diterima Aramco daripada jumlah <em>trade receivables</em> SAR 27.523 bilion; baki <strong>SAR 21.746 bilion diselesaikan sepanjang enam tahun</strong>. Di sebelah PETRONAS (Laporan Interim 1H26, Nota Kaki 6), RM14.8 bilion ialah <strong>kesan bersih item bukan tunai</strong> (pengiktirafan kerugian JV terkumpul diimbangi sebahagiannya oleh keuntungan pelupusan &amp; pencairan).</p>
     <p>RM32 bilion itu unjuran Kementerian Kewangan, bukan keputusan lembaga PETRONAS. Ia juga masih perlu dibayar daripada 7.92 bilion tong yang boleh dijual, dengan penggantian terbukti 0.3. Tangki tidak berubah. Tiada nombor rizab 2027 diterbitkan. Masih tiada bukti hak jual atau sewa naik untuk mengganti tong yang sudah dijual. Dompet naik, tangki turun.</p>
     <p>Pada 7 Oktober, Mahkamah Tinggi Malaya meluluskan penyusunan semula dalaman PETRONAS Gas: pemprosesan gas, pengangkutan gas dan utiliti berpindah ke PG Gas Processing, PG TransCo dan PG Utilities East — aset dipisahkan, bukan ditambah (Bursa Malaysia GA1-07102026-00089).</p>
     <p class="src">Sumber: <a href="https://belanjawan.mof.gov.my/pdf/belanjawan2027/revenue/fiscal_outlook_2027.pdf">Kementerian Kewangan — 2027 Fiscal Outlook</a> · <a href="https://theedgemalaysia.com/node/821106">The Edge, 9 Oktober 2026</a> · Bursa Malaysia GA1-07102026-00089</p>
@@ -430,17 +510,16 @@
   <section>
     <h2 class="display"><span class="no">III.</span><span class="band band-future">Future</span>Apa yang perlu ditonton seterusnya</h2>
     <p class="dim">Jangan tonton niat orang. Jangan tonton skor sifar lama. Jangan tonton satu harga minyak sebagai kebenaran. Tonton benda ini, dan tulis apa yang laporan cetak, bukan apa yang terasa.</p>
-    <ul class="toc" style="margin-top:1.6rem">
-      <li><span class="d">9 Okt 2026</span><span class="t">Sudah berlaku. Belanjawan meletakkan jangkaan RM27 bilion untuk 2026 dan RM32 bilion untuk 2027. Jalan D disokong. <a href="https://belanjawan.mof.gov.my/pdf/belanjawan2027/revenue/fiscal_outlook_2027.pdf">Sumber: Kementerian Kewangan</a></span><span class="dash"></span></li>
-      <li><span class="d">31 Dis 2026</span><span class="t">Syarat terdahulu dilaporkan dipenuhi; penyempurnaan EnQuest dijangka, dengan ekonomi efektif 1 Januari 2027. Belum siap = jangan tulis “sudah dijual”.</span><span class="dash"></span></li>
-      <li><span class="d">Feb 2027</span><span class="t">Akaun penuh. Tunai. Dividen benar-benar dibayar. Adakah loji PRefChem sudah masuk kumpulan, dan berapa rugi lama yang masih tinggal.</span><span class="dash"></span></li>
-      <li><span class="d">1H 2027</span><span class="t">Jika gas yang mengalir naik, adakah gas yang boleh dijual naik sekali? Naik bersama = jalan B mula ada bukti. Tidak naik = jalan B gagal lagi.</span><span class="dash"></span></li>
-      <li><span class="d">Apr 2027</span><span class="t">Data seismik proses semula TGS ke atas Megah siap. Persediaan, bukan keputusan.</span><span class="dash"></span></li>
-      <li><span class="d">Megah-2</span><span class="t">Keputusan appraisal: kolam, saiz, komersial. Anggaran 200–300 juta tong masuk buku hanya selepas penilaian lengkap dan FID.</span><span class="dash"></span></li>
-      <li><span class="d">Semakan rizab</span><span class="t">Adakah 7.92 turun selepas pindah 31 Mei dikira? Adakah penggantian kekal di bawah 0.8 — paras 1 Januari 2025 — atau kembali melepasinya? Ini yang menyokong atau melemahkan jalan A dan C.</span><span class="dash"></span></li>
-      <li><span class="d">M. Persekutuan</span><span class="t">Jadualnya sendiri, bukan jadual akaun: konflik PDA 1974 dengan undang-undang gas Sarawak. Keputusan boleh mengubah halaman ini lebih daripada mana-mana angka.</span><span class="dash"></span></li>
-      <li><span class="d">30 Sep 2027</span><span class="t">Akaun pertama syarikat London rakan kongsi itu patut ada. Sebelum tarikh itu, kenyataan akhbar bukan kunci kira-kira.</span><span class="dash"></span></li>
-    </ul>
+    <div class="gate-grid" id="gate-tracker" aria-label="Living Gate Tracker">
+      <div class="gate-row COMPLETED"><span class="gate-dt">2 Sep 2026</span><div class="gate-body"><strong>PRefChem 100% selesai (Aramco Note 16(a))</strong><span>SAR 5.777B diterima 3 Sep; baki SAR 21.746B diselesaikan sepanjang 6 tahun.</span></div><span class="gate-pill COMPLETED">SELESAI</span></div>
+      <div class="gate-row COMPLETED"><span class="gate-dt">20 Dis 2026</span><div class="gate-body"><strong>Sarawak / PETROS: 2 daripada 3 isu selesai</strong><span>Pengiktirafan DGO 2016 (tengah/hiliran) &amp; peruntukan domestik; terma komersial masih belum muktamad.</span></div><span class="gate-pill COMPLETED">SELESAI</span></div>
+      <div class="gate-row DUE_IMMINENT"><span class="gate-dt">31 Dis 2026</span><div class="gate-body"><strong>EnQuest 4-PSC (DIJANGKA) &amp; tamat beku rightsizing</strong><span>Syarat terdahulu EnQuest dipenuhi (-138 MMboe 2P, efektif 1 Jan 2027); belum siap = jangan tulis &ldquo;sudah dijual&rdquo;.</span></div><span class="gate-pill DUE_IMMINENT">T-1 HARI</span></div>
+      <div class="gate-row UPCOMING"><span class="gate-dt">25–29 Jan 2027</span><div class="gate-body"><strong>Mahkamah Persekutuan: PDA 1974 vs DGO 2016</strong><span>Pendengaran 5 hari rujukan perlembagaan; penangguhan bersama mungkin berlaku jika selesai komersial dahulu.</span></div><span class="gate-pill UPCOMING">AKAN DATANG</span></div>
+      <div class="gate-row UPCOMING"><span class="gate-dt">Feb 2027</span><div class="gate-body"><strong>Akaun Diaudit FY2026 &amp; Dividen Sebenar</strong><span>Konsolidasi penuh PRefChem pasca-2 Sep 2026, CFFO tahunan sebenar, dan pengesahan dividen.</span></div><span class="gate-pill UPCOMING">AKAN DATANG</span></div>
+      <div class="gate-row UPCOMING"><span class="gate-dt">31 Mac 2027</span><div class="gate-body"><strong>Cetakan Rizab 1 Jan 2027 (IR2026) &amp; RRR 1P</strong><span>Ujian rasmi stok 2P dan purata 3 tahun 1P RRR (kini 0.3).</span></div><span class="gate-pill UPCOMING">AKAN DATANG</span></div>
+      <div class="gate-row UPCOMING"><span class="gate-dt">Apr 2027</span><div class="gate-body"><strong>Seismik TGS 514 km&sup2; Megah &amp; appraisal Megah-2</strong><span>Anggaran 200&ndash;300 MMboe masuk buku hanya selepas appraisal &amp; FID.</span></div><span class="gate-pill UPCOMING">AKAN DATANG</span></div>
+      <div class="gate-row CONDITIONAL"><span class="gate-dt">2026–2032</span><div class="gate-body"><strong>Ujian 6 tahun baki PRefChem (SAR 21.746B)</strong><span>Mengukur pulangan modal tambahan dan margin penapisan sebenar sepanjang tempoh penyelesaian.</span></div><span class="gate-pill CONDITIONAL">BERSYARAT</span></div>
+    </div>
     <p class="dim" style="margin-top:1.6rem">Satu tahun penggantian masih tidak diterbitkan. Purata tiga tahun 0.3 menyembunyikan tahun mana yang jatuh. Jangan reka tahun itu.</p>
   </section>
 
@@ -565,6 +644,29 @@
       </svg>
       <figcaption>Penurunan 4.5% dalam tempoh sama dengan tangki menyusut. Sumber: kenyataan tahunan &amp; interim PETRONAS.</figcaption>
     </figure>
+
+    <!-- Interactive Sensitivity Simulator ([SPEC/DER]) -->
+    <div class="sim-box" id="sensitivity-sim">
+      <div class="mono" style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);">[SPEC / DER] Simulasi Sensitiviti Linear &middot; Bukan Ramalan Rasmi</div>
+      <h3 class="display" style="font-size:1.35rem;margin-top:0.25rem;color:#fff;">Uji Tekanan Dompet: Harga Brent vs Dividen Tahunan</h3>
+      <p class="dim" style="font-size:0.88rem;margin:0.35rem 0 0;">Diikat kepada asas FY2025 (CFFO RM85.2B, CAPEX RM41.6B, sensitiviti linear &plusmn;RM6.0B CFFO per US$10/tong Brent). Diisi automatik dengan harga Brent langsung apabila tersedia.</p>
+      <div class="sim-sliders">
+        <div>
+          <label for="sim-brent">Andaian Brent (US$/tong) <b id="sim-brent-val">$88</b></label>
+          <input type="range" id="sim-brent" min="55" max="120" step="1" value="88" />
+        </div>
+        <div>
+          <label for="sim-div">Dividen Tahunan (RM Bilion) <b id="sim-div-val">RM32B</b></label>
+          <input type="range" id="sim-div" min="20" max="36" step="1" value="32" />
+        </div>
+      </div>
+      <div class="sim-out">
+        <div class="sim-metric"><span class="sm-k">Anggaran CFFO [DER]</span><span class="sm-v" id="sim-cffo">RM94.8B</span></div>
+        <div class="sim-metric"><span class="sm-k">Baki Selepas CAPEX (FCF)</span><span class="sm-v" id="sim-fcf">RM53.2B</span></div>
+        <div class="sim-metric"><span class="sm-k">Baki Selepas Dividen (PDRC)</span><span class="sm-v pos" id="sim-pdrc">+RM21.2B</span></div>
+        <div class="sim-metric"><span class="sm-k">Nisbah Dividen / FCF</span><span class="sm-v" id="sim-payout">60.2%</span></div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -583,18 +685,18 @@
   <section>
     <h2 class="display"><span class="no">VIII.</span><span class="band band-present">Present</span>Siapa memegang keputusan</h2>
     <p>Angka di atas tidak memutuskan apa-apa; lembaga yang memutuskan. Semakan 28 Oktober 2026 pada laman rasmi PETRONAS: Mohd Jukris Abdul Wahab disenaraikan sebagai Executive Director — serentak Chief Operating Officer dan EVP &amp; CEO Upstream. Tiga daripada lapan pengarah kini eksekutif: PGCEO, COO merangkap ketua Upstream, dan CFO. Orang yang memiliki masalah upstream kini mengundi di lembaga yang menilai masalah itu. Tarikh rasmi pelantikannya sebagai pengarah, dan mandat yang menyertainya, belum berdokumen awam.</p>
-    <p>Dua jadual lain berjalan di luar jadual akaun. Di Mahkamah Persekutuan: rujukan PETRONAS (10 Januari 2026) tentang konflik PDA 1974 dengan Distribution of Gas Ordinance 2016 Sarawak, dan petisyen Sarawak mencabar PDA 1974, Continental Shelf Act 1966 dan Petroleum Mining Act 1966. Di Sabah: mahkamah mengakui hak 40% hasil; bayaran interim RM1.5 bilion dibayar Jun 2026, jauh daripada tuntutan RM5–23 bilion setahun. Kedua-duanya menekan dompet yang sama yang diminta membayar dividen.</p>
-    <p class="src">Sumber: <a href="https://www.petronas.com/about-us/our-leaders">petronas.com — Our Leaders</a> (semakan 28 Okt 2026) · The Edge, 18 Jan 2026 · The Star, 3 Jun 2026 · Batas: komposisi lembaga bukan bukti keputusan; jawatan luar seseorang pengarah bukan bukti arahan mengundi.</p>
+    <p>Dua jadual lain berjalan di luar jadual akaun. Di Mahkamah Persekutuan: rujukan PETRONAS (Januari 2026) tentang konflik PDA 1974 dengan Distribution of Gas Ordinance 2016 Sarawak ditetapkan pendengaran 5 hari pada <strong>25&ndash;29 Januari 2027</strong>. Pada <strong>20 Disember 2026</strong>, Datuk Ibrahim Baki memaklumkan 2 daripada 3 isu perundangan/dasar telah selesai (pengiktirafan DGO 2016 bagi pengedaran tengah/hiliran &amp; peruntukan domestik), manakala terma komersial belum muktamad (potensi penangguhan bersama). Pada Nov 2026, <em>farm-out</em> kluster gas Lang Lebah &amp; B14 (&gt;6.5 TCF) dimeterai bersama TotalEnergies (30% pengendali), PTTEP (25%), KUFPEC (25%) dan PETRONAS Carigali (20%). Di Sabah: mahkamah mengakui hak 40% hasil; bayaran interim RM1.5 bilion dibayar Jun 2026.</p>
+    <p class="src">Sumber: <a href="https://www.petronas.com/about-us/our-leaders">petronas.com — Our Leaders</a> (semakan 28 Okt 2026) · The Edge (2026) · Senarai Kausa Mahkamah Persekutuan (1 Okt 2026) · Kenyataan Datuk Ibrahim Baki (20 Dis 2026) · Batas: komposisi lembaga bukan bukti keputusan.</p>
 
-    <div style="margin: 1.5rem 0; padding: 1.25rem; background: rgba(30, 41, 59, 0.45); border: 1px solid rgba(225, 29, 72, 0.35); border-left: 4px solid #e11d48; border-radius: 6px;">
-      <div style="font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: #f8fafc; margin-bottom: 0.35rem;">
-        Bedah Siasat Kepimpinan: 33 Bayang Tengku Muhammad Taufik (2020–2026)
+    <div style="margin: 1.5rem 0; padding: 1.25rem; background: rgba(30, 41, 59, 0.45); border: 1px solid rgba(201, 162, 39, 0.35); border-left: 4px solid var(--accent); border-radius: 6px;">
+      <div style="font-family: var(--display); font-weight: 400; font-size: 1.05rem; color: #f8fafc; margin-bottom: 0.35rem;">
+        Bedah Siasat Kerusi: 33 Bayang Tengku Muhammad Taufik (v1.3 &middot; PENJAWAT KINI &middot; TIADA VERDIK)
       </div>
-      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.75rem; line-height: 1.5;">
-        Analisis psikologi bayang institusi merentasi 3 paksi: Mandat &amp; Kuasa, Dompet &amp; Tangki, serta Budaya &amp; Jiwa. Menilai trajektori PGCEO termuda era pandemik hingga pemisahan PETROS.
+      <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 0.75rem; line-height: 1.5;">
+        Diselaraskan 30 Dis 2026 dengan Saudi Aramco Q3 Note 16(a), PETRONAS 1H26 Nota Kaki 6, pembetulan kes <em>sub judice</em> Kad 27, Rangkaian Ekonomi Kad 14&ndash;23, dan lapisan analisis Hartwick &times; Acemoglu.
       </p>
-      <a href="/world/petronas/shadow/tengku-muhammad-taufik/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.78rem; color: #38bdf8; text-decoration: none; font-weight: 500;">
-        Buka Dossier 33 Bayang →
+      <a href="/world/petronas/shadow/tengku-muhammad-taufik/" style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.76rem; color: var(--accent); text-decoration: none; font-weight: 500;">
+        Buka Dossier 33 Bayang (1A + 2B) &rarr;
       </a>
     </div>
   </section>
@@ -606,13 +708,15 @@
 
   <section>
     <h2 class="display"><span class="no">IX.</span><span class="band band-future">Future</span>Ramalan berdaftar — diuji masa, bukan dipercaya</h2>
-    <p class="dim">Dua ramalan berdaftar dalam lejar CHRON pada 28 Oktober 2026. Pendaftaran bukan pengesahan; hanya hasil yang disahkan mengubah skor.</p>
-    <ul class="toc" style="margin-top:1.6rem">
-      <li><span class="d">0.63</span><span class="t">RRR (1P) purata 3 tahun pada 1.1.2027 kekal &lt; 0.8 — falsifikasi: Integrated Report 2026 mencetak 0.8 atau lebih</span><span class="dash"></span><span class="d">31 Mac 2027</span></li>
-      <li><span class="d">0.61</span><span class="t">CAPEX + dividen dibayar &gt; CFFO untuk FY2026 — falsifikasi: Laporan Kewangan FY2026 menunjukkan sebaliknya</span><span class="dash"></span><span class="d">31 Mac 2027</span></li>
+    <p class="dim">Dihidrat secara langsung dari <code>/petronas/live.json</code> (lejar CHRON). Pendaftaran bukan pengesahan; hanya hasil rasmi mengubah skor. <em>Nota audit jujur:</em> set baris lama 1P RRR mempunyai isu <em>monotonicity</em> (<code>chron_events.json:6706</code>) yang dikekalkan terbuka menunggu semakan principal.</p>
+    <ul class="toc" id="chron-list" style="margin-top:1.6rem">
+      <li><span class="d">0.46</span><span class="t"><code>pred-5decd9a9a1c8</code> &middot; Keputusan substantif Mahkamah Persekutuan PETRONAS v Sarawak sebelum 30 Jun 2027 (UNBOUND)</span><span class="dash"></span><span class="d">30 Jun 2027</span></li>
+      <li><span class="d">0.48</span><span class="t"><code>pred-32db6d5f96ce</code> &middot; Penyelesaian komersial PETRONAS&ndash;PETROS menjelang 31 Mac 2027 (UNBOUND)</span><span class="dash"></span><span class="d">31 Mac 2027</span></li>
+      <li><span class="d">0.47</span><span class="t"><code>pred-f33bcd8785bc</code> &middot; Dividen FY2026 &ge; RM32B pada Feb 2027 (UNBOUND)</span><span class="dash"></span><span class="d">28 Feb 2027</span></li>
+      <li><span class="d">0.49</span><span class="t"><code>pred-f3ba6368f7b5</code> &middot; TMT masih Presiden &amp; CEO PETRONAS pada 30 Jun 2027 (UNBOUND)</span><span class="dash"></span><span class="d">30 Jun 2027</span></li>
+      <li><span class="d">0.63</span><span class="t"><code>pred-748f889ea86c</code> &middot; RRR (1P) purata 3 tahun kekal &lt; 0.8 (nota audit set terbuka)</span><span class="dash"></span><span class="d">31 Mac 2027</span></li>
     </ul>
-    <p class="dim" style="margin-top:1.4rem">Ramalan lain berkaitan PETRONAS turut berdaftar: keputusan Mahkamah Persekutuan, penyempurnaan EnQuest, dividen FY2027.</p>
-    <p class="src">Sumber: lejar ramalan CHRON, federasi arifOS (pred-748f889ea86c, pred-0fd054b36ad4) — semakan 28 Okt 2026.</p>
+    <p class="src">Sumber: lejar ramalan CHRON, federasi arifOS &mdash; semakan langsung 30 Dis 2026.</p>
   </section>
 
   <section>
@@ -630,6 +734,22 @@
     </div>
   </section>
 
+  <section id="agentic-architecture">
+    <h2 class="display"><span class="no">XI.</span><span class="band band-present">Live</span>Seni bina 3-Jam &amp; titik akses agentik</h2>
+    <p class="dim">Halaman ini memisahkan data pantas daripada angka audit supaya tiada halusinasi LLM boleh menyentuh buku rasmi PETRONAS.</p>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <table class="clock-table">
+      <thead><tr><th>Jam</th><th>Kekerapan</th><th>Fail Automatik</th><th>Autoriti</th></tr></thead>
+      <tbody>
+        <tr><td>Jam 1 &middot; Pantas</td><td>Setiap 30m (KVM8)</td><td><a href="/petronas/live.json">live.json</a> &middot; <a href="/petronas/state.json">state.json</a></td><td>Auto-Live deterministik (Brent, FX, CHRON, T-X gerbang)</td></tr>
+        <tr><td>Jam 2 &middot; Peristiwa</td><td>Setiap 6j (KVM8)</td><td><a href="/petronas/signals.json">signals.json</a> &middot; <a href="/petronas/gates.json">gates.json</a></td><td>Auto-pantau RSS awam berbatas (sifar ubah angka audit)</td></tr>
+        <tr><td>Jam 3 &middot; Audit</td><td>Separuh tahun</td><td><a href="/petronas/canon-facts.json">canon-facts.json</a> &middot; <a href="/petronas/brief.md">brief.md</a></td><td>Gerbang 888 &amp; kelulusan F13 (IFR/IR/Aramco/MOF sahaja)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src">Indeks mesin khusus: <a href="/petronas/llms.txt">/petronas/llms.txt</a> &middot; Kembar fiskal: <a href="/wealth/malaysia/state.json">/wealth/malaysia/state.json</a></p>
+  </section>
+
 </div>
 
 <footer class="closed-loop-bar">
@@ -640,12 +760,12 @@
       <a href="/oil/">🛢 Brent (/oil/)</a>
       <a href="/gas/">🔥 Gas (/gas/)</a>
       <a href="/map/" style="color:var(--accent)">🗺 Peta Sistem /map/</a>
-      <a href="/world/petronas/shadow/tengku-muhammad-taufik/">⇄ 33 Bayang CEO (/shadow/tengku-muhammad-taufik/)</a>
+      <a href="/world/petronas/shadow/tengku-muhammad-taufik/">⇄ 33 Bayang TMT (v1.3)</a>
       <a href="/llms.txt">🤖 /llms.txt</a>
     </nav>
     <div class="mono" style="font-size:0.72rem; color:var(--dim); display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:baseline">
-      <span>Muhammad Arif bin Fazil · dikemas kini 22 November 2026</span>
-      <span><a href="/petronas/state.json">state.json</a> · <a href="/petronas/brief.md">brief.md</a> · <a href="/llms.txt">llms.txt</a></span>
+      <span>Muhammad Arif bin Fazil · dikemas kini 30 Disember 2026</span>
+      <span><a href="/petronas/state.json">state.json</a> · <a href="/petronas/live.json">live.json</a> · <a href="/petronas/gates.json">gates.json</a> · <a href="/petronas/brief.md">brief.md</a></span>
       <span>DITEMPA BUKAN DIBERI · arifOS Federation · seal 999</span>
     </div>
   </div>
@@ -658,17 +778,92 @@ function updatePetronasClock(){
   const now = new Date();
   const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
   const myt = new Date(utc + (3600000 * 8));
-  const h = String(myt.getHours()).padStart(2, '0');
-  const m = String(myt.getMinutes()).padStart(2, '0');
-  const s = String(myt.getSeconds()).padStart(2, '0');
-  clock.textContent = `${h}:${m}:${s} MYT`;
+  clock.textContent = `${String(myt.getHours()).padStart(2,'0')}:${String(myt.getMinutes()).padStart(2,'0')}:${String(myt.getSeconds()).padStart(2,'0')} MYT`;
 }
 updatePetronasClock();
 setInterval(updatePetronasClock, 1000);
+
+// Interactive Sensitivity Simulator ([SPEC/DER] linear band anchored to FY2025: CFFO 85.2, CAPEX 41.6, Brent 72)
+function runSensitivity() {
+  const bEl = document.getElementById('sim-brent');
+  const dEl = document.getElementById('sim-div');
+  if (!bEl || !dEl) return;
+  const brent = Number(bEl.value);
+  const div = Number(dEl.value);
+  const cffo = Math.max(25, 85.2 + ((brent - 72) / 10) * 6.0);
+  const fcf = cffo - 41.6;
+  const pdrc = fcf - div;
+  const payout = fcf > 0 ? (div / fcf) * 100 : 999;
+  document.getElementById('sim-brent-val').textContent = `$${brent.toFixed(0)}`;
+  document.getElementById('sim-div-val').textContent = `RM${div.toFixed(0)}B`;
+  document.getElementById('sim-cffo').textContent = `RM${cffo.toFixed(1)}B`;
+  document.getElementById('sim-fcf').textContent = `RM${fcf.toFixed(1)}B`;
+  const pdrcEl = document.getElementById('sim-pdrc');
+  pdrcEl.textContent = `${pdrc >= 0 ? '+' : ''}RM${pdrc.toFixed(1)}B`;
+  pdrcEl.className = 'sm-v ' + (pdrc >= 0 ? 'pos' : 'neg');
+  document.getElementById('sim-payout').textContent = payout < 500 ? `${payout.toFixed(1)}%` : '∞';
+}
+document.getElementById('sim-brent')?.addEventListener('input', runSensitivity);
+document.getElementById('sim-div')?.addEventListener('input', runSensitivity);
+runSensitivity();
+
+// Hydrate Fast-Clock live.json + gates.json (graceful static fallback)
+(async function hydratePetronasLive() {
+  try {
+    const r = await fetch('/petronas/live.json', { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      const m = d.market || {};
+      if (typeof m.brent_usd === 'number') {
+        const b = m.brent_usd.toFixed(2);
+        const delta = (m.brent_usd - (m.mof_brent_2027_usd || 78));
+        document.getElementById('ls-brent').textContent = `US$${b}`;
+        const pb = document.getElementById('prose-brent');
+        if (pb) pb.textContent = `US$${b}`;
+        const dEl = document.getElementById('ls-delta');
+        dEl.textContent = `${delta >= 0 ? '+' : ''}US$${delta.toFixed(2)}`;
+        dEl.className = 'ls-v ' + (delta >= 0 ? 'ok' : 'warn');
+        const bSlider = document.getElementById('sim-brent');
+        if (bSlider) { bSlider.value = Math.min(120, Math.max(55, Math.round(m.brent_usd))); runSensitivity(); }
+      }
+      if (typeof m.usd_myr === 'number') document.getElementById('ls-fx').textContent = m.usd_myr.toFixed(4);
+      if (d.next_gate && typeof d.next_gate.days_remaining === 'number') {
+        document.getElementById('ls-gate').textContent = `${d.next_gate.date.slice(5)} (T-${d.next_gate.days_remaining}h)`;
+      }
+      if (d.freshness) {
+        const fEl = document.getElementById('ls-fresh');
+        fEl.textContent = `${d.freshness} · ${(d.observed_at || '').slice(5, 10)}`;
+        fEl.className = 'ls-v ' + (d.freshness === 'FRESH' ? 'ok' : 'warn');
+      }
+      if (Array.isArray(d.chron_predictions) && d.chron_predictions.length) {
+        const ul = document.getElementById('chron-list');
+        if (ul) ul.innerHTML = d.chron_predictions.map(p =>
+          `<li><span class="d">${Number(p.prob).toFixed(2)}</span><span class="t"><code>${p.id}</code> &middot; ${p.claim} (${p.status})</span><span class="dash"></span><span class="d">${p.due || ''}</span></li>`
+        ).join('');
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const gr = await fetch('/petronas/gates.json', { cache: 'no-store' });
+    if (gr.ok) {
+      const gd = await gr.json();
+      const box = document.getElementById('gate-tracker');
+      if (box && Array.isArray(gd.gates) && gd.gates.length) {
+        const lbl = { COMPLETED: 'SELESAI', DUE_IMMINENT: 'SEGERA', UPCOMING: 'AKAN DATANG', CONDITIONAL: 'BERSYARAT' };
+        box.innerHTML = gd.gates.map(g => {
+          const st = g.status || 'UPCOMING';
+          const tag = typeof g.days_remaining === 'number' && g.days_remaining >= 0 && g.days_remaining <= 14 ? `T-${g.days_remaining} HARI` : (lbl[st] || st);
+          return `<div class="gate-row ${st}"><span class="gate-dt">${g.label}</span><div class="gate-body"><strong>${g.title}</strong><span>${g.detail}</span></div><span class="gate-pill ${st}">${tag}</span></div>`;
+        }).join('');
+      }
+    }
+  } catch (_) {}
+})();
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"PETRONAS — dompet hari ini, tangki masa depan","dateModified":"2026-11-22","inLanguage":"ms","description":"Cash at 30 June 2026 was RM193.6 billion. Sellable stock fell from 9.35 to 8.64 to 7.92 billion barrels. The 2025 discoveries Megah-1 (Block 3K, 200-300 million barrels industry estimate) and Lebah Emas-1ST1 are not yet in the reserve book. Four roads stay open. No personal motive. No collapse date.","url":"https://arif-fazil.com/petronas/","author":{"@type":"Person","name":"Muhammad Arif bin Fazil","url":"https://arif-fazil.com/"},"isPartOf":{"@type":"WebSite","name":"arif-fazil.com","url":"https://arif-fazil.com/"},"relatedLink":["https://arif-fazil.com/wealth/malaysia/","https://arif-fazil.com/economics/","https://arif-fazil.com/world/petronas/shadow/","https://arif-fazil.com/oil/","https://arif-fazil.com/gas/"]}
+{"@context":"https://schema.org","@type":"WebPage","name":"PETRONAS — dompet hari ini, tangki masa depan","dateModified":"2026-12-30","inLanguage":"ms","description":"3-clock reality twin for PETRONAS: RM193.6B gross / RM66.8B net cash (30 Jun 2026), 7.92 Bboe 2P reserves, PRefChem closed 2 Sep 2026 (SAR 21.746B 6-year receivable balance per Aramco Q3 2026 Note 16(a)), Sarawak 2/3 issues resolved Dec 2026, Federal Court hearing 25-29 Jan 2027.","url":"https://arif-fazil.com/petronas/","author":{"@type":"Person","name":"Muhammad Arif bin Fazil","url":"https://arif-fazil.com/"},"isPartOf":{"@type":"WebSite","name":"arif-fazil.com","url":"https://arif-fazil.com/"},"relatedLink":["https://arif-fazil.com/wealth/malaysia/","https://arif-fazil.com/economics/","https://arif-fazil.com/world/petronas/shadow/","https://arif-fazil.com/world/petronas/shadow/tengku-muhammad-taufik/","https://arif-fazil.com/oil/","https://arif-fazil.com/gas/"]}
 </script>
 </body>
 </html>

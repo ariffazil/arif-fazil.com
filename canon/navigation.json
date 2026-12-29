@@ -1,7 +1,7 @@
 {
   "$schema": "./public-state.schema.json",
-  "version": "7.4.0",
-  "as_of": "2026-11-14",
+  "version": "8.0.0",
+  "as_of": "2026-12-30",
   "description": "Organ-mirror nav v7.1: HOME(AAA) EARTH(GEOX) WORDS(arifOS) MAKCIKGPT(HERMES civic voice) WORLD(WEALTH) WORK(WELL). Organs belong to agents — machine_links. Pages are for humans; contexts are for agents. F13 ratified 2026-08-06; v7.1 expands to 6 slots (MakcikGPT promoted) on 2026-09-19. v7.3: Institution/Vitals/Proof added to secondary, /human added to machine doors (static arrow_hybrid_frame rollout 2026-10-03, sovereign-directed).",
   "rule": "Edit primary_links / secondary_links / machine_links here. Site generates navCanon.ts and MUST render them. No hardcoded navbar lists.",
   "doctrine": {
@@ -35,6 +35,7 @@
     "creed": "Forged, not given."
   },
   "primary_links_journey": {
+    "status": "DEPRECATED_NON_RENDERED",
     "description": "Human-journey primary nav (5 slots, F13 audit 2026-10-05).",
     "rule": "Renders above primary_links. Maximum 5 items. Each href is one human purpose, not one organ.",
     "as_of": "2026-10-05",
@@ -68,6 +69,7 @@
     ]
   },
   "secondary_links_organs": {
+    "status": "DEPRECATED_NON_RENDERED",
     "description": "7-organ 'Powered by' strip, replacing v7.3's 6 organ-mirror. Demoted to secondary (was v7.3 primary).",
     "rule": "Always visible. The 7 organs are canonical per arifOS §2.1 (2026-09-14) and AAA P2 (2026-09-21). HERMES and CHRON are Tier-3 boundary services, not organs, and are NOT in this strip — they appear in the machine-doors footer.",
     "as_of": "2026-10-05",
@@ -189,6 +191,12 @@
       }
     ]
   },
+  "cta": {
+    "label": "Engage",
+    "href": "/engage/",
+    "mode": "spa",
+    "external": false
+  },
   "secondary_links": {
     "description": "Footer + hidden nav. Organs are agent-owned surfaces — present, not promoted.",
     "items": [
@@ -204,6 +212,12 @@
         "note": "Evidence snapshots — /999 proof"
       },
       {
+        "label": "Observatory",
+        "href": "/arifos/",
+        "mode": "static",
+        "note": "Live governance observatory"
+      },
+      {
         "label": "Institution",
         "href": "/institution/",
         "mode": "static",
@@ -215,7 +229,7 @@
         "mode": "static"
       },
       {
-        "label": "Connect",
+        "label": "Engage",
         "href": "/engage/",
         "mode": "spa"
       }
@@ -229,6 +243,18 @@
         "href": "/human/",
         "mode": "static",
         "note": "Start here for agents"
+      },
+      {
+        "label": "AAA Cockpit",
+        "href": "https://aaa.arif-fazil.com/",
+        "mode": "external",
+        "note": "AAA institution cockpit"
+      },
+      {
+        "label": "MCP Gateway",
+        "href": "https://mcp.arif-fazil.com/",
+        "mode": "external",
+        "note": "Federated MCP gateway"
       }
     ]
   },

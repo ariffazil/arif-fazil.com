@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { brand, machineNav, primaryNav, secondaryNav } from '@/data/navCanon';
+import { brand, ctaNav, machineNav, primaryNav, secondaryNav } from '@/data/navCanon';
 import { type ShellRing } from '@/shells/ringTokens';
 
 export interface HeaderCanonProps {
@@ -58,7 +58,10 @@ export function HeaderCanon({ ring: _ring }: HeaderCanonProps) {
   }, []);
 
   const primaryItems = primaryNav.filter((item) => item.href !== '/');
-  const menuItems = [...secondaryNav, ...machineNav];
+  const menuItems = [
+    ...secondaryNav.filter((item) => item.href !== ctaNav.href),
+    ...machineNav,
+  ];
 
   return (
     <header className="atlas-header">
@@ -79,6 +82,16 @@ export function HeaderCanon({ ring: _ring }: HeaderCanonProps) {
           );
         })}
       </nav>
+      <a
+        className="atlas-cta"
+        href={ctaNav.href}
+        aria-current={isRouteActive(pathname, ctaNav.href) ? 'page' : undefined}
+        {...(ctaNav.external
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
+      >
+        {ctaNav.label} ↗
+      </a>
       {/* Responsive disclosure: holds primary links on <=900px plus secondary +
           machine links on all viewports so MORE/MENU is never empty. */}
       <details className="atlas-fed" ref={detailsRef}>
@@ -103,6 +116,19 @@ export function HeaderCanon({ ring: _ring }: HeaderCanonProps) {
                 </a>
               );
             })}
+            <a
+              key={`m-cta-${ctaNav.href}`}
+              href={ctaNav.href}
+              aria-current={isRouteActive(pathname, ctaNav.href) ? 'page' : undefined}
+              onClick={() => {
+                if (detailsRef.current) detailsRef.current.open = false;
+              }}
+              {...(ctaNav.external
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              {ctaNav.label} ↗
+            </a>
             <div className="atlas-fed-sep" aria-hidden="true" />
           </div>
           {menuItems.map((item) => (

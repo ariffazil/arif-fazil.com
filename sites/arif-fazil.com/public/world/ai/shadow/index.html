@@ -46,7 +46,7 @@
         "url": "https://arif-fazil.com/"
       },
       "datePublished": "2026-10-21",
-      "dateModified": "2026-10-21"
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "ItemList",
@@ -423,6 +423,7 @@ section.atlas-section {
   border-radius: 6px;
 }
 .anchor-portrait-frame {
+  position: relative;
   width: 72px;
   height: 72px;
   flex-shrink: 0;
@@ -433,9 +434,13 @@ section.atlas-section {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 .anchor-portrait-img {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   filter: grayscale(0.85) contrast(1.1);
   transition: filter 0.3s ease, transform 0.3s ease;
 }
@@ -1005,9 +1010,10 @@ footer.site-footer {
   * { transition: none !important; animation: none !important; }
 }
 
-/* PORTRAIT-FREE PLATE (2026-11-22 kimi-code/FI-008): the public site carries no human
-   photographs. The provider logo, the name and every verdict are unchanged. */
+/* PORTRAIT FALLBACK PLATE (retained under Arif F13 SEAL override of FI-008, 2026-12-29):
+   displayed if a portrait image fails to load, or where no free-licensed portrait exists. */
 .anchor-plate{
+  position:absolute;inset:0;z-index:0;
   width:100%;height:100%;display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--text);opacity:.6;
   background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 6px,transparent 6px 12px);
@@ -1106,6 +1112,7 @@ footer.site-footer {
         <div class="ladder-step"><strong>LEVEL 5</strong> Independent causal proof</div>
       </div>
     </aside>
+    <p style="margin-top:1rem;font-family:var(--mono,monospace);font-size:0.75rem;color:var(--text-muted,#9AA0A8);">Portraits of named principals (#1–#8) restored under Arif SEAL override of FI-008 · 2026-12-29. Sources and licenses listed <a href="#portrait-credits" style="color:#FFD600;text-decoration:underline;">below</a> and in-comment.</p>
   </div>
 </header>
 
@@ -1185,7 +1192,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Sam Altman. Record: name, provider and verdict only.">SA</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg
+                 Author: Office of the Prime Minister of Japan (首相官邸ホームページ)
+                 License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Meeting_with_Masayoshi_Son_and_Sam_Altman_%28February_3%2C_2025%29_%283x4_cropped_on_Altman%29.jpg" alt="Sam Altman — CEO, OpenAI" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">SA</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1276,7 +1288,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Dario Amodei. Record: name, provider and verdict only.">DA</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg
+                 Author: TechCrunch
+                 License: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Dario_Amodei_at_TechCrunch_Disrupt_2023_01_%28cropped%29.jpg" alt="Dario Amodei — Co-Founder &amp; CEO, Anthropic" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">DA</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1367,11 +1384,16 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <img src="/world/ai/shadow/assets/portraits/deepseek.svg" alt="Portrait / Emblem for Google DeepMind" class="anchor-portrait-img">
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg
+                 Author: John Sears
+                 License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Demis_Hassabis%2C_2024_Nobel_Prize_Laureate_in_Chemistry_7_%28cropped%29.jpg" alt="Demis Hassabis — Co-Founder &amp; CEO, Google DeepMind" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">DH</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
-              <img src="/world/ai/shadow/assets/logos/deepseek.svg" alt="Google DeepMind logo" class="anchor-logo-img">
+              <img src="/world/ai/shadow/assets/logos/deepmind.svg" alt="Google DeepMind logo" class="anchor-logo-img">
             </div>
             <div class="anchor-figure-block">
               <span class="anchor-label">Associated Key Figure / Founder:</span>
@@ -1458,7 +1480,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Elon Musk. Record: name, provider and verdict only.">EM</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg
+                 Author: Gage Skidmore
+                 License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg" alt="Elon Musk — Founder &amp; CEO, xAI" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">EM</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1549,7 +1576,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Mark Zuckerberg. Record: name, provider and verdict only.">MZ</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg
+                 Author: The White House
+                 License: Public domain -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg" alt="Mark Zuckerberg — Chairman &amp; CEO, Meta" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">MZ</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1640,7 +1672,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Satya Nadella. Record: name, provider and verdict only.">SN</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg
+                 Author: Brian Smale and Microsoft
+                 License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg" alt="Satya Nadella — Chairman &amp; CEO, Microsoft" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">SN</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1731,7 +1768,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Arthur Mensch. Record: name, provider and verdict only.">AM</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png
+                 Author: Jan2342342423
+                 License: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Arthur_Mensch.png" alt="Arthur Mensch — Co-Founder &amp; CEO, Mistral AI" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">AM</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1822,7 +1864,12 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Aidan Gomez. Record: name, provider and verdict only.">AG</div>
+            <!-- Portrait restored under Arif F13 SEAL override of FI-008 (2026-12-29).
+                 Source: https://commons.wikimedia.org/wiki/File:Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg
+                 Author: Gabriel Hutchinson
+                 License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg" alt="Aidan Gomez — Co-Founder &amp; CEO, Cohere" class="anchor-portrait-img" loading="lazy" decoding="async" onerror="this.style.display='none'">
+            <div class="anchor-plate" aria-hidden="true">AG</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -1913,6 +1960,7 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
+            <!-- Group card (DeepSeek Leadership): institutional emblem retained per F13 scope (2026-12-29). -->
             <img src="/world/ai/shadow/assets/portraits/deepseek.svg" alt="Emblem of DeepSeek Leadership" class="anchor-portrait-img">
           </div>
           <div class="anchor-meta">
@@ -2004,7 +2052,8 @@ footer.site-footer {
         <!-- Visual Attention Anchor: Logo + Portrait -->
         <div class="visual-anchor-strip">
           <div class="anchor-portrait-frame">
-            <div class="anchor-plate" role="img" aria-label="Portrait not displayed for Jack Ma (Alibaba Founder). Record: name, provider and verdict only.">JM(</div>
+            <!-- Gap recorded 2026-12-29: no free-licensed Wikimedia Commons lead portrait found for CEO Eddie Wu; keeping typographic plate. -->
+            <div class="anchor-plate" role="img" aria-label="No free-licensed portrait available for Alibaba AI Group CEO Eddie Wu. Typographic plate retained.">ALI</div>
           </div>
           <div class="anchor-meta">
             <div class="anchor-logo-frame">
@@ -3215,6 +3264,24 @@ curl -s https://arif-fazil.com/world/ai/shadow/receipts.json | jq .receipts[0]
         — Ratified under F13 Sovereign Law · arifOS Federation · 2026-10-21
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Visible Portrait Attribution & License Credits (CC BY / CC BY-SA compliance) -->
+<section id="portrait-credits" style="border-top:1px solid #30343B;padding:2rem 0 2.5rem;background:#0A0B0D;">
+  <div class="site-frame">
+    <h2 style="font-family:var(--mono,monospace);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;color:#FFD600;margin-bottom:0.75rem;">Portrait Attribution &amp; Licenses (FI-008 Override · 2026-12-29)</h2>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:0.4rem;font-family:var(--mono,monospace);font-size:0.72rem;line-height:1.6;color:#B8B6AE;">
+      <li>#1 <strong style="color:#E8E6DF;">Sam Altman</strong> — Office of the Prime Minister of Japan · <a href="https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY 4.0</a></li>
+      <li>#2 <strong style="color:#E8E6DF;">Dario Amodei</strong> — TechCrunch · <a href="https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY 2.0</a></li>
+      <li>#3 <strong style="color:#E8E6DF;">Demis Hassabis</strong> — John Sears · <a href="https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY-SA 4.0</a></li>
+      <li>#4 <strong style="color:#E8E6DF;">Elon Musk</strong> — Gage Skidmore · <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY-SA 4.0</a></li>
+      <li>#5 <strong style="color:#E8E6DF;">Mark Zuckerberg</strong> — The White House · <a href="https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · Public domain</li>
+      <li>#6 <strong style="color:#E8E6DF;">Satya Nadella</strong> — Brian Smale &amp; Microsoft · <a href="https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY-SA 4.0</a></li>
+      <li>#7 <strong style="color:#E8E6DF;">Arthur Mensch</strong> — Jan2342342423 · <a href="https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC0 1.0</a></li>
+      <li>#8 <strong style="color:#E8E6DF;">Aidan Gomez</strong> — Gabriel Hutchinson · <a href="https://commons.wikimedia.org/wiki/File:Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg" target="_blank" rel="noopener" style="color:#E8E6DF;text-decoration:underline;">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#FFD600;text-decoration:underline;">CC BY-SA 4.0</a></li>
+    </ul>
+    <p style="margin-top:0.75rem;font-family:var(--mono,monospace);font-size:0.7rem;color:#9AA0A8;">#9 DeepSeek Leadership retains its institutional emblem and #10 Alibaba AI Group retains a typographic plate (group cards). Unmodified display; original license terms apply.</p>
   </div>
 </section>
 

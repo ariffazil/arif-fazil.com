@@ -117,11 +117,13 @@
   background: transparent;
   color: var(--bone, #E8E6DF);
   border: 1px solid var(--structure, #30343B);
-  border-radius: 2px;
-  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius, 2px);
+  padding: 0.35rem 0.75rem;
   font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
   font-size: 0.75rem;
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   cursor: pointer;
 }
 .house-drawer {
@@ -135,9 +137,12 @@
 .house-drawer[hidden] { display: none !important; }
 .house-drawer.open { display: flex; }
 .house-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--bone, #E8E6DF);
   text-decoration: none;
-  padding: 0.6rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid rgba(48, 52, 59, 0.5);
   font-size: 0.8125rem;
 }

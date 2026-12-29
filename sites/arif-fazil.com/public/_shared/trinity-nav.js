@@ -1,5 +1,5 @@
 // Trinity Navigation Loader — injects shared federation nav into all arifOS sites
-// Served from /_shared/trinity-nav.js — auto-included by every static site
+// Served from /_shared/trinity-nav.js — ORTHOGONAL ZEN tokens (no purple, AA/AAA contrast)
 // DITEMPA BUKAN DIBERI — Forged, Not Given
 //
 // 2026-07-26 (P1-HOME/S4): federation strip + market strip demoted behind a
@@ -37,8 +37,6 @@
   nav.setAttribute('aria-label', 'Federation Navigation');
   nav.innerHTML = html;
 
-  // Machine-state disclosure: federation + market links live behind one calm
-  // summary line. Collapsed by default; all content reachable when opened.
   var details = document.createElement('details');
   details.className = 'trinity-machine';
   var summary = document.createElement('summary');
@@ -65,50 +63,53 @@
 
   var style = document.createElement('style');
   style.textContent =
-    '.trinity-machine{background:#0a0a0a;border-bottom:2px solid #1a1a1a;' +
-    'font-family:"JetBrains Mono","SF Mono",monospace}' +
-    '.trinity-machine>summary{cursor:pointer;list-style:none;padding:0.3rem 1rem;' +
-    'color:#555;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;' +
+    '.trinity-machine{background:var(--carbon,#0A0B0D);border-bottom:1px solid var(--structure,#30343B);' +
+    'font-family:var(--mono,"IBM Plex Mono",ui-monospace,monospace)}' +
+    '.trinity-machine>summary{cursor:pointer;list-style:none;padding:0.4rem 1rem;' +
+    'color:var(--muted,#9AA0A8);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;' +
     'user-select:none}' +
     '.trinity-machine>summary::-webkit-details-marker{display:none}' +
-    '.trinity-machine>summary::before{content:"\\25B8\\0020";color:#333}' +
+    '.trinity-machine>summary::before{content:"\\25B8\\0020";color:var(--muted,#9AA0A8)}' +
     '.trinity-machine[open]>summary::before{content:"\\25BE\\0020"}' +
-    '.trinity-machine>summary:hover{color:#999}' +
+    '.trinity-machine>summary:hover{color:var(--bone,#E8E6DF)}' +
+    '.trinity-machine>summary:focus-visible,.trinity-nav a:focus-visible,.trinity-markets a:focus-visible{' +
+    'outline:2px solid var(--humanity,#FFD600);outline-offset:2px}' +
     '.trinity-nav{display:flex;gap:0;justify-content:center;align-items:center;' +
-    'padding:0.5rem 1rem;background:#0a0a0a;border-bottom:2px solid #1a1a1a;' +
-    'font-family:"JetBrains Mono","SF Mono",monospace;font-size:0.75rem;' +
+    'padding:0.5rem 1rem;background:var(--carbon,#0A0B0D);border-bottom:1px solid var(--structure,#30343B);' +
+    'font-family:var(--mono,"IBM Plex Mono",ui-monospace,monospace);font-size:0.75rem;' +
     'letter-spacing:0.05em;flex-wrap:wrap}' +
-    '.trinity-nav a{color:#888;text-decoration:none;padding:0.25rem 0.6rem;' +
-    'border-radius:3px;transition:all 0.15s ease}' +
-    '.trinity-nav a:hover{color:#fff;background:rgba(255,255,255,0.05)}' +
-    '.trinity-nav a.soul{color:#FF3333}' +
-    '.trinity-nav a.soul:hover{background:rgba(255,51,51,0.1)}' +
+    '.trinity-nav a{color:var(--bone-dim,#B8B6AE);text-decoration:none;padding:0.25rem 0.6rem;' +
+    'border-radius:var(--radius,2px);transition:color 0.15s ease,background-color 0.15s ease}' +
+    '.trinity-nav a:hover{color:var(--bone,#E8E6DF);background:rgba(232,230,223,0.06)}' +
+    '.trinity-nav a.soul{color:var(--sovereign,#E63946)}' +
+    '.trinity-nav a.soul:hover{background:rgba(230,57,70,0.12)}' +
     '.trinity-nav a.mind{color:#00D4AA}' +
-    '.trinity-nav a.mind:hover{background:rgba(0,212,170,0.1)}' +
+    '.trinity-nav a.mind:hover{background:rgba(0,212,170,0.12)}' +
     '.trinity-nav a.body{color:#D4A853}' +
-    '.trinity-nav a.body:hover{background:rgba(212,168,83,0.1)}' +
+    '.trinity-nav a.body:hover{background:rgba(212,168,83,0.12)}' +
     '.trinity-nav a.geox{color:#C4791A}' +
-    '.trinity-nav a.geox:hover{background:rgba(196,121,26,0.1)}' +
+    '.trinity-nav a.geox:hover{background:rgba(196,121,26,0.12)}' +
     '.trinity-nav a.wealth{color:#2EA96A}' +
-    '.trinity-nav a.wealth:hover{background:rgba(46,169,106,0.1)}' +
+    '.trinity-nav a.wealth:hover{background:rgba(46,169,106,0.12)}' +
     '.trinity-nav a.well{color:#38BEC9}' +
-    '.trinity-nav a.well:hover{background:rgba(56,190,201,0.1)}' +
-    '.trinity-nav a.forge{color:#E3B341}' +
-    '.trinity-nav a.forge:hover{background:rgba(227,179,65,0.1)}' +
-    '.trinity-nav a.gate{color:#7C6FD4}' +
-    '.trinity-nav a.gate:hover{background:rgba(124,111,212,0.1)}' +
-    '.trinity-nav a.hermes{color:#E879F9}' +
-    '.trinity-nav a.hermes:hover{background:rgba(232,121,249,0.12)}' +
-    '.trinity-nav .sep{color:#333;margin:0 0.1rem;user-select:none}' +
-    '.trinity-nav .motto{color:#444;font-size:0.6rem;margin-left:auto;font-style:italic;padding-left:0.5rem}' +
+    '.trinity-nav a.well:hover{background:rgba(56,190,201,0.12)}' +
+    '.trinity-nav a.forge{color:var(--humanity,#FFD600)}' +
+    '.trinity-nav a.forge:hover{background:rgba(255,214,0,0.12)}' +
+    '.trinity-nav a.gate{color:#58A6FF}' +
+    '.trinity-nav a.gate:hover{background:rgba(88,166,255,0.14)}' +
+    '.trinity-nav a.hermes{color:#D4A853}' +
+    '.trinity-nav a.hermes:hover{background:rgba(212,168,83,0.12)}' +
+    '.trinity-nav .sep{color:var(--structure,#30343B);margin:0 0.1rem;user-select:none}' +
+    '.trinity-nav .motto{color:var(--muted,#9AA0A8);font-size:0.625rem;margin-left:auto;font-style:italic;padding-left:0.5rem}' +
     '.trinity-markets{display:flex;gap:0;justify-content:center;align-items:center;' +
-    'padding:0.3rem 1rem;background:#060606;border-bottom:1px solid #121212;' +
-    'font-family:"JetBrains Mono","SF Mono",monospace;font-size:0.6rem;' +
+    'padding:0.35rem 1rem;background:var(--carbon-2,#11141A);border-bottom:1px solid var(--structure,#30343B);' +
+    'font-family:var(--mono,"IBM Plex Mono",ui-monospace,monospace);font-size:0.65rem;' +
     'letter-spacing:0.08em;flex-wrap:wrap}' +
-    '.trinity-markets a{color:#555;text-decoration:none;padding:0.15rem 0.5rem;' +
-    'border-radius:2px;transition:all 0.15s ease}' +
-    '.trinity-markets a:hover{color:#ccc;background:rgba(255,255,255,0.03)}' +
-    '.trinity-markets .m-label{color:#333;margin-right:0.3rem;text-transform:uppercase}';
+    '.trinity-markets a{color:var(--bone-dim,#B8B6AE);text-decoration:none;padding:0.15rem 0.5rem;' +
+    'border-radius:var(--radius,2px);transition:color 0.15s ease,background-color 0.15s ease}' +
+    '.trinity-markets a:hover{color:var(--bone,#E8E6DF);background:rgba(232,230,223,0.06)}' +
+    '.trinity-markets .m-label{color:var(--muted,#9AA0A8);margin-right:0.35rem;text-transform:uppercase}' +
+    '@media (prefers-reduced-motion:reduce){.trinity-nav a,.trinity-markets a{transition:none!important}}';
   document.head.appendChild(style);
 
   // Market sub-nav — injects on arif-fazil.com and wealth.arif-fazil.com
@@ -125,7 +126,7 @@
     for (var j = 0; j < markets.length; j++) {
       var m = markets[j];
       var mhref = m.host === 'wealth' ? 'https://wealth.arif-fazil.com' + m.href : 'https://arif-fazil.com' + m.href;
-      if (j > 0) mhtml += '<span class="sep" style="color:#222">|</span>';
+      if (j > 0) mhtml += '<span class="sep" style="color:var(--structure,#30343B)">|</span>';
       mhtml += '<a href="' + mhref + '">' + m.label + '</a>';
     }
     var mnav = document.createElement('nav');
@@ -136,7 +137,6 @@
     if (document.body) {
       var tn = document.querySelector('.trinity-nav');
       if (tn && tn.parentNode) {
-        // tn lives inside the .trinity-machine disclosure — keep markets with it.
         if (tn.nextSibling) {
           tn.parentNode.insertBefore(mnav, tn.nextSibling);
         } else {

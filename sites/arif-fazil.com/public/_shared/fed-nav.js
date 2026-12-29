@@ -41,7 +41,7 @@
       <span class="pulse-dot" aria-hidden="true"></span>
       <span id="fedNavClock">--:--:-- MYT</span>
     </div>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="house-nav">Menu</button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="house-nav" aria-label="Open menu">Menu</button>
   </div>
 </header>
 <nav class="fed-subnav" aria-label="Secondary">
@@ -81,16 +81,31 @@
   var btn = document.querySelector('.nav-toggle');
   var drawer = document.getElementById('house-nav');
   if (btn && drawer) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
+    function setDrawer(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (open) {
-        drawer.setAttribute('hidden', '');
-        drawer.classList.remove('open');
-      } else {
         drawer.removeAttribute('hidden');
         drawer.classList.add('open');
+      } else {
+        drawer.setAttribute('hidden', '');
+        drawer.classList.remove('open');
       }
+    }
+    btn.addEventListener('click', function () {
+      setDrawer(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        setDrawer(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      var header = btn.closest('.fed-navbar');
+      if (drawer.contains(e.target) || (header && header.contains(e.target))) return;
+      setDrawer(false);
     });
   }
 

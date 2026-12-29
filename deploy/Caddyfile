@@ -46,7 +46,11 @@
 	}
 }
 (shared_assets) {
+	@shared_mutable path /_shared/*.css /_shared/*.js /_shared/*.html /_shared/*.json
 	handle /_shared/* {
+		header @shared_mutable Cache-Control "public, max-age=60, must-revalidate"
+		header @shared_mutable CDN-Cache-Control "public, max-age=60, must-revalidate"
+		header @shared_mutable Cloudflare-CDN-Cache-Control "public, max-age=60, must-revalidate"
 		uri strip_prefix /_shared
 		root * /var/www/html/_shared
 		file_server
@@ -1843,11 +1847,7 @@ mcp.arif-fazil.com {
 forge.arif-fazil.com {
 	import tls_origin
 	# Serve shared design-system + webmcp assets from federation _shared
-	handle /_shared/* {
-		uri strip_prefix /_shared
-		root * /var/www/html/_shared
-		file_server
-	}
+	import shared_assets
 	# /webhook/* removed 2026-06-17 — was pointing at :8443 (no backend).
 	# For deploy webhooks use deploy.arif-fazil.com (port 18000, /deploy).
 

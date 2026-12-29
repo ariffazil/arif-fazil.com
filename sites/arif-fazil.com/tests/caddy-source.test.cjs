@@ -74,3 +74,21 @@ test("main-site fallback retains a real 404", () => {
   const site = block("arif-fazil.com {", "arifos.arif-fazil.com {");
   assert.match(site, /respond "404 — Not Found" 404/);
 });
+
+test("shared_assets enforces 60s revalidation for mutable CSS/JS/HTML/JSON and deduplicates forge", () => {
+  const snippet = block("(shared_assets) {", "(cors_public) {");
+  assert.match(
+    snippet,
+    /@shared_mutable path \/_shared\/\*\.css \/_shared\/\*\.js \/_shared\/\*\.html \/_shared\/\*\.json/
+  );
+  for (const header of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) {
+    assert.match(
+      snippet,
+      new RegExp(`header @shared_mutable ${header} "public, max-age=60, must-revalidate"`)
+    );
+  }
+  const sharedHandlers = [...source.matchAll(/handle \/_shared\/\*/g)];
+  assert.equal(sharedHandlers.length, 1, "expected exactly one handle /_shared/* block");
+  const forgeBlock = block("forge.arif-fazil.com {", "a-forge.arif-fazil.com {");
+  assert.match(forgeBlock, /import shared_assets/);
+});

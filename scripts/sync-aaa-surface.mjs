@@ -75,6 +75,10 @@ const ORGANS = [
   { id: 'arifflow', port: '7073', role: 'Metabolism plane — receipt authority, FQ quotient', surface: 'internal' },
   { id: 'fed', port: '8080', role: 'Federation router — provider cascade, budgets', surface: 'internal' },
   { id: 'chron', port: '—', role: 'Temporal ledger — events, predictions, calibration', surface: 'internal' },
+  { id: 'signal', port: '18084', role: 'Signal membrane — priority-classified alert broadcast', surface: 'internal' },
+  { id: 'frame', port: '18085', role: 'Federation measurement — drift and witness plane', surface: 'internal' },
+  { id: 'hermes', port: '18087', role: 'Multimodal Telegram bridge — sovereign relay surface', surface: 'internal' },
+  { id: 'kabarkan', port: '18902', role: 'Telemetry plane — observability health and receipts', surface: 'internal' },
 ];
 
 function toolCount(publicState, id, key) {
@@ -290,7 +294,8 @@ function checkRefs() {
     // live, tool counts match live, posture class is present.
     const current = fs.existsSync(LLMSTXT) ? fs.readFileSync(LLMSTXT, 'utf8') : '';
     const liveOrgans = ((state.federation && state.federation.organs) || []).length || ORGANS.length;
-    const docOrgans = (current.match(/^\| (arifos|a-forge|geox|wealth|well|aaa|arifflow|fed|chron) \|/gm) || []).length;
+    const organPattern = ORGANS.map((o) => o.id).join('|');
+    const docOrgans = (current.match(new RegExp(`^\\| (${organPattern}) \\|`, 'gm')) || []).length;
     const STALE = [
       [/React \d+/i, 'a React SPA claim (the shipped cockpit is server-rendered)'],
       [/\b7-organ\b/i, '"7-organ" federation claim'],

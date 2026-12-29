@@ -159,7 +159,49 @@ def materialize(
     if not materialized_source.is_dir():
         raise ValueError(f"materialized source missing after archive extraction: {materialized_source}")
 
-    return verify_materialized_tree(repo_root, commit_sha, source_rel, materialized_source)
+    # Materialize sibling repo-level canon/ and surfaces.json from the exact same commit
+    # so prebuild scripts (zen-template/check.mjs, generate-discovery.cjs) read committed SOT
+    # inside isolated builds without touching the host checkout.
+    sibling_hashes: dict[str, str] = {}
+    if source_rel == "sites/arif-fazil.com":
+        sibling_paths = []
+        for sib in ("canon", "surfaces.json"):
+            chk = _git(repo_root, "cat-file", "-e", f"{commit_sha}:{sib}", check=False)
+            if chk.returncode == 0:
+                sibling_paths.append(sib)
+        if sibling_paths:
+            sib_arch = subprocess.run(
+                ["git", "-C", str(repo_root), "archive", "--format=tar", commit_sha, "--", *sibling_paths],
+                capture_output=True,
+                check=False,
+            )
+            if sib_arch.returncode != 0:
+                raise ValueError(
+                    f"git archive failed for sibling inputs {sibling_paths} @ {commit_sha}: "
+                    f"{sib_arch.stderr.decode(errors='replace')}"
+                )
+            with tarfile.open(fileobj=io.BytesIO(sib_arch.stdout), mode="r:") as tf:
+                for member in tf.getmembers():
+                    clean_name = member.name.rstrip("/")
+                    if ".." in Path(clean_name).parts:
+                        raise ValueError(f"illegal path traversal in sibling archive member: {member.name}")
+                    if member.issym() or member.islnk():
+                        if os.path.isabs(member.linkname):
+                            raise ValueError(f"absolute symlink inside sibling archive disallowed: {member.name}")
+                tf.extractall(dest_dir, filter="data" if sys.version_info >= (3, 12) else None)
+            for sib in sibling_paths:
+                sp = dest_dir / sib
+                if sp.is_file():
+                    sibling_hashes[sib] = _sha256_file(sp)
+                elif sp.is_dir():
+                    for f in sorted(sp.rglob("*")):
+                        if f.is_file():
+                            sibling_hashes[f.relative_to(dest_dir).as_posix()] = _sha256_file(f)
+
+    result = verify_materialized_tree(repo_root, commit_sha, source_rel, materialized_source)
+    if sibling_hashes:
+        result["sibling_hashes"] = sibling_hashes
+    return result
 
 
 def verify_materialized_tree(

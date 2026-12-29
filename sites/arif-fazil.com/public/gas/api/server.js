@@ -11,11 +11,12 @@ const path = require('path');
 const url = require('url');
 
 const PORT = 3458;
-const PYTHON = '/root/venv/bin/python3';
+const PYTHON = process.env.PYTHON_PATH || '/root/WEALTH/.venv/bin/python3';
 const SCRIPT = path.join(__dirname, 'fetch_gas.py');
 const CACHE_TTL = 300_000;
 
 const cache = new Map();
+const inflight = new Map();
 
 function getCache(key) {
   const entry = cache.get(key);
@@ -33,11 +34,24 @@ function setCache(key, data) {
 }
 
 function runPython(command, args = []) {
-  return new Promise((resolve, reject) => {
+  const key = `${command}:${args.join(',')}`;
+  if (inflight.has(key)) {
+    return inflight.get(key);
+  }
+  const promise = new Promise((resolve, reject) => {
     execFile(PYTHON, [SCRIPT, command, ...args], {
       timeout: 30_000, maxBuffer: 10 * 1024 * 1024,
-      env: { ...process.env, PYTHONUNBUFFERED: '1' },
+      env: {
+        ...process.env,
+        PYTHONUNBUFFERED: '1',
+        OMP_NUM_THREADS: '1',
+        OPENBLAS_NUM_THREADS: '1',
+        MKL_NUM_THREADS: '1',
+        VECLIB_MAXIMUM_THREADS: '1',
+        NUMEXPR_NUM_THREADS: '1',
+      },
     }, (err, stdout, stderr) => {
+      inflight.delete(key);
       if (err) {
         const msg = stderr || stdout || err.message;
         console.error(`[gas-api] Python error (${command}):`, msg.trim());
@@ -48,6 +62,8 @@ function runPython(command, args = []) {
       catch (e) { reject(new Error(`Invalid JSON: ${e.message}`)); }
     });
   });
+  inflight.set(key, promise);
+  return promise;
 }
 
 const handlers = {
@@ -65,11 +81,9 @@ const handlers = {
   },
   '/api/gas/snapshot': async () => {
     const c = getCache('snapshot'); if (c) return c;
-    const [ticker, levels, macro] = await Promise.all([
-      runPython('ticker').catch(() => null),
-      runPython('levels').catch(() => null),
-      runPython('macro').catch(() => null),
-    ]);
+    const ticker = await runPython('ticker').catch(() => null);
+    const levels = await runPython('levels').catch(() => null);
+    const macro = await runPython('macro').catch(() => null);
     if (!ticker || ticker.error) throw new Error('snapshot: ticker unavailable');
     const observed_at = new Date().toISOString();
     const unsigned = {

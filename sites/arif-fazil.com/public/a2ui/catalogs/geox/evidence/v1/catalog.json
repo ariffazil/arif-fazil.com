@@ -1,0 +1,300 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "$id": "https://arif-fazil.com/a2ui/catalogs/geox/evidence/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "catalogId": "https://arif-fazil.com/a2ui/catalogs/geox/evidence/v1/catalog.json",
+  "title": "GEOX Evidence Surfaces",
+  "description": "Read-only earth-evidence components for the arifOS federation A2UI renderer. Evidence-class discipline is baked into the schema: every tag is one of OBS/DER/INT/SPEC, confidence is capped at 0.90 (F7 HUMILITY), and coverage-class honesty (unit_polygon / map_polygon / none) is a first-class field so a zero count is never rendered as 'no bedrock'. This catalog declares NO mutation affordances and no URL-opening capability. UI-layer checks are UX hardening only; the arifOS kernel remains the sole integrity authority.",
+  "instructions": "Design rules for agents generating surfaces with this catalog: (1) Always pair quantitative claims with an EpistemicTagBadge carrying the evidence class; an untagged number must not render. (2) HumilityMarginBar is mandatory whenever confidence is shown; never display confidence without its margin. (3) CoverageClassBanner is mandatory on any map-, basin- or unit-backed card; render 'none' coverage honestly as NO COVERAGE - never as zero or empty. (4) SourceFreshnessBadge is mandatory on any data-backed card; STALE and UNKNOWN must render with the same visual weight as LIVE. (5) Do not invent components outside this catalog plus the official basicCatalog; do not request functions beyond the rendererOnly formatters declared here. (6) This catalog never expresses state mutation: there is no button, action or function that writes to any organ.\n\nSurfaces MUST root in a basic-catalog Card/Column; domain components MUST be addressed via @catalogId.\nRequires the basic catalog: https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json (register both; do not copy its components).",
+  "components": {
+    "EpistemicTagBadge": {
+      "type": "object",
+      "description": "Evidence-class badge. Every quantitative claim on a GEOX surface must carry one.",
+      "properties": {
+        "component": {
+          "const": "EpistemicTagBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "description": "UAX #31 identifier (no hyphens) for the JSON component id."
+        },
+        "tag": {
+          "type": "string",
+          "enum": [
+            "OBS",
+            "DER",
+            "INT",
+            "SPEC"
+          ],
+          "description": "arifOS evidence class."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9,
+          "description": "F7 HUMILITY cap baked into schema: values above 0.90 are structurally invalid."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Instrument or probe that produced the claim (one instrument per truth)."
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "tag"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    },
+    "HumilityMarginBar": {
+      "type": "object",
+      "description": "Visual margin-of-ignorance bar paired to any displayed confidence value.",
+      "properties": {
+        "component": {
+          "const": "HumilityMarginBar"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.9
+        },
+        "margin_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Width of the uncertainty band in percent."
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "What the margin is computed FROM (measured spread, n, or UNKNOWN)."
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "confidence",
+        "margin_pct"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    },
+    "CoverageClassBanner": {
+      "type": "object",
+      "description": "Macrostrat-style coverage honesty strip. 'none' must render as NO COVERAGE, never as zero.",
+      "properties": {
+        "component": {
+          "const": "CoverageClassBanner"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "coverage_class": {
+          "type": "string",
+          "enum": [
+            "unit_polygon",
+            "map_polygon",
+            "none",
+            "unknown"
+          ]
+        },
+        "answered_by": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "The upstream build that answered (e.g. macrostrat_units)."
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "coverage_class"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card"
+      ]
+    },
+    "SourceFreshnessBadge": {
+      "type": "object",
+      "description": "Freshness witness for data-backed cards. STALE and UNKNOWN carry equal visual weight to LIVE.",
+      "properties": {
+        "component": {
+          "const": "SourceFreshnessBadge"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "freshness": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "RECENT",
+            "STALE",
+            "UNKNOWN"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9:.]+Z)?$",
+          "description": "ISO-8601 UTC of the underlying probe, or the freshest known timestamp."
+        },
+        "instrument": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "component",
+        "id",
+        "freshness"
+      ],
+      "additionalProperties": false,
+      "allowedParents": [
+        "Surface",
+        "Card",
+        "Row",
+        "Column"
+      ]
+    }
+  },
+  "functions": {
+    "formatConfidence": {
+      "type": "object",
+      "description": "Local renderer formatter: renders confidence with evidence class and F7 cap note. Never calls MCP.",
+      "properties": {
+        "@call": {
+          "const": "formatConfidence"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.9
+            },
+            "evidence_class": {
+              "type": "string",
+              "enum": [
+                "OBS",
+                "DER",
+                "INT",
+                "SPEC"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "evidence_class"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    },
+    "formatMa": {
+      "type": "object",
+      "description": "Local renderer formatter: millions-of-years display with model attribution string.",
+      "properties": {
+        "@call": {
+          "const": "formatMa"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "model": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    },
+    "formatDepth": {
+      "type": "object",
+      "description": "Local renderer formatter: depth display with datum label (TVD/MD/TVDSS).",
+      "properties": {
+        "@call": {
+          "const": "formatDepth"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "datum": {
+              "type": "string",
+              "enum": [
+                "TVD",
+                "MD",
+                "TVDSS"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "m",
+                "ft"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "datum"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "@call"
+      ],
+      "returnType": "string",
+      "allowedCallers": "rendererOnly"
+    }
+  }
+}

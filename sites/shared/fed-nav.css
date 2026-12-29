@@ -1,0 +1,169 @@
+/* fed-nav.css — ORTHOGONAL ZEN unified federation header (FI-008 Release B)
+   Ratified tokens: Carbon #0A0B0D · Bone #E8E6DF · Structure #30343B · Muted #9AA0A8
+   Accents: Sovereign #E63946 · Intelligence #326BFF · Humanity #FFD600 */
+.fed-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0 1.25rem;
+  background: var(--carbon, #0A0B0D);
+  border-bottom: 1px solid var(--structure, #30343B);
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  box-sizing: border-box;
+}
+.fed-navbar .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--bone, #E8E6DF);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.fed-navbar .nav-brand .psi-badge {
+  color: var(--sovereign, #E63946);
+  font-weight: 700;
+}
+.fed-navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  flex-wrap: nowrap;
+  margin-left: auto;
+}
+.fed-navbar .nav-links a {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bone-dim, #B8B6AE);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.5rem 0;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+.fed-navbar .nav-links a:hover {
+  color: var(--bone, #E8E6DF);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fed-navbar .nav-links a.active,
+.fed-navbar .nav-links a[aria-current="page"] {
+  color: var(--humanity, #FFD600);
+}
+.fed-navbar .nav-links a:focus-visible,
+.fed-navbar .nav-brand:focus-visible,
+.fed-navbar .nav-toggle:focus-visible,
+.fed-subnav a:focus-visible {
+  outline: 2px solid var(--humanity, #FFD600);
+  outline-offset: 2px;
+}
+.fed-navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.fed-navbar .live-clock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--muted, #9AA0A8);
+  white-space: nowrap;
+}
+.fed-navbar .live-clock-badge .pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sovereign, #E63946);
+  display: inline-block;
+}
+.fed-subnav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 1.25rem;
+  background: var(--carbon, #0A0B0D);
+  border-bottom: 1px solid var(--structure, #30343B);
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  box-sizing: border-box;
+}
+.fed-subnav a {
+  color: var(--muted, #9AA0A8);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.2rem 0;
+}
+.fed-subnav a:hover,
+.fed-subnav a[aria-current="page"] {
+  color: var(--bone, #E8E6DF);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fed-navbar .nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--bone, #E8E6DF);
+  border: 1px solid var(--structure, #30343B);
+  border-radius: var(--radius, 2px);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 0.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  cursor: pointer;
+}
+.house-drawer {
+  display: none;
+  flex-direction: column;
+  background: var(--carbon-2, #11141A);
+  border-bottom: 1px solid var(--structure, #30343B);
+  padding: 0.5rem 1.25rem 0.85rem;
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+}
+.house-drawer[hidden] { display: none !important; }
+.house-drawer.open { display: flex; }
+.house-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bone, #E8E6DF);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(48, 52, 59, 0.5);
+  font-size: 0.8125rem;
+}
+.house-drawer a.sec {
+  color: var(--muted, #9AA0A8);
+  font-size: 0.75rem;
+}
+@media (max-width: 760px) {
+  .fed-navbar .nav-links,
+  .fed-navbar .live-clock-badge,
+  .fed-subnav {
+    display: none;
+  }
+  .fed-navbar .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fed-navbar *, .fed-subnav *, .house-drawer * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

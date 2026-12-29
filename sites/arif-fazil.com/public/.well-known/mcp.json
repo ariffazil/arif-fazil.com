@@ -1,34 +1,43 @@
 {
-  "$schema": "https://modelcontextprotocol.io/schemas/mcp-manifest.json",
-  "name": "arif-fazil.com MCP",
-  "description": "Canonical MCP gateway for the arifOS federation. All tool execution routes through mcp.arif-fazil.com/mcp.",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.arif-fazil/arifos-mcp",
+  "version": "2026.12.27",
+  "title": "arifOS Canonical Governance MCP Gateway",
+  "description": "Canonical MCP gateway for the arifOS federation. Public callers remain OBSERVE_ONLY; tool definitions are retrieved dynamically from the live server via tools/list.",
+  "websiteUrl": "https://arif-fazil.com/arifos/",
   "homepage": "https://arif-fazil.com",
   "author": {
-    "name": "Arif Fazil",
+    "name": "Muhammad Arif bin Fazil",
     "url": "https://arif-fazil.com"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.arif-fazil.com/mcp"
+    }
+  ],
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://mcp.arif-fazil.com/mcp"
   },
   "capabilities": {
     "tools": true,
-    "resources": false,
-    "prompts": false
+    "resources": true,
+    "prompts": true
   },
-  "tools_summary": {
-    "total": 17,
-    "note": "Full tool surface at arifos.arif-fazil.com/api/status"
-  },
+  "tools_discovery": "https://mcp.arif-fazil.com/tools.json",
+  "server_card": "https://mcp.arif-fazil.com/.well-known/mcp/server.json",
+  "public_membrane": "https://arif-fazil.com/.well-known/public-capabilities.json",
   "canonical_endpoint": "https://mcp.arif-fazil.com/mcp",
   "discovery_chain": [
-    "https://arif-fazil.com/.well-known/mcp/server.json → 301 → https://arifos.arif-fazil.com/.well-known/mcp/server.json → 200 (canonical at mcp.arif-fazil.com)",
-    "Per MCP 2025-11-25 §.well-known/mcp/server.json is the spec canonical discovery path."
+    "https://arif-fazil.com/.well-known/mcp/server.json -> 301 -> https://mcp.arif-fazil.com/.well-known/mcp/server.json -> 200",
+    "SEP-2127 server card at /.well-known/mcp.json; canonical server card at /.well-known/mcp/server.json."
   ],
   "protocol_version": "2025-11-25",
-  "prior_current_implementation_note": "Full tool surface at arifos.arif-fazil.com/api/status",
-  "phase_metadata": {
-    "last_phase": "Lebih Bijaksana / Lebih Arif / Penuh Clarity · Phase 3",
-    "phase_3_note": "Discovery chain + canonical_endpoint added (PROPOSAL fff3af2 Option A applied)."
-  }
+  "supported_protocols": [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26"
+  ],
+  "note": "Per SEP-2127, static cards do not cache fixed tool counts; query MCP tools/list or https://mcp.arif-fazil.com/tools.json for current runtime tools."
 }

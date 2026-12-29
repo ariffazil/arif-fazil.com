@@ -106,6 +106,9 @@ function buildTestUrl(surfacePath) {
 }
 
 function expectedFamily(surface) {
+  if (typeof surface.code === "number" && surface.code >= 100 && surface.code < 600) {
+    return [Math.floor(surface.code / 100)];
+  }
   switch (surface.status) {
     case "live": return [2];
     case "redirect": return [3];
@@ -154,8 +157,8 @@ async function main() {
   const results = [];
   const dtiResults = [];
   for (const s of surfaces) {
-    if (s.type === "dynamic_page") {
-      console.log(`  SKIP (dynamic): ${s.path} — needs real params`);
+    if (s.type === "dynamic_page" || s.type === "pattern" || s.type === "redirect_pattern" || s.clickable === false || /[:<>{}]/.test(String(s.path || ""))) {
+      console.log(`  SKIP (pattern/dynamic): ${s.path} — non-clickable template`);
       continue;
     }
     const url = buildTestUrl(s.path);

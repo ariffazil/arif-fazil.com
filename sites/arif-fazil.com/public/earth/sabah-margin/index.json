@@ -1,0 +1,156 @@
+{
+  "schema": "geox.evidence.v2",
+  "investigation_id": "nw-sabah-margin-public-benchmark",
+  "title": "Northwest Sabah Margin — Deepwater Fold-and-Thrust Belt (Public Data Benchmark)",
+  "surface": "https://arif-fazil.com/earth/sabah-margin/",
+  "epistemic_role": "human_reading_layer",
+  "compute_organ": "https://geox.arif-fazil.com/mcp",
+  "governance_organ": "https://mcp.arif-fazil.com/mcp",
+  "provenance": {
+    "source_uri": "https://arif-fazil.com/earth/sabah-margin/index.json",
+    "citation_doi": [
+      "10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa"
+    ],
+    "license_spdx": "CC-BY-4.0 (synthesis & UW-Macrostrat/PBDB); Public-Domain (GEBCO_2026, USGS); GPLv2 (GPlates ZAHIROVIC2022)",
+    "freshness_class": "STATIC",
+    "observed_at_utc": "2026-12-12T19:30:00Z",
+    "defaults_applied": []
+  },
+  "spatial_temporal": {
+    "crs": "OGC:CRS84",
+    "bbox": [113.5, 4.5, 117.5, 8.5],
+    "vertical_datum": "MSL_GEBCO2026",
+    "ics_version": "2024-12 / 2026-06",
+    "ics_interval_iri": "http://resource.geosciml.org/classifier/ics/ischart/Miocene",
+    "age_range_ma": [40.0, 0.0],
+    "age_uncertainty_ma": 1.0
+  },
+  "structural_domains": {
+    "sw_domain": {
+      "strike": "NE-SW",
+      "propagation": "in-sequence seaward",
+      "detachment_depth_km": [6.0, 9.0],
+      "detachment_dip": "landward-dipping",
+      "taper_angle_deg": [3.0, 5.4],
+      "stress_field": "NW-SE present-day",
+      "activity": "continuing to present day"
+    },
+    "ne_domain": {
+      "strike": "NNE-SSW",
+      "propagation": "out-of-sequence",
+      "detachment_depth_km": [5.5, 7.5],
+      "detachment_dip": "flat-to-seaward-dipping",
+      "fold_wavelength_km": [4.0, 10.0],
+      "stress_field": "rotated N-S",
+      "activity": "peaked Late Miocene (9-7.3 Ma), terminated 7.3-3 Ma"
+    }
+  },
+  "observations": [
+    {
+      "obs_id": "OBS-SAB-01",
+      "epistemic_class": "OBS",
+      "value": "8-13",
+      "unit": "km",
+      "uncertainty_sigma": 2.5,
+      "measurement_type": "published_seismic_restoration_shortening (Hesse et al. 2009/2010; King et al. 2009b/2010)"
+    },
+    {
+      "obs_id": "OBS-SAB-02",
+      "epistemic_class": "OBS",
+      "value": 4.0,
+      "unit": "mm/yr",
+      "uncertainty_sigma": 1.0,
+      "measurement_type": "GPS_convergence_rate"
+    },
+    {
+      "obs_id": "OBS-SAB-03",
+      "epistemic_class": "OBS",
+      "value": "TID 10-17",
+      "unit": "class",
+      "uncertainty_sigma": 0,
+      "measurement_type": "GEBCO_2026 direct echo-sounder / lidar soundings (retained as OBS)"
+    },
+    {
+      "obs_id": "OBS-SAB-04",
+      "epistemic_class": "ESTIMATE",
+      "value": "TID 40",
+      "unit": "class",
+      "uncertainty_sigma": 15.0,
+      "measurement_type": "GEBCO_2026 satellite-gravity predicted cells (auto-downgraded from OBS to ESTIMATE)"
+    }
+  ],
+  "unmeasured": [
+    "3D_seismic_cube_proprietary",
+    "direct_pore_pressure",
+    "well_biostrat_proprietary",
+    "fault_SGR"
+  ],
+  "conflicts": [
+    {
+      "conflict_id": "CONF-SAB-01",
+      "topic": "Tectonic Driver",
+      "summary": "Pure gravity-driven deltaic collapse vs. hybrid gravity + basement-driven convergence (shortening imbalance >14.7 km vs 0.9 km in published regional transect)."
+    },
+    {
+      "conflict_id": "CONF-SAB-02",
+      "topic": "Trap Integrity",
+      "summary": "Constructive Miocene-Pliocene turbidite fold traps vs. destructive crestal normal faulting, seafloor slump scarps, and mud-volcano canopy seal breach."
+    }
+  ],
+  "hypotheses": [
+    { "id": "H1", "label": "Pure Gravity-Driven Deltaic Collapse (shelf extension == toe shortening)" },
+    { "id": "H2", "label": "Ongoing Oceanic Subduction beneath Sabah Trough" },
+    { "id": "H3", "label": "Mobile Shale Diapirism Required for All Inboard Folds" },
+    { "id": "H4", "label": "Recent Crestal Extension & Mud Volcanism Preserve Oil-Filled Traps" }
+  ],
+  "preferred_hypothesis": null,
+  "kill_matrix": [
+    {
+      "kill_id": "K-SAB-01",
+      "hypothesis_id": "H1",
+      "public_inputs": ["Published restoration budgets (Hesse et al. 2009/2010; King et al. 2009b/2010)", "GEBCO_2026 ridge strike vs. shelf break"],
+      "falsifier": "Deepwater shortening (8-13 km total; >14.7 km imbalance in published transects) systematically exceeds shelf extension AND fold strike aligns with West Sabah shoreline rather than Baram growth faults.",
+      "test_status": "FAIL",
+      "verdict_note": "Falsified as pure end-member; retains hybrid gravity + basement shortening."
+    },
+    {
+      "kill_id": "K-SAB-02",
+      "hypothesis_id": "H2",
+      "public_inputs": ["Franke et al. 2008; Sidek et al. 2016; Madon 2025 crustal velocity/Moho", "GPlates ZAHIROVIC2022 (40->0 Ma)", "USGS seismicity"],
+      "falsifier": "Lower plate exhibits Dangerous Grounds thinned continental crustal structure without Wadati-Benioff intermediate-depth seismicity.",
+      "test_status": "FAIL",
+      "verdict_note": "FAIL for active oceanic subduction; PLAUSIBLE for thinned continental underthrusting."
+    },
+    {
+      "kill_id": "K-SAB-03",
+      "hypothesis_id": "H3",
+      "public_inputs": ["Published 3D triangle-zone geometry (Geosphere 2020)", "GEBCO_2026 ridge asymmetry & taper angle (3-5.4 deg SW vs. flat NE)"],
+      "falsifier": "Asymmetric folds (1.8 km forelimb vs. 3.5 km backlimb) and low backlimb dips explained by internal shear and multiple detachments without mobile shale.",
+      "test_status": "INDETERMINATE",
+      "verdict_note": "INDETERMINATE from bathymetry alone (UNMEASURED: 3D_seismic_cube_proprietary)."
+    },
+    {
+      "kill_id": "K-SAB-04",
+      "hypothesis_id": "H4",
+      "public_inputs": ["GEBCO_2026 seafloor slump scarps, ridge relief, TID Grid", "Published mud-volcano canopy & NE gas-dominance distributions"],
+      "falsifier": "Folds cut by seafloor-breaching thrusts, crestal normal faults, slump scarps, and piercing mud volcanoes correlate with elevated seal breach and late-charge gas dominance in NE vs. oil/gas in SW.",
+      "test_status": "PLAUSIBLE_BREACH",
+      "verdict_note": "PLAUSIBLE breach mechanism (UNMEASURED: direct_pore_pressure, fault_SGR)."
+    },
+    {
+      "kill_id": "K-SAB-05",
+      "hypothesis_id": "BATHYMETRIC_PROVENANCE_GATE",
+      "public_inputs": ["GEBCO_2026 TID Grid across 4.5N-8.5N, 113.5E-117.5E"],
+      "falsifier": "Partition every slope-taper and fold-wavelength extraction by TID class: TID 10-17 retains OBS; TID 40 downgrades automatically to ESTIMATE.",
+      "test_status": "PASS",
+      "verdict_note": "Automated provenance downgrading active (F2 TRUTH & F3 WITNESS)."
+    }
+  ],
+  "witness_ledger": {
+    "contract": "geox.evidence.v2",
+    "authority_ceiling": "555_COMPUTE_ONLY",
+    "preferred_hypothesis_enforced": null,
+    "baked_cache_manifest": "https://arif-fazil.com/earth/data/sabah/cache_manifest.json",
+    "baked_cache_mb": 0.49
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://agentskills.io/schemas/index/v1.json",
+  "version": "1.0",
+  "site": "https://arif-fazil.com",
+  "publisher": "Muhammad Arif bin Fazil",
+  "did": "did:web:arif-fazil.com",
+  "updated_at": "2026-12-27T06:20:00Z",
+  "authority_ceiling": "READ_ONLY",
+  "note": "Public read-only discovery index mapping the six canonical missions to live verifiable endpoints. No write or execution authority is granted.",
+  "entry_points": {
+    "agent_contract": "https://arif-fazil.com/human/",
+    "llms_txt": "https://arif-fazil.com/llms.txt",
+    "webmcp": "https://arif-fazil.com/.well-known/webmcp.json",
+    "a2ui": "https://arif-fazil.com/.well-known/a2ui.json",
+    "mcp": "https://mcp.arif-fazil.com/mcp",
+    "api_catalog": "https://arif-fazil.com/.well-known/api-catalog"
+  },
+  "skills": [
+    {
+      "id": "investigate",
+      "name": "Investigate Evidence",
+      "type": "read-only",
+      "description": "Retrieve dated, sourced facts, exploration records, and verification snapshots.",
+      "url": "https://arif-fazil.com/facts",
+      "machine_url": "https://arif-fazil.com/999/verify"
+    },
+    {
+      "id": "interpret",
+      "name": "Interpret Earth & Capital",
+      "type": "read-only",
+      "description": "Access source-linked geological models (GEOX) and macro/commodity public data (WEALTH).",
+      "url": "https://arif-fazil.com/earth/",
+      "machine_url": "https://arif-fazil.com/a2ui/catalogs/geox/evidence/v1/catalog.json"
+    },
+    {
+      "id": "decide",
+      "name": "Inspect Governance Rules",
+      "type": "read-only",
+      "description": "Review constitutional floors F1-F13, hold conditions, and authority boundaries.",
+      "url": "https://arif-fazil.com/laws/",
+      "machine_url": "https://arif-fazil.com/floors.json"
+    },
+    {
+      "id": "build",
+      "name": "Explore Agent Architecture",
+      "type": "read-only",
+      "description": "Discover MCP, A2A v1.0, A2UI v1, WebMCP, and DID integration specs.",
+      "url": "https://arif-fazil.com/orchestration",
+      "machine_url": "https://arif-fazil.com/.well-known/api-catalog"
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor Live Observatory",
+      "type": "read-only",
+      "description": "Observe live governance state and aggregate metabolism without write access.",
+      "url": "https://arif-fazil.com/arifos/",
+      "machine_url": "https://arifflow.arif-fazil.com/health"
+    },
+    {
+      "id": "remember",
+      "name": "Traverse Sealed Record",
+      "type": "read-only",
+      "description": "Verify genesis anchor (/000/), proof chamber (/999/), and canonical essays (/words/).",
+      "url": "https://arif-fazil.com/999/",
+      "machine_url": "https://aaa.arif-fazil.com/api/seal-chain/head"
+    }
+  ]
+}

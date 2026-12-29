@@ -149,6 +149,21 @@ ${items}
 
 <h1>🌍 MakcikGPT — Civic Intelligence</h1>
 <p>Civic journalism in Bahasa Makcik. Malaysian sovereignty, resource governance, institutional integrity, and technology accountability.</p>
+
+<aside aria-label="Mula di sini" style="border:1px solid #30363d;border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0;">
+  <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Mula di sini</h2>
+  <p style="margin:0 0 .6rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
+  <ol style="margin:0 0 0 1.1rem;">
+    <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.1)</a> — kalau hang ajak tadi, aku mai</li>
+    <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
+    <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
+    <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>
+  </ol>
+</aside>
+<aside aria-label="Cara baca" style="border-left:3px solid #6e7681;padding:.2rem 0 .2rem 1rem;margin:1.5rem 0;font-size:.92rem;">
+  <h2 style="margin:0 0 .4rem;font-size:1rem;">Cara baca laman ni</h2>
+  <p style="margin:0;">Setiap dakwaan ditag: <strong>OBS</strong> diperhati, <strong>DER</strong> diterbitkan, <strong>INT</strong> tafsiran, <strong>HYP</strong> hipotesis. <strong>Seal 999 bukan pengesahan kehakiman</strong> — ia tanda artikel itu melalui disiplin dalaman. Artikel yang belum diseal menyatakannya sendiri, dan membawa senarai rujukan yang belum dibaca.</p>
+</aside>
 <p>Read the full series at <a href="/world/makcikgpt/">/world/makcikgpt/</a> · ${pieces.length} articles · updated ${escapeHtml(today)}</p>
 
 <!-- ZEN PULSE — answers 3 questions in 3 seconds. Required by AGENTS.md §14.3. -->

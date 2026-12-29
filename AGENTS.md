@@ -2,7 +2,8 @@
 
 > **Canonical federation:** /root/AGENTS.md
 > **Site fabric:** /root/arif-fazil.com/docs/agentic-web/README.md
-> **Skills:** `AGI-agentic-web-delivery` + `FORGE-agentic-web-builder`
+> **Deploy runbook:** /root/arif-fazil.com/DEPLOY.md
+> **Skills:** `agi-agentic-web-delivery` (front door) + `forge-agentic-web-builder` (build/ops) + `arif-sites-ops` (preflight gate) + `browser-playwright-runner` (KVM8 Chrome)
 > **Design tokens:** docs/design-system-governance.md — Claude↔Kimi musyawarah before any
 > tokens.css / agent-discovery mutation; repo copy stale vs live (2026-11-21 — reconcile first).
 > This file is a pointer plus deploy gates. Not a kernel SEAL.
@@ -79,36 +80,48 @@ This organ operates under the arifOS Federation. For constitutional floors (F1-F
 
 ---
 
-## SERVING TOPOLOGY — FIVE TREES (2026-11-21, F13 ruling)
+## SERVING TOPOLOGY — CONSTELLATION & SPLIT ROOTS (verified 2026-12-07)
 
-The apex is **not** served from one directory. Each tree has its own deploy target and
-its own owner. Full map: `ROUTE-OWNERSHIP.yaml` (read it before any design-sync or deploy).
+The apex and organ constellation are **not** served from one directory. Caddy splits handlers between `/var/www/html/`, `/var/www/html/arif/`, and organ webroots. Full map: `ROUTE-OWNERSHIP.yaml` and `/etc/caddy/vhosts/*.conf`.
 
-| Tree | Deploy target | Serves |
+| Tree / Surface | Deploy Target | Serves |
 |---|---|---|
-| apex-spa | `/var/www/html/arif/` | `/`, `/words/**`, `/world/**`, `/earth/**`, `/human/**`, `/work/**` |
-| earth-family | `/var/www/html/earth/` | `/earth/**` |
-| arifos-family | `/var/www/html/arifos/` | `/arifos/findings/**`, `/arifos/verify/**` |
-| organs-family | `/var/www/html/organs/` | `/organs/**` (hub shell) |
-| aaa-family | `/var/www/html/aaa/` | `/aaa/**` (AAA repo owns content) |
+| `apex-spa` | `/var/www/html/arif/` | `/`, `/about`, `/work/`, `/facts`, `/doctrine`, `/missions`, `/words/**`, `/world/**` |
+| `split-trinity-static` | `/var/www/html/` (mirror `/var/www/html/arif/` where synced) | `/institution/*`, `/human/*`, `/laws/*`, `/connect/*`, `/verify/*`, `/llms.txt` (via `@root_static`) |
+| `earth-family` | `/var/www/html/earth/` (mirror `/var/www/html/arif/earth/`) | `/earth/**` |
+| `proof-static` | `/var/www/html/arif/{000,999}/` | `/000/**`, `/999/**` |
+| `arifos-family` | `/var/www/html/arifos/` | `/arifos/findings/**`, `/arifos/verify/**` |
+| `organs-family` | `/var/www/html/organs/` | `/organs/**` (hub shell) |
+| `aaa-family` | `127.0.0.1:3001` SSR (+ `/var/www/html/aaa/`) | `aaa.arif-fazil.com/` and `/aaa/**` |
+| `geox-subdomain` | `/var/www/html/geox/` (+ `:8081` API) | `https://geox.arif-fazil.com/**` |
+| `well-subdomain` | `/var/www/html/well/index.html` ← `/root/WELL/index.html` (+ `:18083`) | `https://well.arif-fazil.com/` + `/llms.txt`, `/health`, `/mcp` |
 
-**A deploy that touches only `/var/www/html/arif/` leaves the other four stale** — and looks
-fine if the sampled URLs happen to be the updated ones. Probe all trees.
+**A deploy that touches only `/var/www/html/arif/` leaves split roots (`/institution/`, `/llms.txt`, `/earth/`) or subdomains (`well`, `geox`) stale** — always run `web_zen.py parity` after deploy.
 
 ## PROXIED ORGAN BOUNDARIES — DO NOT CROSS
 
-`/organs/well/` → `127.0.0.1:18083` (WELL, JSON API — no HTML, no JSON-LD to fix) ·
+`well.arif-fazil.com` (`/health`, `/mcp` → `127.0.0.1:18083`, static `index.html` owned by `/root/WELL/`) ·
 `/organs/wealth/` → `:18082` · GEOX `:8081` · arifOS kernel `:8088` · AAA `:3001`.
-**The site repo never edits organ metadata.** It edits shells and hubs only.
+**The site repo never edits organ metadata or backend logic.**
 
-## GATES — RUN THESE, IN THIS ORDER
+## GATES & REALITY LOOP VERIFICATION (KVM8)
+
+```bash
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor        # baseline sense + verify + ephemeral
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py parity        # origin --resolve 127.0.0.1 SHA-256 + split-roots + organs
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py browser       # /usr/bin/google-chrome --no-sandbox desktop+mobile
+python3 /root/arif-fazil.com/scripts/web-zen/web_zen.py doctor --full # all checks in one pass
+python3 /root/AAA/skills/arif-sites-ops/scripts/site-preflight.py --check /<route>/
+```
+
+Also run when modifying tokens, JSON-LD, or surface catalog:
 
 ```bash
 python3 sites/arif-fazil.com/scripts/check-design-tokens.py   # token parity + WCAG + decorative-as-text
 python3 sites/arif-fazil.com/scripts/compile-design-tokens.py # SOT → artifacts (+ --check for stale)
 node    sites/arif-fazil.com/scripts/validate-jsonld.mjs      # DOM-shaped JSON-LD contract
 bash    sites/arif-fazil.com/scripts/probe-canonical.sh        # live canonical-form probe (slash + cache-bust)
-make verify-pages                                               # route gate (dist vs live)
+node    scripts/verify-surfaces.cjs --base=https://arif-fazil.com
 ```
 
 Functional color truth lives in `sites/arif-fazil.com/tokens/design-tokens.json` (SOT).
@@ -135,8 +148,6 @@ One worktree per lane (`/root/worktrees/<lane>/arif-fazil.com`). Never edit the 
 checkout — it carries other lanes' live work and stashes. Freeze, don't clean, other
 lanes' stashes and dirty generated files.
 
-## MEASURE THE CANONICAL FORM
+## MEASURE THE CANONICAL FORM & ORIGIN
 
-The trailing-slash form is canonical. The non-slash form can be a *different
-representation* (`/world/makcikgpt/<slug>` serves Markdown+frontmatter). Always probe with
-`?v=<nonce>`; check `cf-cache-status` before blaming the edge.
+The trailing-slash form is canonical for static directories (`/institution/`, `/human/`, `/999/`, `/work/`). The non-slash form can be a *different representation* (`/world/makcikgpt/<slug>` serves Markdown+frontmatter). Always verify origin bytes directly via `curl -sS --resolve <host>:443:127.0.0.1` (bypassing Cloudflare edge cache) and test edge URLs with `?v=<nonce>` while checking `cf-cache-status`.

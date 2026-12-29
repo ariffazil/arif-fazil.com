@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useNow, formatKL } from '@/hooks/useNow'
@@ -44,25 +44,14 @@ function NavItemLink({
   onClick?: () => void
   mobile?: boolean
 }) {
-  const territoryAccent: Record<string, string> = {
-    '/earth': 'decoration-[#E4572E]',
-    '/world': 'decoration-[#EDEAE2]',
-    '/words': 'decoration-[#C9A227]',
-    '/makcikgpt': 'decoration-[#D9A62E]',
-    '/work': 'decoration-[#31C48D]',
-    '/999': 'decoration-[#E0301E]',
-    '/000': 'decoration-[#D9A62E]',
-    '/AAA': 'decoration-[#91B0F2]',
-  }
   const hrefNorm = item.href.replace(/\/$/, '') || '/'
-  const accent = territoryAccent[hrefNorm] || 'decoration-ember'
   const hint = navHints[hrefNorm]
   const base =
     className ??
-    'inline-flex items-center min-h-[24px] font-mono text-[11px] lg:text-[12px] uppercase tracking-[0.06em] transition-colors text-ink-soft hover:text-ink'
+    'inline-flex items-center min-h-[24px] font-mono text-[11px] lg:text-[12px] uppercase tracking-[0.06em] transition-colors text-[#B8B6AE] hover:text-[#E8E6DF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFD600] focus-visible:outline-offset-2'
   const active =
     activeClassName ??
-    `text-ink font-semibold underline ${accent} decoration-2 underline-offset-8`
+    `text-[#FFD600] font-semibold underline decoration-[#FFD600] decoration-2 underline-offset-8`
 
   const forceStatic =
     item.mode === 'static' ||
@@ -105,24 +94,33 @@ export default function Navbar() {
   const now = useNow()
   const [open, setOpen] = useState(false)
 
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
   return (
     <>
-    <header className="sticky top-0 z-50 border-b bg-paper/95 backdrop-blur-md hairline">
+    <header className="sticky top-0 z-50 border-b border-[#30343B] bg-[#0A0B0D]/95 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-6">
         {/* Brand */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-3 shrink-0">
           <Link
             to={brand.href}
-            className="flex items-center gap-1.5 font-display text-[16px] font-bold tracking-[-0.02em] text-ink hover:text-ember transition-colors"
+            className="flex items-center gap-1.5 font-mono text-[14px] font-semibold tracking-[0.12em] text-[#E8E6DF] hover:text-[#FFD600] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFD600] focus-visible:outline-offset-2"
           >
-            <span className="font-mono text-xs px-1.5 py-0.5 rounded border border-ink-soft/30 text-ink-soft">Ψ</span>
+            <span className="font-mono text-sm font-bold text-[#E63946]" aria-hidden="true">Ψ</span>
             <span>{brand.label}</span>
           </Link>
         </div>
 
         {/* Desktop Primary Nav (8 canonical items) */}
         <nav className="hidden items-center gap-3.5 lg:gap-5 md:flex" aria-label="Primary">
-          {primaryNav.map((l) => (
+          {primaryNav.filter((l) => l.href !== '/').map((l) => (
             <NavItemLink key={l.href + l.label} item={l} />
           ))}
         </nav>
@@ -132,7 +130,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-ink-soft pl-2 border-l border-ink-soft/20">
             <span className="w-1.5 h-1.5 rounded-full bg-[#31C48D] animate-pulse" />
             <span className="text-ink font-medium tabular-nums">{formatKL(now)}</span>
-            <span className="text-ink-soft/60">MYT</span>
+            <span className="text-ink-soft">MYT</span>
           </div>
         </div>
 
@@ -173,7 +171,7 @@ export default function Navbar() {
             </div>
 
             <nav className="mt-8 flex flex-col gap-4" aria-label="Primary mobile">
-              {primaryNav.map((l, i) => (
+              {primaryNav.filter((l) => l.href !== '/').map((l, i) => (
                 <motion.div
                   key={l.href + l.label}
                   initial={{ opacity: 0, y: 10 }}

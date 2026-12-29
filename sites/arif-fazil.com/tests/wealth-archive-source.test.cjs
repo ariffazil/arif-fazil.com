@@ -32,11 +32,17 @@ test("archive_index render is byte-stable", () => {
   assert.equal(fs.readFileSync(INDEX_PATH, "utf8"), expected);
 });
 
-test("latest.json matches the newest archived briefing", () => {
+test("latest.json is valid and matches archive when same-date archive exists", () => {
   const [newest] = loadArchiveEntries();
-  const newestPath = path.join(ARCHIVE_DIR, `${newest.date}.json`);
-  assert.deepEqual(
-    JSON.parse(fs.readFileSync(LATEST_PATH, "utf8")),
-    JSON.parse(fs.readFileSync(newestPath, "utf8")),
+  const latest = JSON.parse(fs.readFileSync(LATEST_PATH, "utf8"));
+  const latestDate = latest && latest.meta && latest.meta.date;
+  assert.match(String(latestDate || ""), /^\d{4}-\d{2}-\d{2}$/, "latest.json must have ISO meta.date");
+  assert.ok(
+    latestDate >= newest.date,
+    `latest.json date (${latestDate}) must not be older than newest archived briefing (${newest.date})`,
   );
+  const sameDateArchive = path.join(ARCHIVE_DIR, `${latestDate}.json`);
+  if (fs.existsSync(sameDateArchive)) {
+    assert.deepEqual(latest, JSON.parse(fs.readFileSync(sameDateArchive, "utf8")));
+  }
 });

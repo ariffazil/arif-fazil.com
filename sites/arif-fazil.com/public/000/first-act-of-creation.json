@@ -1,0 +1,44 @@
+{
+  "id": "GENESIS-ANNEX-001",
+  "type": "GenesisAnnex",
+  "title": "First Act of Creation",
+  "created_at": "2026-11-27T05:00:00+08:00",
+  "status": "UNSIGNED ANNEX",
+  "named_by": "the sovereign, 2026-11-27",
+  "what_it_is": "A wake: one request fans out to the three A2A peers, each returns a bounded status, one report is written. To name is the first act of creation.",
+  "what_it_is_not": [
+    "not authority",
+    "not a permission grant",
+    "not a new agent",
+    "not a lane change"
+  ],
+  "mechanism": {
+    "script": "/root/scripts/first_act_of_creation.py",
+    "sha256_prefix": "4dd7c2bd75a4f9f8",
+    "trigger": "message contains 'first act of creation' (or is exactly 'wake')",
+    "peers": [
+      "agi:9901",
+      "asi:9903",
+      "apex:9904"
+    ],
+    "topology_note": "three endpoints are served by one process; concurrent requests queue, so a short timeout reads as a dead peer"
+  },
+  "evidence": {
+    "run": "2026-11-27T04:57:42+08:00",
+    "peers_answered": 3,
+    "wall_seconds": 67.9,
+    "per_peer_seconds": {
+      "agi": 5.3,
+      "asi": 9.3,
+      "apex": 67.9
+    },
+    "report": "/root/forge_work/wake/first-act-20261127-045742.md",
+    "first_run_finding": "timeout 90s yielded 1 answer and 2 false UNREACHABLE — the queue, not the peers"
+  },
+  "boundary": "This annex grants nothing. Authority comes from the lane a message arrives on, never from a phrase inside it. A phrase may set a mode; it may not set a permission.",
+  "pending": "offline signature by sovereign, detached .sig, option 1",
+  "annexes": "GENESIS-001",
+  "genesis_001_sha256": "00ce015da8065f5077c70073515a80e38da6e4455f26011859fb57f346ef616e",
+  "verify": "sha256sum -c is not provided; run manually:\n  sha256sum /var/www/html/000/first-act-of-creation.json\n  compare with the value in the receipt GENESIS-SITE-SYNC-001\n  gpg --verify first-act-of-creation.json.sig first-act-of-creation.json   (when the .sig exists)",
+  "status_language_rule": "No word in this file may describe it as signed, sealed or verified until a detached .sig passes."
+}

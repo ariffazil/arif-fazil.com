@@ -1,0 +1,42 @@
+# Release evidence — /earth/ 4D deep-time + PBDB + focal-depth seismicity (FI-008, 2026-12-07)
+# External name: release evidence / deploy receipt. This is NOT a kernel SEAL.
+release_candidate:
+  commit: "9245ba388e784958667400403dffd0c440ac0e74"
+  branch: "fi008/earth-4d-deeptime-20261207 (base site/earth-clarity @ d2df8d73)"
+  environment: production_public_html
+  changed_routes: ["/earth/"]
+  public_effect:
+    - "Deep-time slider (0–250 Ma): 13 Sundaland anchors reconstructed via GPlates Web Service (ZAHIROVIC2022, anchor plate 0); trails + labels; GWS 999.99 nulls preserved as 'unassigned' (DER)"
+    - "PBDB fossil layer (API v1.2, Sundaland box, ≤500 occurrences) as OBS points coloured by era"
+    - "USGS earthquakes coloured by focal depth (<70 / 70–300 / >300 km); opt-in 30-day M2.5+ feed; 24 h stays default"
+    - "Pipes strip adds PBDB + GPLATES; footer attribution; labels-reviewed note 2026-12-07"
+  tests:
+    doctor_before: "not run before edit (post-deploy run below)"
+    doctor_after: "web_zen doctor → 31 GREEN / 0 RED / 0 FAIL (receipt /root/forge_work/2026-12-06/web-zen/web-zen-doctor-2026-12-06T225954Z.json)"
+    doctor_fail_set_delta: "none"
+    build: "not run — change is a static public/ file copied verbatim by Vite; dist/ not rebuilt"
+    verify_pages: "make verify-pages → 241 pages verified (9 intentional exclusions), VERDICT PASS"
+    probe_canonical: "23 pages checked · PASS (slash form, cache-busted)"
+    syntax: "node --check on every inline script of earth/index.html → exit 0 (JSON-LD excluded)"
+    local_harness_webgl: "headless Chrome/SwiftShader via /tmp/earth_harness.py (static + JMG tile proxy): fossils=500, trails=11 @35 Ma (Kinabalu → 3.1°,119.5°, moved 4.2°), 7/13 unassigned @100 Ma, 30d=2090 events, rAF alive in every state, 0 page errors"
+    live_webgl: "same smoke on https://arif-fazil.com/earth/: veil gone, canvas 1068x1000, quakes 223/24h + 2089/30d, rAF alive; PBDB + GWS pipes report CSP-BLOCKED (expected — see security.csp)"
+    playwright_home: "not_run"
+    playwright_human: "not_run"
+    playwright_institution: "not_run"
+    axe: not_run
+    lighthouse: not_run
+  security:
+    secrets_scan: "deployed page: '/root/'=0 · PETRONAS=0 · KL2=0 · 'BEGIN PRIVATE'=0 · 'sk-'=0"
+    new_public_write_capability: false
+    a2a_still_404: true
+    caddy_reloaded: false
+    csp: "LIVE connect-src allowlist (Caddy vhost /etc/caddy/vhosts/arif-fazil.com.conf line 2190) lacks https://gws.gplates.org and https://paleobiodb.org → those two pipes are PRODUCED+DEPLOYED but BLOCKED at the edge; page reports CSP-BLOCKED deterministically (securitypolicyviolation). Candidate vhost validated with `caddy validate` (Valid configuration) — not applied; Caddy reload is a named T3/888 act."
+  rollback:
+    backup: "/root/backups/earth-4d-20261206T225331Z/ (both docroot index.html, sha 18c2e7c8… pre-upgrade)"
+    git: "git revert 9245ba38 a4d602ee  (or restore backup copies into both docroots)"
+  deploy_scope:
+    shipped: ["sites/arif-fazil.com/public/earth/index.html → /var/www/html/earth/ and /var/www/html/arif/earth/"]
+    withheld: "13 other tracked earth files differ repo≠docroot (pre-existing drift: borneo-sections, kinabalu-basin, kinabalu-cross-section, lifecycle, macrostrat-ingestion/*, malay-basin*, sabah-observatory, earth-coat.css, earth-night.jpg) — NOT shipped; docroot-only earth-geology-resolver.js retained"
+  requested_action: "named Caddy reload — append https://gws.gplates.org https://paleobiodb.org to connect-src (arif-fazil.com vhost line 2190); validated candidate at the path in /tmp/caddy-candidate.dir"
+  approver: "Muhammad Arif bin Fazil (F13) — per-action instruction 2026-12-07 'please upgrade my earth site' (deploy envelope gate exit 0); Caddy change NOT yet approved"
+  independent_verifier: "aaa-verifier subagent, read-only live sweep — result appended to /root/forge_work/receipts/FI-008-EARTH-4D-DEEPTIME-20261207.md"

@@ -108,6 +108,17 @@
       "phase": "pre_mutation_barrier"
     },
     {
+      "gate_id": "preflight.content_drift",
+      "command": ["bash", "scripts/preflight-content-drift.sh"],
+      "blocking": true,
+      "justification": "Refuses primary webroot swap if incoming stage tree drops any live content file not covered by build-output exemptions or overlay-registry preservation.",
+      "expected_exit": [0],
+      "receipt_field": "gates.preflight_content_drift",
+      "owner": "deploy-site",
+      "phase": "pre_mutation_barrier",
+      "applies_to_sites": ["arif-fazil.com"]
+    },
+    {
       "gate_id": "live.http_probe",
       "command": ["curl"],
       "blocking": true,

@@ -266,7 +266,7 @@ h1{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;margin-bottom:.5rem}
 .card .why,.card .ifdown{color:#9AA3AF;font-size:.72rem;line-height:1.5;margin-top:.45rem}
 .card .why b,.card .ifdown b{color:#C9A227;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5B6470;margin-right:.45rem;vertical-align:middle}
-.dot.up{background:#3FB68B}.dot.down{background:#E4572E}
+.dot.up{background:#3FB68B}.dot.degraded{background:#EAB308}.dot.down{background:#E4572E}
 .health{font-size:.7rem;color:#9AA3AF}
 section h2.sec{color:#C9A227;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin:2.2rem 0 1rem;border-bottom:1px solid #1F2733;padding-bottom:.5rem}
 .rel{border:1px solid #1F2733;background:#0D1016;border-radius:6px;padding:.8rem 1rem;margin-bottom:.6rem;font-size:.75rem;line-height:1.55;color:#D8D4CC}
@@ -276,6 +276,18 @@ footer a{color:#9AA3AF;text-decoration:none}
 </style>
 </head>
 <body>
+<header style="border-bottom:1px solid #1F2733;background:#0A0B0D">
+<div style="max-width:1080px;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+<a href="/" style="color:#EDEAE2;text-decoration:none;font-size:.82rem;letter-spacing:.12em;font-weight:700"><span style="color:#E63946;margin-right:6px">Ψ</span>ARIF FAZIL</a>
+<nav aria-label="Primary" style="display:flex;gap:1rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em">
+<a href="/earth/" style="color:#9AA3AF;text-decoration:none">Earth</a>
+<a href="/world/" style="color:#9AA3AF;text-decoration:none">World</a>
+<a href="/words/" style="color:#9AA3AF;text-decoration:none">Words</a>
+<a href="/work/" style="color:#9AA3AF;text-decoration:none">Work</a>
+<a href="/about" style="color:#9AA3AF;text-decoration:none">About</a>
+</nav>
+</div>
+</header>
 <div class="wrap">
 <p class="kicker">Federation Discovery Surface</p>
 <h1>Peta Federasi</h1>
@@ -310,12 +322,13 @@ DITEMPA BUKAN DIBERI — Manusia kekal berdaulat; manusia bukan lapisan pengangk
     if (!o) return null;
     const s = o.status;
     if (s === 'healthy' || s === 'flowing' || s === 'ok' || s === 200) return 'UP:' + s;
+    if (s === 'degraded' || s === 'partial' || s === 'hold' || s === 'caution') return 'DEGRADED:' + s;
     return 'DOWN:' + (s || '?');
   };
   const organs = document.getElementById('organs');
   organs.innerHTML = g.capabilities.map(c => {
     const h = healthOf(c.id);
-    const dot = h === null ? '<span class="dot"></span>' : (h.startsWith('UP') ? '<span class="dot up"></span>' : '<span class="dot down"></span>');
+    const dot = h === null ? '<span class="dot"></span>' : (h.startsWith('UP') ? '<span class="dot up"></span>' : (h.startsWith('DEGRADED') ? '<span class="dot degraded"></span>' : '<span class="dot down"></span>'));
     const label = h === null ? 'tiada probe awam (substrate)' : h.replace(':', ' · ');
     const eps = Object.values(c.endpoints || {}).filter(Boolean);
     const ro = reg ? ((reg.organs || {})[c.id]) : null;

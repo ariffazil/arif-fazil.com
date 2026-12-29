@@ -539,8 +539,7 @@ Makcik, PETRONAS ada anak syarikat renewable energy — Gentari.
 > >
 >     Sasaran 2030: 30-40 GW
 > >
->     Revenue:
->     P&L berasingan: TIDAK DIDEDAHKAN — buried dalam "Corporate and Others"
+>     Revenue: P&L berasingan: TIDAK DIDEDAHKAN — buried dalam "Corporate and Others"
 > >
 >     Status: Bloomberg (Ogos 2026) — PETRONAS sedang cari buyer untuk minority stake
 > >

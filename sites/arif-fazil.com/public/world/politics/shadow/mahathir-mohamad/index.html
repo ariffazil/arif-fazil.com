@@ -240,6 +240,7 @@ body {
 
 .dossier-portrait {
   position: relative;
+  min-height: 280px;
   background: #000;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
@@ -253,6 +254,9 @@ body {
 }
 
 .dossier-portrait img {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -265,10 +269,34 @@ body {
   filter: grayscale(0.2) contrast(1.05);
 }
 
+/* PORTRAIT FALLBACK PLATE (retained under Arif F13 SEAL override of FI-008, 2026-12-29): shown if portrait image fails to load. */
+.dossier-portrait .plate-note {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  text-align: center;
+  padding: 1rem;
+  gap: .35rem;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.015) 0 8px, transparent 8px 16px);
+}
+.dossier-portrait .plate-note span { font-size: 2.6rem; opacity: .5; letter-spacing: .06em; color: var(--text); }
+
 .badge-order {
   position: absolute;
   top: 12px;
   left: 12px;
+  z-index: 2;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -288,6 +316,7 @@ body {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 2;
   padding: 4px 10px;
   border-radius: 4px;
   background: var(--red-glow);
@@ -711,7 +740,7 @@ footer.editorial-footer {
     "url": "https://arif-fazil.com"
   },
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-12-29",
   "description": "Analisis editorial & psikologi Jungian 13 bayang Mahathir Mohamad: 5 sosio-politik, 4 ekonomi, 4 peribadi. Berdasar rekod awam terverifikasi.",
   "mainEntityOfPage": "https://arif-fazil.com/world/politics/shadow/mahathir-mohamad/",
   "url": "https://arif-fazil.com/world/politics/shadow/mahathir-mohamad/"
@@ -735,7 +764,7 @@ footer.editorial-footer {
       <span class="current">Mahathir Mohamad · 13 Bayang</span>
       <div class="meta-badge">
         <span class="pulse-dot"></span>
-        <span>15 Sumber · Editorial Jungian · 22 Nov 2026</span>
+        <span>15 Sumber · Editorial Jungian · 29 Dis 2026</span>
       </div>
     </div>
   </div>
@@ -768,11 +797,24 @@ footer.editorial-footer {
       </div>
     </div>
   </header>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/earth/">Earth</a>
+      <a href="/world/">World</a>
+      <a href="/words/">Words</a>
+      <a href="/work/">Work</a>
+      <a href="/about">About</a>
+    </nav>
 
   <!-- PM4/PM7 Profile Card -->
   <section class="anwar-dossier-card">
     <div class="dossier-portrait">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Mahathir_Mohamad_13112018_%28cropped%29.jpg" alt="Tun Dr. Mahathir Mohamad" loading="lazy">
+      <!-- Portrait restored/confirmed under Arif F13 SEAL override of FI-008 (2026-12-29).
+           Source: https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_13112018_(cropped).jpg
+           Origin: http://www.kremlin.ru/events/president/news/59116 (13 November 2018)
+           Author: Presidential Press and Information Office (kremlin.ru)
+           License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0) -->
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Mahathir_Mohamad_13112018_%28cropped%29.jpg" alt="Tun Dr. Mahathir Mohamad" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      <div class="plate-note" aria-hidden="true"><span>MM</span>Potret tidak dipaparkan</div>
       <div class="badge-order">4</div>
       <div class="badge-verdict">TENGGELAM</div>
     </div>
@@ -1091,6 +1133,7 @@ footer.editorial-footer {
     <p class="footer-quote">"Psikologi bayang bukan tuduhan. Ia cermin. Bayang yang ditadbir secara terbuka tetap bayang — cuma ia sudah menjadi undang-undang."</p>
     <div class="footer-meta-mono">
       <span>Sumber Data: Wikipedia EN · Bank Negara Malaysia (Wikipedia) · Wikipedia EN "Carrian Group" · The Star (2022) · The Sun Malaysia (2026) · Malaysian Journal of Economic Studies (2024) · Millman (1995) · Amnesty International · Hansard Parlimen</span><br>
+      <span>Potret: Presidential Press and Information Office (kremlin.ru) · <a href="https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_13112018_(cropped).jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></span><br>
       <span>DITEMPA BUKAN DIBERI — Yang benar dikarang, bukan disuap. &Delta;S &le; 0</span><br>
       <span>Analisis ini disediakan oleh HERMES, ejen F13. Arif tidak membaca atau menyemak sendiri keseluruhan sumber. Output ini bukan pemahaman, persetujuan atau keputusan peribadi Arif. Sebarang keputusan perlu disemak terhadap dokumen asal.</span><br>      <div style="margin-top: 1rem;">
         <a href="/world/politics/shadow/">← Kembali ke PM Bayang Hub</a> · <a href="/world/politics/shadow/anwar-ibrahim/">33 Bayang Anwar Ibrahim</a> · <a href="/world/petronas/shadow/tengku-muhammad-taufik/">33 Bayang Tengku Taufik (PETRONAS)</a> · <a href="/map/">Peta Sistem /map</a> · <a href="/writing/">Koleksi Esei /writing</a>

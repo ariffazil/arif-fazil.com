@@ -23,217 +23,7 @@
  * I. CSS CUSTOM PROPERTIES (Design Constitution)
  * ================================================================================ */
 
-:root {
-  /* ─── TRINITY RING TOKENS ─────────────────────────────────────────────── */
-  /* These cascade based on [data-ring] attribute on ancestor element */
-
-  /* SOUL (Ψ) — Red Blood + Earth Tones: Human Life, Ground, F13 Sovereign ─── */
-  --soul-primary: #8B1A1A;     /* Blood red — life, igneous, earth core */
-  --soul-primary-text: #D65656;   /* SOUL red for TEXT — >=4.5:1 (decorative #8B1A1A forbidden as text) */
-  --soul-primary-large: #C04040;  /* SOUL red for large text / UI — >=3:1 */
-  --soul-secondary: #B33030;   /* Arterial red — vitality */
-  --soul-accent: #D4AF37;     /* Gold — sovereignty, F13 */
-  --soul-earth: #6B4423;      /* Earth brown — grounding, strata */
-  --soul-terracotta: #C4703D; /* Terracotta — clay, human craft */
-  --soul-ochre: #CC9544;      /* Ochre — discovery, fossil */
-  --soul-bg: #1A0A0A;         /* Deep blood black */
-  --soul-bg-secondary: #2A1414; /* Blood-infused dark */
-  --soul-text: #F5E8E8;       /* Warm white with blood tint */
-
-  /* MIND (Ω) — Cyan: Logic, Constitutional Governance, F4 ───────────────── */
-  --mind-primary: #00D4AA;
-  --mind-secondary: #008866;
-  --mind-accent: #00FFAA;
-  --mind-bg: #0A1412;
-  --mind-text: #E1F5F0;
-
-  /* BODY (Δ) — Amber: Action, Protocol Execution ─────────────────────────── */
-  --body-primary: #D4A853;
-  --body-secondary: #C4791A;
-  --body-accent: #E3B341;
-  --body-bg: #1A1612;
-  --body-text: #F5F0E8;
-
-  /* ORGAN — Domain organs (GEOX · WEALTH · WELL). Slate-violet base with
-   * per-organ accents. data-ring="ORGAN" + data-organ="geox|wealth|well". ── */
-  --organ-primary: #7C6FD4;      /* Slate-violet — domain evidence */
-  --organ-secondary: #5A4FB0;
-  --organ-accent: #9B8FE8;
-  --organ-bg: #12121A;
-  --organ-text: #ECEAF5;
-  /* Per-organ accents (cascade over --organ-* via [data-organ]) */
-  --geox-accent: #C4791A;         /* Earth amber — GEOX */
-  --wealth-accent: #2EA96A;       /* Capital green — WEALTH */
-  --well-accent: #38BEC9;         /* Vitality cyan — WELL */
-
-  /* ─── NEUTRAL PALETTE (F11 — Low Resource, High Clarity) ─────────────── */
-  --bg-deep: #0A0A0B;
-  --bg-surface: #141416;
-  --bg-elevated: #1C1C1E;
-  --bg-glass: rgba(22, 27, 34, 0.85);
-  
-  --text-primary: #F5F5F7;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  
-  --border-subtle: #27272A;
-  --border-default: #30363D;
-  --border-focus: #58A6FF;
-
-  /* ─── SYSTEM STATE TOKENS (F2 Truth — τ ≥ 0.99) ─────────────────────── */
-  --state-operational: #00C853;  /* SEAL verdict — green */
-  --state-pending: #FFD600;      /* SABAR — amber, processing */
-  --state-hold: #FF9500;         /* 888_HOLD — orange, awaiting human */
-  --state-void: #9CA3AF;         /* VOID — grey, fail-closed */ /* AA fix 2026-11-21, was #616161 3.18:1 */
-  --state-danger: #FF1744;       /* BREACH — red, critical */ /* AA fix 2026-11-21, was #D50000 3.59:1 */
-  --state-info: #58A6FF;         /* INFO — blue, neutral */
-
-  /* ─── TYPOGRAPHY (F4 Clarity — ΔS ≤ 0) ─────────────────────────────── */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
-  
-  /* Type Scale */
-  --text-xs: 0.75rem;      /* 12px */
-  --text-sm: 0.875rem;     /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg: 1.125rem;     /* 18px */
-  --text-xl: 1.25rem;      /* 20px */
-  --text-2xl: 1.5rem;      /* 24px */
-  --text-3xl: 1.875rem;    /* 30px */
-  --text-4xl: 2.25rem;     /* 36px */
-  --text-5xl: 3rem;        /* 48px */
-
-  /* ─── SPACING (F10 Ontology — 4px base unit) ───────────────────────── */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
-
-  /* ─── DEPTH & SHADOWS (F8 Anti-Dark Cleverness) ─────────────────────── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
-  --shadow-glow-soul: 0 0 30px rgba(212, 175, 55, 0.15);
-  --shadow-glow-mind: 0 0 30px rgba(0, 212, 170, 0.15);
-  --shadow-glow-body: 0 0 30px rgba(212, 168, 83, 0.15);
-
-  /* ─── BORDER RADIUS (Ring Personality) ─────────────────────────────── */
-  --radius-none: 0;         /* MIND — sharp, grid, precise */
-  --radius-sm: 4px;        /* subtle */
-  --radius-md: 8px;        /* default */
-  --radius-lg: 12px;      /* SOUL — jagged (using rounded to simulate organic) */
-  --radius-xl: 16px;       /* BODY — rounded, organic */
-
-  /* ─── MOTION (F5 Peace — Non-Escalatory) ───────────────────────────── */
-  --duration-instant: 100ms;
-  --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
-  
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* ─── Z-INDEX SCALE ─────────────────────────────────────────────── */
-  --z-base: 0;
-  --z-elevated: 10;
-  --z-sticky: 100;
-  --z-modal: 1000;
-  --z-toast: 2000;
-}
-
-/* ================================================================================
- * II. RING-SPECIFIC OVERRIDES
- * ================================================================================ */
-
-/* ─── SOUL (Ψ) — Human Life, Blood Red + Earth Tones ──────────────────── */
-[data-ring="SOUL"] {
-  --ring-primary: var(--soul-primary);
-  --ring-secondary: var(--soul-secondary);
-  --ring-accent: var(--soul-accent);
-  --ring-bg: var(--soul-bg);
-  --ring-text: var(--soul-text);
-  --ring-glow: var(--shadow-glow-soul);
-  --ring-radius: var(--radius-lg);
-  --ring-font-display: 'Space Grotesk', var(--font-sans);
-  
-  /* Full earth-tone palette */
-  --color-blood: var(--soul-primary);
-  --color-arterial: var(--soul-secondary);
-  --color-gold: var(--soul-accent);
-  --color-earth: var(--soul-earth);
-  --color-terracotta: var(--soul-terracotta);
-  --color-ochre: var(--soul-ochre);
-  
-  /* Override glow for gold effect */
-  --shadow-glow-soul: 0 0 40px rgba(212, 175, 55, 0.25), 0 0 80px rgba(212, 175, 55, 0.1);
-  
-  /* Earth tones as accent palette */
-  --color-primary: var(--soul-primary);   /* Blood red */
-  --color-secondary: var(--soul-earth);   /* Earth brown */
-  --color-accent: var(--soul-accent);      /* Gold sovereign */
-}
-
-/* ─── MIND (Ω) — Constitutional Doctrine, Cyan Grid ─────────────────── */
-[data-ring="MIND"] {
-  --ring-primary: var(--mind-primary);
-  --ring-secondary: var(--mind-secondary);
-  --ring-accent: var(--mind-accent);
-  --ring-bg: var(--mind-bg);
-  --ring-text: var(--mind-text);
-  --ring-glow: var(--shadow-glow-mind);
-  --ring-radius: var(--radius-none);
-  --ring-font-display: var(--font-mono);
-  
-  --color-primary: var(--mind-primary);
-  --color-secondary: var(--mind-secondary);
-  --color-accent: var(--mind-accent);
-}
-
-/* ─── BODY (Δ) — Protocols, Amber Rounded ───────────────────────────── */
-[data-ring="BODY"] {
-  --ring-primary: var(--body-primary);
-  --ring-secondary: var(--body-secondary);
-  --ring-accent: var(--body-accent);
-  --ring-bg: var(--body-bg);
-  --ring-text: var(--body-text);
-  --ring-glow: var(--shadow-glow-body);
-  --ring-radius: var(--radius-xl);
-  --ring-font-display: var(--font-sans);
-  
-  --color-primary: var(--body-primary);
-  --color-secondary: var(--body-secondary);
-  --color-accent: var(--body-accent);
-}
-
-/* ORGAN ring — domain organs (GEOX · WEALTH · WELL) */
-[data-ring="ORGAN"] {
-  --ring-primary: var(--organ-primary);
-  --ring-secondary: var(--organ-secondary);
-  --ring-accent: var(--organ-accent);
-  --ring-bg: var(--organ-bg);
-  --ring-text: var(--organ-text);
-  --ring-glow: 0 0 24px rgba(124, 111, 212, 0.35);
-  --ring-radius: var(--radius-lg);
-  --ring-font-display: var(--font-sans);
-
-  --color-primary: var(--organ-primary);
-  --color-secondary: var(--organ-secondary);
-  --color-accent: var(--organ-accent);
-}
-/* Per-organ accent override — set data-organ alongside data-ring="ORGAN" */
-[data-organ="geox"]   { --ring-accent: var(--geox-accent);   --color-accent: var(--geox-accent); }
-[data-organ="wealth"] { --ring-accent: var(--wealth-accent); --color-accent: var(--wealth-accent); }
-[data-organ="well"]   { --ring-accent: var(--well-accent);   --color-accent: var(--well-accent); }
-
-/* Organ utility text colors */
+@import url("design-tokens.css");
 .text-organ  { color: var(--organ-primary); }
 .text-geox   { color: var(--geox-accent); }
 .text-wealth { color: var(--wealth-accent); }
@@ -331,7 +121,7 @@ body {
 
 /* Earth tone utilities for SOUL */
 .text-blood { color: var(--soul-primary-text); }
-.text-arterial { color: var(--soul-secondary); }
+.text-arterial { color: var(--soul-secondary-text); }
 .text-earth { color: var(--soul-earth); }
 .text-terracotta { color: var(--soul-terracotta); }
 .text-ochre { color: var(--soul-ochre); }
@@ -413,7 +203,7 @@ body {
 }
 
 .badge-breach {
-  background: var(--state-danger);
+  background: var(--state-breach);
   color: #000; /* AA fix 2026-11-21 — #fff fails 4.5:1 on the brighter danger */
 }
 
@@ -591,7 +381,7 @@ body {
 .status-dot--pending { background: var(--state-pending); }
 .status-dot--hold { background: var(--state-hold); }
 .status-dot--void { background: var(--state-void); }
-.status-dot--danger { background: var(--state-danger); }
+.status-dot--danger { background: var(--state-breach); }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }

@@ -400,7 +400,7 @@ const content: ArticleContent = {
   <div class="fact-box-content">
     <strong>Kapasiti terpasang:</strong> 4.2 GW<br>
     <strong>Sasaran 2030:</strong> 30-40 GW<br>
-    <strong>Revenue:</strong> < 5% dari PETRONAS (The Star, Feb 2026 — anggaran kasar)</p>
+    <strong>Revenue:</strong> < 5% dari PETRONAS (The Star, Feb 2026 — anggaran kasar)
     <strong>P&L berasingan:</strong> <strong>TIDAK DIDEDAHKAN</strong> — buried dalam "Corporate and Others"<br>
     <strong>Status:</strong> Bloomberg (Ogos 2026) — PETRONAS sedang cari buyer untuk minority stake<br><br>
     
@@ -689,7 +689,7 @@ const content: ArticleContent = {
 
 <p><b>Lima:</b> Gentari berbilion labur — tak tahu rugi berapa. Sengaja tak dedahkan.</p>
 
-<p><b>Enam:</strong> Sarawak cabar Perlembagaan undang-undang PETRONAS. PM tak boleh selesaikan.</p>
+<p><strong>Enam:</strong> Sarawak cabar Perlembagaan undang-undang PETRONAS. PM tak boleh selesaikan.</p>
 
 <p><b>Tujuh:</b> petronas.com cat baru — "Passionate about Progress" — tapi paip bocor dalam dinding.</p>
 

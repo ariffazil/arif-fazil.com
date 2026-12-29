@@ -78,9 +78,25 @@ function readCanonicalHtml(slug) {
  * renderContentFirstShell(route, meta) → complete HTML string, or null when
  * bodyHtml is empty (F2: refuse to emit a content-free shell).
  */
+function normalizeSingleH1(html, fallbackTitle) {
+  let seen = 0;
+  const normalized = html.replace(/<(\/?)h1(\b[^>]*)>/gi, (match, slash, attrs) => {
+    if (!slash) {
+      seen += 1;
+      return seen === 1 ? match : `<h2${attrs}>`;
+    }
+    return seen <= 1 ? match : '</h2>';
+  });
+  if (seen === 0 && fallbackTitle) {
+    return `<h1>${escapeHtml(fallbackTitle)}</h1>\n${normalized}`;
+  }
+  return normalized;
+}
+
 function renderContentFirstShell(route, meta) {
-  const body = (meta.bodyHtml || "").trim();
-  if (body.length < 40) return null; // a 200 with no content is a lie
+  const rawBody = (meta.bodyHtml || "").trim();
+  if (rawBody.length < 40) return null; // a 200 with no content is a lie
+  const body = normalizeSingleH1(rawBody, meta.title || route);
 
   const title = escapeHtml(meta.title || route);
   const desc = escapeHtml(meta.description || meta.title || "");
@@ -132,7 +148,7 @@ function renderContentFirstShell(route, meta) {
   <div class="frame">
     <nav class="crumb" aria-label="Breadcrumb">${crumb}</nav>
     <div id="fed-nav-root"></div>
-    <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/">Home</a><a href="/about">About</a><a href="/earth">Earth</a><a href="/words">Words</a><a href="/makcikgpt">MakcikGPT</a><a href="/world">World</a><a href="/work">Work</a></nav></header></noscript>
+    <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav></header></noscript>
     <script src="/_shared/fed-nav.js" defer></script>
     ${dateModified ? `<span class="datechip">dateModified: ${dateModified}</span>` : ""}
     <article id="content-first-body">

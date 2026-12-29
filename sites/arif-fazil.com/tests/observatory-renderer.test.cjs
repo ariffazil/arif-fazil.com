@@ -112,7 +112,10 @@ test('Observatory source contract is defensive and all tracked copies stay synch
 });
 
 test('Observatory renders envelope fixtures without false green or raw error leakage', async (t) => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+  });
   t.after(() => browser.close());
   const page = await browser.newPage();
   const browserErrors = [];
@@ -194,4 +197,18 @@ test('Observatory renders envelope fixtures without false green or raw error lea
   await page.waitForFunction(() => document.querySelector('#vault-test-btn').textContent === 'snapshot unavailable');
   assert.doesNotMatch(await page.textContent('body'), /TOP_SECRET_RAW_EXCEPTION/);
   assert.deepEqual(browserErrors, []);
+});
+
+test('Observatory static shell carries no stale runtime identity or attested live counts', () => {
+  const nojs = pageSource
+    .split('<!-- OBSERVATORY-NOJS-BASELINE:BEGIN -->')[1]
+    .split('<!-- OBSERVATORY-NOJS-BASELINE:END -->')[0];
+  const authorityRow = pageSource.match(/<tr id="authority-row-capabilities"[\s\S]*?<\/tr>/)[0];
+  const visibleText = (nojs + authorityRow)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  assert.doesNotMatch(visibleText, /(deployed|source|built|commit)\W{0,12}[0-9a-f]{7,40}/i);
+  assert.doesNotMatch(visibleText, /\b\d+\s+canonical\b/i);
+  assert.match(pageSource, /data-observed-at=/);
+  assert.match(pageSource, /attested counts are not live measurements/i);
 });

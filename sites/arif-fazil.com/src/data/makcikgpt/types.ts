@@ -37,7 +37,8 @@ export interface VersionLineage {
   version: string;
   published: string;
   last_updated: string;
-  supersedes?: string;
+  seal_state?: string;
+  supersedes?: string | string[];
   superseded_by?: string;
 }
 
@@ -61,7 +62,8 @@ export interface MakcikArticleMeta {
   language: 'ms' | 'en' | 'bilingual';
   excerpt: string;
   tags: string[];
-  seal: string;
+  // null = article is unsealed / awaiting re-seal. Never coerce to '999'.
+  seal: string | null;
 
   // APEX Provenance & Claim Register Schema
   provenance_status?: ProvenanceStatus;

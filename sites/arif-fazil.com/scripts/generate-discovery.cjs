@@ -33,102 +33,144 @@ const {
 const SITE_BASE = "https://arif-fazil.com";
 const CANONICAL_LANDING = `${SITE_BASE}/world/makcikgpt/`;
 const LLMS_TXT_PATH = `${SITE_BASE}/llms.txt`;
+const IDENTITY_PATH = path.join(SITE_ROOT, "src/data/public-identity.json");
+
+function loadPublicIdentity() {
+  return JSON.parse(fs.readFileSync(IDENTITY_PATH, "utf8"));
+}
+
+// F13 "jalan C D" (C6) — the route list comes from the canon route registry
+// (canon/route-registry.view.json, generated from web-canon/canon/route-registry.yaml
+// by generate-nav-view.py). The hardcoded url array was retired 2026-12-16.
+const { execFileSync } = require("child_process");
+
+function gitLastMod(relPathFromSite) {
+  try {
+    const out = execFileSync(
+      "git",
+      ["-C", SITE_ROOT, "log", "-1", "--format=%cs", "--", relPathFromSite],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadRegistryRecords() {
+  const viewPath = path.join(SITE_ROOT, "..", "..", "canon", "route-registry.view.json");
+  const reg = JSON.parse(fs.readFileSync(viewPath, "utf8"));
+  return reg.records;
+}
+
+function loadRegistryUrls() {
+  return loadRegistryRecords().map((r) => ({
+    loc: `${SITE_BASE}${r.canonical_path}`,
+    priority: (r.sitemap && r.sitemap.priority) || 0.5,
+    changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+    ...(r.sitemap && r.sitemap.lastmod ? { lastmod: r.sitemap.lastmod } : {}),
+  }));
+}
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function loadExistingSitemapLastMod() {
+  const map = new Map();
+  const sitemapPath = path.join(SITE_ROOT, "public/sitemap.xml");
+  if (!fs.existsSync(sitemapPath)) return map;
+  const xml = fs.readFileSync(sitemapPath, "utf8");
+  const blocks = xml.matchAll(/<url>([\s\S]*?)<\/url>/g);
+  for (const m of blocks) {
+    const locMatch = m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/);
+    const lmMatch = m[1].match(/<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*<\/lastmod>/);
+    if (locMatch && lmMatch) {
+      map.set(locMatch[1], lmMatch[1]);
+    }
+  }
+  return map;
+}
+
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 function buildSitemap(pieces) {
-  const urls = [
-    { loc: `${SITE_BASE}/`, priority: 1.0, changefreq: "monthly", lastmod: "2026-09-13" },
-    { loc: `${SITE_BASE}/pilot/`, priority: 0.9, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/about`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/arif/`, priority: 0.9, changefreq: "monthly", lastmod: "2026-11-17" },
-    { loc: `${SITE_BASE}/human/`, priority: 0.85, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/institution/`, priority: 0.9, changefreq: "monthly" },
-    // 2026-11-14 — trust anchors (HERMES audit P1). 2026-11-22 (333-AGI full audit):
-    // /contact/ and /vibing/ return 404 (no React route, no static page) — a sitemap
-    // entry that 404s is an F2 truth failure, so they are removed here. /contact/ now
-    // 301s to /institution/ (engagement path). Rule enforced: sitemap iff HTTP 200,
-    // not a redirect, no noindex.
-    { loc: `${SITE_BASE}/privacy/`, priority: 0.6, changefreq: "yearly", lastmod: "2026-11-14" },
-    { loc: `${SITE_BASE}/earth/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/vitals/`, priority: 0.9, changefreq: "weekly", lastmod: "2026-09-27" },
-    { loc: `${SITE_BASE}/work/`, priority: 0.8, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/evidence/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/work/exploration-2013-2026/portfolio.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-10-02" },
-    { loc: `${SITE_BASE}/arifos/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/`, priority: 0.8, changefreq: "weekly" },
-    // 2026-10-01 — peer subpages of the /words/ hub. Discovery parity with the React IA.
-    // /words/essays/ merged into /words/ 2026-11-23 (zen C) — canonical-only sitemap.
-    { loc: `${SITE_BASE}/words/wiki/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/`, priority: 0.6, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/economics`, priority: 0.9, changefreq: "daily" },
-    { loc: `${SITE_BASE}/economics/briefing/`, priority: 0.9, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/economics/`, priority: 0.8, changefreq: "daily" },
-    { loc: `${SITE_BASE}/petronas/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/economics/klci/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/economics/usdmyr/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/gold/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/oil/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/gas/`, priority: 0.85, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/`, priority: 0.7, changefreq: "daily" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/compare/`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/ns-election/playbook/`, priority: 0.75, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/politics/shadow/anwar-ibrahim/`, priority: 0.7, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/world/ai/shadow/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/world/petronas/shadow/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/writing/`, priority: 0.8, changefreq: "weekly" },
-    { loc: `${SITE_BASE}/words/doctrine/`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/words/constitution/`, priority: 0.9, changefreq: "monthly" },
-    { loc: `${SITE_BASE}/map/`, priority: 0.8, changefreq: "weekly" },
-    // 2026-09-20 — public accountability surface: receipts, gate verdicts,
-    // seal-chain state and the defect register. See /root/forge_work/witness-ledger/.
-    { loc: `${SITE_BASE}/ledger`, priority: 0.8, changefreq: "weekly", lastmod: "2026-09-20" },
-    { loc: `${SITE_BASE}/world/2027/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/malaysia/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/receipts/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-09-18" },
-    { loc: `${SITE_BASE}/world/2027/ai-agents-2027-dossier.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-09-18" },
-    // 2026-11-18 (333-AGI) — discovery-drift reconciliation. These 18 surfaces are
-    // declared in surfaces.json, return HTTP 200 on their own canonical URL, and
-    // declare no `noindex` — but were never added to this hand-maintained list,
-    // so they were invisible to crawlers. Rule applied: a surface belongs in the
-    // sitemap iff it is 200, is not a redirect, and does not declare noindex.
-    // Machine-file surfaces (.json/.txt/feed.xml/robots.txt/rsl.xml) stay out.
-    { loc: `${SITE_BASE}/sanctuary/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/laws/`, priority: 0.85, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/federation/`, priority: 0.75, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/discovery/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/charter/`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/connect/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/receipts/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/999/verify/`, priority: 0.7, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/witness-theory/`, priority: 0.8, changefreq: "weekly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/machine/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/machines/`, priority: 0.6, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/malay-basin/`, priority: 0.8, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-basin.pdf`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/kinabalu-cross-section.html`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-    { loc: `${SITE_BASE}/earth/malay-basin-cross-section.html`, priority: 0.7, changefreq: "monthly", lastmod: "2026-11-18" },
-  ];
+  const existingLastMod = loadExistingSitemapLastMod();
+  let urls = loadRegistryUrls();
+  // Personal essays under /words/writing/<slug>/ (discovered from public/words/writing/)
+  const writingDir = path.join(SITE_ROOT, "public/words/writing");
+  if (fs.existsSync(writingDir)) {
+    const essaySlugs = fs
+      .readdirSync(writingDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(writingDir, e.name, "index.html")))
+      .map((e) => e.name)
+      .sort();
+    for (const slug of essaySlugs) {
+      const lm = gitLastMod(`public/words/writing/${slug}/index.html`);
+      urls.push({
+        loc: `${SITE_BASE}/words/writing/${slug}/`,
+        priority: 0.75,
+        changefreq: "monthly",
+        ...(lm ? { lastmod: lm } : {}),
+      });
+    }
+  }
+
+  // Papers under /words/papers/<slug>/ (discovered from public/words/papers/)
+  const papersDir = path.join(SITE_ROOT, "public/words/papers");
+  if (fs.existsSync(papersDir)) {
+    const paperSlugs = fs
+      .readdirSync(papersDir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(papersDir, e.name, "index.html")))
+      .map((e) => e.name)
+      .sort();
+    for (const slug of paperSlugs) {
+      const lm = gitLastMod(`public/words/papers/${slug}/index.html`);
+      urls.push({
+        loc: `${SITE_BASE}/words/papers/${slug}/`,
+        priority: 0.75,
+        changefreq: "monthly",
+        ...(lm ? { lastmod: lm } : {}),
+      });
+    }
+  }
+
   // Canonical landing first, then every onsite BM piece (M-series)
-  urls.push({ loc: CANONICAL_LANDING, priority: 0.85, changefreq: "daily" });
+  urls.push({ loc: CANONICAL_LANDING, priority: 0.5, changefreq: "weekly" });
   for (const p of pieces) {
+    const lm = (p.version_lineage && p.version_lineage.last_updated) || p.date || null;
     urls.push({
       loc: `${SITE_BASE}${p.dest.path}`,
-      priority: 0.7,
-      changefreq: "monthly",
+      priority: 0.3,
+      changefreq: "yearly",
+      ...(lm && /^\d{4}-\d{2}-\d{2}$/.test(lm) ? { lastmod: lm } : {}),
     });
   }
-  urls.push({ loc: `${SITE_BASE}/000/`, priority: 0.6, changefreq: "monthly" });
-  urls.push({ loc: `${SITE_BASE}/999/`, priority: 0.6, changefreq: "monthly" });
-  urls.push({ loc: `${SITE_BASE}/llms.txt`, priority: 0.5, changefreq: "weekly" });
+
+  // dedup by loc, registry rows win, BUT backfill missing lastmod from dynamic sources / git log
+  const dedupMap = new Map();
+  for (const u of urls) {
+    if (!dedupMap.has(u.loc)) {
+      dedupMap.set(u.loc, { ...u });
+    } else if (!dedupMap.get(u.loc).lastmod && u.lastmod) {
+      dedupMap.get(u.loc).lastmod = u.lastmod;
+    }
+  }
+  for (const u of dedupMap.values()) {
+    if (u.lastmod) continue;
+    const p = u.loc.replace(SITE_BASE, "") || "/";
+    if (p === "/") continue;
+    const rel = p.replace(/^\/+/, "").replace(/\/+$/, "");
+    for (const cand of [`public/${rel}/index.html`, `public/${rel}.html`, `public/${rel}`]) {
+      if (fs.existsSync(path.join(SITE_ROOT, cand))) {
+        const lm = gitLastMod(cand);
+        if (lm) { u.lastmod = lm; break; }
+      }
+    }
+    if (!u.lastmod && existingLastMod.has(u.loc)) {
+      u.lastmod = existingLastMod.get(u.loc);
+    }
+  }
+  urls = [...dedupMap.values()];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -149,67 +191,80 @@ ${urls
 }
 
 // ── llms.txt (compact professional map; civic index is Optional pointer) ─────
-function buildLlmsTxt(_pieces) {
+function buildLlmsTxt(_pieces, id) {
   // Canonical llms.txt is a curated professional and machine discovery map.
   // MakcikGPT articles live in feed.xml + /llms-full.txt + /world/makcikgpt/.
   return `# arif-fazil.com
 
-> Personal public site of Muhammad Arif bin Fazil: exploration geoscience, evidence-first Earth intelligence, and governed agent-system architecture.
+> ${id.entity_definition}
+> ${id.proof_line}
 
 This file is a curated map, not a sitemap and not a permission grant. Convention: llmstxt.org (not a ratified standard). Full dump: /llms-full.txt.
 Ditempa Bukan Diberi — forged, not given.
 
 ## Human Navigation
 Brand: ARIF FAZIL
-Primary hubs:
-- Earth: https://arif-fazil.com/earth
-- Words: https://arif-fazil.com/words
-- MakcikGPT: https://arif-fazil.com/world/makcikgpt/
-- World: https://arif-fazil.com/world
-- Work: https://arif-fazil.com/work
+Primary hubs (5-slot canonical nav):
+- Earth: https://arif-fazil.com/earth/
+- World: https://arif-fazil.com/world/
+- Words: https://arif-fazil.com/words/
+- Work: https://arif-fazil.com/work/
+- About: https://arif-fazil.com/about
+Secondary CTA:
+- Engage: https://arif-fazil.com/engage/
 
-## Start Here (Three Human Doors)
-- [Ground / Earth](https://arif-fazil.com/earth/): Source-linked Earth model (GEOX). Computes. Does not adjudicate.
-- [Systems / Governance](https://arif-fazil.com/arifos/): Governance kernel — judge before execute. Not a model.
-- [Writing / Words](https://arif-fazil.com/words/): Essays, derivations, and doctrine.
-- [Core Laws](https://arif-fazil.com/laws/): Ratified F1–F13 constitutional floors and evidence mappings.
-- [Sovereign anchor](https://arif-fazil.com/arif/): The human seat — F13 veto, the contract, and the boundary every agent reads before acting.
-- [About](https://arif-fazil.com/about): Who Arif is.
-- [Agent contract](https://arif-fazil.com/human): What you may retrieve, what requires approval.
-- [Briefing](https://arif-fazil.com/institution/): Human / institutional engagement path.
+## Start Here
+- [About](https://arif-fazil.com/about): Who Arif Fazil is — 13 years of exploration geoscience on Malaysian basins and governed AI systems.
+- [Selected Work](https://arif-fazil.com/work/): Verified wells, standards crosswalk (Malaysia NAIO Bill, Singapore IMDA MGF v1.5, NIST AI RMF, ISO/IEC 42001), and measured system telemetry.
+- [Exploration 2013–2026](https://arif-fazil.com/work/exploration-2013-2026/): Web-native career artifact — thirteen years of exploration geoscience on Malaysian basins, evidence-tagged.
+- [Earth / GEOX](https://arif-fazil.com/earth/): Source-linked Earth model (Macrostrat, PB2002, USGS). Computes. Does not adjudicate.
+- [Orchestration](https://arif-fazil.com/orchestration): How one request becomes an audited action — proposal, verification, policy check, scoped execution, and tamper-evident audit receipt.
+- [Engage](https://arif-fazil.com/engage/): Three bounded capability lanes (Earth, Intelligence, Governance), regulatory alignment, and structured enquiry guidance.
 - [Design Partner Pilot](https://arif-fazil.com/pilot/): 4-week supervised AI action control around your agent workflow — eight measurable criteria, receipt chain.
-- [Policy](https://arif-fazil.com/policy.json): Public limits and human veto.
-- [Identity](https://arif-fazil.com/.well-known/identity.json): Person record + DID.
+- [Briefing](https://arif-fazil.com/institution/): Human / institutional engagement path and commercial bands.
+- [Facts](https://arif-fazil.com/facts): Dated, sourced statements with a number and an evidence link each.
+- [Agent Contract](https://arif-fazil.com/human/): What machines may retrieve, sandbox boundaries, and what requires human approval.
 
 ## Read-only resources
-- [Earth / GEOX](https://arif-fazil.com/earth/): Live source-linked Earth model. Computes. Does not adjudicate.
-- [Selected work](https://arif-fazil.com/work/): Wells and systems, with withheld-material notes.
-- [Exploration 2013–2026](https://arif-fazil.com/work/exploration-2013-2026/): Web-native career artifact — thirteen years of offshore exploration geoscience, evidence-tagged.
 - [Portfolio evidence ledger](https://arif-fazil.com/work/exploration-2013-2026/evidence/): Every claim tagged by truth class and publication class.
-- [arifOS](https://arif-fazil.com/arifos/): Governance layer — judge before execute. Not a model.
+- [arifOS](https://arif-fazil.com/arifos/): Policy-before-execute governance runtime for AI agents. Not a model.
 - [Verification](https://arif-fazil.com/999/): Evidence snapshots, not self-issued certificates.
-- [Core Laws](https://arif-fazil.com/laws/): F1–F13 constitutional floors.
+- [Core Laws](https://arif-fazil.com/laws/): Thirteen inspectable governance rules and evidence mappings.
+- [Policy](https://arif-fazil.com/policy.json): Public limits and human veto.
+- [Identity](https://arif-fazil.com/.well-known/identity.json): Person record + DID (${id.did}).
 
 ## Agent connection
-- [MCP declaration](https://arif-fazil.com/.well-known/mcp.json)
+- [Markdown negotiation](https://arif-fazil.com/): Send \`Accept: text/markdown\` on \`/\` for \`/index.md\`
+- [MCP endpoint](${id.mcp.endpoint}) (Streamable HTTP, MCP protocol ${id.mcp.protocol_version})
+- [MCP server card](${id.mcp.server_card})
+- [MCP tool schema](${id.mcp.tools_schema}) (authoritative live tool list; do not cache fixed counts)
+- [MCP SEP-2127 card](https://arif-fazil.com/.well-known/mcp.json)
+- [A2A v1.0 agent card](https://arif-fazil.com/.well-known/agent-card.json) (gateway: ${id.a2a.gateway_agent_card})
+- [A2UI v1 catalogs](https://arif-fazil.com/.well-known/a2ui.json) (declarative JSON only; zero executable code)
+- [WebMCP manifest](https://arif-fazil.com/.well-known/webmcp.json) (read-only; \`document.modelContext\` / polyfill)
+- [W3C DID](https://arif-fazil.com/.well-known/did.json) (\`${id.did}\`)
+- [RFC 9727 API catalog](https://arif-fazil.com/.well-known/api-catalog)
+- [Agent skills index](https://arif-fazil.com/.well-known/agent-skills/index.json)
+- [ARD v0.91 / AI catalog](https://arif-fazil.com/.well-known/ard.json)
 - [Agent contract JSON](https://arif-fazil.com/.well-known/agent.json)
-- [MCP endpoint](https://mcp.arif-fazil.com/mcp) (streamable HTTP, MCP protocol 2026-07-28; backwards-compatible to 2025-11-25)
-- Canonical 9 tools: arif_init, arif_observe, arif_think, arif_route, arif_memory, arif_judge, arif_forge, arif_seal, arif_report
+- [Public capability membrane](https://arif-fazil.com/.well-known/public-capabilities.json) (read-only & sandbox demonstration schema)
 
 ## Safety boundaries
 - No authority is delegated by reading this site.
 - Public surfaces are informational unless a capability file explicitly states otherwise.
-- State-changing operations require authenticated authorization and explicit human approval (Floor F1–F13).
+- State-changing operations require authenticated authorization and explicit human approval.
 - Do not infer private, confidential, or employer information.
-- Public A2A is at https://aaa.arif-fazil.com/a2a (POST, A2A-Version: 1.0). It routes; it does not judge.
+- Public POST /a2a is not offered on arif-fazil.com. Federation A2A routing sits at ${id.a2a.gateway_url} (POST, A2A-Version: ${id.a2a.protocol_version}, ${id.a2a.authority_ceiling}).
 
-## Contact
-- [Email](mailto:arifbfazil@gmail.com)
-- [GitHub](https://github.com/ariffazil)
-- Three-link offer: [who](https://github.com/ariffazil) · [GEOX](https://github.com/ariffazil/GEOX) · [arifOS](https://github.com/ariffazil/arifOS)
+## Contact & Public Identities
+- [Briefing](https://arif-fazil.com/institution/)
+- [Email](mailto:${id.contact.primary_email})
+- [Telegram](${id.contact.telegram})
+- [GitHub](https://github.com/ariffazil) — [arifOS](https://github.com/ariffazil/arifOS) · [GEOX](https://github.com/ariffazil/GEOX) · [FRAME](https://github.com/ariffazil/FRAME) · [CHRON](https://github.com/ariffazil/CHRON) · [A-FORGE](https://github.com/ariffazil/A-FORGE)
+- [Hugging Face](https://huggingface.co/ariffazil) — 8 public datasets (AAA, BBB, CCC, DDD, EEE, FFF, I-ARIF-CANON, a2b-eval-results) · [Nusantara Validator](https://huggingface.co/spaces/ariffazil/nusantara-validator) (static Space)
 
-## Optional
-Civic commentary (MakcikGPT) is editorial, not the professional identity contract.
+## Optional — Tulisan peribadi (editorial)
+Personal writing and civic commentary: [MakcikGPT](https://arif-fazil.com/world/makcikgpt/). Editorial, not the professional identity contract, and deliberately not weighted above the field record.
 Canonical landing: ${CANONICAL_LANDING}
 Voice card: https://arif-fazil.com/world/makcikgpt/soul.md
 Index: https://arif-fazil.com/feed.xml (RSS) and https://arif-fazil.com/llms-full.txt (full dump).
@@ -233,7 +288,7 @@ Index: https://arif-fazil.com/feed.xml (RSS) and https://arif-fazil.com/llms-ful
 
 ## World — Politics
 - [PM Bayang](https://arif-fazil.com/world/politics/shadow/): Jungian shadow analysis of all 9 Malaysian Prime Ministers — Persona / Bayang / Tragedi / Legasi. Framework analysis from public records; editorial, not biographical fact.
-- [Anwar Ibrahim — 33 Bayang](https://arif-fazil.com/world/politics/shadow/anwar-ibrahim/): Three-axis deep-dive (Sosiopolitik / Ekonomi / Peribadi), 322 cited public sources, editorial psychology analysis.
+- [Anwar Ibrahim — 33 Bayang](https://arif-fazil.com/world/politics/shadow/anwar-ibrahim/): Three-axis deep-dive (Sosiopolitik / Ekonomi / Peribadi), per-shadow cited public sources, reality-checked 29 Dec 2026, editorial psychology analysis.
 
 ## World — AI Labs Shadow
 - [AI Labs Bayang](https://arif-fazil.com/world/ai/shadow/): Institutional shadow atlas of 10 major AI model labs — promises, ownership, compute, model reflection, and displaced consequences. Structure and causality ladder (Level 0–5). Fully machine-traversable (index.json, providers.json, claims.json, receipts.json, graph.json, manifest.json).
@@ -243,6 +298,81 @@ Index: https://arif-fazil.com/feed.xml (RSS) and https://arif-fazil.com/llms-ful
 - RSS (editorial): https://arif-fazil.com/feed.xml
 - Full text dump: https://arif-fazil.com/llms-full.txt
 - Repos: https://github.com/ariffazil/arif-fazil.com
+`;
+}
+
+// ── index.md (root Accept: text/markdown representation) ───────────────────
+function buildIndexMd(id) {
+  const lanes = (id.engagement_lanes || [])
+    .map((l) => `- **${l.title}**: ${l.summary}`)
+    .join("\n");
+  const boundaries = (id.boundaries || []).map((b) => `- ${b}`).join("\n");
+  return `---
+title: "${id.display_name} — ${id.headline}"
+canonical: "${id.canonical_url}/"
+did: "${id.did}"
+generated_from: "src/data/public-identity.json"
+content_type: "text/markdown"
+---
+
+# ${id.display_name} — ${id.headline}
+
+> ${id.entity_definition}
+> ${id.supporting_narrative}
+
+${id.proof_line}
+
+## Core Capability Lanes
+
+${lanes}
+
+## Verified Subsurface & Systems Proof
+
+Contributed to four Malay Basin exploration discoveries, including two in the Central Malay Basin:
+
+- **PUTERI BASEMENT-1 (2017, Malay Basin):** Fractured granite basement play test; commercial hydrocarbons in overlying K-5 sands.
+- **BUNGA TASBIH-1 (2020, Central Malay Basin):** Commercial oil in post-rift sands; syn-rift risk recalibrated across the margin.
+- **BEKANTAN-1 (2024, Central Malay Basin):** Shallowest flowing oil discovery recorded in the Malay Basin.
+- **LEBAH EMAS-1 (2025, Block PM6/12, Malay Basin margin, offshore Peninsular Malaysia):** Wildcat discovery, May-June 2025, new play near Duyong. Source: PETRONAS Activity Outlook 2026-2028, p.35. Role, Western Hinge margin framing, and interval count are a personal record.
+- **arifOS & Federation:** [arifOS](https://github.com/ariffazil/arifOS) · [GEOX](https://github.com/ariffazil/GEOX) · [FRAME](https://github.com/ariffazil/FRAME) · [CHRON](https://github.com/ariffazil/CHRON) · [A-FORGE](https://github.com/ariffazil/A-FORGE) ([/orchestration](${SITE_BASE}/orchestration), [/work/](${SITE_BASE}/work/)).
+- **Research & Datasets:** [Hugging Face (ariffazil)](https://huggingface.co/ariffazil) — 8 public datasets (AAA, BBB, CCC, DDD, EEE, FFF, I-ARIF-CANON, a2b-eval-results) and [Nusantara Validator](https://huggingface.co/spaces/ariffazil/nusantara-validator) (static Space, observed 2026-12-23).
+
+*Personal professional contribution — not claims on behalf of PETRONAS. Withheld boundaries live on [/work/](${SITE_BASE}/work/).*
+
+## Doors
+
+- [About](${SITE_BASE}/about) — public professional journey
+- [Work & Evidence](${SITE_BASE}/work/) — wells, systems, and evidence ledger
+- [Essays](${SITE_BASE}/words/) — essays and doctrine (markdown: ${SITE_BASE}/words/index.md)
+- [Observatory](${SITE_BASE}/arifos/) — public evidence of what the governance kernel measured
+- [Verify the record](${SITE_BASE}/999/) — sealed decision ledger (raw: ${SITE_BASE}/999/verify)
+- [Earth / GEOX](${SITE_BASE}/earth/) — source-linked Earth computation
+- [Orchestration](${SITE_BASE}/orchestration) — how a request becomes an audited action
+- [Briefing](${SITE_BASE}/institution/) — live institutional engagement path
+- [Engage](${SITE_BASE}/engage/) — capability lanes and structured enquiry builder
+- [Design Partner Pilot](${SITE_BASE}/pilot/) — 4-week supervised AI action control pilot
+- [Agent Contract](${SITE_BASE}/human/) — machine retrieval & safety boundaries
+
+## Machine Discovery
+
+- Curated map: ${SITE_BASE}/llms.txt
+- Sitemap: ${SITE_BASE}/sitemap.xml
+- MCP endpoint: ${id.mcp.endpoint} (${id.mcp.transport}, ${id.mcp.protocol_version})
+- MCP tool schema: ${id.mcp.tools_schema}
+- Agent contract: ${SITE_BASE}/.well-known/agent.json
+- Public capability membrane: ${SITE_BASE}/.well-known/public-capabilities.json
+- A2A gateway: ${id.a2a.gateway_url} (${id.a2a.authority_ceiling})
+
+## Contact
+
+- Briefing: ${SITE_BASE}/institution/
+- Email: ${id.contact.primary_email}
+- Telegram: ${id.contact.telegram}
+- GitHub: https://github.com/ariffazil
+
+## Boundaries
+
+${boundaries}
 `;
 }
 
@@ -281,6 +411,8 @@ function buildLlmsJson(pieces) {
     "/about": "who Arif is",
     "/human": "agent start-here contract — retrieve vs approval",
     "/institution/": "human / institutional briefing and engagement path",
+    "/orchestration": "how a request becomes an audited action — agent deployment, authority boundaries, escalation paths, failure-mode documentation, monitoring",
+    "/facts": "twenty dated, sourced atomic facts about the exploration record and the agent federation",
     "/earth/": "live source-linked Earth model; computes, does not adjudicate",
     "/000/": "genesis and wisdom archive — origin context for agents",
     "/999/": "trust and proof chamber — verification artifacts",
@@ -363,6 +495,8 @@ function buildPageJson() {
     route_model: {
       "/": "human L1 — three doors + briefing",
       "/about": "who",
+      "/orchestration": "operating answer to the agent-orchestrator question — with numbers",
+      "/facts": "atomic dated facts — RAG substrate",
       "/human": "agent start-here",
       "/institution/": "institutional briefing",
       "/earth/": "GEOX human globe",
@@ -439,16 +573,21 @@ function writeIfChanged(filePath, content) {
 
 function main() {
   const { pieces } = getMakcikSource();
+  const id = loadPublicIdentity();
   console.log(`✓ ${pieces.length} canonical MakcikGPT pieces (bm + onsite)`);
 
-  // Write all four files
+  // Write discovery files
   writeIfChanged(
     path.join(SITE_ROOT, "public/sitemap.xml"),
     buildSitemap(pieces),
   );
   writeIfChanged(
     path.join(SITE_ROOT, "public/llms.txt"),
-    buildLlmsTxt(pieces),
+    buildLlmsTxt(pieces, id),
+  );
+  writeIfChanged(
+    path.join(SITE_ROOT, "public/index.md"),
+    buildIndexMd(id),
   );
   writeIfChanged(
     path.join(SITE_ROOT, "public/llms.json"),
@@ -524,7 +663,7 @@ ${pieces.map(p => `- [${p.title}](https://arif-fazil.com${p.dest.path}) (${p.dat
     series_number: p.series?.n || 1,
     path: p.dest.path,
     canonical_url: `${SITE_BASE}${p.dest.path}`,
-    seal: p.seal || "999",
+    seal: p.seal ?? null, // an unsealed article must never be stamped "999" (2026-12-07)
     claims_count: Array.isArray(p.claim_register) ? p.claim_register.length : 0,
     tags: p.tags || []
   }));
@@ -557,13 +696,173 @@ ${pieces.map(p => `- [${p.title}](https://arif-fazil.com${p.dest.path}) (${p.dat
 
 
 
-  // Sync canonical surfaces.json to public for vite build and machine serving
+  // Reconcile canonical surfaces.json from route registry + essays + MakcikGPT + preserved metadata
   const canonicalSurfacesPath = path.resolve(SITE_ROOT, "../../surfaces.json");
-  if (fs.existsSync(canonicalSurfacesPath)) {
-    writeIfChanged(
-      path.join(SITE_ROOT, "public/surfaces.json"),
-      fs.readFileSync(canonicalSurfacesPath, "utf8")
-    );
+  const fallbackSurfacesPath = path.join(SITE_ROOT, "public/surfaces.json");
+  const baseSurfacesPath = fs.existsSync(canonicalSurfacesPath) ? canonicalSurfacesPath : fallbackSurfacesPath;
+  if (fs.existsSync(baseSurfacesPath)) {
+    const existing = JSON.parse(fs.readFileSync(baseSurfacesPath, "utf8"));
+    const existingSurfaces = Array.isArray(existing.surfaces) ? existing.surfaces : [];
+    const existingPatterns = Array.isArray(existing.route_patterns) ? existing.route_patterns : [];
+
+    const isTemplatePath = (p) => /[:<>{}]/.test(String(p || ""));
+    const routePatternsMap = new Map();
+    for (const pat of existingPatterns) {
+      routePatternsMap.set(pat.path, { ...pat, clickable: false, type: "pattern" });
+    }
+
+    const byPath = new Map();
+    for (const s of existingSurfaces) {
+      if (isTemplatePath(s.path)) {
+        routePatternsMap.set(s.path, {
+          ...s,
+          clickable: false,
+          type: s.status === "redirect" ? "redirect_pattern" : "pattern",
+        });
+        continue;
+      }
+      // Keep explicit retired/redirect metadata authoritative
+      if (s.path === "/world/petronas/gentari/") {
+        byPath.set(s.path, {
+          ...s,
+          status: "gone",
+          code: 410,
+          type: "retired",
+        });
+        continue;
+      }
+      if (s.path === "/constellation/") {
+        byPath.set(s.path, {
+          ...s,
+          status: "redirect",
+          code: 301,
+          type: "redirect",
+          redirects_to: "/words/doctrine/",
+        });
+        continue;
+      }
+      if (s.path === "/wealth/article/:slug") {
+        routePatternsMap.set(s.path, { ...s, clickable: false, type: "redirect_pattern" });
+        continue;
+      }
+      byPath.set(s.path, s);
+    }
+
+    // Add every concrete record from canon/route-registry.view.json
+    const regRecords = loadRegistryRecords();
+    const mkByPath = new Map(pieces.map((p) => [p.dest.path, p]));
+    for (const r of regRecords) {
+      const rp = r.canonical_path;
+      if (!rp || isTemplatePath(rp)) continue;
+      if (!byPath.has(rp)) {
+        const mk = mkByPath.get(rp);
+        if (mk) {
+          byPath.set(rp, {
+            path: rp,
+            title: mk.title,
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: (r.sitemap && r.sitemap.priority) || 0.3,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "yearly",
+            description: `MakcikGPT article: ${mk.title}`,
+          });
+        } else if (rp.startsWith("/words/writing/")) {
+          const slug = rp.replace(/^\/words\/writing\//, "").replace(/\/$/, "");
+          byPath.set(rp, {
+            path: rp,
+            title: slug.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: (r.sitemap && r.sitemap.priority) || 0.75,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+            description: `Essay under /words/writing/${slug}/`,
+          });
+        } else {
+          byPath.set(rp, {
+            path: rp,
+            title: r.label || rp,
+            mission: "interpret",
+            status: "live",
+            type: r.instrument_registered ? "page" : "page",
+            priority: (r.sitemap && r.sitemap.priority) || 0.5,
+            changefreq: (r.sitemap && r.sitemap.changefreq) || "monthly",
+            description: `Canonical route registered in route-registry.yaml (${r.rendering_mode || "static"})`,
+          });
+        }
+      }
+    }
+
+    // Ensure every discovered paper directory is in surfaces.json
+    const papersDir = path.join(SITE_ROOT, "public/words/papers");
+    if (fs.existsSync(papersDir)) {
+      for (const e of fs.readdirSync(papersDir, { withFileTypes: true })) {
+        if (!e.isDirectory() || !fs.existsSync(path.join(papersDir, e.name, "index.html"))) continue;
+        const pp = `/words/papers/${e.name}/`;
+        if (!byPath.has(pp)) {
+          byPath.set(pp, {
+            path: pp,
+            title: e.name.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: 0.75,
+            changefreq: "monthly",
+            description: `Working paper at ${pp}`,
+          });
+        }
+      }
+    }
+
+    // Ensure every MakcikGPT piece is present
+    for (const p of pieces) {
+      const mp = p.dest && p.dest.path;
+      if (!mp) continue;
+      if (!byPath.has(mp)) {
+        byPath.set(mp, {
+          path: mp,
+          title: p.title,
+          mission: "interpret",
+          status: "live",
+          type: "document",
+          priority: 0.3,
+          changefreq: "yearly",
+          description: `MakcikGPT article: ${p.title}`,
+        });
+      }
+    }
+
+    // Ensure every writing essay directory is present
+    const writingDir = path.join(SITE_ROOT, "public/words/writing");
+    if (fs.existsSync(writingDir)) {
+      for (const e of fs.readdirSync(writingDir, { withFileTypes: true })) {
+        if (!e.isDirectory() || !fs.existsSync(path.join(writingDir, e.name, "index.html"))) continue;
+        const wp = `/words/writing/${e.name}/`;
+        if (!byPath.has(wp)) {
+          byPath.set(wp, {
+            path: wp,
+            title: e.name.replace(/-/g, " "),
+            mission: "interpret",
+            status: "live",
+            type: "document",
+            priority: 0.75,
+            changefreq: "monthly",
+            description: `Essay at ${wp}`,
+          });
+        }
+      }
+    }
+
+    const reconciled = {
+      ...existing,
+      last_updated: todayISO(),
+      surfaces: [...byPath.values()],
+      route_patterns: [...routePatternsMap.values()],
+    };
+    const serialized = JSON.stringify(reconciled, null, 2) + "\n";
+    writeIfChanged(canonicalSurfacesPath, serialized);
+    writeIfChanged(path.join(SITE_ROOT, "public/surfaces.json"), serialized);
   }
 
   // Keep the existing root-level JSON sources in sync for site tooling.

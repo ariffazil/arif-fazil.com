@@ -45,6 +45,7 @@
 .atlas-brand .brand-dot { color: var(--sovereign, #E63946); margin-right: 4px; }
 .atlas-brand:focus-visible,
 .atlas-nav a:focus-visible,
+.atlas-cta:focus-visible,
 .atlas-fed summary:focus-visible,
 .atlas-fed-menu a:focus-visible,
 .atlas-footer a:focus-visible {
@@ -99,6 +100,28 @@
   height: 6px;
   border-radius: 999px;
   background: var(--shell-accent, #E63946);
+}
+.atlas-cta {
+  font-family: var(--mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--humanity, #FFD600);
+  border: 1px solid rgba(255, 214, 0, 0.45);
+  border-radius: var(--radius, 2px);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.atlas-cta:hover,
+.atlas-cta[aria-current='page'] {
+  color: var(--carbon, #0A0B0D);
+  background: var(--humanity, #FFD600);
+  border-color: var(--humanity, #FFD600);
 }
 .atlas-clock {
   font-family: var(--mono, 'IBM Plex Mono', ui-monospace, monospace);
@@ -183,6 +206,7 @@
 }
 @media (max-width: 900px) {
   .atlas-nav { display: none; }
+  .atlas-cta { display: none; }
   .atlas-fed { margin-left: auto; }
   .atlas-fed summary { min-height: 44px; min-width: 44px; justify-content: center; }
   .atlas-fed-label-desktop { display: none; }

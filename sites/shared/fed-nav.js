@@ -1,21 +1,22 @@
-/* fed-nav.js — ORTHOGONAL ZEN unified federation header (FI-008 Release B)
+/* fed-nav.js — ORTHOGONAL ZEN unified federation header (generated from canon/navigation.json v8.0.0)
    Primary (5): Earth · World · Words · Work · About
-   Secondary (5): MakcikGPT · Evidence · Institution · Site Map · Engage */
+   Secondary (6): MakcikGPT · Evidence · Observatory · Institution · Site Map · Engage */
 (function () {
   var ACTIVE = (document.currentScript && document.currentScript.getAttribute('data-active')) || '';
   var p = location.pathname;
   if (!ACTIVE) {
     var slotPairs = [
       ['/world/makcikgpt', 'makcikgpt'],
+      ['/institution', 'institution'],
+      ['/arifos', 'observatory'],
+      ['/engage', 'engage'],
       ['/earth', 'earth'],
       ['/world', 'world'],
       ['/words', 'words'],
-      ['/work', 'work'],
       ['/about', 'about'],
+      ['/work', 'work'],
       ['/999', 'evidence'],
-      ['/institution', 'institution'],
       ['/map', 'map'],
-      ['/engage', 'engage'],
     ];
     for (var i = 0; i < slotPairs.length; i++) {
       if (p.indexOf(slotPairs[i][0]) === 0) {
@@ -47,6 +48,7 @@
 <nav class="fed-subnav" aria-label="Secondary">
   <a href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
   <a href="/999/" data-slot="evidence">Evidence</a>
+  <a href="/arifos/" data-slot="observatory">Observatory</a>
   <a href="/institution/" data-slot="institution">Institution</a>
   <a href="/map/" data-slot="map">Site Map</a>
   <a href="/engage/" data-slot="engage">Engage</a>
@@ -59,6 +61,7 @@
   <a href="/about" data-slot="about">About</a>
   <a class="sec" href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
   <a class="sec" href="/999/" data-slot="evidence">Evidence</a>
+  <a class="sec" href="/arifos/" data-slot="observatory">Observatory</a>
   <a class="sec" href="/institution/" data-slot="institution">Institution</a>
   <a class="sec" href="/map/" data-slot="map">Site Map</a>
   <a class="sec" href="/engage/" data-slot="engage">Engage</a>

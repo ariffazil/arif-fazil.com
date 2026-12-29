@@ -1,7 +1,7 @@
-// AUTO-GENERATED from /root/web-canon/canon/navigation.json (generate-nav-canon.cjs)
+// AUTO-GENERATED from canon/navigation.json (generate-nav-canon.cjs)
 // DERIVED — never hand-edit. Edit canon, regenerate.
 // F2: this file must match canon exactly. Drift = entropy.
-// canon version: 7.5.0 · as_of: 2026-11-29 · trinity: DRAFT_FUTURE
+// canon version: 8.0.0 · as_of: 2026-12-30 · trinity: DRAFT_FUTURE
 
 export interface NavItem {
   label: string;
@@ -15,6 +15,13 @@ export const brand = {
   "href": "/",
   "creed": "Forged, not given."
 } as const;
+
+export const ctaNav: NavItem = {
+  "label": "Engage",
+  "href": "/engage/",
+  "mode": "spa",
+  "external": false
+};
 
 export const primaryNav: NavItem[] = [
   {
@@ -69,6 +76,12 @@ export const secondaryNav: NavItem[] = [
     "external": false
   },
   {
+    "label": "Observatory",
+    "href": "/arifos/",
+    "mode": "static",
+    "external": false
+  },
+  {
     "label": "Institution",
     "href": "/institution/",
     "mode": "static",
@@ -81,7 +94,7 @@ export const secondaryNav: NavItem[] = [
     "external": false
   },
   {
-    "label": "Connect",
+    "label": "Engage",
     "href": "/engage/",
     "mode": "spa",
     "external": false
@@ -94,6 +107,18 @@ export const machineNav: NavItem[] = [
     "href": "/human/",
     "mode": "static",
     "external": false
+  },
+  {
+    "label": "AAA Cockpit",
+    "href": "https://aaa.arif-fazil.com/",
+    "mode": "external",
+    "external": true
+  },
+  {
+    "label": "MCP Gateway",
+    "href": "https://mcp.arif-fazil.com/",
+    "mode": "external",
+    "external": true
   }
 ];
 

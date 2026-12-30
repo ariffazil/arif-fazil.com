@@ -5,6 +5,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // ORTHOGONAL ZEN — mirror of sites/shared/design-system/design-tokens.css.
+        // Guarded by tests/makcik-present.test.cjs (drift fails the build).
+        zen: {
+          carbon: "#0A0B0D", "carbon-2": "#11141A", "carbon-3": "#171B22",
+          bone: "#E8E6DF", "bone-dim": "#B8B6AE", muted: "#9AA0A8",
+          structure: "#30343B", "structure-hover": "#3F454F",
+          sovereign: "#E63946", intelligence: "#326BFF", humanity: "#FFD600",
+        },
         border: "#1f2733",
         input: "#11151c",
         ring: "#31c48d",

@@ -66,6 +66,7 @@ const meta = pieces.map((p) => {
     excerpt: pres.excerpt,
     tags: p.tags,
     seal: p.seal,
+    series: p.series.id,
     provenance_status: p.provenance_status || "legacy",
     claim_register: stripNulls(p.claim_register || []),
     source_ledger: stripNulls(p.source_ledger || []),

@@ -36,7 +36,9 @@ function fmtNum(v, digits = 2) {
 
 
 
-function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = 'https://arif-fazil.com/og-identity.png', extraStyle = '', breadcrumb = '' }) {
+const { sealLabel, START: MAKCIK_START, CORRECTION_URL: MAKCIK_CORRECTION_URL } = require('./lib/makcik-present.cjs');
+
+function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = 'https://arif-fazil.com/og-identity.png', extraStyle = '', breadcrumb = '', lang = 'en' }) {
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -46,7 +48,7 @@ function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = '
   }, null, 2);
 
   return `<!DOCTYPE html>
-<html lang="en" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
+<html lang="${esc(lang)}" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -95,8 +97,7 @@ ${extraStyle}
 </head>
 <body>
   <div class="frame">
-${breadcrumb ? `    ${breadcrumb}\n` : ''}  <link rel="stylesheet" href="/_shared/fed-nav.css">
-    <div id="fed-nav-root"></div>
+${breadcrumb ? `    ${breadcrumb}\n` : ''}    <div id="fed-nav-root"></div>
     <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav></header></noscript>
     <script src="/_shared/fed-nav.js" defer></script>
 ${body}
@@ -322,16 +323,16 @@ try {
 const newestPiece = [...makcikPieces].sort((a, b) => (b.date || '').localeCompare(a.date || ''))[0] || null;
 const featuredClaim = newestPiece && newestPiece.claim_register && newestPiece.claim_register[0];
 const featuredBand = newestPiece ? `
-    <section aria-label="Dossier terkini" style="margin:1.25rem 0; padding:1rem 1.1rem; background:#111827; border:1px solid rgba(232,184,75,0.35); border-radius:12px;">
+    <section aria-label="Dossier terkini" style="margin:1.25rem 0; padding:1rem 1.1rem; background:var(--carbon-2,#11141A); border:1px solid rgba(255,214,0,0.35); border-radius:12px;">
       <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:0.6rem;">
-        <span style="font-family:monospace; font-size:0.68rem; font-weight:bold; letter-spacing:0.12em; text-transform:uppercase; color:#E8B84B;">Tulisan terkini</span>
-        <span style="font-family:monospace; font-size:0.68rem; color:#9CA3AF;">${newestPiece.date}</span>
+        <span style="font-family:monospace; font-size:0.68rem; font-weight:bold; letter-spacing:0.12em; text-transform:uppercase; color:var(--humanity,#FFD600);">Tulisan terkini</span>
+        <span style="font-family:monospace; font-size:0.68rem; color:var(--muted,#9AA0A8);">${newestPiece.date}</span>
       </div>
-      <h2 style="font-size:1.35rem; font-weight:800; margin:0 0 0.4rem 0; line-height:1.25; color:#FFFFFF;">${newestPiece.title}</h2>
-      ${featuredClaim ? `<p style="font-size:0.88rem; color:#9CA3AF; margin:0 0 0.75rem 0; line-height:1.6;" data-claim-tag="${esc(featuredClaim.tag)}">${featuredClaim.text}</p>` : ''}
+      <h2 style="font-size:1.35rem; font-weight:800; margin:0 0 0.4rem 0; line-height:1.25; color:var(--bone,#E8E6DF);">${newestPiece.title}</h2>
+      ${featuredClaim ? `<p style="font-size:0.88rem; color:var(--muted,#9AA0A8); margin:0 0 0.75rem 0; line-height:1.6;" data-claim-tag="${esc(featuredClaim.tag)}">${featuredClaim.text}</p>` : ''}
       <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        <a href="${newestPiece.dest && newestPiece.dest.path ? newestPiece.dest.path : '/world/makcikgpt/'}" style="display:inline-flex; padding:0.5rem 1rem; background:#E8B84B; color:#0F172A; font-family:monospace; font-size:0.72rem; font-weight:bold; letter-spacing:0.08em; text-decoration:none; border-radius:8px;">Baca penuh →</a>
-        <span style="font-family:monospace; font-size:0.68rem; color:#9CA3AF;">${(newestPiece.source_ledger || []).length > 0 ? `${(newestPiece.source_ledger || []).length} sumber` : ''}</span>
+        <a href="${newestPiece.dest && newestPiece.dest.path ? newestPiece.dest.path : '/world/makcikgpt/'}" style="display:inline-flex; padding:0.5rem 1rem; background:var(--humanity,#FFD600); color:var(--carbon,#0A0B0D); font-family:monospace; font-size:0.72rem; font-weight:bold; letter-spacing:0.08em; text-decoration:none; border-radius:8px;">Baca penuh →</a>
+        <span style="font-family:monospace; font-size:0.68rem; color:var(--muted,#9AA0A8);">${(newestPiece.source_ledger || []).length > 0 ? `${(newestPiece.source_ledger || []).length} sumber` : ''}</span>
       </div>
     </section>` : '';
 
@@ -416,24 +417,24 @@ const updatedPiece = makcikPieces
 const updatedSpotlightHtml = updatedPiece && (!leadPiece || updatedPiece.id !== leadPiece.id) ? `
 <section id="baru-dikemas-kini" style="margin: 0 0 2.5rem 0;">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:#E8B84B; text-transform:uppercase; letter-spacing:0.08em; margin:0;">
+    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:var(--humanity,#FFD600); text-transform:uppercase; letter-spacing:0.08em; margin:0;">
       Baru Dikemas Kini
     </h3>
-    <span style="font-family:monospace; font-size:0.7rem; background:rgba(232,184,75,0.15); border:1px solid rgba(232,184,75,0.4); color:#E8B84B; padding:2px 6px; border-radius:3px;">
+    <span style="font-family:monospace; font-size:0.7rem; background:rgba(255,214,0,0.15); border:1px solid rgba(255,214,0,0.4); color:var(--humanity,#FFD600); padding:2px 6px; border-radius:3px;">
       DIKEMAS KINI ${esc(updatedPiece.version_lineage.last_updated)}
     </span>
   </div>
-  <article class="card" style="border: 2px dashed rgba(232,184,75,0.55); border-radius: 8px; background: #0E1626; padding: 1.75rem 2rem;">
-    <div style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:#E8B84B; margin-bottom:0.5rem;">
+  <article class="card" style="border: 2px dashed rgba(255,214,0,0.55); border-radius: 8px; background: var(--carbon-2,#11141A); padding: 1.75rem 2rem;">
+    <div style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:var(--humanity,#FFD600); margin-bottom:0.5rem;">
       SERIES ${esc(updatedPiece.series?.id || 'MAKCIK')} · Diterbit ${esc(updatedPiece.date || '')} · Dikemas kini ${esc(updatedPiece.version_lineage.last_updated)}
     </div>
     <h2 style="font-size: 1.5rem; font-weight: 900; margin: 0 0 0.6rem 0; line-height: 1.25;">
-      <a href="${esc(updatedPiece.dest.path)}" style="color: #F8FAFC; text-decoration: none;">${esc(updatedPiece.title)}</a>
+      <a href="${esc(updatedPiece.dest.path)}" style="color: var(--bone,#E8E6DF); text-decoration: none;">${esc(updatedPiece.title)}</a>
     </h2>
-    <p style="font-size: 0.95rem; color: #CBD5E1; line-height: 1.6; margin: 0 0 1.1rem 0;">
+    <p style="font-size: 0.95rem; color: var(--bone-dim,#B8B6AE); line-height: 1.6; margin: 0 0 1.1rem 0;">
       ${esc(updatedPiece.subtitle || updatedPiece.excerpt || '')}
     </p>
-    <a href="${esc(updatedPiece.dest.path)}" style="display:inline-flex; align-items:center; gap:0.5rem; font-family:monospace; font-size:0.8rem; font-weight:bold; background:transparent; color:#E8B84B; border:1px solid #E8B84B; padding:0.5rem 1.1rem; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+    <a href="${esc(updatedPiece.dest.path)}" style="display:inline-flex; align-items:center; gap:0.5rem; font-family:monospace; font-size:0.8rem; font-weight:bold; background:transparent; color:var(--humanity,#FFD600); border:1px solid var(--humanity,#FFD600); padding:0.5rem 1.1rem; border-radius:4px; text-decoration:none; text-transform:uppercase;">
       <span>Baca Versi Terkini</span> <span>→</span>
     </a>
   </article>
@@ -442,30 +443,30 @@ const updatedSpotlightHtml = updatedPiece && (!leadPiece || updatedPiece.id !== 
 const currentSignalHtml = leadPiece ? `
 <section id="current-signal" style="margin-bottom: 2.5rem;">
   <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom: 0.75rem;">
-    <span style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:#E8B84B; text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:0.4rem;">
-      <span style="width:8px; height:8px; border-radius:50%; background:#E8B84B; display:inline-block;"></span>
-      Tier 1 · Isu Semasa / Current Signal
+    <span style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:var(--humanity,#FFD600); text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:0.4rem;">
+      <span style="width:8px; height:8px; border-radius:50%; background:var(--humanity,#FFD600); display:inline-block;"></span>
+      Isu semasa
     </span>
-    <span style="font-family:monospace; font-size:0.7rem; background:rgba(232,184,75,0.15); border:1px solid rgba(232,184,75,0.4); color:#E8B84B; padding:2px 6px; border-radius:3px;">
-      STATUS: CURRENT
+    <span style="font-family:monospace; font-size:0.7rem; background:rgba(255,214,0,0.15); border:1px solid rgba(255,214,0,0.4); color:var(--humanity,#FFD600); padding:2px 6px; border-radius:3px;">
+      Terbaru
     </span>
   </div>
-  <article class="card" style="border: 2px solid #E8B84B; border-radius: 8px; background: #0E1626; padding: 2rem; box-shadow: 0 0 30px -5px rgba(232,184,75,0.25);">
+  <article class="card" style="border: 2px solid var(--humanity,#FFD600); border-radius: 8px; background: var(--carbon-2,#11141A); padding: 2rem; box-shadow: 0 0 30px -5px rgba(255,214,0,0.25);">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-      <span style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:#E8B84B;">
-        ${esc(leadPiece.domain || 'CIVIC INTELLIGENCE')} · ${esc(leadPiece.date || '')}${leadPiece.version_lineage && leadPiece.version_lineage.last_updated && leadPiece.version_lineage.last_updated !== leadPiece.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(leadPiece.version_lineage.last_updated)}</span>` : ''}
+      <span style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:var(--humanity,#FFD600);">
+        ${esc(leadPiece.domain || 'CIVIC INTELLIGENCE')} · ${esc(leadPiece.date || '')}${leadPiece.version_lineage && leadPiece.version_lineage.last_updated && leadPiece.version_lineage.last_updated !== leadPiece.date ? ` · <span style="color:var(--humanity,#FFD600);">dikemas kini ${esc(leadPiece.version_lineage.last_updated)}</span>` : ''}
       </span>
-      <span style="font-family:monospace; font-size:0.7rem; color:#94A3B8; background:#070B14; border:1px solid #1E293B; padding:2px 8px; border-radius:4px;">
-        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · SEAL 999
+      <span style="font-family:monospace; font-size:0.7rem; color:var(--muted,#9AA0A8); background:var(--carbon,#0A0B0D); border:1px solid var(--structure,#30343B); padding:2px 8px; border-radius:4px;">
+        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · ${sealLabel(leadPiece)}
       </span>
     </div>
     <h2 style="font-size: 1.85rem; font-weight: 900; margin: 0 0 0.75rem 0; line-height: 1.2;">
-      <a href="${esc(leadPiece.dest.path)}" style="color: #FFFFFF; text-decoration: none;">${esc(leadPiece.title)}</a>
+      <a href="${esc(leadPiece.dest.path)}" style="color: var(--bone,#E8E6DF); text-decoration: none;">${esc(leadPiece.title)}</a>
     </h2>
-    <p style="font-size: 1rem; color: #CBD5E1; line-height: 1.6; margin: 0 0 1.25rem 0;">
+    <p style="font-size: 1rem; color: var(--bone-dim,#B8B6AE); line-height: 1.6; margin: 0 0 1.25rem 0;">
       ${esc(leadPiece.subtitle || leadPiece.excerpt || '')}
     </p>
-    <a href="${esc(leadPiece.dest.path)}" style="display:inline-flex; align-items:center; gap:0.5rem; font-family:monospace; font-size:0.85rem; font-weight:bold; background:#E8B84B; color:#0A0E1A; padding:0.6rem 1.25rem; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+    <a href="${esc(leadPiece.dest.path)}" style="display:inline-flex; align-items:center; gap:0.5rem; font-family:monospace; font-size:0.85rem; font-weight:bold; background:var(--humanity,#FFD600); color:var(--carbon,#0A0B0D); padding:0.6rem 1.25rem; border-radius:4px; text-decoration:none; text-transform:uppercase;">
       <span>Siasat Dokumen Penuh</span> <span>→</span>
     </a>
   </article>
@@ -474,45 +475,45 @@ const currentSignalHtml = leadPiece ? `
 const dossiersHtml = `
 <section id="live-dossiers" style="margin-bottom: 2.5rem;">
   <div style="margin-bottom: 1rem;">
-    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:#94A3B8; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.25rem 0;">
+    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:var(--muted,#9AA0A8); text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.25rem 0;">
       Tier 2 · Fail Siasatan Berkelompok / Live Dossiers
     </h3>
-    <p style="font-size:0.85rem; color:#64748B; margin:0;">
+    <p style="font-size:0.85rem; color:var(--muted,#9AA0A8); margin:0;">
       Tiga medan siasatan berterusan — kontrak tenaga, hak wilayah, dan prasarana data negara.
     </p>
   </div>
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem;">
-    <div style="background:#0F172A; border:1px solid #1E293B; border-top:3px solid #38BDF8; border-radius:6px; padding:1.25rem;">
-      <div style="font-family:monospace; font-size:0.7rem; color:#38BDF8; font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
+    <div style="background:var(--carbon,#0A0B0D); border:1px solid var(--structure,#30343B); border-top:3px solid var(--intelligence,#326BFF); border-radius:6px; padding:1.25rem;">
+      <div style="font-family:monospace; font-size:0.7rem; color:var(--intelligence,#326BFF); font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
         DOSSIER 01 · ${dossierM1.length} Kertas Siasatan
       </div>
-      <h4 style="font-size:1.1rem; font-weight:bold; color:#FFFFFF; margin:0 0 0.5rem 0;">PETRONAS & Kedaulatan Tenaga</h4>
-      <p style="font-size:0.85rem; color:#94A3B8; line-height:1.5; margin:0 0 1rem 0;">
+      <h4 style="font-size:1.1rem; font-weight:bold; color:var(--bone,#E8E6DF); margin:0 0 0.5rem 0;">PETRONAS & Kedaulatan Tenaga</h4>
+      <p style="font-size:0.85rem; color:var(--muted,#9AA0A8); line-height:1.5; margin:0 0 1rem 0;">
         Dari DNA korporat, pengurusan rizab minyak, dividen kerajaan, hingga cabutnya pemain global di Suriname.
       </p>
-      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:#38BDF8; text-decoration:none; font-weight:bold;">Lihat siri M1 & M6 →</a>
+      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:var(--intelligence,#326BFF); text-decoration:none; font-weight:bold;">Lihat siri M1 & M6 →</a>
     </div>
 
-    <div style="background:#0F172A; border:1px solid #1E293B; border-top:3px solid #EF4444; border-radius:6px; padding:1.25rem;">
-      <div style="font-family:monospace; font-size:0.7rem; color:#EF4444; font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
+    <div style="background:var(--carbon,#0A0B0D); border:1px solid var(--structure,#30343B); border-top:3px solid var(--sovereign,#E63946); border-radius:6px; padding:1.25rem;">
+      <div style="font-family:monospace; font-size:0.7rem; color:var(--sovereign,#E63946); font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
         DOSSIER 02 · ${dossierM2.length} Kertas Siasatan
       </div>
-      <h4 style="font-size:1.1rem; font-weight:bold; color:#FFFFFF; margin:0 0 0.5rem 0;">Gas Sarawak, SEARAH & PDA 1974</h4>
-      <p style="font-size:0.85rem; color:#94A3B8; line-height:1.5; margin:0 0 1rem 0;">
+      <h4 style="font-size:1.1rem; font-weight:bold; color:var(--bone,#E8E6DF); margin:0 0 0.5rem 0;">Gas Sarawak, SEARAH & PDA 1974</h4>
+      <p style="font-size:0.85rem; color:var(--muted,#9AA0A8); line-height:1.5; margin:0 0 1rem 0;">
         Penyiasatan hak gas perlembagaan, rundingan Eni Italy, RM70 bilion aliran hasil, dan batas undang-undang negara.
       </p>
-      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:#EF4444; text-decoration:none; font-weight:bold;">Lihat siri M2 →</a>
+      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:var(--sovereign,#E63946); text-decoration:none; font-weight:bold;">Lihat siri M2 →</a>
     </div>
 
-    <div style="background:#0F172A; border:1px solid #1E293B; border-top:3px solid #31C48D; border-radius:6px; padding:1.25rem;">
-      <div style="font-family:monospace; font-size:0.7rem; color:#31C48D; font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
+    <div style="background:var(--carbon,#0A0B0D); border:1px solid var(--structure,#30343B); border-top:3px solid var(--intelligence,#326BFF); border-radius:6px; padding:1.25rem;">
+      <div style="font-family:monospace; font-size:0.7rem; color:var(--intelligence,#326BFF); font-weight:bold; text-transform:uppercase; margin-bottom:0.25rem;">
         DOSSIER 03 · ${dossierM3M4.length} Kertas Siasatan
       </div>
-      <h4 style="font-size:1.1rem; font-weight:bold; color:#FFFFFF; margin:0 0 0.5rem 0;">Sovereign AI, Data Johor & Rakyat</h4>
-      <p style="font-size:0.85rem; color:#94A3B8; line-height:1.5; margin:0 0 1rem 0;">
+      <h4 style="font-size:1.1rem; font-weight:bold; color:var(--bone,#E8E6DF); margin:0 0 0.5rem 0;">Sovereign AI, Data Johor & Rakyat</h4>
+      <p style="font-size:0.85rem; color:var(--muted,#9AA0A8); line-height:1.5; margin:0 0 1rem 0;">
         Beban air dan grid elektrik Johor, monopoli konsesi MyKad, serta naratif AI yang membebankan poket rakyat.
       </p>
-      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:#31C48D; text-decoration:none; font-weight:bold;">Lihat siri M3 & M4 →</a>
+      <a href="#series-archive" style="font-family:monospace; font-size:0.75rem; color:var(--intelligence,#326BFF); text-decoration:none; font-weight:bold;">Lihat siri M3 & M4 →</a>
     </div>
   </div>
 </section>`;
@@ -520,10 +521,10 @@ const dossiersHtml = `
 const dispatchesListHtml = `
 <section id="series-archive" style="margin-bottom: 3rem;">
   <div style="margin-bottom: 1.25rem;">
-    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:#94A3B8; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.25rem 0;">
-      Tier 3 · Kronologi Laporan Sivik / Dispatches & Archive (${remainingPieces.length})
+    <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:var(--muted,#9AA0A8); text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.25rem 0;">
+      Semua tulisan, ikut tarikh (${remainingPieces.length})
     </h3>
-    <p style="font-size:0.85rem; color:#64748B; margin:0;">
+    <p style="font-size:0.85rem; color:var(--muted,#9AA0A8); margin:0;">
       Semua rekod siasatan mengikut tarikh penerbitan berserta status meterai.
     </p>
   </div>
@@ -531,24 +532,24 @@ const dispatchesListHtml = `
     ${remainingPieces
       .map(
         (p) => {
-          return `<article class="card" style="border: 1px solid #1E293B; background: #0B0F19; padding: 1.25rem 1.5rem; border-radius: 6px; display:flex; flex-direction:column; gap:0.5rem;">
+          return `<article class="card" style="border: 1px solid var(--structure,#30343B); background: var(--carbon-2,#11141A); padding: 1.25rem 1.5rem; border-radius: 6px; display:flex; flex-direction:column; gap:0.5rem;">
             <div style="display: flex; gap: 0.5rem; align-items: center; justify-content: space-between; flex-wrap:wrap;">
-              <span style="font-family: monospace; font-size: 0.7rem; font-weight: bold; color: #E8B84B; text-transform: uppercase;">
-                Series ${esc(p.series?.id || 'M')} · ${esc(p.date || '')}${p.version_lineage && p.version_lineage.last_updated && p.version_lineage.last_updated !== p.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(p.version_lineage.last_updated)}</span>` : ''}
+              <span style="font-family: monospace; font-size: 0.7rem; font-weight: bold; color: var(--humanity,#FFD600); text-transform: uppercase;">
+                Series ${esc(p.series?.id || 'M')} · ${esc(p.date || '')}${p.version_lineage && p.version_lineage.last_updated && p.version_lineage.last_updated !== p.date ? ` · <span style="color:var(--humanity,#FFD600);">dikemas kini ${esc(p.version_lineage.last_updated)}</span>` : ''}
               </span>
-              <span style="font-family: monospace; font-size: 0.65rem; color: #64748B; background:#070B14; padding:2px 6px; border-radius:3px;">
-                SEAL 999 · LINEAGE
+              <span style="font-family: monospace; font-size: 0.65rem; color: var(--muted,#9AA0A8); background:var(--carbon,#0A0B0D); padding:2px 6px; border-radius:3px;">
+                ${sealLabel(p)}
               </span>
             </div>
             <h4 style="margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3;">
-              <a href="${esc(p.dest.path)}" style="color: #F1F5F9; text-decoration: none;">${esc(p.title)}</a>
+              <a href="${esc(p.dest.path)}" style="color: var(--bone,#E8E6DF); text-decoration: none;">${esc(p.title)}</a>
             </h4>
-            <p style="color: #94A3B8; font-size: 0.85rem; line-height: 1.5; margin: 0;">
+            <p style="color: var(--muted,#9AA0A8); font-size: 0.85rem; line-height: 1.5; margin: 0;">
               ${esc(p.subtitle || p.excerpt || '')}
             </p>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.25rem;">
-              <span style="font-family:monospace; font-size:0.7rem; color:#475569;">${esc((p.tags || []).slice(0, 3).map(t => `#${t}`).join(' '))}</span>
-              <a href="${esc(p.dest.path)}" style="font-family: monospace; font-size: 0.75rem; font-weight: bold; color: #E8B84B; text-decoration: none;">Baca laporan →</a>
+              <span style="font-family:monospace; font-size:0.7rem; color:var(--muted,#9AA0A8);">${esc((p.tags || []).slice(0, 3).map(t => `#${t}`).join(' '))}</span>
+              <a href="${esc(p.dest.path)}" style="font-family: monospace; font-size: 0.75rem; font-weight: bold; color: var(--humanity,#FFD600); text-decoration: none;">Baca laporan →</a>
             </div>
           </article>`;
         }
@@ -565,51 +566,52 @@ writeRoute(
       'Investigative journalism for jiran-jiran. When RM70 billion moves and nobody asks questions, MakcikGPT asks in Bahasa Makcik.',
     canonical: 'https://arif-fazil.com/world/makcikgpt/',
     ring: 'BODY',
+    lang: 'ms',
     ogImage: 'https://arif-fazil.com/images/makcikgpt/makcikgpt-hero.jpg',
     breadcrumb: `<nav style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-mono, monospace); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 1rem 0;" aria-label="Breadcrumb">
-      <a href="/" style="color:#9CA3AF; text-decoration:none;">Arif Fazil</a>
-      <span style="color:#4B5563;">/</span>
-      <a href="/world" style="color:#9CA3AF; text-decoration:none;">World</a>
-      <span style="color:#4B5563;">/</span>
-      <span style="color:#E8B84B; font-weight:600;">MakcikGPT</span>
+      <a href="/" style="color:var(--muted,#9AA0A8); text-decoration:none;">Arif Fazil</a>
+      <span style="color:var(--muted,#9AA0A8);">/</span>
+      <a href="/world" style="color:var(--muted,#9AA0A8); text-decoration:none;">World</a>
+      <span style="color:var(--muted,#9AA0A8);">/</span>
+      <span style="color:var(--humanity,#FFD600); font-weight:600;">MakcikGPT</span>
     </nav>`,
-    extraStyle: `    .hero-container{margin-bottom:2.5rem;padding:2rem;background:linear-gradient(135deg, #0F172A 0%, #111827 100%);border:1px solid #1F2937;border-bottom:3px solid #E8B84B;border-radius:12px;overflow:hidden}
+    extraStyle: `    .hero-container{margin-bottom:2.5rem;padding:2rem;background:linear-gradient(135deg, var(--carbon,#0A0B0D) 0%, var(--carbon-2,#11141A) 100%);border:1px solid var(--structure,#30343B);border-bottom:3px solid var(--humanity,#FFD600);border-radius:12px;overflow:hidden}
     .hero-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
     @media(min-width:768px){.hero-grid{grid-template-columns:1.2fr 1fr}}
-    .hero-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid rgba(232,184,75,0.3);box-shadow:0 10px 25px -5px rgba(0,0,0,0.5)}
-    .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin:1.25rem 0;border-top:1px solid #1F2937;padding-top:1rem}
+    .hero-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid rgba(255,214,0,0.3);box-shadow:0 10px 25px -5px rgba(0,0,0,0.5)}
+    .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin:1.25rem 0;border-top:1px solid var(--structure,#30343B);padding-top:1rem}
     @media(max-width:520px){html,body{overflow-x:hidden}.frame,.hero-container{max-width:100%;padding-left:12px!important;padding-right:12px!important;overflow-wrap:anywhere}.ladder{grid-template-columns:1fr}.hero-container{padding:1.1rem!important}}
-    .ladder-card{background:rgba(255,255,255,0.03);border:1px solid #1F2937;border-radius:6px;padding:0.6rem 0.75rem;text-decoration:none;display:block}
-    .ladder-card.active{background:rgba(232,184,75,0.08);border-color:rgba(232,184,75,0.4)}
-    .ladder-lvl{font-family:monospace;font-size:0.65rem;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em}
-    .ladder-name{font-size:0.85rem;font-weight:bold;color:#F3F4F6;margin:2px 0}
-    .ladder-sub{font-size:0.7rem;color:#9CA3AF}
-    details.audit-drawer{margin:2.5rem 0 0;border:1px solid #1F2937;border-radius:8px;padding:.8rem 1rem;background:rgba(255,255,255,0.02);font-size:.82rem;color:#9CA3AF;line-height:1.7}
-    details.audit-drawer>summary{cursor:pointer;font-family:monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#E8B84B}
-    details.audit-drawer a{color:#E8B84B}`,
+    .ladder-card{background:rgba(255,255,255,0.03);border:1px solid var(--structure,#30343B);border-radius:6px;padding:0.6rem 0.75rem;text-decoration:none;display:block}
+    .ladder-card.active{background:rgba(255,214,0,0.08);border-color:rgba(255,214,0,0.4)}
+    .ladder-lvl{font-family:monospace;font-size:0.65rem;color:var(--muted,#9AA0A8);text-transform:uppercase;letter-spacing:0.05em}
+    .ladder-name{font-size:0.85rem;font-weight:bold;color:var(--bone,#E8E6DF);margin:2px 0}
+    .ladder-sub{font-size:0.7rem;color:var(--muted,#9AA0A8)}
+    details.audit-drawer{margin:2.5rem 0 0;border:1px solid var(--structure,#30343B);border-radius:8px;padding:.8rem 1rem;background:rgba(255,255,255,0.02);font-size:.82rem;color:var(--muted,#9AA0A8);line-height:1.7}
+    details.audit-drawer>summary{cursor:pointer;font-family:monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--humanity,#FFD600)}
+    details.audit-drawer a{color:var(--humanity,#FFD600)}`,
     body: `
     <!-- Human-first order (F13 2026-11-28): the name and the promise come before the scaffolding. -->
     <div class="hero-container">
       <div class="hero-grid">
         <div>
-          <h1 style="font-size:2.5rem; font-weight:900; font-style:italic; text-transform:uppercase; margin:0 0 0.5rem 0; color:#FFFFFF; line-height:1.05;">
-            Makcik<span style="color:#E8B84B;">GPT</span>
+          <h1 style="font-size:2.5rem; font-weight:900; font-style:italic; text-transform:uppercase; margin:0 0 0.5rem 0; color:var(--bone,#E8E6DF); line-height:1.05;">
+            Makcik<span style="color:var(--humanity,#FFD600);">GPT</span>
           </h1>
 
-          <p style="font-style:italic; font-family:serif; color:#E8B84B; margin:0 0 0.75rem 0; font-size:1.05rem;">
+          <p style="font-style:italic; font-family:serif; color:var(--humanity,#FFD600); margin:0 0 0.75rem 0; font-size:1.05rem;">
             "Kewartawanan penyiasatan sivik untuk jiran-jiran."
           </p>
 
-          <p style="font-size:0.92rem; color:#9CA3AF; margin:0 0 1rem 0; line-height:1.6;">
+          <p style="font-size:0.92rem; color:var(--muted,#9AA0A8); margin:0 0 1rem 0; line-height:1.6;">
             Bila puluhan bilion ringgit dana negara beralih tangan, konsesi tenaga dipersoal, dan dasar ekonomi menyentuh poket rakyat tanpa penjelasan telus — MakcikGPT menyiasat dan merungkainya dalam Bahasa Makcik: mudah difahami, tajam berasaskan angka primer, sifar pintu tengah.
           </p>
 
           <!-- Primary Actions (Two Only) -->
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin:1.25rem 0;">
-            <a href="#current-signal" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:#E8B84B; color:#0F172A; font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+            <a href="#current-signal" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--humanity,#FFD600); color:var(--carbon,#0A0B0D); font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
               Baca Isu Semasa ↓
             </a>
-            <a href="#live-dossiers" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:#1E293B; color:#E2E8F0; border:1px solid #334155; font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+            <a href="#live-dossiers" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--structure,#30343B); color:var(--bone,#E8E6DF); border:1px solid var(--structure-hover,#3F454F); font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
               Cari Mengikut Topik →
             </a>
           </div>
@@ -627,16 +629,16 @@ writeRoute(
               <div class="ladder-sub">Arena</div>
             </a>
             <div class="ladder-card active">
-              <div class="ladder-lvl" style="color:#E8B84B;">Sekarang</div>
-              <div class="ladder-name" style="color:#E8B84B;">MakcikGPT</div>
-              <div class="ladder-sub" style="color:#D1D5DB;">Suara rakyat</div>
+              <div class="ladder-lvl" style="color:var(--humanity,#FFD600);">Sekarang</div>
+              <div class="ladder-name" style="color:var(--humanity,#FFD600);">MakcikGPT</div>
+              <div class="ladder-sub" style="color:var(--bone-dim,#B8B6AE);">Suara rakyat</div>
             </div>
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-family:monospace; font-size:0.7rem;">
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">⚡ ${makcikPieces.length} Artikel</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">📊 Data primer, bukan khabar</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">🔓 Sifar Paywall</span>
+            <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">${makcikPieces.length} Artikel</span>
+            <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">Data primer, bukan khabar</span>
+            <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">Sifar Paywall</span>
           </div>
         </div>
 
@@ -648,14 +650,11 @@ writeRoute(
 
     ${featuredBand}
 
-    <aside aria-label="Mula di sini" style="border:1px solid #1F2937;border-left:4px solid #E8B84B;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.75rem;">
-      <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:#E8B84B;">Mula di sini</h2>
-      <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
-      <ol style="margin:0 0 0 1.1rem;color:#D1D5DB;font-size:.92rem;line-height:1.7;">
-        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
-        <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
-        <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
-        <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>
+    <aside aria-label="Mula di sini" style="border:1px solid var(--structure,#30343B);border-left:4px solid var(--humanity,#FFD600);border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.75rem;">
+      <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:var(--humanity,#FFD600);">Mula di sini</h2>
+      <p style="margin:0 0 .6rem;color:var(--muted,#9AA0A8);font-size:.9rem;">Kalau ini kali pertama, baca empat ni dulu. Yang bertanda draf masih dalam semakan, dan Makcik cakap terus terang.</p>
+      <ol style="margin:0 0 0 1.1rem;color:var(--bone-dim,#B8B6AE);font-size:.92rem;line-height:1.7;">
+${MAKCIK_START.map(([slug,why])=>{const pc=makcikPieces.find(x=>(x.dest&&x.dest.path||'').endsWith('/'+slug));const t=pc?pc.title:slug;return `        <li><a href="/world/makcikgpt/${slug}">${esc(t)}</a> — ${esc(why)} <small style="color:var(--muted,#9AA0A8);">(${sealLabel(pc)})</small></li>`;}).join('\n')}
       </ol>
     </aside>
 
@@ -680,8 +679,8 @@ writeRoute(
         <p style="margin:0;">Mesin &amp; ejen: <a href="/world/makcikgpt/llms.txt">llms.txt</a> · <a href="/world/makcikgpt/llms.json">llms.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
     </details>
-    <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #1E293B; font-family: monospace; font-size: 0.72rem; color: #64748B;">
-      <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="/world/makcikgpt/llms.txt" style="color: #E8B84B;">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
+    <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--structure,#30343B); font-family: monospace; font-size: 0.72rem; color: var(--muted,#9AA0A8);">
+      <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="${MAKCIK_CORRECTION_URL}" style="color: var(--humanity,#FFD600);">Makcik silap? Bagitau</a> · <a href="/world/makcikgpt/llms.txt" style="color: var(--humanity,#FFD600);">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
     </footer>
 `,
   }),

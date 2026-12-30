@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { makcikArticlesMeta, getMakcikArticle } from '@/data/makcikgpt/index'
 import { MakcikGPTArchive } from '@/components/stitch'
+import { MAKCIK_SERIES, MAKCIK_SERIES_ORDER, makcikSealLabel } from '@/data/makcikgpt/present.generated'
 
 function estimateReadingTime(slug: string): number {
   const article = getMakcikArticle(slug)
@@ -12,13 +13,10 @@ function estimateReadingTime(slug: string): number {
 }
 
 const SERIES_TABS = [
-  { id: 'ALL', label: 'Semua Siri' },
-  { id: 'PETRONAS', label: 'M1 · PETRONAS & Tenaga' },
-  { id: 'SARAWAK', label: 'M2 · Sarawak & SEARAH' },
-  { id: 'YTL', label: 'M3 · YTL & Sovereign AI' },
-  { id: 'MALAYSIA', label: 'M4 · Rakyat & Kedaulatan' },
-  { id: 'AKAL', label: 'M5 · Akal & Politik' },
+  { id: 'ALL', label: 'Semua siri' },
+  ...MAKCIK_SERIES_ORDER.map((id) => ({ id, label: MAKCIK_SERIES[id]?.label ?? id })),
 ]
+const sealLabel = makcikSealLabel
 
 export function MakcikGPT() {
   const [selectedSeries, setSelectedSeries] = useState('ALL')
@@ -26,26 +24,16 @@ export function MakcikGPT() {
 
   useEffect(() => {
     document.title = 'MakcikGPT — Civic Intelligence in Bahasa Makcik | World | arif-fazil.com'
+    // This page is in Bahasa Malaysia; restore the site default on leave.
+    const prevLang = document.documentElement.lang
+    document.documentElement.lang = 'ms'
+    return () => { document.documentElement.lang = prevLang }
   }, [])
 
   const filteredArticles = useMemo(() => {
     return makcikArticlesMeta.filter((a) => {
-      const domainUpper = a.domain ? a.domain.toUpperCase() : ''
-      const tagsUpper = a.tags ? a.tags.map(t => t.toUpperCase()) : []
-      const textCorpus = `${a.title} ${a.subtitle || ''} ${a.excerpt || ''} ${domainUpper} ${tagsUpper.join(' ')}`.toUpperCase()
 
-      let seriesMatch = selectedSeries === 'ALL'
-      if (selectedSeries === 'PETRONAS') {
-        seriesMatch = domainUpper.includes('PETRONAS') || textCorpus.includes('PETRONAS') || textCorpus.includes('TENAGA')
-      } else if (selectedSeries === 'SARAWAK') {
-        seriesMatch = domainUpper.includes('SARAWAK') || domainUpper.includes('SEARAH') || domainUpper.includes('PETROS') || textCorpus.includes('SARAWAK')
-      } else if (selectedSeries === 'YTL') {
-        seriesMatch = domainUpper.includes('YTL') || domainUpper.includes('AI') || textCorpus.includes('YTL')
-      } else if (selectedSeries === 'MALAYSIA') {
-        seriesMatch = domainUpper.includes('MALAYSIA') || domainUpper.includes('MYKAD') || domainUpper.includes('RAKYAT') || textCorpus.includes('RAKYAT')
-      } else if (selectedSeries === 'AKAL') {
-        seriesMatch = domainUpper.includes('AKAL') || domainUpper.includes('DAP') || domainUpper.includes('PSYCHOLOGY') || textCorpus.includes('AKAL')
-      }
+      const seriesMatch = selectedSeries === 'ALL' || a.series === selectedSeries
 
       const searchMatch =
         !search ||
@@ -57,20 +45,20 @@ export function MakcikGPT() {
   }, [selectedSeries, search])
 
   return (
-    <div className="min-h-screen bg-[#0A0B0D] text-[#EDEAE2] py-12 md:py-20">
+    <div className="min-h-screen bg-zen-carbon text-zen-bone py-12 md:py-20">
       <div className="mx-auto max-w-[1280px] px-6">
         {/* ── NEWSPRINT MASTHEAD (design-arif/world.md §1) ──────────────
             makcik-masthead.svg + newsprint-texture.png. The masthead is drawn
             in warm ink for newsprint, so it sits on a bone-paper band instead
             of the dark UI; the rest of the page keeps its dark register. */}
         <div
-          className="relative mb-10 overflow-hidden rounded-xl border border-[#1F2733] bg-[#FBF9F4] shadow-xl"
+          className="relative mb-10 overflow-hidden rounded-xl border border-zen-structure bg-zen-bone shadow-xl"
           style={{ backgroundImage: "url('/newsprint-texture.png')", backgroundSize: '420px auto' }}
         >
           <div className="relative px-5 py-5 md:px-10 md:py-7">
-            <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#14110C]/20 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#14110C]/70">
+            <div className="mb-3 flex items-center justify-between gap-3 border-b border-zen-carbon/20 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zen-carbon/70">
               <span>Kuala Lumpur · Edisi Terkini</span>
-              <a href="/world/makcikgpt/feed.xml" className="hover:text-[#C8102E]">RSS · feed.xml</a>
+              <a href="/world/makcikgpt/feed.xml" className="hover:text-zen-sovereign">RSS · feed.xml</a>
             </div>
             <img
               src="/makcik-masthead.svg"
@@ -81,7 +69,7 @@ export function MakcikGPT() {
               decoding="async"
               className="h-auto w-full"
             />
-            <p className="mt-3 text-center font-serif text-sm italic text-[#C8102E] md:text-base">
+            <p className="mt-3 text-center font-serif text-sm italic text-zen-sovereign md:text-base">
               “Berita tenaga untuk rakyat — jujur, jelas, dan berbudi.”
             </p>
           </div>
@@ -93,46 +81,46 @@ export function MakcikGPT() {
       }} />
         
         {/* ── BREADCRUMB: HIERARCHICAL COHERENCE ───────────── */}
-        <nav className="flex items-center gap-2 font-mono text-xs text-[#9AA0A8] uppercase tracking-wider mb-6" aria-label="Breadcrumb">
-          <Link to="/" className="hover:text-[#EDEAE2] transition-colors">Arif Fazil</Link>
-          <span className="text-[#5C636C]">/</span>
-          <Link to="/world" className="hover:text-[#EDEAE2] transition-colors">World</Link>
-          <span className="text-[#5C636C]">/</span>
-          <span className="text-[#D9A62E] font-semibold">MakcikGPT</span>
+        <nav className="flex items-center gap-2 font-mono text-xs text-zen-muted uppercase tracking-wider mb-6" aria-label="Breadcrumb">
+          <Link to="/" className="hover:text-zen-bone transition-colors">Arif Fazil</Link>
+          <span className="text-zen-muted">/</span>
+          <Link to="/world" className="hover:text-zen-bone transition-colors">World</Link>
+          <span className="text-zen-muted">/</span>
+          <span className="text-zen-humanity font-semibold">MakcikGPT</span>
         </nav>
 
         {/* ── VISUAL HERO: ATTENTION PRESERVATION ──────────── */}
-        <div className="relative overflow-hidden rounded-2xl border border-[#1F2733] bg-[#0E1218] mb-12 shadow-2xl">
+        <div className="relative overflow-hidden rounded-2xl border border-zen-structure bg-zen-carbon-2 mb-12 shadow-2xl">
           {/* Ambient background glows */}
-          <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#D9A62E]/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#31C48D]/10 blur-3xl" />
+          <div className="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-zen-humanity/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-zen-intelligence/10 blur-3xl" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 items-center relative z-10">
             {/* Left Column: Semantic Hierarchy & Editorial Callout */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               {/* Context Badges */}
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[#D9A62E]/10 border border-[#D9A62E]/30 text-[#D9A62E] font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D9A62E] animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-zen-humanity/10 border border-zen-humanity/30 text-zen-humanity font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-zen-humanity animate-pulse" />
                   MakcikGPT · Public Interface of World
                 </span>
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[#1A222D] border border-[#2A3441] text-[#9AA0A8]">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-zen-carbon-3 border border-zen-structure text-zen-muted">
                   Civic Intelligence Layer
                 </span>
-                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-[#5C636C]">
+                <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-zen-muted">
                   Powered by Arif Fazil
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#EDEAE2] mb-3 leading-[1.05]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-zen-bone mb-3 leading-[1.05]">
                 MakcikGPT
               </h1>
 
-              <p className="font-serif italic text-lg md:text-xl text-[#D9A62E] mb-4">
+              <p className="font-serif italic text-lg md:text-xl text-zen-humanity mb-4">
                 "Kewartawanan penyiasatan sivik untuk jiran-jiran."
               </p>
 
-              <p className="font-sans text-sm md:text-base text-[#9AA0A8] leading-relaxed mb-6 max-w-2xl">
+              <p className="font-sans text-sm md:text-base text-zen-muted leading-relaxed mb-6 max-w-2xl">
                 Bila puluhan bilion ringgit dana negara beralih tangan, konsesi tenaga dipersoal, dan dasar ekonomi menyentuh poket rakyat tanpa penjelasan telus — MakcikGPT menyiasat dan merungkainya dalam Bahasa Makcik: mudah difahami, tajam berasaskan angka primer, sifar pintu tengah.
               </p>
 
@@ -140,49 +128,49 @@ export function MakcikGPT() {
               <div className="flex flex-wrap gap-3 mb-6">
                 <a
                   href="#current-signal"
-                  className="inline-flex items-center px-4 py-2.5 rounded bg-[#D9A62E] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#D9A62E]/90 transition-colors shadow-lg"
+                  className="inline-flex items-center px-4 py-2.5 rounded bg-zen-humanity text-zen-carbon font-mono text-xs font-bold uppercase tracking-wider hover:bg-zen-humanity/90 transition-colors shadow-lg"
                 >
                   Baca Isu Semasa ↓
                 </a>
                 <a
                   href="#live-dossiers"
-                  className="inline-flex items-center px-4 py-2.5 rounded bg-[#1A222D] border border-[#2A3441] text-[#EDEAE2] font-mono text-xs font-bold uppercase tracking-wider hover:border-[#D9A62E] transition-colors"
+                  className="inline-flex items-center px-4 py-2.5 rounded bg-zen-carbon-3 border border-zen-structure text-zen-bone font-mono text-xs font-bold uppercase tracking-wider hover:border-zen-humanity transition-colors"
                 >
                   Cari Mengikut Topik →
                 </a>
               </div>
 
               {/* Semantic Ladder: WHO → WHY → HOW */}
-              <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-[#1F2733]/80 mb-6">
-                <Link to="/" className="rounded border border-[#1F2733] bg-[#11151C]/80 p-2.5 hover:border-[#9AA0A8]/40 transition-colors group">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#5C636C] group-hover:text-[#EDEAE2]">Level 1 · WHO</div>
-                  <div className="text-xs font-semibold text-[#EDEAE2]">Arif Fazil</div>
-                  <div className="text-[10px] text-[#9AA0A8]">Sovereign Identity</div>
+              <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-zen-structure/80 mb-6">
+                <Link to="/" className="rounded border border-zen-structure bg-zen-carbon-2/80 p-2.5 hover:border-zen-muted/40 transition-colors group">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-zen-muted group-hover:text-zen-bone">Level 1 · WHO</div>
+                  <div className="text-xs font-semibold text-zen-bone">Arif Fazil</div>
+                  <div className="text-[10px] text-zen-muted">Sovereign Identity</div>
                 </Link>
-                <Link to="/world" className="rounded border border-[#1F2733] bg-[#11151C]/80 p-2.5 hover:border-[#9AA0A8]/40 transition-colors group">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#5C636C] group-hover:text-[#EDEAE2]">Level 2 · WHY</div>
-                  <div className="text-xs font-semibold text-[#EDEAE2]">World</div>
-                  <div className="text-[10px] text-[#9AA0A8]">Civic Intelligence</div>
+                <Link to="/world" className="rounded border border-zen-structure bg-zen-carbon-2/80 p-2.5 hover:border-zen-muted/40 transition-colors group">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-zen-muted group-hover:text-zen-bone">Level 2 · WHY</div>
+                  <div className="text-xs font-semibold text-zen-bone">World</div>
+                  <div className="text-[10px] text-zen-muted">Civic Intelligence</div>
                 </Link>
-                <div className="rounded border border-[#D9A62E]/40 bg-[#D9A62E]/5 p-2.5">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#D9A62E]">Level 3 · HOW</div>
-                  <div className="text-xs font-semibold text-[#EDEAE2]">MakcikGPT</div>
-                  <div className="text-[10px] text-[#D9A62E]">Citizen Interface</div>
+                <div className="rounded border border-zen-humanity/40 bg-zen-humanity/5 p-2.5">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-zen-humanity">Level 3 · HOW</div>
+                  <div className="text-xs font-semibold text-zen-bone">MakcikGPT</div>
+                  <div className="text-[10px] text-zen-humanity">Citizen Interface</div>
                 </div>
               </div>
 
               {/* Trust Indicators */}
-              <div className="flex flex-wrap gap-2 text-[11px] font-mono text-[#9AA0A8]">
-                <span className="px-2.5 py-1 rounded bg-[#11151C] border border-[#1F2733] flex items-center gap-1.5">
+              <div className="flex flex-wrap gap-2 text-[11px] font-mono text-zen-muted">
+                <span className="px-2.5 py-1 rounded bg-zen-carbon-2 border border-zen-structure flex items-center gap-1.5">
                   <span>⚡</span> {makcikArticlesMeta.length} Siri Siasatan
                 </span>
-                <span className="px-2.5 py-1 rounded bg-[#11151C] border border-[#1F2733] flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded bg-zen-carbon-2 border border-zen-structure flex items-center gap-1.5">
                   <span>🛡️</span> F1–F13 Berperlembagaan
                 </span>
-                <span className="px-2.5 py-1 rounded bg-[#11151C] border border-[#1F2733] flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded bg-zen-carbon-2 border border-zen-structure flex items-center gap-1.5">
                   <span>📊</span> Data Primer Sahih
                 </span>
-                <span className="px-2.5 py-1 rounded bg-[#11151C] border border-[#1F2733] flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded bg-zen-carbon-2 border border-zen-structure flex items-center gap-1.5">
                   <span>🔓</span> Sifar Paywall
                 </span>
               </div>
@@ -190,23 +178,23 @@ export function MakcikGPT() {
 
             {/* Right Column: Visual Hero for Attention Preservation */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-xl overflow-hidden border border-[#D9A62E]/30 bg-[#11151C] shadow-[0_0_35px_-8px_rgba(217,166,46,0.3)]">
+              <div className="relative group rounded-xl overflow-hidden border border-zen-humanity/30 bg-zen-carbon-2 shadow-[0_0_35px_-8px_rgba(255,214,0,0.3)]">
                 <img
                   src="/images/makcikgpt/makcikgpt-hero.jpg"
                   alt="MakcikGPT — Kecerdasan Sivik Rakyat dan Kewartawanan Data Awam"
                   className="w-full h-auto object-cover aspect-[16/9] transition-transform duration-700 group-hover:scale-105"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0D] via-[#0A0B0D]/30 to-transparent opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-zen-carbon via-zen-carbon/30 to-transparent opacity-90" />
                 <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#EDEAE2]">
-                    <span className="flex items-center gap-1.5 text-[#D9A62E] font-semibold">
-                      <span className="w-2 h-2 rounded-full bg-[#D9A62E]" />
+                  <div className="flex items-center justify-between text-[11px] font-mono text-zen-bone">
+                    <span className="flex items-center gap-1.5 text-zen-humanity font-semibold">
+                      <span className="w-2 h-2 rounded-full bg-zen-humanity" />
                       Kecerdasan Sivik Waktu Subuh
                     </span>
-                    <span className="text-[#9AA0A8] text-[10px]">Data · Polisi · Ketirisan</span>
+                    <span className="text-zen-muted text-[10px]">Data · Polisi · Ketirisan</span>
                   </div>
-                  <p className="text-xs text-[#EDEAE2]/80 mt-1 line-clamp-2 font-serif italic">
+                  <p className="text-xs text-zen-bone/80 mt-1 line-clamp-2 font-serif italic">
                     "Penyelidikan data belanjawan negara, kontrak konsesi, dan tadbir urus bersama secawan kopi-o."
                   </p>
                 </div>
@@ -219,49 +207,49 @@ export function MakcikGPT() {
         {makcikArticlesMeta[0] && (
           <section id="current-signal" className="mb-12">
             <div className="flex items-center gap-2 mb-3">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D9A62E] flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#D9A62E] animate-pulse" />
-                Tier 1 · Isu Semasa / Current Signal
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-zen-humanity flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-zen-humanity animate-pulse" />
+                Isu semasa
               </span>
-              <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-[#D9A62E]/15 border border-[#D9A62E]/40 text-[#D9A62E] font-bold">
-                STATUS: CURRENT
+              <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-zen-humanity/15 border border-zen-humanity/40 text-zen-humanity font-bold">
+                Terbaru
               </span>
             </div>
-            <article className="rounded-2xl border-2 border-[#D9A62E] bg-[#0E131A] p-6 md:p-8 shadow-[0_0_35px_-8px_rgba(217,166,46,0.3)]">
+            <article className="rounded-2xl border-2 border-zen-humanity bg-zen-carbon-2 p-6 md:p-8 shadow-[0_0_35px_-8px_rgba(255,214,0,0.3)]">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span className="font-mono text-xs font-bold text-[#D9A62E]">
+                <span className="font-mono text-xs font-bold text-zen-humanity">
                   {makcikArticlesMeta[0].domain || 'CIVIC INTELLIGENCE'} · {makcikArticlesMeta[0].date}
                 </span>
-                <span className="font-mono text-[11px] text-[#9AA0A8] bg-[#0A0B0D] px-2.5 py-1 rounded border border-[#1F2733]">
-                  SEAL 999 · REVISION LINEAGE
+                <span className="font-mono text-[11px] text-zen-muted bg-zen-carbon px-2.5 py-1 rounded border border-zen-structure">
+                  {sealLabel(makcikArticlesMeta[0].seal)}
                 </span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-black text-[#EDEAE2] mb-4 leading-tight hover:text-[#D9A62E] transition-colors">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-black text-zen-bone mb-4 leading-tight hover:text-zen-humanity transition-colors">
                 <Link to={`/world/makcikgpt/${makcikArticlesMeta[0].slug}`}>
                   {makcikArticlesMeta[0].title}
                 </Link>
               </h2>
               {makcikArticlesMeta[0].subtitle && (
-                <p className="font-sans text-sm md:text-base text-[#D1D5DB] mb-4 leading-relaxed">
+                <p className="font-sans text-sm md:text-base text-zen-bone-dim mb-4 leading-relaxed">
                   {makcikArticlesMeta[0].subtitle}
                 </p>
               )}
               {makcikArticlesMeta[0].excerpt && (
-                <p className="font-sans text-xs md:text-sm text-[#9AA0A8] mb-6 leading-relaxed">
+                <p className="font-sans text-xs md:text-sm text-zen-muted mb-6 leading-relaxed">
                   {makcikArticlesMeta[0].excerpt}
                 </p>
               )}
-              <div className="flex items-center justify-between pt-4 border-t border-[#1F2733] flex-wrap gap-4">
+              <div className="flex items-center justify-between pt-4 border-t border-zen-structure flex-wrap gap-4">
                 <div className="flex flex-wrap gap-1.5">
                   {(makcikArticlesMeta[0].tags || []).slice(0, 4).map((t) => (
-                    <span key={t} className="font-mono text-[10px] text-[#9AA0A8] bg-[#0A0B0D] px-2 py-0.5 rounded border border-[#1F2733]">
+                    <span key={t} className="font-mono text-[10px] text-zen-muted bg-zen-carbon px-2 py-0.5 rounded border border-zen-structure">
                       #{t}
                     </span>
                   ))}
                 </div>
                 <Link
                   to={`/world/makcikgpt/${makcikArticlesMeta[0].slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#D9A62E] text-[#0A0B0D] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#D9A62E]/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-zen-humanity text-zen-carbon font-mono text-xs font-bold uppercase tracking-wider hover:bg-zen-humanity/90 transition-colors"
                 >
                   <span>Siasat Dokumen Penuh</span>
                   <span>→</span>
@@ -274,69 +262,69 @@ export function MakcikGPT() {
         {/* ── TIER 2: LIVE DOSSIERS (GROUPED HUBS) ─────────── */}
         <section id="live-dossiers" className="mb-12">
           <div className="mb-4">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#9AA0A8]">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-zen-muted">
               Tier 2 · Fail Siasatan Berkelompok / Live Dossiers
             </h3>
-            <p className="text-xs text-[#5C636C] mt-1">
+            <p className="text-xs text-zen-muted mt-1">
               Tiga medan siasatan berterusan — kontrak tenaga, hak wilayah, dan prasarana data negara.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-xl border border-[#1F2733] border-t-2 border-t-[#38BDF8] bg-[#11151C] p-5 flex flex-col justify-between">
+            <div className="rounded-xl border border-zen-structure border-t-2 border-t-zen-intelligence bg-zen-carbon-2 p-5 flex flex-col justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase font-bold text-[#38BDF8] mb-2">
+                <div className="font-mono text-[10px] uppercase font-bold text-zen-intelligence mb-2">
                   Dossier 01 · Siri M1 & M6
                 </div>
-                <h4 className="font-serif text-lg font-bold text-[#EDEAE2] mb-2">
+                <h4 className="font-serif text-lg font-bold text-zen-bone mb-2">
                   PETRONAS & Kedaulatan Tenaga
                 </h4>
-                <p className="text-xs text-[#9AA0A8] leading-relaxed mb-4">
+                <p className="text-xs text-zen-muted leading-relaxed mb-4">
                   Penyelidikan DNA korporat, dividen kerajaan, konsesi luar negara, dan status rizab minyak negara.
                 </p>
               </div>
               <button
                 onClick={() => setSelectedSeries('PETRONAS')}
-                className="font-mono text-xs font-semibold text-[#38BDF8] hover:underline text-left"
+                className="font-mono text-xs font-semibold text-zen-intelligence hover:underline text-left"
               >
                 Lihat fail siasatan M1 →
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#1F2733] border-t-2 border-t-[#EF4444] bg-[#11151C] p-5 flex flex-col justify-between">
+            <div className="rounded-xl border border-zen-structure border-t-2 border-t-zen-sovereign bg-zen-carbon-2 p-5 flex flex-col justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase font-bold text-[#EF4444] mb-2">
+                <div className="font-mono text-[10px] uppercase font-bold text-zen-sovereign mb-2">
                   Dossier 02 · Siri M2
                 </div>
-                <h4 className="font-serif text-lg font-bold text-[#EDEAE2] mb-2">
+                <h4 className="font-serif text-lg font-bold text-zen-bone mb-2">
                   Gas Sarawak, SEARAH & PDA 1974
                 </h4>
-                <p className="text-xs text-[#9AA0A8] leading-relaxed mb-4">
+                <p className="text-xs text-zen-muted leading-relaxed mb-4">
                   Rundingan Eni Italy, pengagihan gas asli Sarawak, status RM70 bilion, dan semakan perlembagaan.
                 </p>
               </div>
               <button
                 onClick={() => setSelectedSeries('SARAWAK')}
-                className="font-mono text-xs font-semibold text-[#EF4444] hover:underline text-left"
+                className="font-mono text-xs font-semibold text-zen-sovereign hover:underline text-left"
               >
                 Lihat fail siasatan M2 →
               </button>
             </div>
 
-            <div className="rounded-xl border border-[#1F2733] border-t-2 border-t-[#31C48D] bg-[#11151C] p-5 flex flex-col justify-between">
+            <div className="rounded-xl border border-zen-structure border-t-2 border-t-zen-intelligence bg-zen-carbon-2 p-5 flex flex-col justify-between">
               <div>
-                <div className="font-mono text-[10px] uppercase font-bold text-[#31C48D] mb-2">
+                <div className="font-mono text-[10px] uppercase font-bold text-zen-intelligence mb-2">
                   Dossier 03 · Siri M3 & M4
                 </div>
-                <h4 className="font-serif text-lg font-bold text-[#EDEAE2] mb-2">
+                <h4 className="font-serif text-lg font-bold text-zen-bone mb-2">
                   Sovereign AI & Poket Rakyat
                 </h4>
-                <p className="text-xs text-[#9AA0A8] leading-relaxed mb-4">
+                <p className="text-xs text-zen-muted leading-relaxed mb-4">
                   Pusat data Johor, konsesi MyKad, monopoli YTL, dan impak inflasi teknologi terhadap rakyat marhaen.
                 </p>
               </div>
               <button
                 onClick={() => setSelectedSeries('YTL')}
-                className="font-mono text-xs font-semibold text-[#31C48D] hover:underline text-left"
+                className="font-mono text-xs font-semibold text-zen-intelligence hover:underline text-left"
               >
                 Lihat fail siasatan M3 & M4 →
               </button>
@@ -345,13 +333,13 @@ export function MakcikGPT() {
         </section>
 
         {/* ── FEATURED QUOTE BOX ──────────────────────────── */}
-        <div className="mb-10 rounded-xl border border-[#1F2733] bg-[#11151C] p-6 border-l-4 border-l-[#D9A62E]">
-          <p className="font-serif text-lg md:text-xl text-[#EDEAE2] italic mb-2">
+        <div className="mb-10 rounded-xl border border-zen-structure bg-zen-carbon-2 p-6 border-l-4 border-l-zen-humanity">
+          <p className="font-serif text-lg md:text-xl text-zen-bone italic mb-2">
             "Bila senyum CEO lebih manis dari biasa dekat majlis tandatangan kontrak, itu bukan petanda untung. Itu petanda kita kena semak siapa yang dapat apa."
           </p>
-          <div className="font-mono text-xs text-[#9AA0A8] flex items-center justify-between flex-wrap gap-2">
+          <div className="font-mono text-xs text-zen-muted flex items-center justify-between flex-wrap gap-2">
             <span>— MakcikGPT · Siri M2 (Gas Sarawak & SEARAH) · Cop Mohor 999</span>
-            <span className="text-[#D9A62E]">Bahasa Makcik · Kebenaran Realiti</span>
+            <span className="text-zen-humanity">Bahasa Makcik · Kebenaran Realiti</span>
           </div>
         </div>
 
@@ -364,8 +352,8 @@ export function MakcikGPT() {
                 onClick={() => setSelectedSeries(t.id)}
                 className={`font-mono text-xs uppercase px-3.5 py-1.5 rounded transition-colors ${
                   selectedSeries === t.id
-                    ? 'bg-[#D9A62E] text-[#0A0B0D] font-bold'
-                    : 'bg-[#11151C] text-[#9AA0A8] border border-[#1F2733] hover:text-[#EDEAE2]'
+                    ? 'bg-zen-humanity text-zen-carbon font-bold'
+                    : 'bg-zen-carbon-2 text-zen-muted border border-zen-structure hover:text-zen-bone'
                 }`}
               >
                 {t.label}
@@ -378,16 +366,15 @@ export function MakcikGPT() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari artikel makcik..."
-            className="font-mono text-xs px-3.5 py-1.5 rounded bg-[#11151C] border border-[#1F2733] text-[#EDEAE2] placeholder-[#9AA0A8]/50 focus:outline-none focus:border-[#D9A62E]"
+            className="font-mono text-xs px-3.5 py-1.5 rounded bg-zen-carbon-2 border border-zen-structure text-zen-bone placeholder-zen-muted/50 focus:outline-none focus:border-zen-humanity"
           />
         </div>
 
         {/* ── ARTICLE CARDS (BROADSHEET EDITORIAL) ────────── */}
         {filteredArticles.length === 0 ? (
-          <div className="text-center py-16 border border-[#1F2733] rounded-xl bg-[#11151C]">
-            <div className="text-3xl mb-2">🔍</div>
-            <h3 className="font-serif text-lg text-[#EDEAE2]">Tiada artikel dijumpai</h3>
-            <p className="text-xs text-[#9AA0A8] mt-1">Cuba cari dengan kata kunci lain, atau pilih siri lain.</p>
+          <div className="text-center py-16 border border-zen-structure rounded-xl bg-zen-carbon-2">
+                        <h3 className="font-serif text-lg text-zen-bone">Tiada artikel dijumpai</h3>
+            <p className="text-xs text-zen-muted mt-1">Cuba cari dengan kata kunci lain, atau pilih siri lain.</p>
           </div>
         ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -399,36 +386,36 @@ export function MakcikGPT() {
             return (
             <article
               key={article.slug || idx}
-              className={`rounded-xl bg-[#11151C] p-6 hover:border-[#9AA0A8]/40 transition-colors flex flex-col justify-between group ${
-                isGenesis ? 'border-2 border-[#D9A62E] shadow-[0_0_24px_-8px_rgba(217,166,46,0.4)]' : 'border border-[#1F2733]'
+              className={`rounded-xl bg-zen-carbon-2 p-6 hover:border-zen-muted/40 transition-colors flex flex-col justify-between group ${
+                isGenesis ? 'border-2 border-zen-humanity shadow-[0_0_24px_-8px_rgba(255,214,0,0.4)]' : 'border border-zen-structure'
               }`}
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs font-bold text-[#D9A62E]">
+                  <span className="font-mono text-xs font-bold text-zen-humanity">
                     {article.domain ? `${article.domain} · ` : ''}{article.date}
                   </span>
                   <div className="flex items-center gap-2">
                     {isGenesis && (
-                      <span className="font-mono text-[10px] uppercase text-[#D9A62E] px-2 py-0.5 rounded border border-[#D9A62E] bg-[#D9A62E]/15 font-bold">
-                        ✦ Genesis #001
+                      <span className="font-mono text-[10px] uppercase text-zen-humanity px-2 py-0.5 rounded border border-zen-humanity bg-zen-humanity/15 font-bold">
+                        Genesis #001
                       </span>
                     )}
                     {isStandalone && (
-                      <span className="font-mono text-[10px] uppercase text-[#38BDF8] px-2 py-0.5 rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 font-bold">
-                        📄 Dossier Khas
+                      <span className="font-mono text-[10px] uppercase text-zen-intelligence px-2 py-0.5 rounded border border-zen-intelligence/30 bg-zen-intelligence/10 font-bold">
+                        Dosier khas
                       </span>
                     )}
                     {rt > 0 && (
-                      <span className="font-mono text-[10px] text-[#9AA0A8] bg-[#0A0B0D] px-2 py-0.5 rounded border border-[#1F2733]">{rt} min</span>
+                      <span className="font-mono text-[10px] text-zen-muted bg-zen-carbon px-2 py-0.5 rounded border border-zen-structure">{rt} min</span>
                     )}
-                    <span className="font-mono text-[10px] uppercase text-[#E4572E] px-2 py-0.5 rounded border border-[#E4572E]/30 bg-[#E4572E]/10">
-                      SEAL 999
+                    <span className="font-mono text-[10px] uppercase text-zen-sovereign px-2 py-0.5 rounded border border-zen-sovereign/30 bg-zen-sovereign/10">
+                      {sealLabel(article.seal)}
                     </span>
                   </div>
                 </div>
 
-                <h2 className="font-serif text-xl md:text-2xl font-bold text-[#EDEAE2] mb-3 group-hover:text-[#D9A62E] transition-colors leading-snug">
+                <h2 className="font-serif text-xl md:text-2xl font-bold text-zen-bone mb-3 group-hover:text-zen-humanity transition-colors leading-snug">
                   {isStandalone ? (
                     <a href={articleUrl}>
                       {article.title}
@@ -441,22 +428,22 @@ export function MakcikGPT() {
                 </h2>
 
                 {article.subtitle && (
-                  <p className="font-sans text-sm text-[#9AA0A8] mb-3 leading-relaxed">
+                  <p className="font-sans text-sm text-zen-muted mb-3 leading-relaxed">
                     {article.subtitle}
                   </p>
                 )}
 
                 {article.excerpt && (
-                  <p className="font-sans text-xs text-[#9AA0A8]/70 line-clamp-3 leading-relaxed mb-4">
+                  <p className="font-sans text-xs text-zen-muted/70 line-clamp-3 leading-relaxed mb-4">
                     {article.excerpt}
                   </p>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#1F2733] flex items-center justify-between">
+              <div className="pt-4 border-t border-zen-structure flex items-center justify-between">
                 <div className="flex flex-wrap gap-1.5">
                   {(article.tags || []).slice(0, 3).map((t) => (
-                    <span key={t} className="font-mono text-[10px] text-[#9AA0A8]/60 bg-[#0A0B0D] px-2 py-0.5 rounded">
+                    <span key={t} className="font-mono text-[10px] text-zen-muted/60 bg-zen-carbon px-2 py-0.5 rounded">
                       #{t}
                     </span>
                   ))}
@@ -464,7 +451,7 @@ export function MakcikGPT() {
                 {isStandalone ? (
                   <a
                     href={articleUrl}
-                    className="font-mono text-xs font-semibold text-[#38BDF8] group-hover:underline transition-colors flex items-center gap-1"
+                    className="font-mono text-xs font-semibold text-zen-intelligence group-hover:underline transition-colors flex items-center gap-1"
                   >
                     <span>Buka Dossier</span>
                     <span>→</span>
@@ -472,7 +459,7 @@ export function MakcikGPT() {
                 ) : (
                   <Link
                     to={articleUrl}
-                    className="font-mono text-xs font-semibold text-[#EDEAE2] group-hover:text-[#D9A62E] transition-colors flex items-center gap-1"
+                    className="font-mono text-xs font-semibold text-zen-bone group-hover:text-zen-humanity transition-colors flex items-center gap-1"
                   >
                     <span>Baca</span>
                     <span>→</span>

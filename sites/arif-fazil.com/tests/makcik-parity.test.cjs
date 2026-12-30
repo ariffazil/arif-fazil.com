@@ -98,6 +98,7 @@ test("generated meta canonical fields equal essays.json (title/date/tags/seal/pr
     assert.equal(m.date, p.date, `date drift: ${m.slug}`);
     assert.deepEqual(m.tags, p.tags, `tags drift: ${m.slug}`);
     assert.equal(m.seal, p.seal, `seal drift: ${m.slug}`);
+    assert.equal(m.series, p.series.id, `series drift: ${m.slug}`);
     assert.equal(m.provenance_status, p.provenance_status || "legacy", `provenance drift: ${m.slug}`);
     assert.deepEqual(m.claim_register, stripNulls(p.claim_register || []), `claim_register drift: ${m.slug}`);
     assert.ok(typeof m.merkle_leaf === "string" && m.merkle_leaf.length > 0, `missing merkle_leaf: ${m.slug}`);

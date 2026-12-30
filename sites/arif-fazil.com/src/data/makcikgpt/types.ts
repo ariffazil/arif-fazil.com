@@ -64,6 +64,8 @@ export interface MakcikArticleMeta {
   tags: string[];
   // null = article is unsealed / awaiting re-seal. Never coerce to '999'.
   seal: string | null;
+  // Series id from essays.json (GENESIS, DOSSIER, M1..M6). SOT, not guessed.
+  series?: string;
 
   // APEX Provenance & Claim Register Schema
   provenance_status?: ProvenanceStatus;

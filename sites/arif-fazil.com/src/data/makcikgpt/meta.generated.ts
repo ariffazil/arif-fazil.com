@@ -21,6 +21,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "falsifikasi"
     ],
     "seal": "0",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -56,6 +57,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "0",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -91,6 +93,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "kewujudan"
     ],
     "seal": "0",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -126,6 +129,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "kebolehan-ganti"
     ],
     "seal": "0",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -163,6 +167,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "falsifikasi"
     ],
     "seal": "0",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -215,6 +220,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "etika"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -259,6 +265,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -297,6 +304,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "civic-intelligence"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -409,6 +417,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "surat"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -470,6 +479,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "sayang-yang-percuma"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -516,6 +526,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -584,6 +595,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "ketuk-pintu"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -723,6 +735,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "manusia"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [],
     "source_ledger": [],
@@ -756,6 +769,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "DOSSIER",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -851,6 +865,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1052,6 +1067,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1266,6 +1282,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1448,6 +1465,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "hold"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -1656,6 +1674,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "universal"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1709,6 +1728,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "realiti-atas-segalanya"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1762,6 +1782,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "universal"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1810,6 +1831,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "humanity"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1870,6 +1892,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "humanity"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -1925,6 +1948,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "ai"
     ],
     "seal": null,
+    "series": "GENESIS",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -2006,6 +2030,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -2078,6 +2103,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M5",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -2320,6 +2346,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M4",
     "provenance_status": "migrating",
     "claim_register": [
       {
@@ -2514,6 +2541,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -2762,6 +2790,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "propa-jaa"
     ],
     "seal": "999",
+    "series": "GENESIS",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -2955,6 +2984,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3010,6 +3040,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3170,6 +3201,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M3",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3224,6 +3256,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "bangang"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3390,6 +3423,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3515,6 +3549,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "bangang"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3637,6 +3672,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "bbb"
     ],
     "seal": "999",
+    "series": "M6",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3743,6 +3779,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3835,6 +3872,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "malaysia"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3907,6 +3945,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M5",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -3989,6 +4028,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4074,6 +4114,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M5",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4147,6 +4188,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "negeri-sembilan"
     ],
     "seal": "999",
+    "series": "M5",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4221,6 +4263,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4301,6 +4344,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4431,6 +4475,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4489,6 +4534,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4562,6 +4608,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4636,6 +4683,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M4",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4710,6 +4758,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4794,6 +4843,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4865,6 +4915,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M5",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -4942,6 +4993,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M4",
     "provenance_status": "legacy",
     "claim_register": [],
     "source_ledger": [],
@@ -4969,6 +5021,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M3",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5070,6 +5123,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M3",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5151,6 +5205,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5251,6 +5306,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5349,6 +5405,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M1",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5421,6 +5478,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {
@@ -5535,6 +5593,7 @@ export const makcikArticlesMeta: MakcikArticleMeta[] = [
       "makcikgpt"
     ],
     "seal": "999",
+    "series": "M2",
     "provenance_status": "sealed",
     "claim_register": [
       {

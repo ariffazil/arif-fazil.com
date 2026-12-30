@@ -36,7 +36,12 @@ function fmtNum(v, digits = 2) {
 
 
 
-function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = 'https://arif-fazil.com/og-identity.png', extraStyle = '', breadcrumb = '' }) {
+function sealLabel(p) {
+  // Truth from essays.json only. Never coerce to 999 (F2).
+  return p && String(p.seal) === '999' ? 'Dah disemak · Meterai 999' : 'Draf · belum dimeterai';
+}
+
+function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = 'https://arif-fazil.com/og-identity.png', extraStyle = '', breadcrumb = '', lang = 'en' }) {
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -46,7 +51,7 @@ function shell({ title, description, canonical, body, ring = 'SOUL', ogImage = '
   }, null, 2);
 
   return `<!DOCTYPE html>
-<html lang="en" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
+<html lang="${esc(lang)}" data-ring="${esc(ring)}" data-agent-surface="content-first" data-template="orthogonal-zen" data-template-version="1.0.0" data-tokens="66d605a3579fe19491097c88342d0ce9411c9fdec18e6cdd0149d57c3ef2319d">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -444,10 +449,10 @@ const currentSignalHtml = leadPiece ? `
   <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom: 0.75rem;">
     <span style="font-family:monospace; font-size:0.75rem; font-weight:bold; color:#E8B84B; text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:0.4rem;">
       <span style="width:8px; height:8px; border-radius:50%; background:#E8B84B; display:inline-block;"></span>
-      Tier 1 · Isu Semasa / Current Signal
+      Isu semasa
     </span>
     <span style="font-family:monospace; font-size:0.7rem; background:rgba(232,184,75,0.15); border:1px solid rgba(232,184,75,0.4); color:#E8B84B; padding:2px 6px; border-radius:3px;">
-      STATUS: CURRENT
+      Terbaru
     </span>
   </div>
   <article class="card" style="border: 2px solid #E8B84B; border-radius: 8px; background: #0E1626; padding: 2rem; box-shadow: 0 0 30px -5px rgba(232,184,75,0.25);">
@@ -456,7 +461,7 @@ const currentSignalHtml = leadPiece ? `
         ${esc(leadPiece.domain || 'CIVIC INTELLIGENCE')} · ${esc(leadPiece.date || '')}${leadPiece.version_lineage && leadPiece.version_lineage.last_updated && leadPiece.version_lineage.last_updated !== leadPiece.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(leadPiece.version_lineage.last_updated)}</span>` : ''}
       </span>
       <span style="font-family:monospace; font-size:0.7rem; color:#94A3B8; background:#070B14; border:1px solid #1E293B; padding:2px 8px; border-radius:4px;">
-        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · SEAL 999
+        ${leadPiece.claim_register ? `${leadPiece.claim_register.length} Klaim Berdaftar` : 'Bukti Primer'} · ${sealLabel(leadPiece)}
       </span>
     </div>
     <h2 style="font-size: 1.85rem; font-weight: 900; margin: 0 0 0.75rem 0; line-height: 1.2;">
@@ -521,7 +526,7 @@ const dispatchesListHtml = `
 <section id="series-archive" style="margin-bottom: 3rem;">
   <div style="margin-bottom: 1.25rem;">
     <h3 style="font-family:monospace; font-size:0.8rem; font-weight:bold; color:#94A3B8; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.25rem 0;">
-      Tier 3 · Kronologi Laporan Sivik / Dispatches & Archive (${remainingPieces.length})
+      Semua tulisan, ikut tarikh (${remainingPieces.length})
     </h3>
     <p style="font-size:0.85rem; color:#64748B; margin:0;">
       Semua rekod siasatan mengikut tarikh penerbitan berserta status meterai.
@@ -537,7 +542,7 @@ const dispatchesListHtml = `
                 Series ${esc(p.series?.id || 'M')} · ${esc(p.date || '')}${p.version_lineage && p.version_lineage.last_updated && p.version_lineage.last_updated !== p.date ? ` · <span style="color:#E8B84B;">dikemas kini ${esc(p.version_lineage.last_updated)}</span>` : ''}
               </span>
               <span style="font-family: monospace; font-size: 0.65rem; color: #64748B; background:#070B14; padding:2px 6px; border-radius:3px;">
-                SEAL 999 · LINEAGE
+                ${sealLabel(p)}
               </span>
             </div>
             <h4 style="margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3;">
@@ -565,6 +570,7 @@ writeRoute(
       'Investigative journalism for jiran-jiran. When RM70 billion moves and nobody asks questions, MakcikGPT asks in Bahasa Makcik.',
     canonical: 'https://arif-fazil.com/world/makcikgpt/',
     ring: 'BODY',
+    lang: 'ms',
     ogImage: 'https://arif-fazil.com/images/makcikgpt/makcikgpt-hero.jpg',
     breadcrumb: `<nav style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-mono, monospace); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 1rem 0;" aria-label="Breadcrumb">
       <a href="/" style="color:#9CA3AF; text-decoration:none;">Arif Fazil</a>
@@ -634,9 +640,9 @@ writeRoute(
           </div>
 
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-family:monospace; font-size:0.7rem;">
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">⚡ ${makcikPieces.length} Artikel</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">📊 Data primer, bukan khabar</span>
-            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">🔓 Sifar Paywall</span>
+            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">${makcikPieces.length} Artikel</span>
+            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">Data primer, bukan khabar</span>
+            <span style="padding:3px 8px; background:#111827; border:1px solid #1F2937; color:#9CA3AF; border-radius:4px;">Sifar Paywall</span>
           </div>
         </div>
 
@@ -650,12 +656,9 @@ writeRoute(
 
     <aside aria-label="Mula di sini" style="border:1px solid #1F2937;border-left:4px solid #E8B84B;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.75rem;">
       <h2 style="margin:0 0 .5rem;font-size:1.05rem;color:#E8B84B;">Mula di sini</h2>
-      <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, empat ini dulu — ia yang bagi bentuk pada yang lain.</p>
+      <p style="margin:0 0 .6rem;color:#9CA3AF;font-size:.9rem;">Kalau ini kali pertama, baca empat ni dulu. Yang bertanda draf masih dalam semakan, dan Makcik cakap terus terang.</p>
       <ol style="margin:0 0 0 1.1rem;color:#D1D5DB;font-size:.92rem;line-height:1.7;">
-        <li><a href="/world/makcikgpt/apa-lagi-manusia-mahu">Apa Lagi Manusia Mahu? (v2.0)</a> — tiga invariant</li>
-        <li><a href="/world/makcikgpt/apa-yang-disaksikan">Apa Yang Disaksikan</a> — invariant kedua</li>
-        <li><a href="/world/makcikgpt/cerita-selepas-fakta">Cerita Selepas Fakta</a> — kenapa hajat itu tersembunyi</li>
-        <li><a href="/world/makcikgpt/ada-apa-dengan-cinta">Ada Apa Dengan Cinta</a> — kaedah yang sama, domain lain</li>
+${[['apa-lagi-manusia-mahu','Apa Lagi Manusia Mahu?','kalau hang ajak tadi, aku mai'],['apa-yang-disaksikan','Apa Yang Disaksikan','kos sebenar sebuah kehadiran'],['cerita-selepas-fakta','Cerita Selepas Fakta','kenapa hajat itu tersembunyi'],['ada-apa-dengan-cinta','Ada Apa Dengan Cinta','kaedah yang sama, domain lain']].map(([slug,t,why])=>{const pc=makcikPieces.find(x=>(x.dest&&x.dest.path||'').endsWith('/'+slug));return `        <li><a href="/world/makcikgpt/${slug}">${esc(t)}</a> — ${esc(why)} <small style="color:#9CA3AF;">(${sealLabel(pc)})</small></li>`;}).join('\n')}
       </ol>
     </aside>
 
@@ -681,7 +684,7 @@ writeRoute(
       </div>
     </details>
     <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #1E293B; font-family: monospace; font-size: 0.72rem; color: #64748B;">
-      <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="/world/makcikgpt/llms.txt" style="color: #E8B84B;">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
+      <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="https://github.com/ariffazil/arif-fazil.com/issues/new?title=Pembetulan%20MakcikGPT" style="color: #E8B84B;">Makcik silap? Bagitau</a> · <a href="/world/makcikgpt/llms.txt" style="color: #E8B84B;">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
     </footer>
 `,
   }),

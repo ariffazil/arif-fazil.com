@@ -12,13 +12,21 @@ function estimateReadingTime(slug: string): number {
 }
 
 const SERIES_TABS = [
-  { id: 'ALL', label: 'Semua Siri' },
-  { id: 'PETRONAS', label: 'M1 · PETRONAS & Tenaga' },
-  { id: 'SARAWAK', label: 'M2 · Sarawak & SEARAH' },
-  { id: 'YTL', label: 'M3 · YTL & Sovereign AI' },
-  { id: 'MALAYSIA', label: 'M4 · Rakyat & Kedaulatan' },
-  { id: 'AKAL', label: 'M5 · Akal & Politik' },
+  { id: 'ALL', label: 'Semua siri' },
+  { id: 'GENESIS', label: 'Manusia & Makna' },
+  { id: 'M1', label: 'Tenaga' },
+  { id: 'M2', label: 'Tadbir Urus' },
+  { id: 'M3', label: 'Teknologi & Kedaulatan' },
+  { id: 'M4', label: 'Ekonomi Rakyat' },
+  { id: 'M5', label: 'Politik' },
+  { id: 'M6', label: 'PETRONAS' },
+  { id: 'DOSSIER', label: 'Dosier' },
 ]
+
+// F2: seal comes from essays.json only. null / '0' = draft. Never coerce to 999.
+function sealLabel(seal: string | null | undefined): string {
+  return String(seal) === '999' ? 'Dah disemak · 999' : 'Draf · belum dimeterai'
+}
 
 export function MakcikGPT() {
   const [selectedSeries, setSelectedSeries] = useState('ALL')
@@ -34,18 +42,7 @@ export function MakcikGPT() {
       const tagsUpper = a.tags ? a.tags.map(t => t.toUpperCase()) : []
       const textCorpus = `${a.title} ${a.subtitle || ''} ${a.excerpt || ''} ${domainUpper} ${tagsUpper.join(' ')}`.toUpperCase()
 
-      let seriesMatch = selectedSeries === 'ALL'
-      if (selectedSeries === 'PETRONAS') {
-        seriesMatch = domainUpper.includes('PETRONAS') || textCorpus.includes('PETRONAS') || textCorpus.includes('TENAGA')
-      } else if (selectedSeries === 'SARAWAK') {
-        seriesMatch = domainUpper.includes('SARAWAK') || domainUpper.includes('SEARAH') || domainUpper.includes('PETROS') || textCorpus.includes('SARAWAK')
-      } else if (selectedSeries === 'YTL') {
-        seriesMatch = domainUpper.includes('YTL') || domainUpper.includes('AI') || textCorpus.includes('YTL')
-      } else if (selectedSeries === 'MALAYSIA') {
-        seriesMatch = domainUpper.includes('MALAYSIA') || domainUpper.includes('MYKAD') || domainUpper.includes('RAKYAT') || textCorpus.includes('RAKYAT')
-      } else if (selectedSeries === 'AKAL') {
-        seriesMatch = domainUpper.includes('AKAL') || domainUpper.includes('DAP') || domainUpper.includes('PSYCHOLOGY') || textCorpus.includes('AKAL')
-      }
+      const seriesMatch = selectedSeries === 'ALL' || a.series === selectedSeries
 
       const searchMatch =
         !search ||
@@ -221,10 +218,10 @@ export function MakcikGPT() {
             <div className="flex items-center gap-2 mb-3">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D9A62E] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#D9A62E] animate-pulse" />
-                Tier 1 · Isu Semasa / Current Signal
+                Isu semasa
               </span>
               <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-[#D9A62E]/15 border border-[#D9A62E]/40 text-[#D9A62E] font-bold">
-                STATUS: CURRENT
+                Terbaru
               </span>
             </div>
             <article className="rounded-2xl border-2 border-[#D9A62E] bg-[#0E131A] p-6 md:p-8 shadow-[0_0_35px_-8px_rgba(217,166,46,0.3)]">
@@ -233,7 +230,7 @@ export function MakcikGPT() {
                   {makcikArticlesMeta[0].domain || 'CIVIC INTELLIGENCE'} · {makcikArticlesMeta[0].date}
                 </span>
                 <span className="font-mono text-[11px] text-[#9AA0A8] bg-[#0A0B0D] px-2.5 py-1 rounded border border-[#1F2733]">
-                  SEAL 999 · REVISION LINEAGE
+                  {sealLabel(makcikArticlesMeta[0].seal)}
                 </span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-black text-[#EDEAE2] mb-4 leading-tight hover:text-[#D9A62E] transition-colors">
@@ -385,8 +382,7 @@ export function MakcikGPT() {
         {/* ── ARTICLE CARDS (BROADSHEET EDITORIAL) ────────── */}
         {filteredArticles.length === 0 ? (
           <div className="text-center py-16 border border-[#1F2733] rounded-xl bg-[#11151C]">
-            <div className="text-3xl mb-2">🔍</div>
-            <h3 className="font-serif text-lg text-[#EDEAE2]">Tiada artikel dijumpai</h3>
+                        <h3 className="font-serif text-lg text-[#EDEAE2]">Tiada artikel dijumpai</h3>
             <p className="text-xs text-[#9AA0A8] mt-1">Cuba cari dengan kata kunci lain, atau pilih siri lain.</p>
           </div>
         ) : (
@@ -411,19 +407,19 @@ export function MakcikGPT() {
                   <div className="flex items-center gap-2">
                     {isGenesis && (
                       <span className="font-mono text-[10px] uppercase text-[#D9A62E] px-2 py-0.5 rounded border border-[#D9A62E] bg-[#D9A62E]/15 font-bold">
-                        ✦ Genesis #001
+                        Genesis #001
                       </span>
                     )}
                     {isStandalone && (
                       <span className="font-mono text-[10px] uppercase text-[#38BDF8] px-2 py-0.5 rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 font-bold">
-                        📄 Dossier Khas
+                        Dosier khas
                       </span>
                     )}
                     {rt > 0 && (
                       <span className="font-mono text-[10px] text-[#9AA0A8] bg-[#0A0B0D] px-2 py-0.5 rounded border border-[#1F2733]">{rt} min</span>
                     )}
                     <span className="font-mono text-[10px] uppercase text-[#E4572E] px-2 py-0.5 rounded border border-[#E4572E]/30 bg-[#E4572E]/10">
-                      SEAL 999
+                      {sealLabel(article.seal)}
                     </span>
                   </div>
                 </div>

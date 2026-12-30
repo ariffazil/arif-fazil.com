@@ -43,25 +43,14 @@ function dateParts(iso) {
 
 // Series metadata — single source of truth for the chips at the top of the TOC.
 // (Cognitive-flow improvement 2026-07-29 — series grouping + filter chips.)
-const SERIES_META = {
-  GENESIS: { label: "Manusia & Makna",      topic: "cinta, kesaksian, realiti, pilihan" },
-  DOSSIER: { label: "Dosier Siasatan",      topic: "siasatan khas, satu isu sampai habis" },
-  M1: { label: "Tenaga",             topic: "PETRONAS, minyak, gas, rightsizing" },
-  M2: { label: "Tadbir Urus",        topic: "gas Sarawak, SEARAH, Bernama, kedaulatan" },
-  M3: { label: "Teknologi & Kedaulatan", topic: "YTL, ILMU, AI, monopoli" },
-  M4: { label: "Ekonomi Rakyat",     topic: "Johor, harga harian, rakyat" },
-  M5: { label: "Politik",            topic: "DAP, Anwar, Loke, Sam Altman" },
-  M6: { label: "PETRONAS",           topic: "Taufik, Kingtime, Sarawak, kontrak" },
-};
-
-function sealText(p) {
-  // F2: only essays.json decides. null/0 = draft, never coerced to 999.
-  return String(p.seal) === "999" ? "dah disemak (meterai 999)" : "draf, belum dimeterai";
-}
+const P = require("./lib/makcik-present.cjs");
+const SERIES_META = P.SERIES;
+const sealText = (p) => P.sealLabel(p);
 
 function buildIndexHtml(pieces) {
   const today = new Date().toISOString().slice(0, 10);
-  const presentSeries = Array.from(new Set(pieces.map((p) => p.series.id))).sort();
+  const seen = new Set(pieces.map((p) => p.series.id));
+  const presentSeries = [...P.SERIES_ORDER.filter((id) => seen.has(id)), ...[...seen].filter((id) => !P.SERIES_ORDER.includes(id)).sort()];
 
   // (flat duplicate list removed 2026-12-30: agents read it as a second copy)
   const _unusedFlat = pieces
@@ -103,12 +92,7 @@ ${items}
     })
     .join("\n");
 
-  const START = [
-    ["apa-lagi-manusia-mahu", "kalau hang ajak tadi, aku mai"],
-    ["apa-yang-disaksikan", "kos sebenar sebuah kehadiran"],
-    ["cerita-selepas-fakta", "kenapa hajat itu tersembunyi"],
-    ["ada-apa-dengan-cinta", "kaedah yang sama, domain lain"],
-  ];
+  const START = P.START;
   const startHtml = START.map(([slug, why]) => {
     const p = pieces.find((x) => x.dest.path.replace(/\/$/, "").endsWith("/" + slug));
     if (!p) return "";
@@ -143,31 +127,26 @@ ${items}
 <link rel="alternate" type="application/json" href="/world/makcikgpt/articles.json" title="Daftar artikel (JSON)">
 <script type="application/ld+json">${jsonLd}</script>
 <link rel="canonical" href="${SITE_BASE}/world/makcikgpt/">
+<link rel="stylesheet" href="/_shared/design-system/design-tokens.css">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; background: #0d1117; color: #c9d1d9; }
-  h1 { color: #58a6ff; border-bottom: 1px solid #30363d; padding-bottom: 0.5rem; }
-
-
-  /* Series filter chips */
+  /* ORTHOGONAL ZEN tokens (sites/shared/design-system/design-tokens.css); fallbacks only. */
+  body { font-family: var(--sans, system-ui, sans-serif); max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.65; background: var(--carbon, #0A0B0D); color: var(--bone, #E8E6DF); }
+  h1 { font-family: var(--serif, Georgia, serif); color: var(--bone, #E8E6DF); border-bottom: 2px solid var(--humanity, #FFD600); padding-bottom: 0.5rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0.5rem; }
-  .chip { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid #30363d; border-radius: 999px; background: #161b22; color: #58a6ff; font-size: 0.8rem; text-decoration: none; }
-  .chip:hover { border-color: #58a6ff; text-decoration: none; }
-
-  /* Series sections — collapsible <details> */
-  .zen-reveal { margin: 0.75rem 0; padding: 0.5rem 0.75rem; background: #0d1117; border-left: 2px solid #30363d; border-radius: 4px; }
-  .zen-reveal summary { cursor: pointer; color: #c9d1d9; padding: 0.25rem 0; }
-  .zen-reveal summary:hover { color: #58a6ff; }
-  .series-count { color: #6e7681; font-size: 0.8rem; font-weight: normal; }
-  .series-topic { color: #8b949e; font-size: 0.85rem; font-style: italic; margin: 0.5rem 0 0.25rem; }
+  .chip { display: inline-block; padding: 0.35rem 0.75rem; border: 1px solid var(--structure, #30343B); border-radius: var(--radius, 2px); background: var(--carbon-2, #11141A); color: var(--bone, #E8E6DF); font-size: 0.85rem; text-decoration: none; }
+  .chip:hover { border-color: var(--humanity, #FFD600); }
+  .zen-reveal { margin: 0.75rem 0; padding: 0.5rem 0.75rem; border-left: 2px solid var(--structure, #30343B); }
+  .zen-reveal summary { cursor: pointer; padding: 0.25rem 0; }
+  .series-count { color: var(--muted, #9AA0A8); font-size: 0.85rem; font-weight: normal; }
+  .series-topic { color: var(--muted, #9AA0A8); font-size: 0.9rem; margin: 0.5rem 0 0.25rem; }
   .series-list { list-style: none; padding: 0; margin: 0.25rem 0 0; }
-  .series-list li { margin: 0.4rem 0; padding: 0.25rem 0; border-bottom: 1px solid #21262d; font-size: 0.92rem; }
-
-  a { color: #58a6ff; text-decoration: none; }
+  .series-list li { margin: 0.4rem 0; padding: 0.25rem 0; border-bottom: 1px solid var(--structure, #30343B); }
+  a { color: var(--humanity, #FFD600); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .date { color: #8b949e; font-size: 0.85rem; }
-  .upd { color: #E8B84B; font-style: normal; }
-  .meta { color: #6e7681; font-size: 0.8rem; margin-top: 2rem; }
-
+  .date { color: var(--muted, #9AA0A8); font-family: var(--mono, monospace); font-size: 0.8rem; }
+  .upd { color: var(--bone-dim, #B8B6AE); font-style: normal; }
+  .meta { color: var(--muted, #9AA0A8); font-size: 0.8rem; margin-top: 2rem; }
+  aside { border: 1px solid var(--structure, #30343B); padding: 1rem 1.25rem; margin: 1.5rem 0; }
 </style>
 </head>
 <body>
@@ -180,16 +159,16 @@ ${items}
 <h1>MakcikGPT</h1>
 <p>Makcik tanya soalan yang orang lain malas tanya: pasal duit negara, minyak dan gas, kuasa, AI, dan apa yang manusia sebenarnya mahu. Ditulis oleh Arif Fazil bersama Makcik, dalam bahasa kedai kopi, berpaksikan sumber yang hang boleh semak sendiri.</p>
 
-<aside aria-label="Mula di sini" style="border:1px solid #30363d;border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0;">
+<aside aria-label="Mula di sini" style="border-left:4px solid var(--humanity,#FFD600);">
   <h2 style="margin:0 0 .5rem;font-size:1.05rem;">Mula di sini</h2>
   <p style="margin:0 0 .6rem;">Kalau ini kali pertama, baca empat ni dulu. Yang bertanda draf masih dalam semakan.</p>
   <ol style="margin:0 0 0 1.1rem;">
 ${startHtml}
   </ol>
 </aside>
-<aside aria-label="Cara baca" style="border-left:3px solid #6e7681;padding:.2rem 0 .2rem 1rem;margin:1.5rem 0;font-size:.92rem;">
+<aside aria-label="Cara baca">
   <h2 style="margin:0 0 .4rem;font-size:1rem;">Cara baca laman ni</h2>
-  <p style="margin:0;">Setiap dakwaan ditag: <strong>OBS</strong> diperhati, <strong>DER</strong> diterbitkan, <strong>INT</strong> tafsiran, <strong>HYP</strong> hipotesis. <strong>"Dah disemak"</strong> bermaksud tulisan tu dah lalu semakan dalaman (meterai 999). Ia bukan keputusan mahkamah. <strong>"Draf"</strong> bermaksud semakan belum habis, dan tulisan tu cakap sendiri apa yang belum dibaca. Makcik silap? <a href="https://github.com/ariffazil/arif-fazil.com/issues/new?title=Pembetulan%20MakcikGPT">Bagitau di sini</a>.</p>
+  <p style="margin:0;">Setiap dakwaan ditag: <strong>OBS</strong> diperhati, <strong>DER</strong> diterbitkan, <strong>INT</strong> tafsiran, <strong>HYP</strong> hipotesis. <strong>"Dah disemak"</strong> bermaksud tulisan tu dah lalu semakan dalaman (meterai 999). Ia bukan keputusan mahkamah. <strong>"Draf"</strong> bermaksud semakan belum habis, dan tulisan tu cakap sendiri apa yang belum dibaca. Makcik silap? <a href="${P.CORRECTION_URL}">Bagitau di sini</a>.</p>
 </aside>
 <p>${pieces.length} tulisan · dikemas kini ${escapeHtml(today)} · untuk mesin: <a href="/world/makcikgpt/articles.json">articles.json</a> · <a href="/world/makcikgpt/llms.txt">llms.txt</a> · <a href="/feed.xml">RSS</a></p>
 

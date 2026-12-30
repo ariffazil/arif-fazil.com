@@ -57,26 +57,26 @@
     @media(max-width:520px){html,body{overflow-x:hidden}.frame,.hero-container{max-width:100%;padding-left:12px!important;padding-right:12px!important;overflow-wrap:anywhere}.ladder{grid-template-columns:1fr}.hero-container{padding:1.1rem!important}}
     .ladder-card{background:rgba(255,255,255,0.03);border:1px solid var(--structure,#30343B);border-radius:6px;padding:0.6rem 0.75rem;text-decoration:none;display:block}
     .ladder-card.active{background:rgba(255,214,0,0.08);border-color:rgba(255,214,0,0.4)}
-    .ladder-lvl{font-family:monospace;font-size:0.65rem;color:var(--muted,#9AA0A8);text-transform:uppercase;letter-spacing:0.05em}
+    .ladder-lvl{font-family:var(--font-mono,monospace);font-size:0.65rem;color:var(--muted,#9AA0A8);text-transform:uppercase;letter-spacing:0.05em}
     .ladder-name{font-size:0.85rem;font-weight:bold;color:var(--bone,#E8E6DF);margin:2px 0}
     .ladder-sub{font-size:0.7rem;color:var(--muted,#9AA0A8)}
     details.audit-drawer{margin:2.5rem 0 0;border:1px solid var(--structure,#30343B);border-radius:8px;padding:.8rem 1rem;background:rgba(255,255,255,0.02);font-size:.82rem;color:var(--muted,#9AA0A8);line-height:1.7}
-    details.audit-drawer>summary{cursor:pointer;font-family:monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--humanity,#FFD600)}
+    details.audit-drawer>summary{cursor:pointer;font-family:var(--font-mono,monospace);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--humanity,#FFD600)}
     details.audit-drawer a{color:var(--humanity,#FFD600)}
   </style>
 </head>
 <body>
   <div class="frame">
-    <nav style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-mono, monospace); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 1rem 0;" aria-label="Breadcrumb">
+    <div id="fed-nav-root"></div>
+    <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav></header></noscript>
+    <script src="/_shared/fed-nav.js" defer></script>
+    <nav style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-mono, monospace); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; margin:0.75rem 0 1rem 0;" aria-label="Breadcrumb">
       <a href="/" style="color:var(--muted,#9AA0A8); text-decoration:none;">Arif Fazil</a>
       <span style="color:var(--muted,#9AA0A8);">/</span>
       <a href="/world" style="color:var(--muted,#9AA0A8); text-decoration:none;">World</a>
       <span style="color:var(--muted,#9AA0A8);">/</span>
       <span style="color:var(--humanity,#FFD600); font-weight:600;">MakcikGPT</span>
     </nav>
-    <div id="fed-nav-root"></div>
-    <noscript><header class="fed-navbar" aria-label="Federation primary navigation"><a class="nav-brand" href="/"><span class="psi-badge">Ψ</span><span>ARIF FAZIL</span></a><nav class="nav-links" aria-label="Primary"><a href="/earth/">Earth</a><a href="/world/">World</a><a href="/words/">Words</a><a href="/work/">Work</a><a href="/about">About</a></nav></header></noscript>
-    <script src="/_shared/fed-nav.js" defer></script>
 
     <!-- Human-first order (F13 2026-11-28): the name and the promise come before the scaffolding. -->
     <div class="hero-container">
@@ -86,7 +86,7 @@
             Makcik<span style="color:var(--humanity,#FFD600);">GPT</span>
           </h1>
 
-          <p style="font-style:italic; font-family:serif; color:var(--humanity,#FFD600); margin:0 0 0.75rem 0; font-size:1.05rem;">
+          <p style="font-style:italic; font-family:var(--font-serif,serif); color:var(--humanity,#FFD600); margin:0 0 0.75rem 0; font-size:1.05rem;">
             "Kewartawanan penyiasatan sivik untuk jiran-jiran."
           </p>
 
@@ -96,10 +96,10 @@
 
           <!-- Primary Actions (Two Only) -->
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin:1.25rem 0;">
-            <a href="#current-signal" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--humanity,#FFD600); color:var(--carbon,#0A0B0D); font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+            <a href="#current-signal" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--humanity,#FFD600); color:var(--carbon,#0A0B0D); font-family:var(--font-mono,monospace); font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
               Baca Isu Semasa ↓
             </a>
-            <a href="#live-dossiers" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--structure,#30343B); color:var(--bone,#E8E6DF); border:1px solid var(--structure-hover,#3F454F); font-family:monospace; font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
+            <a href="#live-dossiers" style="display:inline-flex; align-items:center; justify-content:center; padding:0.6rem 1.25rem; background:var(--structure,#30343B); color:var(--bone,#E8E6DF); border:1px solid var(--structure-hover,#3F454F); font-family:var(--font-mono,monospace); font-size:0.8rem; font-weight:bold; border-radius:4px; text-decoration:none; text-transform:uppercase;">
               Cari Mengikut Topik →
             </a>
           </div>
@@ -123,7 +123,7 @@
             </div>
           </div>
 
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-family:monospace; font-size:0.7rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; font-family:var(--font-mono,monospace); font-size:0.7rem;">
             <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">59 Artikel</span>
             <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">Data primer, bukan khabar</span>
             <span style="padding:3px 8px; background:var(--carbon-2,#11141A); border:1px solid var(--structure,#30343B); color:var(--muted,#9AA0A8); border-radius:4px;">Sifar Paywall</span>
@@ -1452,7 +1452,7 @@
         <p style="margin:0;">Mesin &amp; ejen: <a href="/world/makcikgpt/llms.txt">llms.txt</a> · <a href="/world/makcikgpt/llms.json">llms.json</a> · <a href="/feed.xml">RSS</a></p>
       </div>
     </details>
-    <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--structure,#30343B); font-family: monospace; font-size: 0.72rem; color: var(--muted,#9AA0A8);">
+    <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--structure,#30343B); font-family:var(--font-mono,monospace); font-size: 0.72rem; color: var(--muted,#9AA0A8);">
       <p style="margin: 0;">MakcikGPT · ditulis oleh Arif Fazil · <a href="https://github.com/ariffazil/arif-fazil.com/issues/new?title=Pembetulan%20MakcikGPT" style="color: var(--humanity,#FFD600);">Makcik silap? Bagitau</a> · <a href="/world/makcikgpt/llms.txt" style="color: var(--humanity,#FFD600);">untuk mesin</a> · <em>Ditempa bukan diberi.</em></p>
     </footer>
 

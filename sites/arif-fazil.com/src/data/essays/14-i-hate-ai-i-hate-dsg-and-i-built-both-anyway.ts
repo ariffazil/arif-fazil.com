@@ -11,7 +11,7 @@ const content: EssayContent = {
   html: `<article>
 
 <figure class="poster-hero">
-  <img src="/essays/i-hate-ai-dsg-1.png" alt="I Hate AI. I Hate DSG. And I Built Both Anyway. — A Geologist's Manifesto · Essay on Governance · DITEMPA BUKAN DIBERI · 999 SEAL" />
+  <img src="/images/i-hate-ai-dsg-1.png" alt="I Hate AI. I Hate DSG. And I Built Both Anyway. — A Geologist's Manifesto · Essay on Governance · DITEMPA BUKAN DIBERI · 999 SEAL" />
   <figcaption>
     <span class="font-mono text-xs text-forge-dim">POSTER · ESSAY #14 · DIRECT PUBLICATION · NOT PEER-REVIEWED</span>
   </figcaption>

@@ -1,7 +1,8 @@
 <!-- SOT-MANIFEST
-federation_release: v2026.11.18
-last_verified: 2026-11-18T07:35:00Z
-live_commit: b14a17a8
+federation_release: v2026.12.31
+last_verified: 2026-12-31T01:51:07Z
+live_commit: b3987f81 (derived: the live build stamp in https://arif-fazil.com/data/now.json reads 2026-12-30T15:11:10Z)
+live_note: merging to main does not deploy; ask the live stamp, not this line
 scope: /root/arif-fazil.com → ariffazil/arif-fazil.com
 epistemic_status: OBS
 apex_zen: A2A delegates ⊥ MCP equips ⊥ ACT mutates ⊥ arifOS governs ⊥ F13 decides
@@ -30,7 +31,7 @@ doctrine: Satu domain. Satu web surface. Banyak organ, tetap bersempadan.
 
 ## Where the site sits in the loop
 
-The federation loop is: human purpose, [arifOS](https://github.com/ariffazil/arifOS#how-the-federation-works) judges, [A-FORGE](https://github.com/ariffazil/A-FORGE#the-loop-with-arifos) executes, [FRAME](https://github.com/ariffazil/FRAME#where-frame-sits-in-the-loop) and [CHRON](https://github.com/ariffazil/CHRON#where-chron-sits-in-the-loop) check what happened. This repository is the last step: what the public is told. Source on GitHub, the running copy on the server and the page a visitor sees are three different things, and each must be checked on its own. Observed 2026-12-13: `https://arif-fazil.com` and `/arifos/` answered `200 text/html`.
+The federation loop is: human purpose, [arifOS](https://github.com/ariffazil/arifOS#how-the-federation-works) judges, [A-FORGE](https://github.com/ariffazil/A-FORGE#the-loop-with-arifos) executes, [FRAME](https://github.com/ariffazil/FRAME#where-frame-sits-in-the-loop) and [CHRON](https://chron.arif-fazil.com/) check what happened. This repository is the last step: what the public is told. Source on GitHub, the running copy on the server and the page a visitor sees are three different things, and each must be checked on its own. Observed 2026-12-13: `https://arif-fazil.com` and `/arifos/` answered `200 text/html`.
 
 > **arif-fazil.com is the surface. One domain. Many organs. One truth.**
 > **DITEMPA BUKAN DIBERI — Forged, Not Given.**
@@ -106,7 +107,7 @@ https://arif-fazil.com/
 ## 🔄 Legacy Subdomain Redirects
 
 Organ surfaces live on their own subdomains; apex paths redirect TO them
-(direction is subdomain-ward, measured 2026-10-22):
+(direction is subdomain-ward, re-measured 2026-12-31):
 
 | Apex path | → | Organ home | Status |
 |-----------|---|------------|--------|
@@ -114,7 +115,7 @@ Organ surfaces live on their own subdomains; apex paths redirect TO them
 | `/geox/` | → | `geox.arif-fazil.com` | 308 |
 | `/forge/` | → | `forge.arif-fazil.com` | 301 |
 | `/wiki/` | → | `wiki.arif-fazil.com` | 301 |
-| `/mcp/` | → | protocol door (POST JSON-RPC; GET 405) | 307 |
+| `/mcp/` | → | `mcp.arif-fazil.com` (protocol door; the endpoint is `/mcp`, POST JSON-RPC) | 301 |
 
 Apex-native paths (serve directly, no subdomain): `/arifos/`, `/well/`, `/earth/`,
 `/world/*`, `/words/*`, `/work/*`, `/vitals/`, `/oil/`, `/gas/`, `/gold/`, `/000/`, `/999/`.
@@ -136,7 +137,7 @@ arif-fazil.com/
 ├── deploy/                      # Caddyfile, systemd snippets, Docker patches
 ├── scripts/                     # Deployment & audit scripts (deploy-vps.sh, verify-pages.sh)
 ├── surfaces.json                # ⭐ CANONICAL surface registry (repo root, 2026-10-22) —
-│                                #    114 entries (76 live / 36 redirect / 2 gone); sitemap,
+│                                #    208 entries on 2026-12-31 (165 live / 40 redirect / 3 gone); sitemap,
 │                                #    discovery views and DTI gates generate from this
 └── deploy-makcik.sh             # Editorial surface deploy script
 ```
@@ -153,14 +154,14 @@ views regenerate from this one source.
 |:---|:---|:---:|:---|:---|:---|:---|
 | **⚖️ arifOS** | Constitutional Kernel — judges, seals | 8088 | [repo](https://github.com/ariffazil/arifOS) | [mcp](https://mcp.arif-fazil.com/mcp) | [health](https://arifos.arif-fazil.com/health) | [llms.txt](https://arifos.arif-fazil.com/llms.txt) |
 | **⚒️ A-FORGE** | Execution Engine — builds, deploys | 7071/72 | [repo](https://github.com/ariffazil/A-FORGE) | [mcp](https://forge.arif-fazil.com/mcp) | [health](https://forge.arif-fazil.com/health) | [llms.txt](https://forge.arif-fazil.com/llms.txt) |
-| **🏛️ AAA** | Control Plane — A2A gateway, cockpit | 3001 | [repo](https://github.com/ariffazil/AAA) | — | [health](https://aaa.arif-fazil.com/health) | [llms.txt](https://aaa.arif-fazil.com/llms.txt) |
+| **🏛️ AAA** | Control Plane — A2A gateway, cockpit | 3001 | private | — | [health](https://aaa.arif-fazil.com/health) | [llms.txt](https://aaa.arif-fazil.com/llms.txt) |
 | **🌍 GEOX** | Earth Intelligence — seismic, wells | 8081 | [repo](https://github.com/ariffazil/GEOX) | [mcp](https://geox.arif-fazil.com/mcp) | [health](https://geox.arif-fazil.com/health) | [llms.txt](https://geox.arif-fazil.com/llms.txt) |
-| **💰 WEALTH** | Capital Intelligence — NPV, risk | 18082 | [repo](https://github.com/ariffazil/WEALTH) | [mcp](https://wealth.arif-fazil.com/mcp) | [health](https://wealth.arif-fazil.com/health) | [llms.txt](https://wealth.arif-fazil.com/llms.txt) |
+| **💰 WEALTH** | Capital Intelligence — NPV, risk | 18082 | private | [mcp](https://wealth.arif-fazil.com/mcp) | [health](https://wealth.arif-fazil.com/health) | [llms.txt](https://wealth.arif-fazil.com/llms.txt) |
 | **🫀 WELL** | Vitality Guard — human & machine readiness | 18083 | [repo](https://github.com/ariffazil/WELL) | [mcp](https://well.arif-fazil.com/mcp) | [health](https://well.arif-fazil.com/health) | [llms.txt](https://well.arif-fazil.com/llms.txt) |
 | **🖼️ FRAME** | Frame Observer — live fleet probe & drift | 18085/86 | [repo](https://github.com/ariffazil/FRAME) | [mcp](https://frame.arif-fazil.com/mcp) | [health](https://frame.arif-fazil.com/health) | [llms.txt](https://frame.arif-fazil.com/llms.txt) |
-| **⏳ CHRON** | Temporal Epistemology — predictions & witness | 18102 | [repo](https://github.com/ariffazil/CHRON) | [mcp](https://chron.arif-fazil.com/mcp) | [health](https://chron.arif-fazil.com/health) | [llms.txt](https://chron.arif-fazil.com/llms.txt) |
+| **⏳ CHRON** | Temporal Epistemology — predictions & witness | 18102 | private | [mcp](https://chron.arif-fazil.com/mcp) | [health](https://chron.arif-fazil.com/health) | [llms.txt](https://chron.arif-fazil.com/llms.txt) |
 | **🌊 arifFlow** | Metabolism Pulse — FQ check & receipt stream | 7073 | [repo](https://github.com/ariffazil/arifFLOW) | — | [health](https://arifflow.arif-fazil.com/health) | — |
-| **🔮 HERMES** | Multi-Modal Bridge — meaning relay & webhook | 18087/8644 | [repo](https://github.com/ariffazil/HERMES) | — | — | — |
+| **🔮 HERMES** | Multi-Modal Bridge — meaning relay & webhook | 18087/8644 | private | [mcp](https://hermes.arif-fazil.com/mcp) | [health](https://hermes.arif-fazil.com/health) | [llms.txt](https://hermes.arif-fazil.com/llms.txt) |
 | **🌐 arif-fazil.com** | Public Web Surface — one domain | 443 | [repo](https://github.com/ariffazil/arif-fazil.com) | — | [verify](https://arif-fazil.com/999/verify) | — |
 
 ---

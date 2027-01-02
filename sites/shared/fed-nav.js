@@ -25,17 +25,18 @@
       }
     }
   }
+  var ORIGIN = (location.hostname === 'arif-fazil.com' || location.hostname === 'www.arif-fazil.com') ? '' : 'https://arif-fazil.com';
   var HTML = `<header class="fed-navbar" aria-label="Site header">
-  <a class="nav-brand" href="/">
+  <a class="nav-brand" href="${ORIGIN}/">
     <span class="psi-badge" aria-hidden="true">Ψ</span>
     <span>ARIF FAZIL</span>
   </a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="/earth/" data-slot="earth">Earth</a>
-    <a href="/world/" data-slot="world">World</a>
-    <a href="/words/" data-slot="words">Words</a>
-    <a href="/work/" data-slot="work">Work</a>
-    <a href="/about" data-slot="about">About</a>
+    <a href="${ORIGIN}/earth/" data-slot="earth">Earth</a>
+    <a href="${ORIGIN}/world/" data-slot="world">World</a>
+    <a href="${ORIGIN}/words/" data-slot="words">Words</a>
+    <a href="${ORIGIN}/work/" data-slot="work">Work</a>
+    <a href="${ORIGIN}/about" data-slot="about">About</a>
   </nav>
   <div class="nav-right">
     <div class="live-clock-badge" title="Device clock (MYT) — local browser time, no network">
@@ -46,25 +47,25 @@
   </div>
 </header>
 <nav class="fed-subnav" aria-label="Secondary">
-  <a href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
-  <a href="/999/" data-slot="evidence">Evidence</a>
-  <a href="/arifos/" data-slot="observatory">Observatory</a>
-  <a href="/institution/" data-slot="institution">Institution</a>
-  <a href="/map/" data-slot="map">Site Map</a>
-  <a href="/engage/" data-slot="engage">Engage</a>
+  <a href="${ORIGIN}/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
+  <a href="${ORIGIN}/999/" data-slot="evidence">Evidence</a>
+  <a href="${ORIGIN}/arifos/" data-slot="observatory">Observatory</a>
+  <a href="${ORIGIN}/institution/" data-slot="institution">Institution</a>
+  <a href="${ORIGIN}/map/" data-slot="map">Site Map</a>
+  <a href="${ORIGIN}/engage/" data-slot="engage">Engage</a>
 </nav>
 <nav class="house-drawer" id="house-nav" hidden aria-label="Mobile menu">
-  <a href="/earth/" data-slot="earth">Earth</a>
-  <a href="/world/" data-slot="world">World</a>
-  <a href="/words/" data-slot="words">Words</a>
-  <a href="/work/" data-slot="work">Work</a>
-  <a href="/about" data-slot="about">About</a>
-  <a class="sec" href="/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
-  <a class="sec" href="/999/" data-slot="evidence">Evidence</a>
-  <a class="sec" href="/arifos/" data-slot="observatory">Observatory</a>
-  <a class="sec" href="/institution/" data-slot="institution">Institution</a>
-  <a class="sec" href="/map/" data-slot="map">Site Map</a>
-  <a class="sec" href="/engage/" data-slot="engage">Engage</a>
+  <a href="${ORIGIN}/earth/" data-slot="earth">Earth</a>
+  <a href="${ORIGIN}/world/" data-slot="world">World</a>
+  <a href="${ORIGIN}/words/" data-slot="words">Words</a>
+  <a href="${ORIGIN}/work/" data-slot="work">Work</a>
+  <a href="${ORIGIN}/about" data-slot="about">About</a>
+  <a class="sec" href="${ORIGIN}/world/makcikgpt/" data-slot="makcikgpt">MakcikGPT</a>
+  <a class="sec" href="${ORIGIN}/999/" data-slot="evidence">Evidence</a>
+  <a class="sec" href="${ORIGIN}/arifos/" data-slot="observatory">Observatory</a>
+  <a class="sec" href="${ORIGIN}/institution/" data-slot="institution">Institution</a>
+  <a class="sec" href="${ORIGIN}/map/" data-slot="map">Site Map</a>
+  <a class="sec" href="${ORIGIN}/engage/" data-slot="engage">Engage</a>
 </nav>`;
 
   var root = document.getElementById('fed-nav-root');
